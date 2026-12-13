@@ -35,8 +35,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp app/build/outputs/apk/debug/app-debug.apk breach-watch-debug.apk
-          if gh release view latest >/dev/null 2>&1; then
-            gh release upload latest breach-watch-debug.apk --clobber
-          else
-            gh release create latest breach-watch-debug.apk --title "Breach Watch latest" --notes "Latest Breach Watch debug APK. Download breach-watch-debug.apk and install it on Android."
-          fi
+          VC=$(grep -o 'versionCode = [0-9]*' app/build.gradle.kts | grep -o '[0-9]*')
+          VN=$(grep -o 'versionName = "[^"]*"' app/build.gradle.kts | cut -d'"' -f2)
+          NOTES="Breach Watch v$VN debug APK. Download breach-watch-debug.apk and install it on Android. versionCode: $VC versionName: $VN"
+          for TAG in latest "v$VN"; do
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              gh release upload "$TAG" breach-watch-debug.apk --clobber
+              gh release edit "$TAG" --title "Breach Watch $TAG" --notes "$NOTES"
+            else
+              gh release create "$TAG" breach-watch-debug.apk --title "Breach Watch $TAG" --notes "$NOTES"
+            fi
+          done

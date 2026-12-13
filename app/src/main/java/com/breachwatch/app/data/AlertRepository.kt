@@ -33,7 +33,7 @@ object AlertRepository {
                 requestMethod = "GET"
                 connectTimeout = 15000
                 readTimeout = 15000
-                setRequestProperty("User-Agent", "BreachWatchAndroid/1.0")
+                setRequestProperty("User-Agent", "BreachWatchAndroid/1.1")
             }
             if (conn.responseCode != 200) return null
             val raw = conn.inputStream.bufferedReader().use { it.readText() }

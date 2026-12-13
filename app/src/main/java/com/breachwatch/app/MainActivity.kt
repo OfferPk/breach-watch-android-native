@@ -16,13 +16,18 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Password
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.SystemUpdate
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -30,6 +35,10 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.breachwatch.app.data.AlertRepository
 import com.breachwatch.app.data.BreachAlert
+import com.breachwatch.app.data.WatchlistStore
+import com.breachwatch.app.tools.LinkScanner
+import com.breachwatch.app.tools.LinkScannerScreen
+import com.breachwatch.app.tools.PasswordCheckScreen
 import com.breachwatch.app.update.AppUpdateInfo
 import com.breachwatch.app.update.UpdateChecker
 import com.breachwatch.app.worker.AlertSyncWorker
@@ -51,8 +60,11 @@ class MainActivity : ComponentActivity() {
             requestNotificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
 
-        // Schedule zero-Firebase hourly background sync via Android WorkManager
         AlertSyncWorker.schedule(this)
+
+        val sharedUrl = if (intent?.action == Intent.ACTION_SEND) {
+            LinkScanner.extractFirstUrl(intent.getStringExtra(Intent.EXTRA_TEXT))
+        } else null
 
         setContent {
             MaterialTheme(
@@ -62,54 +74,34 @@ class MainActivity : ComponentActivity() {
                     primary = Color(0xFF38BDF8)
                 )
             ) {
-                BreachWatchScreen()
+                BreachWatchApp(sharedUrl)
             }
         }
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+private data class Tab(val label: String, val icon: ImageVector)
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-fun BreachWatchScreen() {
+fun BreachWatchApp(sharedUrl: String?) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-
-    var alerts by remember { mutableStateOf<List<BreachAlert>>(emptyList()) }
-    var updatedAt by remember { mutableStateOf("Syncing...") }
-    var query by remember { mutableStateOf("") }
-    var severityFilter by remember { mutableStateOf("ALL") }
-    var loading by remember { mutableStateOf(true) }
+    val tabs = listOf(
+        Tab("Feed", Icons.Default.Notifications),
+        Tab("Link Scan", Icons.Default.Security),
+        Tab("Pass Check", Icons.Default.Password),
+        Tab("Watchlist", Icons.Default.Tune)
+    )
+    var selectedTab by remember { mutableStateOf(if (sharedUrl != null) 1 else 0) }
+    var pendingSharedUrl by remember { mutableStateOf(sharedUrl) }
+    var keywords by remember { mutableStateOf(WatchlistStore.keywords(context)) }
     var availableUpdate by remember { mutableStateOf<AppUpdateInfo?>(null) }
-
-    fun refreshFeed() {
-        scope.launch {
-            loading = true
-            val feed = withContext(Dispatchers.IO) {
-                AlertRepository.fetchRemoteFeed(context) ?: AlertRepository.loadCachedFeed(context)
-            }
-            alerts = feed.alerts
-            updatedAt = feed.updatedAt
-            loading = false
-        }
-    }
+    var refreshSignal by remember { mutableStateOf(0) }
 
     LaunchedEffect(Unit) {
-        val cached = withContext(Dispatchers.IO) { AlertRepository.loadCachedFeed(context) }
-        alerts = cached.alerts
-        updatedAt = cached.updatedAt
-        refreshFeed()
-
         if (UpdateChecker.shouldAutoCheck(context)) {
             availableUpdate = withContext(Dispatchers.IO) { UpdateChecker.checkForUpdate(context) }
-        }
-    }
-
-    val filtered = remember(alerts, query, severityFilter) {
-        alerts.filter { a ->
-            val sevOk = severityFilter == "ALL" || a.severity == severityFilter
-            val qOk = query.isBlank() ||
-                "${a.title} ${a.summary} ${a.source}".contains(query, ignoreCase = true)
-            sevOk && qOk
         }
     }
 
@@ -137,53 +129,132 @@ fun BreachWatchScreen() {
                 title = { Text("Breach Watch", fontWeight = FontWeight.Bold) },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color(0xFF111827)),
                 actions = {
-                    IconButton(onClick = {
-                        scope.launch {
-                            availableUpdate = withContext(Dispatchers.IO) { UpdateChecker.checkForUpdate(context) }
+                    if (selectedTab == 0) {
+                        IconButton(onClick = {
+                            scope.launch {
+                                availableUpdate = withContext(Dispatchers.IO) { UpdateChecker.checkForUpdate(context) }
+                            }
+                        }) { Icon(Icons.Default.SystemUpdate, contentDescription = "Check Updates") }
+                        IconButton(onClick = { refreshSignal++ }) {
+                            Icon(Icons.Default.Refresh, contentDescription = "Refresh")
                         }
-                    }) { Icon(Icons.Default.SystemUpdate, contentDescription = "Check Updates") }
-                    IconButton(onClick = { refreshFeed() }) {
-                        Icon(Icons.Default.Refresh, contentDescription = "Refresh")
                     }
                 }
             )
-        }
-    ) { padding ->
-        Column(modifier = Modifier.fillMaxSize().padding(padding).padding(12.dp)) {
-            OutlinedTextField(
-                value = query,
-                onValueChange = { query = it },
-                placeholder = { Text("Search org, country, source...") },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth()
-            )
-            Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf("ALL", "HIGH", "MEDIUM", "INFO").forEach { sev ->
-                    FilterChip(
-                        selected = severityFilter == sev,
-                        onClick = { severityFilter = sev },
-                        label = { Text(sev) }
+        },
+        bottomBar = {
+            NavigationBar(containerColor = Color(0xFF111827)) {
+                tabs.forEachIndexed { index, tab ->
+                    NavigationBarItem(
+                        selected = selectedTab == index,
+                        onClick = { selectedTab = index },
+                        icon = { Icon(tab.icon, contentDescription = tab.label) },
+                        label = { Text(tab.label, fontSize = 11.sp) }
                     )
                 }
             }
-            Text(
-                text = "${filtered.size} alerts · Last sync: $updatedAt",
-                color = Color.Gray,
-                fontSize = 12.sp,
-                modifier = Modifier.padding(vertical = 6.dp)
-            )
-            if (loading && filtered.isEmpty()) {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator()
-                }
-            } else {
-                LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    items(filtered, key = { it.id }) { alert ->
-                        AlertCard(alert) {
-                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(alert.url))
-                            context.startActivity(intent)
-                        }
+        }
+    ) { padding ->
+        Box(Modifier.fillMaxSize().padding(padding)) {
+            when (selectedTab) {
+                0 -> AlertsFeedScreen(keywords, refreshSignal)
+                1 -> LinkScannerScreen(pendingSharedUrl) { pendingSharedUrl = null }
+                2 -> PasswordCheckScreen()
+                else -> WatchlistScreen(keywords) { keywords = it }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var alerts by remember { mutableStateOf<List<BreachAlert>>(emptyList()) }
+    var updatedAt by remember { mutableStateOf("Syncing...") }
+    var query by remember { mutableStateOf("") }
+    var severityFilter by remember { mutableStateOf("ALL") }
+    var loading by remember { mutableStateOf(true) }
+
+    fun refreshFeed() {
+        scope.launch {
+            loading = true
+            val feed = withContext(Dispatchers.IO) {
+                AlertRepository.fetchRemoteFeed(context) ?: AlertRepository.loadCachedFeed(context)
+            }
+            alerts = feed.alerts
+            updatedAt = feed.updatedAt
+            loading = false
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        val cached = withContext(Dispatchers.IO) { AlertRepository.loadCachedFeed(context) }
+        alerts = cached.alerts
+        updatedAt = cached.updatedAt
+        refreshFeed()
+    }
+    LaunchedEffect(refreshSignal) {
+        if (refreshSignal > 0) refreshFeed()
+    }
+
+    val filtered = remember(alerts, query, severityFilter, keywords) {
+        alerts.filter { a ->
+            val sevOk = when (severityFilter) {
+                "ALL" -> true
+                "WATCHLIST" -> WatchlistStore.matchesText(
+                    keywords, "${a.title} ${a.summary} ${a.source}"
+                )
+                else -> a.severity == severityFilter
+            }
+            val qOk = query.isBlank() ||
+                "${a.title} ${a.summary} ${a.source}".contains(query, ignoreCase = true)
+            sevOk && qOk
+        }
+    }
+
+    Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
+        OutlinedTextField(
+            value = query,
+            onValueChange = { query = it },
+            placeholder = { Text("Search org, country, source...") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(Modifier.height(8.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf("ALL", "HIGH", "MEDIUM", "INFO", "WATCHLIST").forEach { sev ->
+                FilterChip(
+                    selected = severityFilter == sev,
+                    onClick = { severityFilter = sev },
+                    label = { Text(if (sev == "WATCHLIST") "Watchlist" else sev) }
+                )
+            }
+        }
+        Text(
+            text = "${filtered.size} alerts · Last sync: $updatedAt",
+            color = Color.Gray,
+            fontSize = 12.sp,
+            modifier = Modifier.padding(vertical = 6.dp)
+        )
+        if (loading && filtered.isEmpty()) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator()
+            }
+        } else if (filtered.isEmpty()) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text("No alerts yet. Pull Refresh or wait for the next feed update.", color = Color.Gray)
+            }
+        } else {
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                items(filtered, key = { it.id }) { alert ->
+                    val isMatch = WatchlistStore.matchesText(
+                        keywords, "${alert.title} ${alert.summary} ${alert.source}"
+                    )
+                    AlertCard(alert, isMatch) {
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(alert.url))
+                        context.startActivity(intent)
                     }
                 }
             }
@@ -191,8 +262,67 @@ fun BreachWatchScreen() {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun AlertCard(alert: BreachAlert, onClick: () -> Unit) {
+fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) -> Unit) {
+    val context = LocalContext.current
+    var newKeyword by remember { mutableStateOf("") }
+    var onlyMatches by remember { mutableStateOf(WatchlistStore.notifyOnlyMatches(context)) }
+
+    Column(
+        modifier = Modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Text("Personal Watchlist", style = MaterialTheme.typography.titleLarge)
+        Text(
+            "Alerts matching these keywords get a WATCHLIST MATCH badge and a high-priority notification.",
+            color = Color(0xFF94A3B8)
+        )
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            keywords.forEach { kw ->
+                InputChip(
+                    selected = true,
+                    onClick = { onKeywordsChanged(WatchlistStore.removeKeyword(context, kw)) },
+                    label = { Text("$kw ✕") }
+                )
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            OutlinedTextField(
+                value = newKeyword,
+                onValueChange = { newKeyword = it },
+                label = { Text("Add keyword or domain") },
+                singleLine = true,
+                modifier = Modifier.weight(1f)
+            )
+            Button(
+                enabled = newKeyword.isNotBlank(),
+                onClick = {
+                    onKeywordsChanged(WatchlistStore.addKeyword(context, newKeyword))
+                    newKeyword = ""
+                }
+            ) { Text("Add") }
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Switch(
+                checked = onlyMatches,
+                onCheckedChange = {
+                    onlyMatches = it
+                    WatchlistStore.setNotifyOnlyMatches(context, it)
+                }
+            )
+            Spacer(Modifier.width(8.dp))
+            Text("Notify only for watchlist matches", color = Color.White)
+        }
+        Text(
+            "Tap a chip to remove it. Changes apply to the Feed immediately and survive restart.",
+            color = Color.Gray, fontSize = 12.sp
+        )
+    }
+}
+
+@Composable
+fun AlertCard(alert: BreachAlert, isWatchlistMatch: Boolean, onClick: () -> Unit) {
     val badgeColor = when (alert.severity) {
         "HIGH" -> Color(0xFFEF4444)
         "MEDIUM" -> Color(0xFFF59E0B)
@@ -214,6 +344,16 @@ fun AlertCard(alert: BreachAlert, onClick: () -> Unit) {
                 }
                 Spacer(Modifier.width(8.dp))
                 Text(alert.source, color = Color.Gray, fontSize = 12.sp)
+            }
+            if (isWatchlistMatch) {
+                Spacer(Modifier.height(6.dp))
+                Box(
+                    Modifier
+                        .background(Color(0xFF38BDF8).copy(alpha = 0.2f), RoundedCornerShape(20.dp))
+                        .padding(horizontal = 8.dp, vertical = 2.dp)
+                ) {
+                    Text("WATCHLIST MATCH", color = Color(0xFFFBBF24), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                }
             }
             Spacer(Modifier.height(6.dp))
             Text(alert.title, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
