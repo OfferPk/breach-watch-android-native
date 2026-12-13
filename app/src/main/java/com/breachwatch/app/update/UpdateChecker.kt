@@ -68,8 +68,8 @@ object UpdateChecker {
             if (conn.responseCode != 200) return null
             val obj = JSONObject(conn.inputStream.bufferedReader().use { it.readText() })
             val body = obj.optString("body")
-            val codeMatch = Regex("versionCode:\s*(\d+)").find(body) ?: return null
-            val nameMatch = Regex("versionName:\s*([\w.\-]+)").find(body)
+            val codeMatch = Regex("""versionCode:\s*(\d+)""").find(body) ?: return null
+            val nameMatch = Regex("""versionName:\s*([\w.\-]+)""").find(body)
             val assets = obj.optJSONArray("assets")
             val apkUrl = if (assets != null && assets.length() > 0) {
                 assets.getJSONObject(0).getString("browser_download_url")
