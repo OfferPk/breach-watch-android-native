@@ -1,0 +1,26 @@
+{
+  "keywords": [
+    "pakistan",
+    "bank",
+    "telecom",
+    "fintech",
+    "healthcare",
+    "government"
+  ],
+  "countries": [
+    "PK",
+    "US"
+  ],
+  "authorized_domains": [],
+  "rss_feeds": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/feed/"
+    },
+    {
+      "name": "DataBreaches.net",
+      "url": "https://databreaches.net/feed/"
+    }
+  ],
+  "max_alerts_stored": 250
+}
