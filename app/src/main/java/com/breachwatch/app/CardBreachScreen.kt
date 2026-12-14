@@ -41,7 +41,7 @@ fun CardBreachScreen() {
     var updatedAt by remember { mutableStateOf("Syncing...") }
     var loading by remember { mutableStateOf(true) }
     var countryFilter by remember { mutableStateOf("ALL") }
-    var cardOnly by remember { mutableStateOf(false) }
+    var modeFilter by remember { mutableStateOf("ALL") }
 
     fun refresh() {
         scope.launch {
@@ -66,13 +66,19 @@ fun CardBreachScreen() {
         alerts.groupingBy { BreachMetadata.countryCode(it) }.eachCount()
             .entries.sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { it.key })
     }
-    val filtered = remember(alerts, countryFilter, cardOnly) {
+    val criticalCount = remember(alerts) { alerts.count { BreachMetadata.isCritical(it) } }
+    val filtered = remember(alerts, countryFilter, modeFilter) {
         alerts.filter { a ->
             val countryOk = countryFilter == "ALL" || BreachMetadata.countryCode(a) == countryFilter
-            val cardOk = !cardOnly || BreachMetadata.isCardOrFinancial(a)
-            countryOk && cardOk
+            val modeOk = when (modeFilter) {
+                "CRITICAL" -> BreachMetadata.isCritical(a)
+                "CARD" -> BreachMetadata.isCardOrFinancial(a)
+                else -> true
+            }
+            countryOk && modeOk
         }.sortedWith(
-            compareByDescending<BreachAlert> { BreachMetadata.isCardOrFinancial(it) }
+            compareByDescending<BreachAlert> { BreachMetadata.isCritical(it) }
+                .thenByDescending { BreachMetadata.isCardOrFinancial(it) }
                 .thenByDescending { it.publishedAt }
         )
     }
@@ -82,7 +88,9 @@ fun CardBreachScreen() {
         Text(
             "Breach reports by country. Only data-type labels are shown — never actual " +
                 "card numbers, CVVs, SSNs, names or addresses. Each alert links to its " +
-                "public source report.",
+                "public source report. Critical marks personal-data breaches where " +
+                "scammers can target people, judged from data-type labels, affected " +
+                "count and recency only.",
             color = Color(0xFF94A3B8), fontSize = 13.sp,
             modifier = Modifier.padding(vertical = 6.dp)
         )
@@ -103,13 +111,18 @@ fun CardBreachScreen() {
         Spacer(Modifier.height(4.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(
-                selected = !cardOnly,
-                onClick = { cardOnly = false },
+                selected = modeFilter == "ALL",
+                onClick = { modeFilter = "ALL" },
                 label = { Text("All breaches") }
             )
             FilterChip(
-                selected = cardOnly,
-                onClick = { cardOnly = true },
+                selected = modeFilter == "CRITICAL",
+                onClick = { modeFilter = "CRITICAL" },
+                label = { Text("Critical · $criticalCount") }
+            )
+            FilterChip(
+                selected = modeFilter == "CARD",
+                onClick = { modeFilter = "CARD" },
                 label = { Text("Card / financial / ID only") }
             )
         }
@@ -168,6 +181,21 @@ fun CardBreachCard(alert: BreachAlert) {
                 Spacer(Modifier.width(8.dp))
                 Text(BreachMetadata.publishedDate(alert), color = Color.Gray, fontSize = 12.sp)
             }
+            val criticalReasons = BreachMetadata.criticalReasons(alert)
+            if (criticalReasons.isNotEmpty()) {
+                Spacer(Modifier.height(6.dp))
+                Box(
+                    Modifier.background(Color(0xFFEF4444), RoundedCornerShape(20.dp))
+                        .padding(horizontal = 8.dp, vertical = 2.dp)
+                ) {
+                    Text("CRITICAL", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                }
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    "Why critical: " + criticalReasons.joinToString("; "),
+                    color = Color(0xFFFCA5A5), fontSize = 13.sp
+                )
+            }
             Spacer(Modifier.height(6.dp))
             Text(alert.title, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
             BreachMetadata.affectedLabel(alert)?.let {
@@ -205,6 +233,22 @@ fun CardBreachCard(alert: BreachAlert) {
             } else {
                 Text(
                     "Source link not shown: not a verified public report.",
+                    color = Color.Gray, fontSize = 12.sp
+                )
+            }
+            if (BreachMetadata.isCritical(alert)) {
+                Button(onClick = {
+                    val share = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_SUBJECT, "Breach Watch critical alert: ${alert.title}")
+                        putExtra(Intent.EXTRA_TEXT, BreachMetadata.shareReportText(alert))
+                    }
+                    context.startActivity(Intent.createChooser(share, "Share / report alert"))
+                }) {
+                    Text("Share / Report")
+                }
+                Text(
+                    "Shares breach metadata, source and safety advice only — no personal data values.",
                     color = Color.Gray, fontSize = 12.sp
                 )
             }

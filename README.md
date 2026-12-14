@@ -24,3 +24,10 @@ NCCIA can trace where the information came from. Actual card numbers, CVVs, SSNs
 names and addresses are never fetched, stored or shown, and links to leak sites,
 onion addresses or data files are dropped — only verified public reporting links
 (Have I Been Pwned, DataBreaches.net, Ransomware.live, news/official sources) open.
+
+**Critical filter:** personal-data breaches where scammers can target people are
+marked CRITICAL from metadata only — exposed data-type labels (card/financial,
+government ID/SSN, passwords, contact details), affected count and recency.
+Each critical alert has a Share/Report button that shares breach metadata, the
+public source link and safety advice (for an authority such as NCCIA), with no
+personal data values included.

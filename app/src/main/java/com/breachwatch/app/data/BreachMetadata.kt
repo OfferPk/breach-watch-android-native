@@ -2,6 +2,8 @@ package com.breachwatch.app.data
 
 import java.net.URI
 import java.text.NumberFormat
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 import java.util.Locale
 
 /**
@@ -142,4 +144,79 @@ object BreachMetadata {
 
     fun publishedDate(alert: BreachAlert): String =
         alert.publishedAt.take(10).ifBlank { "Date unknown" }
+
+    /**
+     * Critical = personal-data breach where scammers can target people.
+     * Decided from metadata only: exposed data-type labels, affected count
+     * and how recent the report is. Actual personal values are never used.
+     *
+     * Score: card/financial +3, government ID/SSN/passport/driver +3,
+     * passwords +2, contact/personal details +1 each (max +3),
+     * 1M+ affected +2 (100k+ +1), reported within 7 days +2 (30 days +1).
+     * Critical when score >= 4.
+     */
+    fun criticalReasons(alert: BreachAlert): List<String> {
+        val labels = dataTypeLabels(alert).joinToString(" ").lowercase()
+        val reasons = mutableListOf<String>()
+        var score = 0
+        if (listOf("card", "bank", "payment", "financial").any { it in labels }) {
+            score += 3; reasons += "Card / financial data exposed"
+        }
+        if (listOf("ssn", "government id", "passport", "driver").any { it in labels }) {
+            score += 3; reasons += "Government ID / SSN exposed"
+        }
+        if ("password" in labels) {
+            score += 2; reasons += "Passwords exposed"
+        }
+        val contactKinds = listOf("email", "phone", "address", "name", "date of birth")
+            .count { it in labels }
+        if (contactKinds > 0) {
+            score += minOf(contactKinds, 3)
+            reasons += "Personal contact details exposed"
+        }
+        val affected = affectedCount(alert) ?: 0
+        when {
+            affected >= 1_000_000 -> { score += 2; reasons += "1M+ accounts affected" }
+            affected >= 100_000 -> { score += 1; reasons += "100k+ accounts affected" }
+        }
+        val days = daysSincePublished(alert)
+        when {
+            days != null && days <= 7 -> { score += 2; reasons += "Reported in the last 7 days" }
+            days != null && days <= 30 -> { score += 1; reasons += "Reported in the last 30 days" }
+        }
+        return if (score >= 4) reasons else emptyList()
+    }
+
+    fun isCritical(alert: BreachAlert): Boolean = criticalReasons(alert).isNotEmpty()
+
+    private fun daysSincePublished(alert: BreachAlert): Long? {
+        return try {
+            val date = LocalDate.parse(alert.publishedAt.take(10))
+            maxOf(0, ChronoUnit.DAYS.between(date, LocalDate.now()))
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    /** Metadata-only report text for sharing with an authority such as NCCIA. */
+    fun shareReportText(alert: BreachAlert): String {
+        val labels = dataTypeLabels(alert)
+        val lines = mutableListOf(
+            "Breach Watch alert report",
+            "Title: ${alert.title}",
+            "Severity: ${alert.severity}" + if (isCritical(alert)) " (CRITICAL)" else "",
+            "Country: ${countryLabel(countryCode(alert))}",
+            "Date: ${publishedDate(alert)}",
+            "Source: ${alert.source}"
+        )
+        affectedLabel(alert)?.let { lines += "Affected: $it" }
+        lines += "Exposed data types (labels only): " +
+            if (labels.isEmpty()) "Not confirmed in source report" else labels.joinToString(", ")
+        val reasons = criticalReasons(alert)
+        if (reasons.isNotEmpty()) lines += "Why critical: " + reasons.joinToString("; ")
+        safeSourceUrl(alert)?.let { lines += "Source report: $it" }
+        lines += "Safety advice: ${safetyAdvice(alert)}"
+        lines += "Note: This report contains breach metadata only. No personal data values are included."
+        return lines.joinToString("\n")
+    }
 }

@@ -207,6 +207,7 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
         alerts.filter { a ->
             val sevOk = when (severityFilter) {
                 "ALL" -> true
+                "CRITICAL" -> BreachMetadata.isCritical(a)
                 "WATCHLIST" -> WatchlistStore.matchesText(
                     keywords, "${a.title} ${a.summary} ${a.source}"
                 )
@@ -228,11 +229,11 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
         )
         Spacer(Modifier.height(8.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf("ALL", "HIGH", "MEDIUM", "INFO", "WATCHLIST").forEach { sev ->
+            listOf("ALL", "CRITICAL", "HIGH", "MEDIUM", "INFO", "WATCHLIST").forEach { sev ->
                 FilterChip(
                     selected = severityFilter == sev,
                     onClick = { severityFilter = sev },
-                    label = { Text(if (sev == "WATCHLIST") "Watchlist" else sev) }
+                    label = { Text(when (sev) { "WATCHLIST" -> "Watchlist"; "CRITICAL" -> "Critical"; else -> sev }) }
                 )
             }
         }
