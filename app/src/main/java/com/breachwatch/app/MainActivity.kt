@@ -6,7 +6,9 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -14,6 +16,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CreditCard
@@ -37,6 +41,7 @@ import androidx.core.content.ContextCompat
 import com.breachwatch.app.data.AlertRepository
 import com.breachwatch.app.data.BreachAlert
 import com.breachwatch.app.data.BreachMetadata
+import com.breachwatch.app.data.CriticalNotificationStore
 import com.breachwatch.app.data.WatchlistStore
 import com.breachwatch.app.tools.LinkScanner
 import com.breachwatch.app.tools.LinkScannerScreen
@@ -53,6 +58,11 @@ class MainActivity : ComponentActivity() {
     private val requestNotificationPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
+    // Set when the app is opened from a critical-breach notification.
+    private var openTabRequest by mutableStateOf<Int?>(null)
+    private var criticalFilterRequest by mutableStateOf(false)
+    private var highlightAlertId by mutableStateOf<String?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -63,6 +73,7 @@ class MainActivity : ComponentActivity() {
         }
 
         AlertSyncWorker.schedule(this)
+        applyNotificationIntent(intent)
 
         val sharedUrl = if (intent?.action == Intent.ACTION_SEND) {
             LinkScanner.extractFirstUrl(intent.getStringExtra(Intent.EXTRA_TEXT))
@@ -76,9 +87,37 @@ class MainActivity : ComponentActivity() {
                     primary = Color(0xFF38BDF8)
                 )
             ) {
-                BreachWatchApp(sharedUrl)
+                BreachWatchApp(
+                    sharedUrl = sharedUrl,
+                    openTabRequest = openTabRequest,
+                    criticalFilterRequest = criticalFilterRequest,
+                    highlightAlertId = highlightAlertId,
+                    onOpenTabHandled = { openTabRequest = null }
+                )
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        applyNotificationIntent(intent)
+    }
+
+    private fun applyNotificationIntent(intent: Intent?) {
+        if (intent == null) return
+        if (intent.hasExtra(EXTRA_OPEN_TAB)) {
+            openTabRequest = intent.getIntExtra(EXTRA_OPEN_TAB, TAB_CARD_BREACH)
+            criticalFilterRequest = intent.getBooleanExtra(EXTRA_CRITICAL_FILTER, false)
+            highlightAlertId = intent.getStringExtra(EXTRA_ALERT_ID)
+        }
+    }
+
+    companion object {
+        const val EXTRA_OPEN_TAB = "open_tab"
+        const val EXTRA_CRITICAL_FILTER = "critical_filter"
+        const val EXTRA_ALERT_ID = "alert_id"
+        const val TAB_CARD_BREACH = 1
     }
 }
 
@@ -86,7 +125,13 @@ private data class Tab(val label: String, val icon: ImageVector)
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-fun BreachWatchApp(sharedUrl: String?) {
+fun BreachWatchApp(
+    sharedUrl: String?,
+    openTabRequest: Int? = null,
+    criticalFilterRequest: Boolean = false,
+    highlightAlertId: String? = null,
+    onOpenTabHandled: () -> Unit = {}
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val tabs = listOf(
@@ -96,7 +141,15 @@ fun BreachWatchApp(sharedUrl: String?) {
         Tab("Pass Check", Icons.Default.Password),
         Tab("Watchlist", Icons.Default.Tune)
     )
-    var selectedTab by remember { mutableStateOf(if (sharedUrl != null) 2 else 0) }
+    var selectedTab by remember {
+        mutableStateOf(openTabRequest ?: if (sharedUrl != null) 2 else 0)
+    }
+    LaunchedEffect(openTabRequest) {
+        if (openTabRequest != null) {
+            selectedTab = openTabRequest
+            onOpenTabHandled()
+        }
+    }
     var pendingSharedUrl by remember { mutableStateOf(sharedUrl) }
     var keywords by remember { mutableStateOf(WatchlistStore.keywords(context)) }
     var availableUpdate by remember { mutableStateOf<AppUpdateInfo?>(null) }
@@ -161,7 +214,10 @@ fun BreachWatchApp(sharedUrl: String?) {
         Box(Modifier.fillMaxSize().padding(padding)) {
             when (selectedTab) {
                 0 -> AlertsFeedScreen(keywords, refreshSignal)
-                1 -> CardBreachScreen()
+                1 -> CardBreachScreen(
+                    initialCriticalFilter = criticalFilterRequest,
+                    highlightAlertId = highlightAlertId
+                )
                 2 -> LinkScannerScreen(pendingSharedUrl) { pendingSharedUrl = null }
                 3 -> PasswordCheckScreen()
                 else -> WatchlistScreen(keywords) { keywords = it }
@@ -274,9 +330,18 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
     val context = LocalContext.current
     var newKeyword by remember { mutableStateOf("") }
     var onlyMatches by remember { mutableStateOf(WatchlistStore.notifyOnlyMatches(context)) }
+    var criticalNotify by remember { mutableStateOf(CriticalNotificationStore.enabled(context)) }
+    var notificationsAllowed by remember {
+        mutableStateOf(AlertSyncWorker.notificationsAllowed(context))
+    }
+    val permissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) {
+        notificationsAllowed = AlertSyncWorker.notificationsAllowed(context)
+    }
 
     Column(
-        modifier = Modifier.fillMaxSize().padding(16.dp),
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text("Personal Watchlist", style = MaterialTheme.typography.titleLarge)
@@ -319,6 +384,48 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
             )
             Spacer(Modifier.width(8.dp))
             Text("Notify only for watchlist matches", color = Color.White)
+        }
+        HorizontalDivider(color = Color(0xFF1E293B))
+        Text("Critical breach notifications", style = MaterialTheme.typography.titleMedium, color = Color.White)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Switch(
+                checked = criticalNotify,
+                onCheckedChange = {
+                    criticalNotify = it
+                    CriticalNotificationStore.setEnabled(context, it)
+                }
+            )
+            Spacer(Modifier.width(8.dp))
+            Text("Immediate notification for new critical breaches", color = Color.White)
+        }
+        Text(
+            "The app checks the feed in the background about every 15 minutes " +
+                "(the shortest interval Android allows; Android may delay checks to " +
+                "save battery). A new critical breach then gets a high-priority " +
+                "notification with vibration. Tapping it opens Card Breach with " +
+                "the Critical filter. The same alert is never notified twice, and " +
+                "alerts already in the feed do not flood you when this is first turned on.",
+            color = Color(0xFF94A3B8), fontSize = 13.sp
+        )
+        if (!notificationsAllowed) {
+            Text(
+                "Notification permission is off, so critical alerts cannot notify you. " +
+                    "Allow notifications to receive them.",
+                color = Color(0xFFFCA5A5), fontSize = 13.sp
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    }
+                }) { Text("Allow notifications") }
+                OutlinedButton(onClick = {
+                    val settingsIntent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+                        putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                    }
+                    context.startActivity(settingsIntent)
+                }) { Text("Open settings") }
+            }
         }
         Text(
             "Tap a chip to remove it. Changes apply to the Feed immediately and survive restart.",

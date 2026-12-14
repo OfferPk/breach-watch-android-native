@@ -4,8 +4,10 @@ import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.border
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -34,14 +36,23 @@ import kotlinx.coroutines.withContext
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun CardBreachScreen() {
+fun CardBreachScreen(
+    initialCriticalFilter: Boolean = false,
+    highlightAlertId: String? = null
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var alerts by remember { mutableStateOf<List<BreachAlert>>(emptyList()) }
     var updatedAt by remember { mutableStateOf("Syncing...") }
     var loading by remember { mutableStateOf(true) }
     var countryFilter by remember { mutableStateOf("ALL") }
-    var modeFilter by remember { mutableStateOf("ALL") }
+    var modeFilter by remember {
+        mutableStateOf(if (initialCriticalFilter) "CRITICAL" else "ALL")
+    }
+    // Opened from a critical notification while the app was already running.
+    LaunchedEffect(initialCriticalFilter, highlightAlertId) {
+        if (initialCriticalFilter) modeFilter = "CRITICAL"
+    }
 
     fun refresh() {
         scope.launch {
@@ -143,9 +154,14 @@ fun CardBreachScreen() {
                 )
             }
         } else {
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            val listState = rememberLazyListState()
+            LaunchedEffect(filtered, highlightAlertId) {
+                val index = filtered.indexOfFirst { it.id == highlightAlertId }
+                if (index >= 0) listState.animateScrollToItem(index)
+            }
+            LazyColumn(state = listState, verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(filtered, key = { it.id }) { alert ->
-                    CardBreachCard(alert)
+                    CardBreachCard(alert, isHighlighted = alert.id == highlightAlertId)
                 }
             }
         }
@@ -154,7 +170,7 @@ fun CardBreachScreen() {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun CardBreachCard(alert: BreachAlert) {
+fun CardBreachCard(alert: BreachAlert, isHighlighted: Boolean = false) {
     val context = LocalContext.current
     val badgeColor = when (alert.severity) {
         "HIGH" -> Color(0xFFEF4444)
@@ -164,7 +180,14 @@ fun CardBreachCard(alert: BreachAlert) {
     val labels = BreachMetadata.dataTypeLabels(alert)
     val sourceUrl = BreachMetadata.safeSourceUrl(alert)
 
-    Surface(color = Color(0xFF111827), shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
+    Surface(
+        color = Color(0xFF111827),
+        shape = RoundedCornerShape(12.dp),
+        modifier = Modifier.fillMaxWidth().then(
+            if (isHighlighted) Modifier.border(2.dp, Color(0xFFEF4444), RoundedCornerShape(12.dp))
+            else Modifier
+        )
+    ) {
         Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(

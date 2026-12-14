@@ -4,7 +4,7 @@
 
 ## How It Works Without Firebase
 1. **Live Breach Feed (`docs/alerts.json`):** GitHub Actions runs `backend/monitor.js` every 6 hours (zero npm packages required — pure Node.js 20) and commits public breach metadata from Have I Been Pwned, Ransomware.live, Security RSS, and `crt.sh` to GitHub Pages.
-2. **Background Android Notifications (`AlertSyncWorker.kt`):** Uses Android **WorkManager** to quietly sync `alerts.json` every hour and trigger native high-priority Android notifications when a brand-new alert appears — no Firebase SDK or Google Play Services needed.
+2. **Background Android Notifications (`AlertSyncWorker.kt`):** Uses Android **WorkManager** to quietly sync `alerts.json` about every 15 minutes and trigger native high-priority Android notifications when a brand-new alert appears — no Firebase SDK or Google Play Services needed.
 3. **In-App Self-Updater (`UpdateChecker.kt`):** Checks `docs/version.json` on GitHub Pages (with fallback to GitHub Releases API) every 6 hours and downloads new APKs via Android `DownloadManager`.
 
 ## Quick Setup
@@ -14,6 +14,21 @@
 4. Go to GitHub **Actions**:
    - Run **Breach Watch Feed Updater** to populate `docs/alerts.json`.
    - Run **Build Native Android APK** to auto-compile `app-debug.apk` in the cloud and download it from Artifacts.
+
+## v1.3 — Immediate critical breach notifications
+
+New critical personal-data breaches now get their own high-importance
+**Critical Breach Alerts** notification channel with vibration as soon as the
+background check sees them. The background check runs about every 15 minutes,
+the shortest interval Android allows for periodic work (Android may still
+delay it to save battery; there is no Firebase or paid push service). The
+notification shows company/source, country and exposed data-type labels only,
+never personal data values, and tapping it opens Card Breach with the
+Critical filter and the alert highlighted. The same alert is never notified
+twice, and alerts already in the feed when the feature first arrives produce
+at most one summary notification instead of a flood. The toggle lives on the
+Watchlist screen (on by default), with a clear warning and a permission
+button if notification permission is off.
 
 ## v1.2 — Card Breach Alerts (metadata only)
 
