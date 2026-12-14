@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Password
 import androidx.compose.material.icons.filled.Refresh
@@ -35,6 +36,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.breachwatch.app.data.AlertRepository
 import com.breachwatch.app.data.BreachAlert
+import com.breachwatch.app.data.BreachMetadata
 import com.breachwatch.app.data.WatchlistStore
 import com.breachwatch.app.tools.LinkScanner
 import com.breachwatch.app.tools.LinkScannerScreen
@@ -89,11 +91,12 @@ fun BreachWatchApp(sharedUrl: String?) {
     val scope = rememberCoroutineScope()
     val tabs = listOf(
         Tab("Feed", Icons.Default.Notifications),
+        Tab("Card Breach", Icons.Default.CreditCard),
         Tab("Link Scan", Icons.Default.Security),
         Tab("Pass Check", Icons.Default.Password),
         Tab("Watchlist", Icons.Default.Tune)
     )
-    var selectedTab by remember { mutableStateOf(if (sharedUrl != null) 1 else 0) }
+    var selectedTab by remember { mutableStateOf(if (sharedUrl != null) 2 else 0) }
     var pendingSharedUrl by remember { mutableStateOf(sharedUrl) }
     var keywords by remember { mutableStateOf(WatchlistStore.keywords(context)) }
     var availableUpdate by remember { mutableStateOf<AppUpdateInfo?>(null) }
@@ -149,7 +152,7 @@ fun BreachWatchApp(sharedUrl: String?) {
                         selected = selectedTab == index,
                         onClick = { selectedTab = index },
                         icon = { Icon(tab.icon, contentDescription = tab.label) },
-                        label = { Text(tab.label, fontSize = 11.sp) }
+                        label = { Text(tab.label, fontSize = 10.sp, maxLines = 1) }
                     )
                 }
             }
@@ -158,8 +161,9 @@ fun BreachWatchApp(sharedUrl: String?) {
         Box(Modifier.fillMaxSize().padding(padding)) {
             when (selectedTab) {
                 0 -> AlertsFeedScreen(keywords, refreshSignal)
-                1 -> LinkScannerScreen(pendingSharedUrl) { pendingSharedUrl = null }
-                2 -> PasswordCheckScreen()
+                1 -> CardBreachScreen()
+                2 -> LinkScannerScreen(pendingSharedUrl) { pendingSharedUrl = null }
+                3 -> PasswordCheckScreen()
                 else -> WatchlistScreen(keywords) { keywords = it }
             }
         }
@@ -253,8 +257,9 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
                         keywords, "${alert.title} ${alert.summary} ${alert.source}"
                     )
                     AlertCard(alert, isMatch) {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(alert.url))
-                        context.startActivity(intent)
+                        BreachMetadata.safeSourceUrl(alert)?.let { safeUrl ->
+                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(safeUrl)))
+                        }
                     }
                 }
             }
@@ -359,6 +364,14 @@ fun AlertCard(alert: BreachAlert, isWatchlistMatch: Boolean, onClick: () -> Unit
             Text(alert.title, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
             Spacer(Modifier.height(4.dp))
             Text(alert.summary, color = Color(0xFFCBD5E1), fontSize = 13.sp)
+            Spacer(Modifier.height(6.dp))
+            Text(
+                "${BreachMetadata.countryLabel(BreachMetadata.countryCode(alert))} · " +
+                    "${BreachMetadata.publishedDate(alert)} · Source: ${alert.source}" +
+                    if (BreachMetadata.safeSourceUrl(alert) != null) " · Tap to open source report"
+                    else " · Source link not shown (not a verified public report)",
+                color = Color.Gray, fontSize = 12.sp
+            )
         }
     }
 }

@@ -22,6 +22,29 @@ function makeId(parts) {
   return crypto.createHash("sha256").update(parts.join("|").toLowerCase()).digest("hex").slice(0, 16);
 }
 
+// Only public reporting links are kept. Leak-site / onion / file links are
+// dropped so the app can never point at stolen data; the source name remains.
+const SAFE_SOURCE_HOSTS = [
+  "haveibeenpwned.com", "databreaches.net", "ransomware.live", "crt.sh",
+  "bleepingcomputer.com", "therecord.media", "techcrunch.com",
+  "reuters.com", "apnews.com", "bbc.com", "bbc.co.uk",
+  "dawn.com", "tribune.com.pk", "geo.tv", "arynews.tv",
+  "thenews.com.pk", "nccia.gov.pk", "gov.pk",
+];
+function safeSourceUrl(url, fallback) {
+  try {
+    const u = new URL(url);
+    if (u.protocol !== "https:") return fallback;
+    const host = u.hostname.toLowerCase();
+    if (host.endsWith(".onion")) return fallback;
+    if (/\.(zip|rar|7z|tar|gz|sql|csv|dump)$/i.test(u.pathname)) return fallback;
+    const allowed = SAFE_SOURCE_HOSTS.some((h) => host === h || host.endsWith("." + h));
+    return allowed ? url : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 function matchesKeywords(text, keywords) {
   if (!keywords || keywords.length === 0) return true;
   const hay = (text || "").toLowerCase();
@@ -64,7 +87,11 @@ async function checkHibp(watchlist) {
         severity: isMajor || isWatch ? "HIGH" : "MEDIUM",
         title: `${b.Title} (${Number(b.PwnCount || 0).toLocaleString()} accounts)`,
         summary: `Exposed: ${(b.DataClasses || []).slice(0, 6).join(", ")}. Breach date: ${b.BreachDate || "Unknown"}.`,
-        url: "https://haveibeenpwned.com/PwnedWebsites",
+        // Metadata only: labels and counts, never actual leaked values.
+        country: "Unknown",
+        data_types: b.DataClasses || [],
+        affected_count: Number(b.PwnCount || 0),
+        url: `https://haveibeenpwned.com/PwnedWebsites#${encodeURIComponent(b.Name || "")}`,
         published_at: b.AddedDate || new Date().toISOString(),
       });
     }
@@ -91,7 +118,12 @@ async function checkRansomwareLive(watchlist) {
         severity: countryMatch ? "HIGH" : "MEDIUM",
         title: `${v.victim || "Unnamed Org"} — ${v.group_name || "Unknown"}`,
         summary: `Sector: ${v.activity || "N/A"} | Country: ${country || "N/A"}.`,
-        url: v.post_url && v.post_url.startsWith("https://") ? v.post_url : "https://www.ransomware.live/",
+        country: country || "Unknown",
+        data_types: [],
+        affected_count: 0,
+        // post_url often points at a leak site: keep it only when it is a
+        // verified public report, otherwise link the public source homepage.
+        url: safeSourceUrl(v.post_url || "", "https://www.ransomware.live/"),
         published_at: v.published || v.discovered || new Date().toISOString(),
       });
     }
@@ -130,7 +162,10 @@ async function checkRssFeeds(watchlist) {
           severity: "MEDIUM",
           title: entry.title,
           summary: (entry.description || "").slice(0, 220),
-          url: entry.link || feed.url,
+          country: "Unknown",
+          data_types: [],
+          affected_count: 0,
+          url: safeSourceUrl(entry.link || "", safeSourceUrl(feed.url, "")),
           published_at: entry.pubDate ? new Date(entry.pubDate).toISOString() : new Date().toISOString(),
         });
       }
@@ -160,6 +195,9 @@ async function checkCrtSh(watchlist) {
           severity: "INFO",
           title: `New SSL Cert: ${nameVal}`,
           summary: `Issued by ${c.issuer_name || "Unknown CA"} for ${domain}.`,
+          country: "Unknown",
+          data_types: [],
+          affected_count: 0,
           url: `https://crt.sh/?id=${c.id || ""}`,
           published_at: c.entry_timestamp || new Date().toISOString(),
         });

@@ -33,7 +33,7 @@ object PasswordLeakChecker {
                 connectTimeout = 10000
                 readTimeout = 10000
                 setRequestProperty("Add-Padding", "true")
-                setRequestProperty("User-Agent", "BreachWatchAndroid/1.1")
+                setRequestProperty("User-Agent", "BreachWatchAndroid/1.2")
             }
             if (conn.responseCode != 200) return null
             val body = conn.inputStream.bufferedReader().use { it.readText() }

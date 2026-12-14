@@ -104,7 +104,7 @@ object LinkScanner {
                 connectTimeout = 8000
                 readTimeout = 8000
                 setRequestProperty("Accept", "application/rdap+json")
-                setRequestProperty("User-Agent", "BreachWatchAndroid/1.1")
+                setRequestProperty("User-Agent", "BreachWatchAndroid/1.2")
             }
             if (conn.responseCode != 200) return null
             val obj = JSONObject(conn.inputStream.bufferedReader().use { it.readText() })

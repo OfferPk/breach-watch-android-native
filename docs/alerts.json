@@ -9,7 +9,10 @@
       "title": "JMCO — Unknown",
       "summary": "Sector: Not Found | Country: CH.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-13T16:14:48.822972+00:00"
+      "published_at": "2026-12-13T16:14:48.822972+00:00",
+      "country": "CH",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "4ea423b8ac86d56f",
@@ -18,7 +21,10 @@
       "title": "Hampden-Sydney College — Unknown",
       "summary": "Sector: Education | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-13T10:13:54.442337+00:00"
+      "published_at": "2026-12-13T10:13:54.442337+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "c6ad249d1528f390",
@@ -27,7 +33,10 @@
       "title": "Sun City Hilton Head Community Association — Unknown",
       "summary": "Sector: Hospitality | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-13T09:26:39.185121+00:00"
+      "published_at": "2026-12-13T09:26:39.185121+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "886c4dd4388c0f2b",
@@ -36,7 +45,10 @@
       "title": "marchofdimes.org — Unknown",
       "summary": "Sector: Healthcare | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-13T00:03:12.477848+00:00"
+      "published_at": "2026-12-13T00:03:12.477848+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "220e1bc62eb1106d",
@@ -45,7 +57,10 @@
       "title": "Arthrex — Unknown",
       "summary": "Sector: Healthcare | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T23:22:26.849353+00:00"
+      "published_at": "2026-12-12T23:22:26.849353+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "e08f834545420e73",
@@ -54,7 +69,10 @@
       "title": "Carvana Co. — Unknown",
       "summary": "Sector: Retail & E-Commerce | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T23:22:07.024565+00:00"
+      "published_at": "2026-12-12T23:22:07.024565+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "a1ef5267f0c44094",
@@ -63,7 +81,10 @@
       "title": "460 Realty — Unknown",
       "summary": "Sector: Not Found | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T22:32:48.112840+00:00"
+      "published_at": "2026-12-12T22:32:48.112840+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "daa8345e87c03dcd",
@@ -72,7 +93,10 @@
       "title": "The Recreational Group — Unknown",
       "summary": "Sector: Hospitality | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T19:38:53.610638+00:00"
+      "published_at": "2026-12-12T19:38:53.610638+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "97b17921342f43d7",
@@ -81,7 +105,10 @@
       "title": "State of Alberta (Canada) — Unknown",
       "summary": "Sector: Government & Defense | Country: CA.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T17:01:28.299244+00:00"
+      "published_at": "2026-12-12T17:01:28.299244+00:00",
+      "country": "CA",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "63ce3a3fb69f9c19",
@@ -90,7 +117,10 @@
       "title": "Pure Grown Diamonds — Unknown",
       "summary": "Sector: Retail & E-Commerce | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T16:52:24.525685+00:00"
+      "published_at": "2026-12-12T16:52:24.525685+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "f1ebc175b1c8de06",
@@ -99,7 +129,10 @@
       "title": "The Bradley Law Firm — Unknown",
       "summary": "Sector: Professional Services | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T15:52:58.627768+00:00"
+      "published_at": "2026-12-12T15:52:58.627768+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "4330309a1cdf41d1",
@@ -108,7 +141,10 @@
       "title": "James W. Fowler — Unknown",
       "summary": "Sector: Not Found | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T15:11:50.934979+00:00"
+      "published_at": "2026-12-12T15:11:50.934979+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "5165c506d090f498",
@@ -117,7 +153,10 @@
       "title": "Donor Alliance — Unknown",
       "summary": "Sector: Healthcare | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T10:50:32.800858+00:00"
+      "published_at": "2026-12-12T10:50:32.800858+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "28124814b9d563d3",
@@ -126,7 +165,10 @@
       "title": "Fallon County Federal Credit Union — Unknown",
       "summary": "Sector: Financial Services | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T08:59:08.387377+00:00"
+      "published_at": "2026-12-12T08:59:08.387377+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "3c34ac69bcd8109e",
@@ -135,7 +177,10 @@
       "title": "Bob Rogers Travel, Inc — Unknown",
       "summary": "Sector: Hospitality | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T08:58:48.577737+00:00"
+      "published_at": "2026-12-12T08:58:48.577737+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "a406bebe58b76a5d",
@@ -144,7 +189,10 @@
       "title": "Hunton Andrews Kurth — Unknown",
       "summary": "Sector: Professional Services | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T08:00:22.740010+00:00"
+      "published_at": "2026-12-12T08:00:22.740010+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "3c6951266a36daa7",
@@ -153,7 +201,10 @@
       "title": "First Stop Health — Unknown",
       "summary": "Sector: Healthcare | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T07:59:58.656235+00:00"
+      "published_at": "2026-12-12T07:59:58.656235+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "c268219c68f69601",
@@ -162,7 +213,10 @@
       "title": "Wellnite — Unknown",
       "summary": "Sector: Healthcare | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T07:59:21.933116+00:00"
+      "published_at": "2026-12-12T07:59:21.933116+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "9887e15f62aca1a3",
@@ -171,7 +225,10 @@
       "title": "Industries of the Blind — Unknown",
       "summary": "Sector: Manufacturing | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T07:00:28.856759+00:00"
+      "published_at": "2026-12-12T07:00:28.856759+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "b7dc67d5289e86e1",
@@ -180,7 +237,10 @@
       "title": "Madrone Environmental Services — Unknown",
       "summary": "Sector: Professional Services | Country: CA.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T06:59:49.519156+00:00"
+      "published_at": "2026-12-12T06:59:49.519156+00:00",
+      "country": "CA",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "c85f0e031e9180b0",
@@ -189,7 +249,10 @@
       "title": "City of Moraine — Unknown",
       "summary": "Sector: Government & Defense | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T06:59:12.287270+00:00"
+      "published_at": "2026-12-12T06:59:12.287270+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "2bd7055705ac446d",
@@ -198,7 +261,10 @@
       "title": "Supply Chain Services International — Unknown",
       "summary": "Sector: Professional Services | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T06:58:34.607632+00:00"
+      "published_at": "2026-12-12T06:58:34.607632+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "c5141021cdf60c04",
@@ -207,7 +273,10 @@
       "title": "American Global Logistics — Unknown",
       "summary": "Sector: Transportation | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T06:57:07.311164+00:00"
+      "published_at": "2026-12-12T06:57:07.311164+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "e4ad5ee45481f8ae",
@@ -216,7 +285,10 @@
       "title": "Santa Clara Pueblo — Unknown",
       "summary": "Sector: Government & Defense | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T06:56:20.030346+00:00"
+      "published_at": "2026-12-12T06:56:20.030346+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "4e60cc4cead692d4",
@@ -225,7 +297,10 @@
       "title": "CONSPEC Controls — Unknown",
       "summary": "Sector: Manufacturing | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T06:55:35.277895+00:00"
+      "published_at": "2026-12-12T06:55:35.277895+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "c02e175b68068e64",
@@ -234,7 +309,10 @@
       "title": "CommunityHealth — Unknown",
       "summary": "Sector: Healthcare | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T06:54:57.938431+00:00"
+      "published_at": "2026-12-12T06:54:57.938431+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "2cc469523933fd8e",
@@ -243,7 +321,10 @@
       "title": "Tennsco — Unknown",
       "summary": "Sector: Manufacturing | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T04:28:32.130574+00:00"
+      "published_at": "2026-12-12T04:28:32.130574+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "d5a12b552f4fcd98",
@@ -252,7 +333,10 @@
       "title": "busykid.com — Unknown",
       "summary": "Sector: Retail & E-Commerce | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T04:22:05.098155+00:00"
+      "published_at": "2026-12-12T04:22:05.098155+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "fce32a3a84cff95e",
@@ -261,7 +345,10 @@
       "title": "Pizza Hut, LLC — Unknown",
       "summary": "Sector: Hospitality | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T03:22:23.378794+00:00"
+      "published_at": "2026-12-12T03:22:23.378794+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "526964ae4395caa1",
@@ -270,7 +357,10 @@
       "title": "Mono Wind Casino — Unknown",
       "summary": "Sector: Hospitality | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T22:41:59.523322+00:00"
+      "published_at": "2026-12-11T22:41:59.523322+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "cb6afeea34abad29",
@@ -279,7 +369,10 @@
       "title": "Hubbard Supply — Unknown",
       "summary": "Sector: Retail & E-Commerce | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T21:55:29.966965+00:00"
+      "published_at": "2026-12-11T21:55:29.966965+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "6bef0bfb968e490d",
@@ -288,7 +381,10 @@
       "title": "Project Courage & Chemical Abuse Services Agency — Unknown",
       "summary": "Sector: Healthcare | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T21:21:14.317794+00:00"
+      "published_at": "2026-12-11T21:21:14.317794+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "7d6437059e95054d",
@@ -297,7 +393,10 @@
       "title": "Trident Wines — Unknown",
       "summary": "Sector: Retail & E-Commerce | Country: GB.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T20:22:24.751274+00:00"
+      "published_at": "2026-12-11T20:22:24.751274+00:00",
+      "country": "GB",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "a9778b49c65d1a17",
@@ -306,7 +405,10 @@
       "title": "BGC Group, Inc. — Unknown",
       "summary": "Sector: Financial Services | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T20:21:42.364764+00:00"
+      "published_at": "2026-12-11T20:21:42.364764+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "19fbecc0cea86b79",
@@ -315,7 +417,10 @@
       "title": "Tracerfy / FastAppend — Unknown",
       "summary": "Sector: Technology | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T19:21:26.168113+00:00"
+      "published_at": "2026-12-11T19:21:26.168113+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "ab7bc937713f2c0d",
@@ -324,7 +429,10 @@
       "title": "finishline — Unknown",
       "summary": "Sector: Retail & E-Commerce | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T17:49:59.391888+00:00"
+      "published_at": "2026-12-11T17:49:59.391888+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "2c23ac8943ef77a9",
@@ -333,7 +441,10 @@
       "title": "woodgrain — Unknown",
       "summary": "Sector: Manufacturing | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T17:48:54.308456+00:00"
+      "published_at": "2026-12-11T17:48:54.308456+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "4e159a39615ef097",
@@ -342,7 +453,10 @@
       "title": "AFC Industries — Unknown",
       "summary": "Sector: Manufacturing | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T16:56:24.161146+00:00"
+      "published_at": "2026-12-11T16:56:24.161146+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "302d6dc143635672",
@@ -351,7 +465,10 @@
       "title": "Right to Care NPC — Unknown",
       "summary": "Sector: Healthcare | Country: ZA.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T16:56:10.482090+00:00"
+      "published_at": "2026-12-11T16:56:10.482090+00:00",
+      "country": "ZA",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "1fcd8ca0f6693567",
@@ -360,7 +477,10 @@
       "title": "Eagle Creek Renewable Energy — Unknown",
       "summary": "Sector: Energy & Utilities | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T16:56:03.741593+00:00"
+      "published_at": "2026-12-11T16:56:03.741593+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "6e39ddfb39dc03f6",
@@ -369,7 +489,10 @@
       "title": "Attention Plus Care — Unknown",
       "summary": "Sector: Healthcare | Country: GB.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T16:55:49.891465+00:00"
+      "published_at": "2026-12-11T16:55:49.891465+00:00",
+      "country": "GB",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "56751c285f5e27c8",
@@ -378,7 +501,10 @@
       "title": "ITS InfoCom — Unknown",
       "summary": "Sector: Technology | Country: IN.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T16:55:43.185079+00:00"
+      "published_at": "2026-12-11T16:55:43.185079+00:00",
+      "country": "IN",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "da64d302e6241dab",
@@ -387,7 +513,10 @@
       "title": "Dorak Holding — Unknown",
       "summary": "Sector: Other | Country: TR.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T16:55:28.804340+00:00"
+      "published_at": "2026-12-11T16:55:28.804340+00:00",
+      "country": "TR",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "fe726b9de8602d26",
@@ -396,7 +525,10 @@
       "title": "Langset — Unknown",
       "summary": "Sector: Technology | Country: NO.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T16:55:22.528296+00:00"
+      "published_at": "2026-12-11T16:55:22.528296+00:00",
+      "country": "NO",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "3d1d8a2c08762a2d",
@@ -405,7 +537,10 @@
       "title": "Job Connection — Unknown",
       "summary": "Sector: Professional Services | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T16:55:01.783568+00:00"
+      "published_at": "2026-12-11T16:55:01.783568+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "48f9267516fcd9b2",
@@ -414,7 +549,10 @@
       "title": "Chyuan Toong Logistics — Unknown",
       "summary": "Sector: Transportation | Country: TW.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T16:53:55.552125+00:00"
+      "published_at": "2026-12-11T16:53:55.552125+00:00",
+      "country": "TW",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "e090a52d3032fea9",
@@ -423,7 +561,10 @@
       "title": "Spokeo — Unknown",
       "summary": "Sector: Technology | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T14:57:51.748080+00:00"
+      "published_at": "2026-12-11T14:57:51.748080+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "a8b95b3b9e0f0ec2",
@@ -432,7 +573,10 @@
       "title": "Fromuth Tennis — Unknown",
       "summary": "Sector: Retail & E-Commerce | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T14:26:15.203763+00:00"
+      "published_at": "2026-12-11T14:26:15.203763+00:00",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "a5019a8d3a4c24ff",
@@ -441,7 +585,10 @@
       "title": "Government immigration systems around the world exposed millions of people’s passports and travel data",
       "summary": "Zack Whittaker reports: For the past year, security researcher Eaton Zveare has spent much of his time alerting several countries to major weaknesses at their borders. He’s been pointing out security flaws in their inter",
       "url": "https://databreaches.net/2026/12/11/government-immigration-systems-around-the-world-exposed-millions-of-peoples-passports-and-travel-data/",
-      "published_at": "2026-12-11T14:15:49.000Z"
+      "published_at": "2026-12-11T14:15:49.000Z",
+      "country": "Unknown",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "78df5917664cdf13",
@@ -450,7 +597,10 @@
       "title": "ABF Custom Manufacturing Ltd. — Unknown",
       "summary": "Sector: Manufacturing | Country: N/A.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T12:53:37.792413+00:00"
+      "published_at": "2026-12-11T12:53:37.792413+00:00",
+      "country": "Unknown",
+      "data_types": [],
+      "affected_count": 0
     },
     {
       "id": "0975722e5ae55e91",
@@ -459,7 +609,15 @@
       "title": "DoorDash (2026) (273,905,108 accounts)",
       "summary": "Exposed: Email addresses, Names, Phone numbers, Physical addresses. Breach date: 2026-10-22.",
       "url": "https://haveibeenpwned.com/PwnedWebsites",
-      "published_at": "2026-12-07T06:46:10Z"
+      "published_at": "2026-12-07T06:46:10Z",
+      "country": "Unknown",
+      "data_types": [
+        "Email addresses",
+        "Names",
+        "Phone numbers",
+        "Physical addresses"
+      ],
+      "affected_count": 273905108
     },
     {
       "id": "3a7312cebf8efd55",
@@ -468,7 +626,17 @@
       "title": "LifeStance (1,683,676 accounts)",
       "summary": "Exposed: Appointments, Customer feedback, Email addresses, Health insurance information, Names, Personal health data. Breach date: 2026-12-01.",
       "url": "https://haveibeenpwned.com/PwnedWebsites",
-      "published_at": "2026-12-02T20:04:17Z"
+      "published_at": "2026-12-02T20:04:17Z",
+      "country": "Unknown",
+      "data_types": [
+        "Appointments",
+        "Customer feedback",
+        "Email addresses",
+        "Health insurance information",
+        "Names",
+        "Personal health data"
+      ],
+      "affected_count": 1683676
     },
     {
       "id": "509f873f6bff922a",
@@ -477,7 +645,16 @@
       "title": "Decathlon (137,535 accounts)",
       "summary": "Exposed: Email addresses, Names, Phone numbers, Physical addresses, Purchases. Breach date: 2026-11-22.",
       "url": "https://haveibeenpwned.com/PwnedWebsites",
-      "published_at": "2026-11-29T23:50:14Z"
+      "published_at": "2026-11-29T23:50:14Z",
+      "country": "Unknown",
+      "data_types": [
+        "Email addresses",
+        "Names",
+        "Phone numbers",
+        "Physical addresses",
+        "Purchases"
+      ],
+      "affected_count": 137535
     },
     {
       "id": "55c02373d9f1c53c",
@@ -486,7 +663,17 @@
       "title": "Too Lost (724,323 accounts)",
       "summary": "Exposed: Dates of birth, Driver's licenses, Email addresses, Government issued IDs, IP addresses, Names. Breach date: 2026-11-02.",
       "url": "https://haveibeenpwned.com/PwnedWebsites",
-      "published_at": "2026-11-20T19:17:16Z"
+      "published_at": "2026-11-20T19:17:16Z",
+      "country": "Unknown",
+      "data_types": [
+        "Dates of birth",
+        "Driver's licenses",
+        "Email addresses",
+        "Government issued IDs",
+        "IP addresses",
+        "Names"
+      ],
+      "affected_count": 724323
     },
     {
       "id": "3481db3fdaece114",
@@ -495,7 +682,17 @@
       "title": "Careers360 (3,609,421 accounts)",
       "summary": "Exposed: Academic records, Castes, Email addresses, Genders, Names, Phone numbers. Breach date: 2026-11-14.",
       "url": "https://haveibeenpwned.com/PwnedWebsites",
-      "published_at": "2026-11-20T03:44:54Z"
+      "published_at": "2026-11-20T03:44:54Z",
+      "country": "Unknown",
+      "data_types": [
+        "Academic records",
+        "Castes",
+        "Email addresses",
+        "Genders",
+        "Names",
+        "Phone numbers"
+      ],
+      "affected_count": 3609421
     }
   ]
 }

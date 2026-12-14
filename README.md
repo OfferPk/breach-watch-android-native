@@ -14,3 +14,13 @@
 4. Go to GitHub **Actions**:
    - Run **Breach Watch Feed Updater** to populate `docs/alerts.json`.
    - Run **Build Native Android APK** to auto-compile `app-debug.apk` in the cloud and download it from Artifacts.
+
+## v1.2 — Card Breach Alerts (metadata only)
+
+New **Card Breach** tab: breach reports grouped with a **country filter**, exposed
+data shown as labels only (for example "Card numbers exposed", "SSN exposed") with
+safety advice, and a link to the public source report so an authority such as
+NCCIA can trace where the information came from. Actual card numbers, CVVs, SSNs,
+names and addresses are never fetched, stored or shown, and links to leak sites,
+onion addresses or data files are dropped — only verified public reporting links
+(Have I Been Pwned, DataBreaches.net, Ransomware.live, news/official sources) open.
