@@ -1,7 +1,61 @@
 {
-  "updated_at": "2026-12-13T21:44:38.903Z",
-  "total_alerts": 55,
+  "updated_at": "2026-12-14T09:00:24.244Z",
+  "total_alerts": 61,
   "alerts": [
+    {
+      "id": "7b630ef631393843",
+      "source": "Ransomware.live",
+      "severity": "HIGH",
+      "title": "GAO RFID — Unknown",
+      "summary": "Sector: Manufacturing | Country: US.",
+      "url": "https://www.ransomware.live/",
+      "published_at": "2026-12-13T22:49:30.277915+00:00"
+    },
+    {
+      "id": "582bff642abcdf4e",
+      "source": "Ransomware.live",
+      "severity": "HIGH",
+      "title": "VROM Automation — Unknown",
+      "summary": "Sector: Manufacturing | Country: US.",
+      "url": "https://www.ransomware.live/",
+      "published_at": "2026-12-13T22:13:19.282180+00:00"
+    },
+    {
+      "id": "7caf1b66bc9c0f9a",
+      "source": "Ransomware.live",
+      "severity": "HIGH",
+      "title": "Domingue Szabo & Associates — Unknown",
+      "summary": "Sector: Professional Services | Country: US.",
+      "url": "https://www.ransomware.live/",
+      "published_at": "2026-12-13T22:12:19.347573+00:00"
+    },
+    {
+      "id": "1fcb24d44a000eef",
+      "source": "Ransomware.live",
+      "severity": "HIGH",
+      "title": "Interfaith Community Services — Unknown",
+      "summary": "Sector: Other | Country: US.",
+      "url": "https://www.ransomware.live/",
+      "published_at": "2026-12-13T21:26:35.717899+00:00"
+    },
+    {
+      "id": "242cc57b09bc502b",
+      "source": "Ransomware.live",
+      "severity": "HIGH",
+      "title": "MECA Therapies — Unknown",
+      "summary": "Sector: Healthcare | Country: US.",
+      "url": "https://www.ransomware.live/",
+      "published_at": "2026-12-13T19:39:22.957082+00:00"
+    },
+    {
+      "id": "b3d106410dbc6e30",
+      "source": "Ransomware.live",
+      "severity": "HIGH",
+      "title": "Better Properties Eastside — Unknown",
+      "summary": "Sector: Other | Country: US.",
+      "url": "https://www.ransomware.live/",
+      "published_at": "2026-12-13T18:23:14.455592+00:00"
+    },
     {
       "id": "b32e64e73c7aac59",
       "source": "Ransomware.live",
