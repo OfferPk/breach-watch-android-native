@@ -200,6 +200,13 @@ object BreachMetadata {
         }
     }
 
+    /** Threat actor name only when the public report itself names it. */
+    fun threatActor(alert: BreachAlert): String? {
+        if (alert.source != "Ransomware.live") return null
+        val actor = alert.title.substringAfterLast("—", "").trim()
+        return actor.takeIf { it.isNotEmpty() && !it.equals("Unknown", ignoreCase = true) }
+    }
+
     fun breachDate(alert: BreachAlert): String {
         val match = Regex("""Breach date:\s*([0-9]{4}-[0-9]{2}-[0-9]{2})""").find(alert.summary)
         return match?.groupValues?.get(1) ?: publishedDate(alert)
@@ -236,6 +243,8 @@ object BreachMetadata {
                 "(it may point to a leak site, a data download or an onion/dark-web " +
                 "address), so only the source name is given: ${alert.source}."
         }
+        lines += "Threat actor (as named in public report): " +
+            (threatActor(alert) ?: "Not named in the public report")
         affectedLabel(alert)?.let { lines += "Affected: $it" }
         lines += "Exposed data types (labels only): " +
             if (labels.isEmpty()) "Not confirmed in source report" else labels.joinToString(", ")
@@ -243,7 +252,10 @@ object BreachMetadata {
         if (reasons.isNotEmpty()) lines += "Why critical: " + reasons.joinToString("; ")
         lines += "Safety advice: ${safetyAdvice(alert)}"
         lines += "Information retrieved: $retrievedAt"
-        lines += "Note: This report pack contains breach metadata only. No personal data values are included."
+        lines += "Note: This report pack contains breach metadata only. No personal data values are included. " +
+            "A direct link to stolen data, a leak file download or an onion/dark-web address is " +
+            "intentionally never included, even for an authority; verification is through the " +
+            "exact public source link above."
         return lines.joinToString("\n")
     }
 
