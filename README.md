@@ -31,3 +31,9 @@ government ID/SSN, passwords, contact details), affected count and recency.
 Each critical alert has a Share/Report button that shares breach metadata, the
 public source link and safety advice (for an authority such as NCCIA), with no
 personal data values included.
+
+**Victim warning + report pack:** critical/card alerts have a Victim warning
+button (ready public warning with words to say to the bank: block the card and
+issue a new one) and a Report pack button (metadata, public source link and
+safety advice for NCCIA or the bank/company). Neither contains any victim name,
+mobile, email, card number, CVV, SSN or address.

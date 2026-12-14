@@ -236,19 +236,33 @@ fun CardBreachCard(alert: BreachAlert) {
                     color = Color.Gray, fontSize = 12.sp
                 )
             }
-            if (BreachMetadata.isCritical(alert)) {
-                Button(onClick = {
-                    val share = Intent(Intent.ACTION_SEND).apply {
-                        type = "text/plain"
-                        putExtra(Intent.EXTRA_SUBJECT, "Breach Watch critical alert: ${alert.title}")
-                        putExtra(Intent.EXTRA_TEXT, BreachMetadata.shareReportText(alert))
+            if (BreachMetadata.isCritical(alert) || BreachMetadata.isCardOrFinancial(alert)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(onClick = {
+                        val share = Intent(Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(Intent.EXTRA_SUBJECT, "Warning: data breach at ${alert.title}")
+                            putExtra(Intent.EXTRA_TEXT, BreachMetadata.victimWarningText(alert))
+                        }
+                        context.startActivity(Intent.createChooser(share, "Share victim warning"))
+                    }) {
+                        Text("Victim warning")
                     }
-                    context.startActivity(Intent.createChooser(share, "Share / report alert"))
-                }) {
-                    Text("Share / Report")
+                    OutlinedButton(onClick = {
+                        val share = Intent(Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(Intent.EXTRA_SUBJECT, "Breach Watch report pack: ${alert.title}")
+                            putExtra(Intent.EXTRA_TEXT, BreachMetadata.shareReportText(alert))
+                        }
+                        context.startActivity(Intent.createChooser(share, "Share report pack"))
+                    }) {
+                        Text("Report pack")
+                    }
                 }
                 Text(
-                    "Shares breach metadata, source and safety advice only — no personal data values.",
+                    "Victim warning is a ready public message with words to say to the bank. " +
+                        "Report pack is metadata, source link and safety advice for NCCIA or the " +
+                        "bank/company. Neither contains personal data values.",
                     color = Color.Gray, fontSize = 12.sp
                 )
             }

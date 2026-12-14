@@ -219,4 +219,32 @@ object BreachMetadata {
         lines += "Note: This report contains breach metadata only. No personal data values are included."
         return lines.joinToString("\n")
     }
+
+    /**
+     * Ready public warning message for potential victims. Company/source,
+     * country, date and data-type labels only, plus words to say to the bank.
+     * No victim name, mobile, email, card number, CVV, SSN or address.
+     */
+    fun victimWarningText(alert: BreachAlert): String {
+        val labels = dataTypeLabels(alert)
+        val lines = mutableListOf(
+            "WARNING: Data breach alert",
+            "Company / source: ${alert.title} (${alert.source})",
+            "Country: ${countryLabel(countryCode(alert))}",
+            "Date reported: ${publishedDate(alert)}",
+            "Data that may be exposed: " +
+                if (labels.isEmpty()) "Not confirmed in the source report"
+                else labels.joinToString(", "),
+            "",
+            "If you are a customer of this company, scammers may call, SMS or email you pretending to be the bank or the company. Never share your OTP, PIN, CVV or full card number with anyone.",
+            "",
+            "Call your bank yourself on the number printed on your card and say:",
+            "\"Mera data breach ho gaya hai. Mera card block karke naya card dein, aur recent transactions check karke batayein ke koi unknown charge to nahi.\"",
+            "",
+            "Also change reused passwords and turn on two-factor authentication."
+        )
+        safeSourceUrl(alert)?.let { lines += ""; lines += "Source report: $it" }
+        lines += "Shared via Breach Watch. This warning contains breach metadata only, no personal data."
+        return lines.joinToString("\n")
+    }
 }
