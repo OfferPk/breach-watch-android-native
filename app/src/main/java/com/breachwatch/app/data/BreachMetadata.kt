@@ -2,7 +2,9 @@ package com.breachwatch.app.data
 
 import java.net.URI
 import java.text.NumberFormat
+import java.time.Instant
 import java.time.LocalDate
+import java.time.OffsetDateTime
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
@@ -284,6 +286,120 @@ object BreachMetadata {
         )
         safeSourceUrl(alert)?.let { lines += ""; lines += "Exact public source link (verbatim): $it" }
         lines += "Shared via Breach Watch. This warning contains breach metadata only, no personal data."
+        return lines.joinToString("\n")
+    }
+
+    /** True when the alert was published/detected within the last 24 hours. */
+    fun isNew24h(alert: BreachAlert): Boolean {
+        val published = parseInstant(alert.publishedAt) ?: return false
+        val ageMs = System.currentTimeMillis() - published.toEpochMilli()
+        return ageMs in 0..(24L * 60L * 60L * 1000L)
+    }
+
+    private fun parseInstant(raw: String): Instant? {
+        val text = raw.trim()
+        if (text.isEmpty()) return null
+        try { return Instant.parse(text) } catch (_: Exception) { }
+        try { return OffsetDateTime.parse(text).toInstant() } catch (_: Exception) { }
+        return try {
+            LocalDate.parse(text.take(10))
+                .atStartOfDay(java.time.ZoneOffset.UTC).toInstant()
+        } catch (_: Exception) { null }
+    }
+
+    /**
+     * Verification status derived from the feed source only:
+     * HIBP / official sources are Verified, Ransomware.live entries are
+     * unverified Ransomware Claims, everything else is an Advisory.
+     */
+    fun verificationLabel(alert: BreachAlert): String {
+        val source = alert.source.lowercase()
+        val host = try { URI(alert.url).host?.lowercase() ?: "" } catch (_: Exception) { "" }
+        return when {
+            "have i been pwned" in source || host.endsWith("haveibeenpwned.com") ||
+                host.endsWith(".gov.pk") || host.endsWith(".gov") -> "Verified"
+            "ransomware" in source || host.endsWith("ransomware.live") ->
+                "Ransomware Claim"
+            else -> "Advisory"
+        }
+    }
+
+    fun isRansomware(alert: BreachAlert): Boolean =
+        verificationLabel(alert) == "Ransomware Claim"
+
+    fun isCredentialsOrPii(alert: BreachAlert): Boolean {
+        val labels = dataTypeLabels(alert).joinToString(" ").lowercase()
+        return listOf(
+            "password", "email", "phone", "address", "name", "ssn",
+            "government id", "passport", "driver", "date of birth"
+        ).any { it in labels }
+    }
+
+    /**
+     * Deterministic local Immediate Actions playbook, mapped from exposed
+     * data classes / alert category. No external API calls, metadata only.
+     */
+    fun immediateActions(alert: BreachAlert): List<String> {
+        val labels = dataTypeLabels(alert).joinToString(" ").lowercase()
+        val actions = mutableListOf<String>()
+        if (listOf("card", "bank", "payment", "financial").any { it in labels }) {
+            actions += "Call your bank on the number printed on your card: block and reissue the card."
+            actions += "Check recent transactions and dispute any unknown charge immediately."
+            actions += "Turn on transaction alerts and lower online/card-not-present limits."
+        }
+        if ("password" in labels) {
+            actions += "Change this password everywhere it was reused, starting with email and banking."
+            actions += "Turn on two-factor authentication / passkeys on important accounts."
+            actions += "Sign out other sessions and review account recovery settings."
+        }
+        if (listOf("ssn", "government id", "passport", "driver", "address", "phone", "email", "name")
+                .any { it in labels }
+        ) {
+            actions += "Expect phishing calls/SMS/emails impersonating this company or your bank."
+            actions += "Never share OTPs, PINs, CNIC or full card details with any caller."
+            actions += "Watch for accounts opened in your name; report misuse to your bank and NCCIA."
+        }
+        if (isRansomware(alert)) {
+            actions += "Treat this as an unverified claim until the vendor confirms it publicly."
+            actions += "If you are a customer/vendor, ask the company what data was affected."
+            actions += "Preserve the public source link and report pack for the authority."
+        }
+        if (actions.isEmpty()) {
+            actions += "Treat unexpected calls, SMS and emails with caution; never share OTPs."
+            actions += "Monitor bank statements and important accounts for unusual activity."
+            actions += "Open the public source report to confirm which data was exposed."
+        }
+        return actions.distinct().take(4)
+    }
+
+    /**
+     * Clean plain-text security brief for clipboard sharing. Metadata
+     * labels only; the only link included is the exact public reporting
+     * source link, never a leak-file or dark-web link.
+     */
+    fun copyAdvisoryText(alert: BreachAlert): String {
+        val labels = dataTypeLabels(alert)
+        val lines = mutableListOf(
+            "SECURITY ADVISORY — Breach Watch",
+            "Title: ${alert.title}",
+            "Severity: ${alert.severity}" + if (isCritical(alert)) " (CRITICAL)" else "",
+            "Status: ${verificationLabel(alert)}",
+            "Country: ${countryLabel(countryCode(alert))}",
+            "Exposed data: " +
+                if (labels.isEmpty()) "Not confirmed in source report"
+                else labels.joinToString(", "),
+            "Date: ${publishedDate(alert)}",
+            "Source: ${alert.source}"
+        )
+        safeSourceUrl(alert)?.let { lines += "Source link: $it" }
+        affectedLabel(alert)?.let { lines += "Affected: $it" }
+        lines += ""
+        lines += "Recommended Immediate Actions:"
+        immediateActions(alert).forEachIndexed { i, action ->
+            lines += "${i + 1}. $action"
+        }
+        lines += ""
+        lines += "Shared via Breach Watch. Metadata only, no personal data values."
         return lines.joinToString("\n")
     }
 }

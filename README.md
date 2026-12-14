@@ -15,6 +15,18 @@
    - Run **Breach Watch Feed Updater** to populate `docs/alerts.json`.
    - Run **Build Native Android APK** to auto-compile `app-debug.apk` in the cloud and download it from Artifacts.
 
+## v1.5 — Critical triage view
+
+The Card Breach tab is now an actionable triage view: a clickable KPI strip
+(New 24h, Unreviewed, Watchlist / Priority Country, Card / Financial),
+sub-filter chips (All, Card/Payment, Credentials/PII, Ransomware,
+Unreviewed), sorting (Newest, Largest Impact, Unreviewed First),
+verification badges (Verified / Ransomware Claim / Advisory) with a NEW
+highlight for alerts from the last 24 hours, a deterministic local
+"Immediate Actions" playbook per data class, and a 1-tap Copy Advisory
+plain-text brief. Metadata labels only, public source links only, still
+zero-Firebase.
+
 ## v1.4 — Faster feed, VIP alerts, triage and shareable cards
 
 The feed updater now runs hourly, and the Android background worker polls
