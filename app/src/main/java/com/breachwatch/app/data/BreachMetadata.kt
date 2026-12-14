@@ -3,6 +3,8 @@ package com.breachwatch.app.data
 import java.net.URI
 import java.text.NumberFormat
 import java.time.LocalDate
+import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 
@@ -198,25 +200,50 @@ object BreachMetadata {
         }
     }
 
-    /** Metadata-only report text for sharing with an authority such as NCCIA. */
+    fun breachDate(alert: BreachAlert): String {
+        val match = Regex("""Breach date:\s*([0-9]{4}-[0-9]{2}-[0-9]{2})""").find(alert.summary)
+        return match?.groupValues?.get(1) ?: publishedDate(alert)
+    }
+
+    /**
+     * Metadata-only report pack for a bank or authority such as NCCIA.
+     * Contains the exact public source link verbatim so the bank/authority
+     * can open it and verify the report is real, plus when this information
+     * was retrieved. Links to stolen data, leak downloads or onion/dark-web
+     * addresses are never included; then only the source name and the reason
+     * are stated. No personal data values are included.
+     */
     fun shareReportText(alert: BreachAlert): String {
         val labels = dataTypeLabels(alert)
+        val retrievedAt = ZonedDateTime.now()
+            .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss XXX"))
         val lines = mutableListOf(
-            "Breach Watch alert report",
-            "Title: ${alert.title}",
+            "Breach Watch report pack",
+            "Alert title: ${alert.title}",
             "Severity: ${alert.severity}" + if (isCritical(alert)) " (CRITICAL)" else "",
             "Country: ${countryLabel(countryCode(alert))}",
-            "Date: ${publishedDate(alert)}",
-            "Source: ${alert.source}"
+            "Breach date: ${breachDate(alert)}",
+            "Reported date: ${publishedDate(alert)}",
+            "Source name: ${alert.source}"
         )
+        val sourceUrl = safeSourceUrl(alert)
+        if (sourceUrl != null) {
+            lines += "Exact public source link (verbatim): $sourceUrl"
+            lines += "Open the link above to verify this report at the original public source."
+        } else {
+            lines += "Exact public source link: not included."
+            lines += "Reason: the available link was not a verified public report " +
+                "(it may point to a leak site, a data download or an onion/dark-web " +
+                "address), so only the source name is given: ${alert.source}."
+        }
         affectedLabel(alert)?.let { lines += "Affected: $it" }
         lines += "Exposed data types (labels only): " +
             if (labels.isEmpty()) "Not confirmed in source report" else labels.joinToString(", ")
         val reasons = criticalReasons(alert)
         if (reasons.isNotEmpty()) lines += "Why critical: " + reasons.joinToString("; ")
-        safeSourceUrl(alert)?.let { lines += "Source report: $it" }
         lines += "Safety advice: ${safetyAdvice(alert)}"
-        lines += "Note: This report contains breach metadata only. No personal data values are included."
+        lines += "Information retrieved: $retrievedAt"
+        lines += "Note: This report pack contains breach metadata only. No personal data values are included."
         return lines.joinToString("\n")
     }
 
@@ -243,7 +270,7 @@ object BreachMetadata {
             "",
             "Also change reused passwords and turn on two-factor authentication."
         )
-        safeSourceUrl(alert)?.let { lines += ""; lines += "Source report: $it" }
+        safeSourceUrl(alert)?.let { lines += ""; lines += "Exact public source link (verbatim): $it" }
         lines += "Shared via Breach Watch. This warning contains breach metadata only, no personal data."
         return lines.joinToString("\n")
     }
