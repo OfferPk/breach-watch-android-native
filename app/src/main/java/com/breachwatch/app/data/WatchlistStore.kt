@@ -6,6 +6,8 @@ object WatchlistStore {
     private const val PREFS = "breach_watch_watchlist"
     private const val KEY_KEYWORDS = "keywords"
     private const val KEY_ONLY_MATCHES = "notify_only_matches"
+    private const val KEY_PRIORITY_COUNTRY = "priority_country"
+    private const val KEY_QUIET_HOURS = "quiet_hours_enabled"
 
     val STARTER_KEYWORDS = listOf("Pakistan", "Bank", "Telecom", "JazzCash", "EasyPaisa", "NADRA")
 
@@ -41,6 +43,44 @@ object WatchlistStore {
     fun setNotifyOnlyMatches(context: Context, value: Boolean) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .edit().putBoolean(KEY_ONLY_MATCHES, value).apply()
+    }
+
+    /** Priority Country for VIP alerts. Default Pakistan. */
+    fun priorityCountry(context: Context): String =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getString(KEY_PRIORITY_COUNTRY, "PK") ?: "PK"
+
+    fun setPriorityCountry(context: Context, code: String) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .edit().putString(KEY_PRIORITY_COUNTRY, code.trim().uppercase()).apply()
+    }
+
+    fun quietHoursEnabled(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getBoolean(KEY_QUIET_HOURS, false)
+
+    fun setQuietHoursEnabled(context: Context, value: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .edit().putBoolean(KEY_QUIET_HOURS, value).apply()
+    }
+
+    /** Quiet hours are 23:00-07:00 local time. */
+    fun inQuietHours(context: Context): Boolean {
+        if (!quietHoursEnabled(context)) return false
+        val hour = java.time.LocalTime.now().hour
+        return hour >= 23 || hour < 7
+    }
+
+    /**
+     * VIP match: a High or Critical alert that matches a watchlist keyword
+     * or the selected Priority Country.
+     */
+    fun isVipMatch(context: Context, alert: BreachAlert): Boolean {
+        val severe = alert.severity.equals("HIGH", ignoreCase = true) ||
+            BreachMetadata.isCritical(alert)
+        if (!severe) return false
+        return matches(context, alert) ||
+            BreachMetadata.countryCode(alert) == priorityCountry(context)
     }
 
     fun matches(context: Context, alert: BreachAlert): Boolean =

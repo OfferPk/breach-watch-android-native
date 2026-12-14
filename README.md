@@ -3,7 +3,7 @@
 100% **zero-Firebase**, **zero-server**, **zero-Telegram/Discord** defensive public breach monitor built in **Native Kotlin + Jetpack Compose**, modeled after clean GitHub-powered self-updating Android architecture.
 
 ## How It Works Without Firebase
-1. **Live Breach Feed (`docs/alerts.json`):** GitHub Actions runs `backend/monitor.js` every 6 hours (zero npm packages required — pure Node.js 20) and commits public breach metadata from Have I Been Pwned, Ransomware.live, Security RSS, and `crt.sh` to GitHub Pages.
+1. **Live Breach Feed (`docs/alerts.json`):** GitHub Actions runs `backend/monitor.js` every hour (zero npm packages required — pure Node.js 20) and commits public breach metadata from Have I Been Pwned, Ransomware.live, Security RSS, and `crt.sh` to GitHub Pages.
 2. **Background Android Notifications (`AlertSyncWorker.kt`):** Uses Android **WorkManager** to quietly sync `alerts.json` about every 15 minutes and trigger native high-priority Android notifications when a brand-new alert appears — no Firebase SDK or Google Play Services needed.
 3. **In-App Self-Updater (`UpdateChecker.kt`):** Checks `docs/version.json` on GitHub Pages (with fallback to GitHub Releases API) every 6 hours and downloads new APKs via Android `DownloadManager`.
 
@@ -14,6 +14,20 @@
 4. Go to GitHub **Actions**:
    - Run **Breach Watch Feed Updater** to populate `docs/alerts.json`.
    - Run **Build Native Android APK** to auto-compile `app-debug.apk` in the cloud and download it from Artifacts.
+
+## v1.4 — Faster feed, VIP alerts, triage and shareable cards
+
+The feed updater now runs hourly, and the Android background worker polls
+`alerts.json` conditionally with ETag / Last-Modified headers, skipping
+parsing and notifications on HTTP 304. New High or Critical alerts matching
+the watchlist or the selected Priority Country (default Pakistan) get a
+high-priority "[WATCHLIST]" notification. The Watchlist screen gains a
+"Send test alert" button, quiet hours (23:00-07:00, watchlist matches still
+sound), and a battery-optimization shortcut. Breach cards can be marked
+Reviewed locally and shared as a dark 1080x1350 PNG alert card (metadata
+labels only, never personal data values or leak links). On launch, at most
+once every 6 hours, the app checks `docs/version.json` and shows a
+dismissible update banner when a newer release exists. Still zero-Firebase.
 
 ## v1.3 — Immediate critical breach notifications
 

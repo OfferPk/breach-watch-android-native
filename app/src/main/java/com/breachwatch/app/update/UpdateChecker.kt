@@ -13,7 +13,8 @@ import java.net.URL
 data class AppUpdateInfo(
     val versionCode: Long,
     val versionName: String,
-    val apkUrl: String
+    val apkUrl: String,
+    val changelog: String = ""
 )
 
 object UpdateChecker {
@@ -48,10 +49,21 @@ object UpdateChecker {
             }
             if (conn.responseCode != 200) return null
             val obj = JSONObject(conn.inputStream.bufferedReader().use { it.readText() })
+            // New field names (latestVersionCode / latestVersion /
+            // downloadUrl / changelog) with fallback to the original
+            // versionCode / versionName / apkUrl names, so older
+            // version.json files keep working.
             AppUpdateInfo(
-                versionCode = obj.getLong("versionCode"),
-                versionName = obj.getString("versionName"),
-                apkUrl = obj.getString("apkUrl")
+                versionCode = obj.optLong(
+                    "latestVersionCode", obj.optLong("versionCode", 0L)
+                ),
+                versionName = obj.optString(
+                    "latestVersion", obj.optString("versionName", "")
+                ),
+                apkUrl = obj.optString(
+                    "downloadUrl", obj.optString("apkUrl", "")
+                ),
+                changelog = obj.optString("changelog", "")
             )
         } catch (_: Exception) {
             null

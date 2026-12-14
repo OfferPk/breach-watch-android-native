@@ -27,26 +27,59 @@ data class AlertsFeed(
     val alerts: List<BreachAlert>
 )
 
+/** Result of a conditional feed fetch. [notModified] is true on HTTP 304. */
+data class FeedFetchResult(
+    val feed: AlertsFeed?,
+    val notModified: Boolean
+)
+
 object AlertRepository {
     private const val PREFS = "breach_watch_prefs"
     private const val KEY_CACHE = "cached_alerts_json"
     private const val KEY_SEEN_IDS = "seen_alert_ids"
+    private const val KEY_ETAG = "alerts_etag"
+    private const val KEY_LAST_MODIFIED = "alerts_last_modified"
 
-    fun fetchRemoteFeed(context: Context): AlertsFeed? {
+    fun fetchRemoteFeed(context: Context): AlertsFeed? =
+        fetchRemoteFeedConditional(context).feed
+
+    /**
+     * Conditional polling: sends the stored ETag / Last-Modified validators
+     * for alerts.json. On HTTP 304 the cached feed is returned with
+     * notModified = true so callers (the background worker) can skip
+     * parsing and notification processing entirely. No cache-busting query
+     * string is used, because that would defeat conditional requests.
+     */
+    fun fetchRemoteFeedConditional(context: Context): FeedFetchResult {
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         return try {
-            val conn = (URL("${Config.ALERTS_JSON_URL}?t=${System.currentTimeMillis()}").openConnection() as HttpURLConnection).apply {
+            val conn = (URL(Config.ALERTS_JSON_URL).openConnection() as HttpURLConnection).apply {
                 requestMethod = "GET"
                 connectTimeout = 15000
                 readTimeout = 15000
-                setRequestProperty("User-Agent", "BreachWatchAndroid/1.3")
+                setRequestProperty("User-Agent", "BreachWatchAndroid/1.4")
+                prefs.getString(KEY_ETAG, null)?.let { setRequestProperty("If-None-Match", it) }
+                prefs.getString(KEY_LAST_MODIFIED, null)?.let {
+                    setRequestProperty("If-Modified-Since", it)
+                }
             }
-            if (conn.responseCode != 200) return null
-            val raw = conn.inputStream.bufferedReader().use { it.readText() }
-            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                .edit().putString(KEY_CACHE, raw).apply()
-            parseFeed(raw)
+            when (conn.responseCode) {
+                HttpURLConnection.HTTP_NOT_MODIFIED ->
+                    FeedFetchResult(loadCachedFeed(context), notModified = true)
+                HttpURLConnection.HTTP_OK -> {
+                    val raw = conn.inputStream.bufferedReader().use { it.readText() }
+                    val editor = prefs.edit().putString(KEY_CACHE, raw)
+                    conn.getHeaderField("ETag")?.let { editor.putString(KEY_ETAG, it) }
+                    conn.getHeaderField("Last-Modified")?.let {
+                        editor.putString(KEY_LAST_MODIFIED, it)
+                    }
+                    editor.apply()
+                    FeedFetchResult(parseFeed(raw), notModified = false)
+                }
+                else -> FeedFetchResult(null, notModified = false)
+            }
         } catch (_: Exception) {
-            null
+            FeedFetchResult(null, notModified = false)
         }
     }
 

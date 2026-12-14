@@ -9,10 +9,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -21,6 +24,8 @@ import androidx.compose.ui.unit.sp
 import com.breachwatch.app.data.AlertRepository
 import com.breachwatch.app.data.BreachAlert
 import com.breachwatch.app.data.BreachMetadata
+import com.breachwatch.app.data.ReviewedStore
+import com.breachwatch.app.share.AlertCardSharer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -179,11 +184,16 @@ fun CardBreachCard(alert: BreachAlert, isHighlighted: Boolean = false) {
     }
     val labels = BreachMetadata.dataTypeLabels(alert)
     val sourceUrl = BreachMetadata.safeSourceUrl(alert)
+    var reviewed by remember(alert.id) {
+        mutableStateOf(ReviewedStore.isReviewed(context, alert.id))
+    }
 
     Surface(
         color = Color(0xFF111827),
         shape = RoundedCornerShape(12.dp),
-        modifier = Modifier.fillMaxWidth().then(
+        modifier = Modifier.fillMaxWidth()
+            .alpha(if (reviewed) 0.55f else 1f)
+            .then(
             if (isHighlighted) Modifier.border(2.dp, Color(0xFFEF4444), RoundedCornerShape(12.dp))
             else Modifier
         )
@@ -258,6 +268,29 @@ fun CardBreachCard(alert: BreachAlert, isHighlighted: Boolean = false) {
                     "Source link not shown: not a verified public report.",
                     color = Color.Gray, fontSize = 12.sp
                 )
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Checkbox(
+                    checked = reviewed,
+                    onCheckedChange = {
+                        reviewed = it
+                        ReviewedStore.setReviewed(context, alert.id, it)
+                    }
+                )
+                Text(
+                    if (reviewed) "Reviewed ✓" else "Mark reviewed",
+                    color = if (reviewed) Color(0xFF94A3B8) else Color.White,
+                    fontSize = 13.sp
+                )
+                Spacer(Modifier.weight(1f))
+                IconButton(onClick = { AlertCardSharer.shareAlertCard(context, alert) }) {
+                    Icon(
+                        Icons.Default.Share,
+                        contentDescription = "Share Card",
+                        tint = Color(0xFF38BDF8)
+                    )
+                }
+                Text("Share Card", color = Color(0xFF38BDF8), fontSize = 13.sp)
             }
             if (BreachMetadata.isCritical(alert) || BreachMetadata.isCardOrFinancial(alert)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

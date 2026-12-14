@@ -1,5 +1,9 @@
 {
-  "apkUrl": "https://github.com/OfferPk/breach-watch-android-native/releases/download/latest/breach-watch-debug.apk",
-  "versionCode": 4,
-  "versionName": "1.3"
+  "apkUrl": "https://github.com/OfferPk/breach-watch-android-native/releases/download/v1.4/breach-watch-debug.apk",
+  "downloadUrl": "https://github.com/OfferPk/breach-watch-android-native/releases/download/v1.4/breach-watch-debug.apk",
+  "versionCode": 5,
+  "versionName": "1.4",
+  "latestVersionCode": 5,
+  "latestVersion": "1.4",
+  "changelog": "Hourly feed, watchlist and priority-country alerts, quiet hours, test alert, reviewed triage and shareable alert cards."
 }

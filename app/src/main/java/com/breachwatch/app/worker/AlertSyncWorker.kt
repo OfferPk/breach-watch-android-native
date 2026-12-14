@@ -32,8 +32,13 @@ class AlertSyncWorker(
 ) : CoroutineWorker(appContext, params) {
 
     override suspend fun doWork(): Result {
-        val feed = AlertRepository.fetchRemoteFeed(applicationContext) ?: return Result.retry()
+        // Conditional polling: on HTTP 304 nothing changed, so skip all
+        // parsing/notification processing for this run.
+        val result = AlertRepository.fetchRemoteFeedConditional(applicationContext)
+        if (result.notModified) return Result.success()
+        val feed = result.feed ?: return Result.retry()
         val canNotify = notificationsAllowed(applicationContext)
+        val quiet = WatchlistStore.inQuietHours(applicationContext)
 
         // Critical alerts first: a new critical breach gets its own
         // high-importance notification as soon as this check sees it.
@@ -43,31 +48,46 @@ class AlertSyncWorker(
         )
         val criticalHandledIds = mutableSetOf<String>()
         if (criticalCheck.baselineCriticalCount > 0) {
-            showCriticalSummaryNotification(criticalCheck.baselineCriticalCount)
+            showCriticalSummaryNotification(
+                criticalCheck.baselineCriticalCount, silent = quiet
+            )
         }
         if (criticalCheck.newCritical.isNotEmpty()) {
             criticalHandledIds.addAll(criticalCheck.newCritical.map { it.id })
             if (criticalCheck.newCritical.size == 1) {
                 showCriticalNotification(criticalCheck.newCritical[0])
             } else {
+                val anyVip = criticalCheck.newCritical.any {
+                    WatchlistStore.isVipMatch(applicationContext, it)
+                }
                 showCriticalSummaryNotification(
                     criticalCheck.newCritical.size,
-                    first = criticalCheck.newCritical[0]
+                    first = criticalCheck.newCritical[0],
+                    silent = quiet && !anyVip,
+                    watchlistPrefix = anyVip
                 )
             }
         }
 
         val newAlerts = AlertRepository.findNewAlertsAndMarkSeen(applicationContext, feed.alerts)
             .filter { it.id !in criticalHandledIds }
-        val matching = newAlerts.filter { WatchlistStore.matches(applicationContext, it) }
+        // VIP matching: any new High or Critical alert matching a watchlist
+        // keyword or the selected Priority Country (default Pakistan) gets
+        // a high-priority "[WATCHLIST]" notification, even in quiet hours.
+        // Lower-severity keyword matches keep the previous behaviour.
+        val matching = newAlerts.filter {
+            WatchlistStore.isVipMatch(applicationContext, it) ||
+                WatchlistStore.matches(applicationContext, it)
+        }
         val onlyMatches = WatchlistStore.notifyOnlyMatches(applicationContext)
         if (matching.isNotEmpty()) {
             showLocalNotification(
-                title = if (matching.size == 1) "[WATCHLIST MATCH] ${matching[0].source}"
-                        else "[WATCHLIST MATCH] ${matching.size} alerts",
+                title = if (matching.size == 1) "[WATCHLIST] ${matching[0].source}"
+                        else "[WATCHLIST] ${matching.size} alerts",
                 body = if (matching.size == 1) matching[0].title
                        else "${matching[0].title} (+${matching.size - 1} more)",
-                priority = true
+                priority = true,
+                alertId = matching[0].id
             )
         }
         val others = newAlerts - matching.toSet()
@@ -77,38 +97,22 @@ class AlertSyncWorker(
                         else "${others.size} New Security Alerts",
                 body = if (others.size == 1) others[0].title
                        else "${others[0].title} (+${others.size - 1} more)",
-                priority = false
+                priority = false,
+                silent = quiet
             )
         }
         return Result.success()
     }
 
-    private fun showCriticalNotification(alert: BreachAlert) {
-        val labels = BreachMetadata.dataTypeLabels(alert)
-        val body = buildString {
-            append(alert.title)
-            append("\n")
-            append(BreachMetadata.countryLabel(BreachMetadata.countryCode(alert)))
-            append(" · Source: ").append(alert.source)
-            if (labels.isNotEmpty()) {
-                append("\nExposed: ").append(labels.joinToString(", "))
-            }
-            BreachMetadata.affectedLabel(alert)?.let { append("\n").append(it) }
-            append("\nTap to open Card Breach and share the warning/report pack.")
-        }
-        notify(
-            channelId = CRITICAL_CHANNEL_ID,
-            channelName = "Critical Breach Alerts",
-            channelDescription = "Immediate alerts for critical personal-data breaches",
-            title = "CRITICAL breach: ${alert.source}",
-            body = body,
-            priority = NotificationCompat.PRIORITY_HIGH,
-            vibrationPattern = longArrayOf(0, 400, 200, 400, 200, 400),
-            alertId = alert.id
-        )
-    }
+    private fun showCriticalNotification(alert: BreachAlert) =
+        showCriticalNotification(applicationContext, alert)
 
-    private fun showCriticalSummaryNotification(count: Int, first: BreachAlert? = null) {
+    private fun showCriticalSummaryNotification(
+        count: Int,
+        first: BreachAlert? = null,
+        silent: Boolean = false,
+        watchlistPrefix: Boolean = false
+    ) {
         val body = if (first != null) {
             "${first.title} (+${count - 1} more critical). " +
                 "Tap to open Card Breach with the Critical filter."
@@ -118,19 +122,28 @@ class AlertSyncWorker(
                 "From now on, new critical alerts will notify immediately."
         }
         notify(
+            context = applicationContext,
             channelId = CRITICAL_CHANNEL_ID,
             channelName = "Critical Breach Alerts",
             channelDescription = "Immediate alerts for critical personal-data breaches",
-            title = "CRITICAL: $count breach alerts",
+            title = (if (watchlistPrefix) "[WATCHLIST] " else "") + "CRITICAL: $count breach alerts",
             body = body,
             priority = NotificationCompat.PRIORITY_HIGH,
             vibrationPattern = longArrayOf(0, 400, 200, 400, 200, 400),
-            alertId = first?.id
+            alertId = first?.id,
+            silent = silent
         )
     }
 
-    private fun showLocalNotification(title: String, body: String, priority: Boolean) {
+    private fun showLocalNotification(
+        title: String,
+        body: String,
+        priority: Boolean,
+        silent: Boolean = false,
+        alertId: String? = null
+    ) {
         notify(
+            context = applicationContext,
             channelId = if (priority) "breach_watch_priority" else Config.NOTIFICATION_CHANNEL_ID,
             channelName = if (priority) "Personal Watchlist Alerts" else "Breach Watch Alerts",
             channelDescription = null,
@@ -139,68 +152,110 @@ class AlertSyncWorker(
             priority = if (priority) NotificationCompat.PRIORITY_HIGH
                        else NotificationCompat.PRIORITY_DEFAULT,
             vibrationPattern = if (priority) longArrayOf(0, 250, 150, 250) else null,
-            alertId = null
-        )
-    }
-
-    private fun notify(
-        channelId: String,
-        channelName: String,
-        channelDescription: String?,
-        title: String,
-        body: String,
-        priority: Int,
-        vibrationPattern: LongArray?,
-        alertId: String?
-    ) {
-        val manager = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        val channel = NotificationChannel(
-            channelId,
-            channelName,
-            NotificationManager.IMPORTANCE_HIGH
-        ).apply {
-            if (channelDescription != null) description = channelDescription
-            if (vibrationPattern != null) {
-                enableVibration(true)
-                this.vibrationPattern = vibrationPattern
-            }
-        }
-        manager.createNotificationChannel(channel)
-
-        val intent = Intent(applicationContext, MainActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-            if (channelId == CRITICAL_CHANNEL_ID) {
-                putExtra(MainActivity.EXTRA_OPEN_TAB, MainActivity.TAB_CARD_BREACH)
-                putExtra(MainActivity.EXTRA_CRITICAL_FILTER, true)
-                if (alertId != null) putExtra(MainActivity.EXTRA_ALERT_ID, alertId)
-            }
-        }
-        val pendingIntent = PendingIntent.getActivity(
-            applicationContext,
-            (channelId + (alertId ?: title)).hashCode(),
-            intent,
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-        )
-
-        val notification = NotificationCompat.Builder(applicationContext, channelId)
-            .setSmallIcon(android.R.drawable.ic_dialog_alert)
-            .setContentTitle(title)
-            .setContentText(body)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
-            .setAutoCancel(true)
-            .setPriority(priority)
-            .setCategory(NotificationCompat.CATEGORY_ALARM)
-            .setContentIntent(pendingIntent)
-            .build()
-
-        manager.notify(
-            (channelId + (alertId ?: title) + System.currentTimeMillis()).hashCode(),
-            notification
+            alertId = alertId,
+            silent = silent,
+            openCardBreach = priority
         )
     }
 
     companion object {
         const val CRITICAL_CHANNEL_ID = "breach_watch_critical"
+        const val QUIET_CHANNEL_ID = "breach_watch_quiet"
+
+        fun showCriticalNotification(context: Context, alert: BreachAlert) {
+            val labels = BreachMetadata.dataTypeLabels(alert)
+            val body = buildString {
+                append(alert.title)
+                append("\n")
+                append(BreachMetadata.countryLabel(BreachMetadata.countryCode(alert)))
+                append(" · Source: ").append(alert.source)
+                if (labels.isNotEmpty()) {
+                    append("\nExposed: ").append(labels.joinToString(", "))
+                }
+                BreachMetadata.affectedLabel(alert)?.let { append("\n").append(it) }
+                append("\nTap to open Card Breach and share the warning/report pack.")
+            }
+            val vip = WatchlistStore.isVipMatch(context, alert)
+            notify(
+                context = context,
+                channelId = CRITICAL_CHANNEL_ID,
+                channelName = "Critical Breach Alerts",
+                channelDescription = "Immediate alerts for critical personal-data breaches",
+                title = (if (vip) "[WATCHLIST] " else "") + "CRITICAL breach: ${alert.source}",
+                body = body,
+                priority = NotificationCompat.PRIORITY_HIGH,
+                vibrationPattern = longArrayOf(0, 400, 200, 400, 200, 400),
+                alertId = alert.id,
+                // Quiet hours silence everything except watchlist/VIP matches.
+                silent = WatchlistStore.inQuietHours(context) && !vip
+            )
+        }
+
+        private fun notify(
+            context: Context,
+            channelId: String,
+            channelName: String,
+            channelDescription: String?,
+            title: String,
+            body: String,
+            priority: Int,
+            vibrationPattern: LongArray?,
+            alertId: String?,
+            silent: Boolean = false,
+            openCardBreach: Boolean = channelId == CRITICAL_CHANNEL_ID
+        ) {
+            val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            // Quiet-hours notifications go to a separate low-importance channel
+            // (channel importance cannot be changed after creation), so they
+            // post silently with no vibration or heads-up.
+            val effectiveChannelId = if (silent) QUIET_CHANNEL_ID else channelId
+            val channel = NotificationChannel(
+                effectiveChannelId,
+                if (silent) "Quiet Hours Alerts" else channelName,
+                if (silent) NotificationManager.IMPORTANCE_LOW
+                else NotificationManager.IMPORTANCE_HIGH
+            ).apply {
+                if (channelDescription != null) description = channelDescription
+                if (!silent && vibrationPattern != null) {
+                    enableVibration(true)
+                    this.vibrationPattern = vibrationPattern
+                }
+            }
+            manager.createNotificationChannel(channel)
+
+            val intent = Intent(context, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                if (openCardBreach) {
+                    putExtra(MainActivity.EXTRA_OPEN_TAB, MainActivity.TAB_CARD_BREACH)
+                    putExtra(MainActivity.EXTRA_CRITICAL_FILTER, true)
+                    if (alertId != null) putExtra(MainActivity.EXTRA_ALERT_ID, alertId)
+                }
+            }
+            val pendingIntent = PendingIntent.getActivity(
+                context,
+                (channelId + (alertId ?: title)).hashCode(),
+                intent,
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+            )
+
+            val notification = NotificationCompat.Builder(context, effectiveChannelId)
+                .setSmallIcon(android.R.drawable.ic_dialog_alert)
+                .setContentTitle(title)
+                .setContentText(body)
+                .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+                .setAutoCancel(true)
+                .setPriority(if (silent) NotificationCompat.PRIORITY_LOW else priority)
+                .setSilent(silent)
+                .setCategory(NotificationCompat.CATEGORY_ALARM)
+                .setContentIntent(pendingIntent)
+                .build()
+
+            manager.notify(
+                (channelId + (alertId ?: title) + System.currentTimeMillis()).hashCode(),
+                notification
+            )
+        }
+
 
         fun notificationsAllowed(context: Context): Boolean {
             val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -211,6 +266,28 @@ class AlertSyncWorker(
                 ) == PackageManager.PERMISSION_GRANTED
             }
             return true
+        }
+
+        /**
+         * Fires a realistic sample critical notification so the user can
+         * verify permission, channel, sound/vibration and the deep link
+         * into the Card Breach tab. Sample metadata only.
+         */
+        fun sendTestAlert(context: Context) {
+            val sample = BreachAlert(
+                id = "test-alert",
+                source = "Breach Watch (test)",
+                severity = "HIGH",
+                title = "TEST alert: Example Bank data breach (sample, not real)",
+                summary = "Country: PK. Exposed: Email addresses, Phone numbers, " +
+                    "Credit cards. Breach date: 2026-12-14.",
+                url = "https://haveibeenpwned.com/PwnedWebsites",
+                publishedAt = "2026-12-14",
+                countryCode = "PK",
+                dataTypes = listOf("Email addresses", "Phone numbers", "Credit cards"),
+                affectedCount = 250000
+            )
+            showCriticalNotification(context.applicationContext, sample)
         }
 
         fun schedule(context: Context) {

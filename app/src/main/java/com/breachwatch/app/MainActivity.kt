@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Password
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material.icons.filled.Tune
@@ -31,6 +32,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -42,6 +44,8 @@ import com.breachwatch.app.data.AlertRepository
 import com.breachwatch.app.data.BreachAlert
 import com.breachwatch.app.data.BreachMetadata
 import com.breachwatch.app.data.CriticalNotificationStore
+import com.breachwatch.app.data.ReviewedStore
+import com.breachwatch.app.share.AlertCardSharer
 import com.breachwatch.app.data.WatchlistStore
 import com.breachwatch.app.tools.LinkScanner
 import com.breachwatch.app.tools.LinkScannerScreen
@@ -161,22 +165,10 @@ fun BreachWatchApp(
         }
     }
 
-    availableUpdate?.let { upd ->
-        AlertDialog(
-            onDismissRequest = { availableUpdate = null },
-            title = { Text("New version v${upd.versionName} available") },
-            text = { Text("A newer release is available on GitHub. Download and install now?") },
-            confirmButton = {
-                TextButton(onClick = {
-                    UpdateChecker.startApkDownload(context, upd.apkUrl)
-                    availableUpdate = null
-                }) { Text("Download") }
-            },
-            dismissButton = {
-                TextButton(onClick = { availableUpdate = null }) { Text("Later") }
-            }
-        )
-    }
+    // Dismissible update banner state. The check itself runs on launch at
+    // most once every 6 hours (UpdateChecker.shouldAutoCheck) and never
+    // blocks the UI.
+    var dismissedUpdateCode by remember { mutableStateOf<Long?>(null) }
 
     Scaffold(
         containerColor = Color(0xFF0B1120),
@@ -211,7 +203,37 @@ fun BreachWatchApp(
             }
         }
     ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding)) {
+      Column(Modifier.fillMaxSize().padding(padding)) {
+        availableUpdate?.takeIf { it.versionCode != dismissedUpdateCode }?.let { upd ->
+            Surface(color = Color(0xFF0C4A6E), modifier = Modifier.fillMaxWidth()) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            "Update v${upd.versionName} available" +
+                                if (upd.changelog.isNotBlank()) " — ${upd.changelog}" else "",
+                            color = Color.White, fontSize = 13.sp
+                        )
+                    }
+                    TextButton(onClick = {
+                        // Open the release APK download in the browser/downloader.
+                        try {
+                            context.startActivity(
+                                Intent(Intent.ACTION_VIEW, Uri.parse(upd.apkUrl))
+                            )
+                        } catch (_: Exception) {
+                            UpdateChecker.startApkDownload(context, upd.apkUrl)
+                        }
+                    }) { Text("Update", color = Color(0xFF7DD3FC)) }
+                    TextButton(onClick = { dismissedUpdateCode = upd.versionCode }) {
+                        Text("Dismiss", color = Color(0xFFCBD5E1))
+                    }
+                }
+            }
+        }
+        Box(Modifier.fillMaxSize()) {
             when (selectedTab) {
                 0 -> AlertsFeedScreen(keywords, refreshSignal)
                 1 -> CardBreachScreen(
@@ -223,6 +245,7 @@ fun BreachWatchApp(
                 else -> WatchlistScreen(keywords) { keywords = it }
             }
         }
+      }
     }
 }
 
@@ -331,6 +354,9 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
     var newKeyword by remember { mutableStateOf("") }
     var onlyMatches by remember { mutableStateOf(WatchlistStore.notifyOnlyMatches(context)) }
     var criticalNotify by remember { mutableStateOf(CriticalNotificationStore.enabled(context)) }
+    var priorityCountry by remember { mutableStateOf(WatchlistStore.priorityCountry(context)) }
+    var quietHours by remember { mutableStateOf(WatchlistStore.quietHoursEnabled(context)) }
+    var testAlertSent by remember { mutableStateOf(false) }
     var notificationsAllowed by remember {
         mutableStateOf(AlertSyncWorker.notificationsAllowed(context))
     }
@@ -385,6 +411,29 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
             Spacer(Modifier.width(8.dp))
             Text("Notify only for watchlist matches", color = Color.White)
         }
+        Text("Priority Country", style = MaterialTheme.typography.titleMedium, color = Color.White)
+        Text(
+            "New High or Critical alerts from this country (or matching a " +
+                "watchlist keyword) get a high-priority [WATCHLIST] notification, " +
+                "even during quiet hours.",
+            color = Color(0xFF94A3B8), fontSize = 13.sp
+        )
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(
+                "PK" to "Pakistan", "US" to "United States", "GB" to "United Kingdom",
+                "CA" to "Canada", "IN" to "India", "AE" to "UAE",
+                "SA" to "Saudi Arabia", "BD" to "Bangladesh"
+            ).forEach { (code, name) ->
+                FilterChip(
+                    selected = priorityCountry == code,
+                    onClick = {
+                        priorityCountry = code
+                        WatchlistStore.setPriorityCountry(context, code)
+                    },
+                    label = { Text("$name ($code)") }
+                )
+            }
+        }
         HorizontalDivider(color = Color(0xFF1E293B))
         Text("Critical breach notifications", style = MaterialTheme.typography.titleMedium, color = Color.White)
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -397,6 +446,52 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
             )
             Spacer(Modifier.width(8.dp))
             Text("Immediate notification for new critical breaches", color = Color.White)
+        }
+        Button(onClick = {
+            AlertSyncWorker.sendTestAlert(context)
+            testAlertSent = true
+        }) { Text("Send test alert") }
+        if (testAlertSent) {
+            Text(
+                "Test alert sent. Tap the notification: it should open the " +
+                    "Card Breach tab with the Critical filter.",
+                color = Color(0xFF94A3B8), fontSize = 13.sp
+            )
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Switch(
+                checked = quietHours,
+                onCheckedChange = {
+                    quietHours = it
+                    WatchlistStore.setQuietHoursEnabled(context, it)
+                }
+            )
+            Spacer(Modifier.width(8.dp))
+            Text("Quiet hours (23:00–07:00)", color = Color.White)
+        }
+        Text(
+            "During quiet hours notifications post silently, except " +
+                "watchlist / Priority Country matches, which still sound.",
+            color = Color(0xFF94A3B8), fontSize = 13.sp
+        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("Battery unrestricted", color = Color.White)
+                Text(
+                    "Allow Breach Watch to run in the background so 15-minute " +
+                        "checks are not delayed by Doze mode.",
+                    color = Color(0xFF94A3B8), fontSize = 13.sp
+                )
+            }
+            OutlinedButton(onClick = {
+                try {
+                    context.startActivity(
+                        Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+                    )
+                } catch (_: Exception) {
+                    context.startActivity(Intent(Settings.ACTION_SETTINGS))
+                }
+            }) { Text("Open") }
         }
         Text(
             "The app checks the feed in the background about every 15 minutes " +
@@ -436,6 +531,10 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
 
 @Composable
 fun AlertCard(alert: BreachAlert, isWatchlistMatch: Boolean, onClick: () -> Unit) {
+    val context = LocalContext.current
+    var reviewed by remember(alert.id) {
+        mutableStateOf(ReviewedStore.isReviewed(context, alert.id))
+    }
     val badgeColor = when (alert.severity) {
         "HIGH" -> Color(0xFFEF4444)
         "MEDIUM" -> Color(0xFFF59E0B)
@@ -444,7 +543,9 @@ fun AlertCard(alert: BreachAlert, isWatchlistMatch: Boolean, onClick: () -> Unit
     Surface(
         color = Color(0xFF111827),
         shape = RoundedCornerShape(12.dp),
-        modifier = Modifier.fillMaxWidth().clickable { onClick() }
+        modifier = Modifier.fillMaxWidth()
+            .alpha(if (reviewed) 0.55f else 1f)
+            .clickable { onClick() }
     ) {
         Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -480,6 +581,28 @@ fun AlertCard(alert: BreachAlert, isWatchlistMatch: Boolean, onClick: () -> Unit
                     else " · Source link not shown (not a verified public report)",
                 color = Color.Gray, fontSize = 12.sp
             )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Checkbox(
+                    checked = reviewed,
+                    onCheckedChange = {
+                        reviewed = it
+                        ReviewedStore.setReviewed(context, alert.id, it)
+                    }
+                )
+                Text(
+                    if (reviewed) "Reviewed ✓" else "Mark reviewed",
+                    color = if (reviewed) Color(0xFF94A3B8) else Color.White,
+                    fontSize = 13.sp
+                )
+                Spacer(Modifier.weight(1f))
+                IconButton(onClick = { AlertCardSharer.shareAlertCard(context, alert) }) {
+                    Icon(
+                        Icons.Default.Share,
+                        contentDescription = "Share Card",
+                        tint = Color(0xFF38BDF8)
+                    )
+                }
+            }
         }
     }
 }
