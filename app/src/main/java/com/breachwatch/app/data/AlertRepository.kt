@@ -19,7 +19,11 @@ data class BreachAlert(
     // Actual leaked values are never fetched, stored or shown.
     val countryCode: String = "",
     val dataTypes: List<String> = emptyList(),
-    val affectedCount: Long = 0
+    val affectedCount: Long = 0,
+    // USA Breach Intelligence metadata (v1.6): state, source kind, tier.
+    val usState: String = "",
+    val sourceType: String = "",
+    val verificationTier: String = ""
 )
 
 data class AlertsFeed(
@@ -57,7 +61,7 @@ object AlertRepository {
                 requestMethod = "GET"
                 connectTimeout = 15000
                 readTimeout = 15000
-                setRequestProperty("User-Agent", "BreachWatchAndroid/1.4")
+                setRequestProperty("User-Agent", "BreachWatchAndroid/1.6")
                 prefs.getString(KEY_ETAG, null)?.let { setRequestProperty("If-None-Match", it) }
                 prefs.getString(KEY_LAST_MODIFIED, null)?.let {
                     setRequestProperty("If-Modified-Since", it)
@@ -119,7 +123,14 @@ object AlertRepository {
                         dataTypes = obj.optJSONArray("data_types")?.let { arr ->
                             buildList { for (j in 0 until arr.length()) add(arr.optString(j)) }
                         } ?: emptyList(),
-                        affectedCount = obj.optLong("affected_count", 0)
+                        affectedCount = obj.optLong(
+                            "affected_count", obj.optLong("affectedCount", 0)
+                        ),
+                        usState = obj.optString("us_state", obj.optString("usState")),
+                        sourceType = obj.optString("source_type", obj.optString("sourceType")),
+                        verificationTier = obj.optString(
+                            "verification_tier", obj.optString("verificationTier")
+                        )
                     )
                 )
             }

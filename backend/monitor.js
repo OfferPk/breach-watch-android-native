@@ -30,6 +30,9 @@ const SAFE_SOURCE_HOSTS = [
   "reuters.com", "apnews.com", "bbc.com", "bbc.co.uk",
   "dawn.com", "tribune.com.pk", "geo.tv", "arynews.tv",
   "thenews.com.pk", "nccia.gov.pk", "gov.pk",
+  // Official US public sources (federal + state Attorney General filings).
+  "cisa.gov", "oag.ca.gov", "texasattorneygeneral.gov", "oag.my.site.com",
+  "maine.gov", "identitytheft.gov", "ftc.gov", "hhs.gov",
 ];
 function safeSourceUrl(url, fallback) {
   try {
@@ -67,6 +70,70 @@ async function fetchText(url) {
   });
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
   return res.text();
+}
+
+// Polite fetch with timeout + retry. One failing source must never break
+// the run: every checker catches its own errors and returns [].
+async function fetchWithRetry(url, options = {}, attempts = 3) {
+  let lastErr;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      const res = await fetch(url, {
+        ...options,
+        headers: { "User-Agent": USER_AGENT, ...(options.headers || {}) },
+        signal: AbortSignal.timeout(30000),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+      return res;
+    } catch (err) {
+      lastErr = err;
+      if (i < attempts - 1) await new Promise((r) => setTimeout(r, 1500 * (i + 1)));
+    }
+  }
+  throw lastErr;
+}
+async function fetchJsonRetry(url) {
+  const res = await fetchWithRetry(url, { headers: { Accept: "application/json" } });
+  return res.json();
+}
+async function fetchTextRetry(url, accept = "text/html") {
+  const res = await fetchWithRetry(url, { headers: { Accept: accept } });
+  return res.text();
+}
+
+function usDateToIso(text) {
+  const m = String(text || "").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (!m) return null;
+  const d = new Date(Date.UTC(+m[3], +m[1] - 1, +m[2]));
+  return Number.isNaN(d.getTime()) ? null : d.toISOString();
+}
+function decodeHtml(text) {
+  return String(text || "")
+    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
+    .replace(/&nbsp;/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+}
+// Map official filing wording to clean exposed-data category labels.
+// Labels only; actual personal values are never fetched or stored.
+function usDataCategories(rawTypes) {
+  const cats = [];
+  const add = (c) => { if (!cats.includes(c)) cats.push(c); };
+  for (const raw of rawTypes || []) {
+    const t = String(raw).toLowerCase();
+    if (/credit|debit|card/.test(t)) add("Payment Card / Financial");
+    else if (/bank|financial account/.test(t)) add("Payment Card / Financial");
+    else if (/social security|ssn/.test(t)) add("SSN / Identity");
+    else if (/driver|state id|passport|government id/.test(t)) add("Driver's License / Government ID");
+    else if (/medical|health|hipaa/.test(t)) add("Medical / HIPAA");
+    else if (/password|credential|username/.test(t)) add("Credentials");
+    else if (/date of birth/.test(t)) add("Date of Birth");
+    else if (/address/.test(t)) add("Addresses");
+    else if (/phone/.test(t)) add("Phone Numbers");
+    else if (/email/.test(t)) add("Email Addresses");
+    else if (/^name/.test(t)) add("Names");
+    else if (t.trim()) add(decodeHtml(raw));
+  }
+  return cats;
 }
 
 async function checkHibp(watchlist) {
@@ -209,6 +276,217 @@ async function checkCrtSh(watchlist) {
   return items;
 }
 
+// ---- Official US public feeds (v1.6 USA Breach Intelligence) ----
+// Public official sources only, metadata labels and counts only. Actual
+// personal data values are never fetched, stored or shown.
+
+async function checkCisaKev() {
+  const items = [];
+  try {
+    const feed = await fetchJsonRetry(
+      "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    );
+    const cutoff = Date.now() - 45 * 24 * 60 * 60 * 1000;
+    const recent = (feed.vulnerabilities || [])
+      .filter((v) => Date.parse(v.dateAdded || "") >= cutoff)
+      .sort((a, b) => Date.parse(b.dateAdded) - Date.parse(a.dateAdded))
+      .slice(0, 40);
+    for (const v of recent) {
+      const ransomware = /known/i.test(v.knownRansomwareCampaignUse || "");
+      items.push({
+        id: makeId(["cisa-kev", v.cveID || "", v.dateAdded || ""]),
+        source: "CISA KEV",
+        source_type: "CISA KEV",
+        verification_tier: "CISA KEV",
+        severity: ransomware ? "CRITICAL" : "HIGH",
+        title: `${v.vendorProject || ""} ${v.product || ""} — ${v.cveID || ""}`.trim(),
+        summary: `${v.vulnerabilityName || ""}. ${(v.shortDescription || "").slice(0, 260)} ` +
+          `CISA due date: ${v.dueDate || "Unknown"}.` +
+          (ransomware ? " Known ransomware campaign use." : ""),
+        country: "US",
+        us_state: "Nationwide",
+        data_types: ["Vulnerability (CISA KEV)"],
+        affected_count: 0,
+        url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        published_at: v.dateAdded
+          ? new Date(`${v.dateAdded}T00:00:00Z`).toISOString()
+          : new Date().toISOString(),
+      });
+    }
+    console.log(`[CISA KEV] ${items.length} recent entries`);
+  } catch (err) {
+    console.warn("[CISA KEV] Skipped:", err.message);
+  }
+  return items;
+}
+
+async function checkCaliforniaAg() {
+  const items = [];
+  try {
+    const html = await fetchTextRetry("https://oag.ca.gov/privacy/databreach/list");
+    const cutoff = Date.now() - 45 * 24 * 60 * 60 * 1000;
+    const rows = html.match(/<tr[^>]*>[\s\S]*?<\/tr>/gi) || [];
+    for (const row of rows) {
+      const link = row.match(/href="(https:\/\/oag\.ca\.gov\/ecrime\/databreach\/reports\/[^"]+)"/i);
+      const org = row.match(/views-field-field-sb24-org-name[^>]*>\s*<a[^>]*>([\s\S]*?)<\/a>/i);
+      if (!link || !org) continue;
+      const dates = [...row.matchAll(/(\d{2}\/\d{2}\/\d{4})/g)].map((m) => m[1]);
+      const reported = dates.length ? usDateToIso(dates[dates.length - 1]) : null;
+      if (!reported || Date.parse(reported) < cutoff) continue;
+      const breachDates = dates.slice(0, -1).join(", ");
+      const name = decodeHtml(org[1]);
+      items.push({
+        id: makeId(["ca-ag", link[1]]),
+        source: "California Attorney General",
+        source_type: "Official US Filing",
+        verification_tier: "Official US Filing",
+        severity: "MEDIUM",
+        title: name,
+        summary: `Official California AG breach filing. Breach date(s): ${breachDates || "Not listed"}. ` +
+          `Reported: ${dates[dates.length - 1]}. The public list does not state affected ` +
+          `count or data categories; see the official notice.`,
+        country: "US",
+        us_state: "CA",
+        data_types: [],
+        affected_count: 0,
+        url: link[1],
+        published_at: reported,
+      });
+      if (items.length >= 40) break;
+    }
+    console.log(`[California AG] ${items.length} recent filings`);
+  } catch (err) {
+    console.warn("[California AG] Skipped:", err.message);
+  }
+  return items;
+}
+
+async function checkTexasAg() {
+  const items = [];
+  const pageUrl =
+    "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage";
+  try {
+    // The Texas OAG public list is a Salesforce Visualforce page; its data
+    // comes from the same public remoting call the page itself makes.
+    const pageRes = await fetchWithRetry(pageUrl, { headers: { Accept: "text/html" } });
+    const page = await pageRes.text();
+    const cookies = (pageRes.headers.getSetCookie ? pageRes.headers.getSetCookie() : [])
+      .map((c) => c.split(";")[0]).join("; ");
+    const csrf = (page.match(/"csrf":"([^"]+)"/) || [])[1];
+    const vid = (page.match(/"vid":"([^"]+)"/) || [])[1];
+    const authorization = (page.match(/"authorization":"([^"]+)"/) || [])[1];
+    if (!csrf || !authorization) throw new Error("Texas OAG page layout changed");
+    const res = await fetchWithRetry(
+      "https://oag.my.site.com/datasecuritybreachreport/apexremote",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Requested-With": "XMLHttpRequest",
+          Referer: pageUrl,
+          Cookie: cookies,
+        },
+        body: JSON.stringify({
+          action: "DataSecurityReports",
+          method: "getDatareports",
+          data: [false],
+          type: "rpc",
+          tid: 2,
+          ctx: { csrf, vid, ns: "", ver: 47, authorization },
+        }),
+      }
+    );
+    const payload = await res.json();
+    const records = Array.isArray(payload) && payload[0] ? payload[0].result : null;
+    if (!Array.isArray(records)) throw new Error("Texas OAG response shape changed");
+    const cutoff = Date.now() - 60 * 24 * 60 * 60 * 1000;
+    const recent = records
+      .map((r) => ({ r, ms: Number(r.Published_at_AG_website_Date__c) || Date.parse(r.Published_at_AG_website_Date__c || "") }))
+      .filter((x) => !Number.isNaN(x.ms) && x.ms >= cutoff)
+      .sort((a, b) => b.ms - a.ms)
+      .slice(0, 40);
+    for (const { r, ms } of recent) {
+      const affected = Number(r.Number_of_Texans_affected_by_the_breach__c || 0);
+      const rawTypes = String(r.Types_of_Personal_Information_Involved__c || "")
+        .split(/[;,]/).map((t) => t.trim()).filter(Boolean);
+      const categories = usDataCategories(rawTypes);
+      const name = decodeHtml(r.Business_Name__c || "Unnamed entity");
+      items.push({
+        id: makeId(["tx-ag", r.Name || name, r.Published_at_AG_website_Date__c || ""]),
+        source: "Texas Attorney General",
+        source_type: "Official US Filing",
+        verification_tier: "Official US Filing",
+        severity: affected >= 100000 ? "CRITICAL" : affected >= 10000 ? "HIGH" : "MEDIUM",
+        title: name,
+        summary: `Official Texas AG breach filing. ${affected.toLocaleString()} Texans affected. ` +
+          `Information types: ${categories.join(", ") || "Not listed"}.`,
+        country: "US",
+        us_state: "TX",
+        data_types: categories,
+        affected_count: affected,
+        url: "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+        published_at: new Date(ms).toISOString(),
+      });
+    }
+    console.log(`[Texas AG] ${items.length} recent filings`);
+  } catch (err) {
+    console.warn("[Texas AG] Skipped:", err.message);
+  }
+  return items;
+}
+
+async function checkMaineAg() {
+  const items = [];
+  try {
+    // Maine AG took its public breach database offline in June 2026 after
+    // fake submissions. This fetcher stays ready and fails gracefully
+    // until the official list returns; it never fabricates records.
+    const html = await fetchTextRetry(
+      "https://www.maine.gov/agviewer/content/ag/985235c7-cb95-4be2-8792-a1252b4f8318/list.html"
+    );
+    if (/offline|unavailable/i.test(html) && !/<tr/i.test(html)) {
+      console.warn("[Maine AG] Public database offline, skipped");
+      return items;
+    }
+    const cutoff = Date.now() - 60 * 24 * 60 * 60 * 1000;
+    const rows = html.match(/<tr[^>]*>[\s\S]*?<\/tr>/gi) || [];
+    for (const row of rows) {
+      const link = row.match(/href="([^"]+\.html)"/i);
+      const text = decodeHtml(row);
+      const dateMatch = text.match(/(\d{1,2}\/\d{1,2}\/\d{4})/);
+      if (!link || !dateMatch) continue;
+      const reported = usDateToIso(dateMatch[1]);
+      if (!reported || Date.parse(reported) < cutoff) continue;
+      const name = text.split(dateMatch[1])[0].trim().slice(0, 120);
+      if (!name) continue;
+      const url = link[1].startsWith("http")
+        ? link[1]
+        : `https://www.maine.gov${link[1].startsWith("/") ? "" : "/"}${link[1]}`;
+      items.push({
+        id: makeId(["me-ag", url]),
+        source: "Maine Attorney General",
+        source_type: "Official US Filing",
+        verification_tier: "Official US Filing",
+        severity: "MEDIUM",
+        title: name,
+        summary: "Official Maine AG breach filing. See the official notice for details.",
+        country: "US",
+        us_state: "ME",
+        data_types: [],
+        affected_count: 0,
+        url: safeSourceUrl(url, "https://www.maine.gov/ag/consumer-protection/privacy-identity-theft-data-security-breaches"),
+        published_at: reported,
+      });
+      if (items.length >= 40) break;
+    }
+    console.log(`[Maine AG] ${items.length} recent filings`);
+  } catch (err) {
+    console.warn("[Maine AG] Skipped (portal offline/unreachable):", err.message);
+  }
+  return items;
+}
+
+
 async function main() {
   const watchlist = loadJson(WATCHLIST_PATH, { keywords: [], countries: [], authorized_domains: [] });
   const existing = loadJson(ALERTS_PATH, { updated_at: null, total_alerts: 0, alerts: [] });
@@ -219,10 +497,32 @@ async function main() {
     checkRansomwareLive(watchlist),
     checkRssFeeds(watchlist),
     checkCrtSh(watchlist),
+    checkCisaKev(),
+    checkCaliforniaAg(),
+    checkTexasAg(),
+    checkMaineAg(),
   ])).flat();
 
+  // Normalize US metadata on every record, including older stored alerts.
+  const normalizeUs = (a) => {
+    const country = String(a.country || "").toUpperCase();
+    const summaryCountry = (String(a.summary || "").match(/Country:\s*([A-Za-z]{2})\b/) || [])[1];
+    const code = country.length === 2 ? country : (summaryCountry || "").toUpperCase();
+    if (code !== "US") return a;
+    return {
+      ...a,
+      country: "US",
+      us_state: a.us_state || a.usState || "Nationwide",
+      source_type: a.source_type || a.sourceType ||
+        (a.source === "Ransomware.live" ? "Ransomware Claim" : a.source),
+      verification_tier: a.verification_tier || a.verificationTier ||
+        (a.source === "Ransomware.live" ? "Ransomware Claim" : "Advisory"),
+      affected_count: Number(a.affected_count ?? a.affectedCount ?? 0),
+    };
+  };
+
   const fresh = fetched.filter((i) => !seen.has(i.id) && (seen.add(i.id), true));
-  const merged = [...fresh, ...(existing.alerts || [])]
+  const merged = [...fresh, ...(existing.alerts || [])].map(normalizeUs)
     .sort((a, b) => Date.parse(b.published_at || 0) - Date.parse(a.published_at || 0))
     .slice(0, watchlist.max_alerts_stored || 250);
 
@@ -232,7 +532,11 @@ async function main() {
     total_alerts: merged.length,
     alerts: merged,
   }, null, 2) + "\n", "utf8");
-  console.log(`Done. Fetched: ${fetched.length}, New: ${fresh.length}, Total stored: ${merged.length}`);
+  const bySource = {};
+  for (const a of merged) bySource[a.source] = (bySource[a.source] || 0) + 1;
+  const usCount = merged.filter((a) => a.country === "US").length;
+  console.log(`Done. Fetched: ${fetched.length}, New: ${fresh.length}, Total stored: ${merged.length}, US: ${usCount}`);
+  console.log("By source:", JSON.stringify(bySource));
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

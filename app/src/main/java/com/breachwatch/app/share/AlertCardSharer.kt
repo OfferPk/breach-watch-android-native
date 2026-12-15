@@ -41,7 +41,11 @@ object AlertCardSharer {
         val labels = BreachMetadata.dataTypeLabels(alert)
         val caption = buildString {
             append("⚠️ ${alert.severity} data breach: ${alert.title}")
-            append("\n${BreachMetadata.countryLabel(BreachMetadata.countryCode(alert))}")
+            append("\n${BreachMetadata.usStateLabel(alert)}")
+            BreachMetadata.affectedPill(alert)?.let { append(" · $it") }
+            if (BreachMetadata.isUs(alert)) {
+                append(" · ${BreachMetadata.verificationLabel(alert)}")
+            }
             append(" · ${BreachMetadata.publishedDate(alert)}")
             if (labels.isNotEmpty()) append("\nExposed: ${labels.joinToString(", ")}")
             append("\nNever share your OTP, PIN, CVV or full card number.")
@@ -105,10 +109,26 @@ object AlertCardSharer {
         paint.typeface = Typeface.DEFAULT
         paint.textSize = 46f
         paint.color = Color.parseColor("#38BDF8")
-        val countryLine = BreachMetadata.countryLabel(BreachMetadata.countryCode(alert)) +
+        val countryLine = BreachMetadata.usStateLabel(alert) +
             "  ·  " + BreachMetadata.publishedDate(alert)
         y = drawWrapped(canvas, paint, countryLine, margin, y, maxWidth, 58f, maxLines = 2)
-        BreachMetadata.affectedLabel(alert)?.let {
+        if (BreachMetadata.isUs(alert)) {
+            // Official US Filing / CISA KEV badge on the share card.
+            paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+            paint.textSize = 40f
+            val tierText = BreachMetadata.verificationLabel(alert)
+            val tierWidth = paint.measureText(tierText) + 48f
+            paint.color = Color.parseColor("#14532D")
+            canvas.drawRoundRect(
+                RectF(margin, y - 44f, margin + tierWidth, y + 18f), 31f, 31f, paint
+            )
+            paint.color = Color.parseColor("#86EFAC")
+            canvas.drawText(tierText, margin + 24f, y, paint)
+            y += 76f
+            paint.typeface = Typeface.DEFAULT
+            paint.textSize = 46f
+        }
+        BreachMetadata.affectedPill(alert)?.let {
             paint.color = Color.parseColor("#FBBF24")
             y = drawWrapped(canvas, paint, it, margin, y + 10f, maxWidth, 58f, maxLines = 1)
         }

@@ -42,7 +42,11 @@ object BreachMetadata {
         "bleepingcomputer.com", "therecord.media", "techcrunch.com",
         "reuters.com", "apnews.com", "bbc.com", "bbc.co.uk",
         "dawn.com", "tribune.com.pk", "geo.tv", "arynews.tv",
-        "thenews.com.pk", "nccia.gov.pk", "gov.pk"
+        "thenews.com.pk", "nccia.gov.pk", "gov.pk",
+        // Official US public sources (federal + state AG filings).
+        "cisa.gov", "oag.ca.gov", "texasattorneygeneral.gov",
+        "oag.my.site.com", "maine.gov", "identitytheft.gov", "ftc.gov",
+        "hhs.gov"
     )
 
     private val blockedFileExtensions = listOf(
@@ -88,6 +92,11 @@ object BreachMetadata {
             "bank" in lower -> "Bank details exposed"
             "payment" in lower -> "Payment details exposed"
             "financial" in lower -> "Financial data exposed"
+            "medical" in lower || "hipaa" in lower || "health" in lower ->
+                "Medical / HIPAA data exposed"
+            "vulnerability" in lower -> "Vulnerability (CISA KEV)"
+            "credentials" in lower -> "Credentials exposed"
+            "date of birth" in lower -> "Dates of birth exposed"
             else -> raw.replaceFirstChar { it.uppercase() } + " exposed"
         }
     }
@@ -111,6 +120,47 @@ object BreachMetadata {
             "ssn", "social security", "government id", "passport", "driver"
         ).any { it in haystack }
     }
+
+    fun isUs(alert: BreachAlert): Boolean = countryCode(alert) == "US"
+
+    /** e.g. "US · CA" or "US · Nationwide" for US alerts, else country label. */
+    fun usStateLabel(alert: BreachAlert): String {
+        if (!isUs(alert)) return countryLabel(countryCode(alert))
+        val state = alert.usState.trim()
+        return if (state.isEmpty()) "US" else "US · $state"
+    }
+
+    /** Compact affected pill, e.g. "85K affected" or "1.2M affected". */
+    fun affectedPill(alert: BreachAlert): String? {
+        val count = affectedCount(alert) ?: return null
+        val compact = when {
+            count >= 1_000_000 -> String.format(Locale.US, "%.1fM", count / 1_000_000.0)
+                .removeSuffix(".0M") + "M"
+            count >= 1_000 -> "${count / 1_000}K"
+            else -> "$count"
+        }
+        return "$compact affected"
+    }
+
+    fun isPaymentCard(alert: BreachAlert): Boolean {
+        val labels = dataTypeLabels(alert).joinToString(" ").lowercase()
+        return listOf("card", "payment", "bank", "financial").any { it in labels }
+    }
+
+    fun isSsnIdentity(alert: BreachAlert): Boolean {
+        val labels = dataTypeLabels(alert).joinToString(" ").lowercase()
+        return listOf("ssn", "government id", "passport", "driver").any { it in labels }
+    }
+
+    fun isHipaaMedical(alert: BreachAlert): Boolean {
+        val labels = dataTypeLabels(alert).joinToString(" ").lowercase()
+        return listOf("medical", "hipaa", "health").any { it in labels }
+    }
+
+    fun isCisaKev(alert: BreachAlert): Boolean =
+        alert.sourceType.equals("CISA KEV", true) ||
+            alert.verificationTier.equals("CISA KEV", true) ||
+            alert.source.equals("CISA KEV", true)
 
     /** Returns the source URL only when it is a verified public report. */
     fun safeSourceUrl(alert: BreachAlert): String? {
@@ -316,8 +366,12 @@ object BreachMetadata {
         val source = alert.source.lowercase()
         val host = try { URI(alert.url).host?.lowercase() ?: "" } catch (_: Exception) { "" }
         return when {
+            alert.verificationTier.equals("CISA KEV", true) -> "CISA KEV"
+            alert.verificationTier.equals("Official US Filing", true) ->
+                "Official US Filing"
             "have i been pwned" in source || host.endsWith("haveibeenpwned.com") ||
-                host.endsWith(".gov.pk") || host.endsWith(".gov") -> "Verified"
+                host.endsWith(".gov.pk") || host.endsWith(".gov") ||
+                host.endsWith("oag.my.site.com") -> "Verified"
             "ransomware" in source || host.endsWith("ransomware.live") ->
                 "Ransomware Claim"
             else -> "Advisory"
@@ -342,6 +396,26 @@ object BreachMetadata {
     fun immediateActions(alert: BreachAlert): List<String> {
         val labels = dataTypeLabels(alert).joinToString(" ").lowercase()
         val actions = mutableListOf<String>()
+        if (isUs(alert)) {
+            if (isCisaKev(alert)) {
+                actions += "Patch the affected vendor/product before the CISA due date in the alert."
+                actions += "Isolate exposed services until patched; check for signs of exploitation."
+                actions += "Follow CISA required action and vendor mitigation guidance."
+            }
+            if (isPaymentCard(alert)) {
+                actions += "Freeze or replace the compromised card and audit recent statements."
+                actions += "Dispute unknown charges promptly; check bank zero-liability / Reg E dispute window."
+            }
+            if (isSsnIdentity(alert)) {
+                actions += "Place free credit freezes at Equifax, Experian and TransUnion."
+                actions += "Set a fraud alert and follow FTC guidance at IdentityTheft.gov."
+            }
+            if (isHipaaMedical(alert)) {
+                actions += "Review Explanation of Benefits (EOB) statements for medical identity fraud."
+                actions += "Monitor your insurer portal and dispute services you did not receive."
+            }
+            if (actions.isNotEmpty()) return actions.distinct().take(4)
+        }
         if (listOf("card", "bank", "payment", "financial").any { it in labels }) {
             actions += "Call your bank on the number printed on your card: block and reissue the card."
             actions += "Check recent transactions and dispute any unknown charge immediately."
@@ -384,7 +458,7 @@ object BreachMetadata {
             "Title: ${alert.title}",
             "Severity: ${alert.severity}" + if (isCritical(alert)) " (CRITICAL)" else "",
             "Status: ${verificationLabel(alert)}",
-            "Country: ${countryLabel(countryCode(alert))}",
+            "Country: ${usStateLabel(alert)}",
             "Exposed data: " +
                 if (labels.isEmpty()) "Not confirmed in source report"
                 else labels.joinToString(", "),

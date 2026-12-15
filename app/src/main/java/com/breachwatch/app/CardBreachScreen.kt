@@ -18,6 +18,8 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -29,6 +31,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.breachwatch.app.data.AlertRepository
+import com.breachwatch.app.data.BackupManager
 import com.breachwatch.app.data.BreachAlert
 import com.breachwatch.app.data.BreachMetadata
 import com.breachwatch.app.data.ReviewedStore
@@ -66,6 +69,10 @@ fun CardBreachScreen(
     var subFilter by remember { mutableStateOf("ALL") }
     var sortMode by remember { mutableStateOf("NEWEST") }
     var reviewedIds by remember { mutableStateOf(ReviewedStore.reviewedIds(context)) }
+    var usaOnly by remember { mutableStateOf(WatchlistStore.usaOnly(context)) }
+    var savedIds by remember {
+        mutableStateOf(BackupManager.savedAlerts(context).map { it.id }.toSet())
+    }
     val watchlistKeywords = remember { WatchlistStore.keywords(context) }
     val priorityCountry = remember { WatchlistStore.priorityCountry(context) }
     // Opened from a critical notification while the app was already running.
@@ -109,7 +116,8 @@ fun CardBreachScreen(
         )
     }
     val filtered = remember(
-        alerts, countryFilter, modeFilter, kpiFilter, subFilter, sortMode, reviewedIds
+        alerts, countryFilter, modeFilter, kpiFilter, subFilter, sortMode, reviewedIds,
+        usaOnly
     ) {
         val base = alerts.filter { a ->
             val countryOk = countryFilter == "ALL" || BreachMetadata.countryCode(a) == countryFilter
@@ -126,13 +134,17 @@ fun CardBreachScreen(
                 else -> true
             }
             val subOk = when (subFilter) {
-                "CARD" -> BreachMetadata.isCardOrFinancial(a)
+                "CARD" -> BreachMetadata.isPaymentCard(a)
+                "SSN" -> BreachMetadata.isSsnIdentity(a)
+                "HIPAA" -> BreachMetadata.isHipaaMedical(a)
+                "KEV" -> BreachMetadata.isCisaKev(a)
                 "CREDENTIALS" -> BreachMetadata.isCredentialsOrPii(a)
                 "RANSOMWARE" -> BreachMetadata.isRansomware(a)
                 "UNREVIEWED" -> a.id !in reviewedIds
                 else -> true
             }
-            countryOk && modeOk && kpiOk && subOk
+            val usaOk = !usaOnly || BreachMetadata.isUs(a)
+            countryOk && modeOk && kpiOk && subOk && usaOk
         }
         when (sortMode) {
             "IMPACT" -> base.sortedWith(
@@ -198,6 +210,34 @@ fun CardBreachScreen(
             }
         }
         Spacer(Modifier.height(8.dp))
+        // USA-first mode: USA Only toggle (default ON) + US-specific chips.
+        Row(
+            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            FilterChip(
+                selected = usaOnly,
+                onClick = {
+                    usaOnly = !usaOnly
+                    WatchlistStore.setUsaOnly(context, usaOnly)
+                },
+                label = { Text("USA Only") }
+            )
+            listOf(
+                "CARD" to "Payment Card",
+                "SSN" to "SSN / Identity",
+                "HIPAA" to "HIPAA / Medical",
+                "KEV" to "CISA KEV",
+                "RANSOMWARE" to "Ransomware"
+            ).forEach { (key, label) ->
+                FilterChip(
+                    selected = subFilter == key,
+                    onClick = { subFilter = if (subFilter == key) "ALL" else key },
+                    label = { Text(label) }
+                )
+            }
+        }
         // Sub-filter chips, horizontally scrollable.
         Row(
             modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
@@ -300,6 +340,12 @@ fun CardBreachScreen(
                             ReviewedStore.setReviewed(context, alert.id, value)
                             reviewedIds = if (value) reviewedIds + alert.id
                                           else reviewedIds - alert.id
+                        },
+                        saved = alert.id in savedIds,
+                        onSavedChange = { value ->
+                            BackupManager.setSaved(context, alert, value)
+                            savedIds = if (value) savedIds + alert.id
+                                       else savedIds - alert.id
                         }
                     )
                 }
@@ -314,11 +360,13 @@ fun CardBreachCard(
     alert: BreachAlert,
     isHighlighted: Boolean = false,
     reviewed: Boolean = false,
-    onReviewedChange: (Boolean) -> Unit = {}
+    onReviewedChange: (Boolean) -> Unit = {},
+    saved: Boolean = false,
+    onSavedChange: (Boolean) -> Unit = {}
 ) {
     val context = LocalContext.current
     val badgeColor = when (alert.severity) {
-        "HIGH" -> Color(0xFFEF4444)
+        "CRITICAL", "HIGH" -> Color(0xFFEF4444)
         "MEDIUM" -> Color(0xFFF59E0B)
         else -> Color(0xFF22C55E)
     }
@@ -346,7 +394,7 @@ fun CardBreachCard(
                 }
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    BreachMetadata.countryLabel(BreachMetadata.countryCode(alert)),
+                    BreachMetadata.usStateLabel(alert),
                     color = Color(0xFF38BDF8), fontSize = 12.sp, fontWeight = FontWeight.SemiBold
                 )
                 Spacer(Modifier.width(8.dp))
@@ -356,7 +404,8 @@ fun CardBreachCard(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 val verification = BreachMetadata.verificationLabel(alert)
                 val verificationColor = when (verification) {
-                    "Verified" -> Color(0xFF22C55E)
+                    "Verified", "Official US Filing" -> Color(0xFF22C55E)
+                    "CISA KEV" -> Color(0xFF7DD3FC)
                     "Ransomware Claim" -> Color(0xFFF59E0B)
                     else -> Color(0xFF38BDF8)
                 }
@@ -399,9 +448,14 @@ fun CardBreachCard(
             }
             Spacer(Modifier.height(6.dp))
             Text(alert.title, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
-            BreachMetadata.affectedLabel(alert)?.let {
-                Spacer(Modifier.height(2.dp))
-                Text(it, color = Color(0xFFFBBF24), fontSize = 13.sp)
+            BreachMetadata.affectedPill(alert)?.let { pill ->
+                Spacer(Modifier.height(4.dp))
+                Box(
+                    Modifier.background(Color(0xFFFBBF24).copy(alpha = 0.2f), RoundedCornerShape(20.dp))
+                        .padding(horizontal = 8.dp, vertical = 2.dp)
+                ) {
+                    Text(pill, color = Color(0xFFFBBF24), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                }
             }
             Spacer(Modifier.height(6.dp))
             if (labels.isEmpty()) {
@@ -448,6 +502,13 @@ fun CardBreachCard(
                     fontSize = 13.sp
                 )
                 Spacer(Modifier.weight(1f))
+                IconButton(onClick = { onSavedChange(!saved) }) {
+                    Icon(
+                        if (saved) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
+                        contentDescription = if (saved) "Remove bookmark" else "Save/Bookmark",
+                        tint = Color(0xFFFBBF24)
+                    )
+                }
                 IconButton(onClick = { AlertCardSharer.shareAlertCard(context, alert) }) {
                     Icon(
                         Icons.Default.Share,

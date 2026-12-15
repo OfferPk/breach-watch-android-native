@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android system Auto Backup: keep app settings (SharedPreferences) and
+     local data, exclude cache/temp Share Card PNGs. -->
+<full-backup-content>
+    <include domain="sharedpref" path="." />
+    <include domain="database" path="." />
+    <exclude domain="file" path="shared_cards/" />
+    <exclude domain="external" path="." />
+</full-backup-content>

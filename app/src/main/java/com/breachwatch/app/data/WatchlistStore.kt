@@ -8,6 +8,7 @@ object WatchlistStore {
     private const val KEY_ONLY_MATCHES = "notify_only_matches"
     private const val KEY_PRIORITY_COUNTRY = "priority_country"
     private const val KEY_QUIET_HOURS = "quiet_hours_enabled"
+    private const val KEY_USA_ONLY = "usa_only_filter"
 
     val STARTER_KEYWORDS = listOf("Pakistan", "Bank", "Telecom", "JazzCash", "EasyPaisa", "NADRA")
 
@@ -34,6 +35,7 @@ object WatchlistStore {
     private fun save(context: Context, keywords: List<String>) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .edit().putStringSet(KEY_KEYWORDS, keywords.toSet()).apply()
+        BackupManager.scheduleAutoBackup(context)
     }
 
     fun notifyOnlyMatches(context: Context): Boolean =
@@ -43,16 +45,33 @@ object WatchlistStore {
     fun setNotifyOnlyMatches(context: Context, value: Boolean) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .edit().putBoolean(KEY_ONLY_MATCHES, value).apply()
+        BackupManager.scheduleAutoBackup(context)
     }
 
-    /** Priority Country for VIP alerts. Default Pakistan. */
+    /**
+     * Priority Country for VIP alerts. Default United States (US) since
+     * v1.6 USA-first mode. A country the user already saved is kept as
+     * their override; only users who never chose get the new default.
+     */
     fun priorityCountry(context: Context): String =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .getString(KEY_PRIORITY_COUNTRY, "PK") ?: "PK"
+            .getString(KEY_PRIORITY_COUNTRY, "US") ?: "US"
+
+    /** USA Only filter on the Card Breach tab. Default ON (USA-first). */
+    fun usaOnly(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getBoolean(KEY_USA_ONLY, true)
+
+    fun setUsaOnly(context: Context, value: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .edit().putBoolean(KEY_USA_ONLY, value).apply()
+        BackupManager.scheduleAutoBackup(context)
+    }
 
     fun setPriorityCountry(context: Context, code: String) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .edit().putString(KEY_PRIORITY_COUNTRY, code.trim().uppercase()).apply()
+        BackupManager.scheduleAutoBackup(context)
     }
 
     fun quietHoursEnabled(context: Context): Boolean =
@@ -62,6 +81,7 @@ object WatchlistStore {
     fun setQuietHoursEnabled(context: Context, value: Boolean) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .edit().putBoolean(KEY_QUIET_HOURS, value).apply()
+        BackupManager.scheduleAutoBackup(context)
     }
 
     /** Quiet hours are 23:00-07:00 local time. */

@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -25,6 +26,8 @@ import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Password
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material.icons.filled.Tune
@@ -41,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.breachwatch.app.data.AlertRepository
+import com.breachwatch.app.data.BackupManager
 import com.breachwatch.app.data.BreachAlert
 import com.breachwatch.app.data.BreachMetadata
 import com.breachwatch.app.data.CriticalNotificationStore
@@ -420,7 +424,7 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
         )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(
-                "PK" to "Pakistan", "US" to "United States", "GB" to "United Kingdom",
+                "US" to "United States", "PK" to "Pakistan", "GB" to "United Kingdom",
                 "CA" to "Canada", "IN" to "India", "AE" to "UAE",
                 "SA" to "Saudi Arabia", "BD" to "Bangladesh"
             ).forEach { (code, name) ->
@@ -522,6 +526,15 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
                 }) { Text("Open settings") }
             }
         }
+
+        HorizontalDivider(color = Color(0xFF1E293B))
+        BackupRestoreSection(onStateReloaded = {
+            onKeywordsChanged(WatchlistStore.keywords(context))
+            onlyMatches = WatchlistStore.notifyOnlyMatches(context)
+            criticalNotify = CriticalNotificationStore.enabled(context)
+            priorityCountry = WatchlistStore.priorityCountry(context)
+            quietHours = WatchlistStore.quietHoursEnabled(context)
+        })
         Text(
             "Tap a chip to remove it. Changes apply to the Feed immediately and survive restart.",
             color = Color.Gray, fontSize = 12.sp
@@ -535,8 +548,11 @@ fun AlertCard(alert: BreachAlert, isWatchlistMatch: Boolean, onClick: () -> Unit
     var reviewed by remember(alert.id) {
         mutableStateOf(ReviewedStore.isReviewed(context, alert.id))
     }
+    var saved by remember(alert.id) {
+        mutableStateOf(BackupManager.isSaved(context, alert.id))
+    }
     val badgeColor = when (alert.severity) {
-        "HIGH" -> Color(0xFFEF4444)
+        "CRITICAL", "HIGH" -> Color(0xFFEF4444)
         "MEDIUM" -> Color(0xFFF59E0B)
         else -> Color(0xFF22C55E)
     }
@@ -595,6 +611,16 @@ fun AlertCard(alert: BreachAlert, isWatchlistMatch: Boolean, onClick: () -> Unit
                     fontSize = 13.sp
                 )
                 Spacer(Modifier.weight(1f))
+                IconButton(onClick = {
+                    saved = !saved
+                    BackupManager.setSaved(context, alert, saved)
+                }) {
+                    Icon(
+                        if (saved) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
+                        contentDescription = if (saved) "Remove bookmark" else "Save/Bookmark",
+                        tint = Color(0xFFFBBF24)
+                    )
+                }
                 IconButton(onClick = { AlertCardSharer.shareAlertCard(context, alert) }) {
                     Icon(
                         Icons.Default.Share,
@@ -604,5 +630,200 @@ fun AlertCard(alert: BreachAlert, isWatchlistMatch: Boolean, onClick: () -> Unit
                 }
             }
         }
+    }
+}
+
+/**
+ * Backup & Restore (zero-Firebase, Android Storage Access Framework).
+ * Export/restore a versioned JSON backup and optionally keep an
+ * auto-backup file in a user-chosen folder that survives uninstall.
+ * No legacy storage permission is needed.
+ */
+@Composable
+fun BackupRestoreSection(onStateReloaded: () -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var lastBackupAt by remember { mutableStateOf(BackupManager.lastBackupAt(context)) }
+    var autoFolderName by remember { mutableStateOf(BackupManager.autoBackupFolderName(context)) }
+    var lastAutoAt by remember { mutableStateOf(BackupManager.lastAutoBackupAt(context)) }
+    var pendingRestoreJson by remember { mutableStateOf<String?>(null) }
+
+    fun appVersion(): String = try {
+        context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: ""
+    } catch (_: Exception) {
+        ""
+    }
+
+    val exportLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            val ok = withContext(Dispatchers.IO) {
+                try {
+                    context.contentResolver.openOutputStream(uri, "wt")?.use { out ->
+                        out.write(
+                            BackupManager.buildBackupJson(context, appVersion())
+                                .toByteArray(Charsets.UTF_8)
+                        )
+                    }
+                    true
+                } catch (_: Exception) {
+                    false
+                }
+            }
+            if (ok) {
+                BackupManager.markBackupExported(context)
+                lastBackupAt = BackupManager.lastBackupAt(context)
+                Toast.makeText(context, "Backup exported", Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(context, "Backup export failed", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    val restoreLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            val raw = withContext(Dispatchers.IO) {
+                try {
+                    context.contentResolver.openInputStream(uri)?.bufferedReader()
+                        ?.use { it.readText() }
+                } catch (_: Exception) {
+                    null
+                }
+            }
+            if (raw.isNullOrBlank()) {
+                Toast.makeText(
+                    context, "Could not read that backup file", Toast.LENGTH_SHORT
+                ).show()
+            } else {
+                pendingRestoreJson = raw
+            }
+        }
+    }
+
+    val folderLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocumentTree()
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        BackupManager.setAutoBackupFolder(context, uri)
+        autoFolderName = BackupManager.autoBackupFolderName(context)
+        Toast.makeText(
+            context,
+            "Auto-backup folder set. ${BackupManager.AUTO_BACKUP_FILENAME} will stay updated.",
+            Toast.LENGTH_SHORT
+        ).show()
+        scope.launch {
+            kotlinx.coroutines.delay(4000)
+            lastAutoAt = BackupManager.lastAutoBackupAt(context)
+        }
+    }
+
+    fun applyRestore(merge: Boolean) {
+        val raw = pendingRestoreJson ?: return
+        pendingRestoreJson = null
+        scope.launch {
+            try {
+                val summary = withContext(Dispatchers.IO) {
+                    BackupManager.restoreFromJson(context, raw, merge)
+                }
+                onStateReloaded()
+                Toast.makeText(
+                    context,
+                    "Restored ${summary.watchlistCount} watchlist items, " +
+                        "${summary.reviewedCount} reviewed alerts, " +
+                        "${summary.savedCount} saved alerts, settings",
+                    Toast.LENGTH_LONG
+                ).show()
+            } catch (e: IllegalArgumentException) {
+                Toast.makeText(
+                    context, e.message ?: "Invalid backup file", Toast.LENGTH_LONG
+                ).show()
+            } catch (_: Exception) {
+                Toast.makeText(context, "Restore failed", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    Text("Backup & Restore", style = MaterialTheme.typography.titleMedium, color = Color.White)
+    Text(
+        "Save your watchlist, settings, reviewed alerts and bookmarked alerts " +
+            "to a JSON file you control (Downloads, Documents or Google Drive). " +
+            "No account, no Firebase, no storage permission needed.",
+        color = Color(0xFF94A3B8), fontSize = 13.sp
+    )
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Button(onClick = {
+            val date = java.time.LocalDate.now().toString()
+            exportLauncher.launch("breach-watch-backup-$date.json")
+        }) { Text("Export Backup") }
+        OutlinedButton(onClick = {
+            restoreLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
+        }) { Text("Restore Backup") }
+    }
+    Text(
+        "Last backup: " + (lastBackupAt?.replace("T", " ")?.take(19) ?: "Never"),
+        color = Color.Gray, fontSize = 12.sp
+    )
+    if (autoFolderName == null) {
+        OutlinedButton(onClick = { folderLauncher.launch(null) }) {
+            Text("Set Auto-Backup Folder")
+        }
+        Text(
+            "Choose a folder once and Breach Watch keeps " +
+                "${BackupManager.AUTO_BACKUP_FILENAME} updated there whenever " +
+                "your watchlist, settings, reviewed or saved alerts change. " +
+                "It survives uninstall and reinstall.",
+            color = Color(0xFF94A3B8), fontSize = 13.sp
+        )
+    } else {
+        Text(
+            "Auto-backup folder: $autoFolderName",
+            color = Color.White, fontSize = 13.sp
+        )
+        Text(
+            "Last auto-saved: " + (lastAutoAt?.replace("T", " ")?.take(19) ?: "Pending"),
+            color = Color.Gray, fontSize = 12.sp
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = { folderLauncher.launch(null) }) {
+                Text("Change Folder")
+            }
+            OutlinedButton(onClick = {
+                BackupManager.disableAutoBackup(context)
+                autoFolderName = null
+                lastAutoAt = null
+                Toast.makeText(context, "Auto-backup disabled", Toast.LENGTH_SHORT).show()
+            }) { Text("Disable") }
+        }
+    }
+
+    if (pendingRestoreJson != null) {
+        AlertDialog(
+            onDismissRequest = { pendingRestoreJson = null },
+            title = { Text("Restore backup") },
+            text = {
+                Text(
+                    "Merge keeps your current data and adds the backup. " +
+                        "Replace overwrites your current data with the backup."
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { applyRestore(merge = true) }) { Text("Merge") }
+            },
+            dismissButton = {
+                Row {
+                    TextButton(onClick = { applyRestore(merge = false) }) {
+                        Text("Replace")
+                    }
+                    TextButton(onClick = { pendingRestoreJson = null }) {
+                        Text("Cancel")
+                    }
+                }
+            }
+        )
     }
 }

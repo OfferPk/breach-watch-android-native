@@ -1,7 +1,58 @@
 {
-  "updated_at": "2026-12-14T09:00:24.244Z",
-  "total_alerts": 61,
+  "updated_at": "2026-12-15T00:03:49.671Z",
+  "total_alerts": 184,
   "alerts": [
+    {
+      "id": "8993aa15749dd258",
+      "source": "DataBreaches.net",
+      "severity": "MEDIUM",
+      "title": "Microsoft&#8217;s NemesIIS nightmare deepens as ransomware crews pile on",
+      "summary": "Carly Page reports: Microsoft&#8217;s NemesIIS vulnerability is now being exploited to deploy ransomware, while separate research suggests dozens of US government organizations have already fallen victim to attacks explo",
+      "country": "Unknown",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://databreaches.net/2026/12/14/microsofts-nemesiis-nightmare-deepens-as-ransomware-crews-pile-on/",
+      "published_at": "2026-12-14T17:35:50.000Z"
+    },
+    {
+      "id": "02dc1baaeb0a7596",
+      "source": "DataBreaches.net",
+      "severity": "MEDIUM",
+      "title": "U.S. Space, Energy And Patent Agencies Hit By New AI Hacking Wave, Data Shows",
+      "summary": "Raphael Satter reports: A fresh wave of AI-powered hacks has hit the U.S. space agency NASA, the Department of Energy and the Patent Office, along with nearly 80 other federal, state and local government agencies, follow",
+      "country": "Unknown",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://databreaches.net/2026/12/14/u-s-space-energy-and-patent-agencies-hit-by-new-ai-hacking-wave-data-shows/",
+      "published_at": "2026-12-14T15:08:05.000Z"
+    },
+    {
+      "id": "21a6b0c3c72a535d",
+      "source": "DataBreaches.net",
+      "severity": "MEDIUM",
+      "title": "Avant breach exposes identity data on nearly 11 million people",
+      "summary": "Anthony Kimery reports on another breach claimed by n0n: A data breach at U.S. financial technology company Avant has exposed the personal information of nearly 11 million people, including Social Security numbers, gover",
+      "country": "Unknown",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://databreaches.net/2026/12/14/avant-breach-exposes-identity-data-on-nearly-11-million-people/",
+      "published_at": "2026-12-14T14:37:11.000Z"
+    },
+    {
+      "id": "1c0635c560578cf3",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "2428392, Inc. dba FYE",
+      "summary": "Official California AG breach filing. Breach date(s): 09/26/2026, 10/11/2026. Reported: 12/14/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634326",
+      "published_at": "2026-12-14T00:00:00.000Z"
+    },
     {
       "id": "7b630ef631393843",
       "source": "Ransomware.live",
@@ -9,7 +60,12 @@
       "title": "GAO RFID — Unknown",
       "summary": "Sector: Manufacturing | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-13T22:49:30.277915+00:00"
+      "published_at": "2026-12-13T22:49:30.277915+00:00",
+      "country": "US",
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim",
+      "affected_count": 0
     },
     {
       "id": "582bff642abcdf4e",
@@ -18,7 +74,12 @@
       "title": "VROM Automation — Unknown",
       "summary": "Sector: Manufacturing | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-13T22:13:19.282180+00:00"
+      "published_at": "2026-12-13T22:13:19.282180+00:00",
+      "country": "US",
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim",
+      "affected_count": 0
     },
     {
       "id": "7caf1b66bc9c0f9a",
@@ -27,7 +88,12 @@
       "title": "Domingue Szabo & Associates — Unknown",
       "summary": "Sector: Professional Services | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-13T22:12:19.347573+00:00"
+      "published_at": "2026-12-13T22:12:19.347573+00:00",
+      "country": "US",
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim",
+      "affected_count": 0
     },
     {
       "id": "1fcb24d44a000eef",
@@ -36,7 +102,12 @@
       "title": "Interfaith Community Services — Unknown",
       "summary": "Sector: Other | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-13T21:26:35.717899+00:00"
+      "published_at": "2026-12-13T21:26:35.717899+00:00",
+      "country": "US",
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim",
+      "affected_count": 0
     },
     {
       "id": "242cc57b09bc502b",
@@ -45,7 +116,12 @@
       "title": "MECA Therapies — Unknown",
       "summary": "Sector: Healthcare | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-13T19:39:22.957082+00:00"
+      "published_at": "2026-12-13T19:39:22.957082+00:00",
+      "country": "US",
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim",
+      "affected_count": 0
     },
     {
       "id": "b3d106410dbc6e30",
@@ -54,7 +130,12 @@
       "title": "Better Properties Eastside — Unknown",
       "summary": "Sector: Other | Country: US.",
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-13T18:23:14.455592+00:00"
+      "published_at": "2026-12-13T18:23:14.455592+00:00",
+      "country": "US",
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim",
+      "affected_count": 0
     },
     {
       "id": "b32e64e73c7aac59",
@@ -78,7 +159,10 @@
       "published_at": "2026-12-13T10:13:54.442337+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "c6ad249d1528f390",
@@ -90,7 +174,10 @@
       "published_at": "2026-12-13T09:26:39.185121+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "886c4dd4388c0f2b",
@@ -102,7 +189,10 @@
       "published_at": "2026-12-13T00:03:12.477848+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "220e1bc62eb1106d",
@@ -114,7 +204,10 @@
       "published_at": "2026-12-12T23:22:26.849353+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "e08f834545420e73",
@@ -126,7 +219,10 @@
       "published_at": "2026-12-12T23:22:07.024565+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "a1ef5267f0c44094",
@@ -138,7 +234,10 @@
       "published_at": "2026-12-12T22:32:48.112840+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "daa8345e87c03dcd",
@@ -150,7 +249,10 @@
       "published_at": "2026-12-12T19:38:53.610638+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "97b17921342f43d7",
@@ -174,7 +276,10 @@
       "published_at": "2026-12-12T16:52:24.525685+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "f1ebc175b1c8de06",
@@ -186,7 +291,10 @@
       "published_at": "2026-12-12T15:52:58.627768+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "4330309a1cdf41d1",
@@ -198,7 +306,10 @@
       "published_at": "2026-12-12T15:11:50.934979+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "5165c506d090f498",
@@ -210,7 +321,10 @@
       "published_at": "2026-12-12T10:50:32.800858+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "28124814b9d563d3",
@@ -222,7 +336,10 @@
       "published_at": "2026-12-12T08:59:08.387377+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "3c34ac69bcd8109e",
@@ -234,7 +351,10 @@
       "published_at": "2026-12-12T08:58:48.577737+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "a406bebe58b76a5d",
@@ -246,7 +366,10 @@
       "published_at": "2026-12-12T08:00:22.740010+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "3c6951266a36daa7",
@@ -258,7 +381,10 @@
       "published_at": "2026-12-12T07:59:58.656235+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "c268219c68f69601",
@@ -270,7 +396,10 @@
       "published_at": "2026-12-12T07:59:21.933116+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "9887e15f62aca1a3",
@@ -282,7 +411,10 @@
       "published_at": "2026-12-12T07:00:28.856759+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "b7dc67d5289e86e1",
@@ -306,7 +438,10 @@
       "published_at": "2026-12-12T06:59:12.287270+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "2bd7055705ac446d",
@@ -318,7 +453,10 @@
       "published_at": "2026-12-12T06:58:34.607632+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "c5141021cdf60c04",
@@ -330,7 +468,10 @@
       "published_at": "2026-12-12T06:57:07.311164+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "e4ad5ee45481f8ae",
@@ -342,7 +483,10 @@
       "published_at": "2026-12-12T06:56:20.030346+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "4e60cc4cead692d4",
@@ -354,7 +498,10 @@
       "published_at": "2026-12-12T06:55:35.277895+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "c02e175b68068e64",
@@ -366,7 +513,10 @@
       "published_at": "2026-12-12T06:54:57.938431+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "2cc469523933fd8e",
@@ -378,7 +528,10 @@
       "published_at": "2026-12-12T04:28:32.130574+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "d5a12b552f4fcd98",
@@ -390,7 +543,10 @@
       "published_at": "2026-12-12T04:22:05.098155+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "fce32a3a84cff95e",
@@ -402,7 +558,10 @@
       "published_at": "2026-12-12T03:22:23.378794+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "526964ae4395caa1",
@@ -414,7 +573,10 @@
       "published_at": "2026-12-11T22:41:59.523322+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "cb6afeea34abad29",
@@ -426,7 +588,10 @@
       "published_at": "2026-12-11T21:55:29.966965+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "6bef0bfb968e490d",
@@ -438,7 +603,10 @@
       "published_at": "2026-12-11T21:21:14.317794+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "7d6437059e95054d",
@@ -462,7 +630,10 @@
       "published_at": "2026-12-11T20:21:42.364764+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "19fbecc0cea86b79",
@@ -474,7 +645,10 @@
       "published_at": "2026-12-11T19:21:26.168113+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "ab7bc937713f2c0d",
@@ -486,7 +660,10 @@
       "published_at": "2026-12-11T17:49:59.391888+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "2c23ac8943ef77a9",
@@ -498,7 +675,10 @@
       "published_at": "2026-12-11T17:48:54.308456+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "4e159a39615ef097",
@@ -510,7 +690,10 @@
       "published_at": "2026-12-11T16:56:24.161146+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "302d6dc143635672",
@@ -534,7 +717,10 @@
       "published_at": "2026-12-11T16:56:03.741593+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "6e39ddfb39dc03f6",
@@ -594,7 +780,10 @@
       "published_at": "2026-12-11T16:55:01.783568+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "48f9267516fcd9b2",
@@ -618,7 +807,10 @@
       "published_at": "2026-12-11T14:57:51.748080+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "a8b95b3b9e0f0ec2",
@@ -630,7 +822,10 @@
       "published_at": "2026-12-11T14:26:15.203763+00:00",
       "country": "US",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "a5019a8d3a4c24ff",
@@ -657,6 +852,727 @@
       "affected_count": 0
     },
     {
+      "id": "9708661726b91b50",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Vite Vite — CVE-2026-140097",
+      "summary": "Vite Improper Encoding or Escaping of Output Vulnerability. Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution. CISA due date: 2026-12-14. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "61f70bf4880a90b2",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "OPN Healthcare, Inc.",
+      "summary": "Official California AG breach filing. Breach date(s): 06/03/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634290",
+      "published_at": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "13a59fc49f9bfe19",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Mercadien, P.C. CPAs",
+      "summary": "Official California AG breach filing. Breach date(s): Not listed. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634289",
+      "published_at": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "f9ad66fcc12df6c6",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Jiva Health",
+      "summary": "Official California AG breach filing. Breach date(s): 07/24/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634287",
+      "published_at": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "3f20bb031b0ce17e",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Deloitte LLP",
+      "summary": "Official California AG breach filing. Breach date(s): 09/21/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634281",
+      "published_at": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "60ba04558cce5b42",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Graphic Packaging International (GPI)",
+      "summary": "Official California AG breach filing. Breach date(s): 11/26/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634277",
+      "published_at": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "36d6208590a8e9ee",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "NCD Agency LLC",
+      "summary": "Official California AG breach filing. Breach date(s): 07/15/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634261",
+      "published_at": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "deeba129e4dea086",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Kirkland & Ellis LLP",
+      "summary": "Official California AG breach filing. Breach date(s): 10/05/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634222",
+      "published_at": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "2360cab33ab9377a",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Abbott Cancer Diagnostics (formerly known as Exact Sciences)",
+      "summary": "Official California AG breach filing. Breach date(s): 06/19/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634188",
+      "published_at": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "b2b0d6f761e42a79",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Binti, Inc.",
+      "summary": "Official California AG breach filing. Breach date(s): 08/10/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634179",
+      "published_at": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "5a36689b39c2e7ca",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "HIGH",
+      "title": "Katy Internal Medicine Associates",
+      "summary": "Official Texas AG breach filing. 23,668 Texans affected. Information types: SSN / Identity.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "SSN / Identity"
+      ],
+      "affected_count": 23668,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "8404172b0d27c270",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Hill Country Transit District",
+      "summary": "Official Texas AG breach filing. 497 Texans affected. Information types: Names, Addresses, SSN / Identity, Financial Information (e.g. account number, Payment Card / Financial.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "SSN / Identity",
+        "Financial Information (e.g. account number",
+        "Payment Card / Financial"
+      ],
+      "affected_count": 497,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "0df4b48ac519f363",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Squire Patton Boggs (US) LLP",
+      "summary": "Official Texas AG breach filing. 335 Texans affected. Information types: Names, Addresses, SSN / Identity, Medical / HIPAA, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "SSN / Identity",
+        "Medical / HIPAA",
+        "Date of Birth"
+      ],
+      "affected_count": 335,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "4326ae3eabc0e7a6",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Cleverbridge Inc. (Cleverbridge)",
+      "summary": "Official Texas AG breach filing. 4,007 Texans affected. Information types: Names, Financial Information (e.g. account number, Payment Card / Financial.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Financial Information (e.g. account number",
+        "Payment Card / Financial"
+      ],
+      "affected_count": 4007,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "8087aebc81868693",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Onbe, Inc.",
+      "summary": "Official Texas AG breach filing. 2,167 Texans affected. Information types: Names, Addresses, SSN / Identity.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "SSN / Identity"
+      ],
+      "affected_count": 2167,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "f03993a77343c0fa",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Compunnel, Inc.",
+      "summary": "Official Texas AG breach filing. 3,872 Texans affected. Information types: Names, Addresses, SSN / Identity, Driver's License / Government ID, Payment Card / Financial, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "SSN / Identity",
+        "Driver's License / Government ID",
+        "Payment Card / Financial",
+        "Date of Birth"
+      ],
+      "affected_count": 3872,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "5e92f3804677fbeb",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "RCROW-CONSULTING, LLC (DBA HIJACK POKER)",
+      "summary": "Official Texas AG breach filing. 320 Texans affected. Information types: Names, Addresses, Driver's License / Government ID, Payment Card / Financial, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "Driver's License / Government ID",
+        "Payment Card / Financial",
+        "Date of Birth"
+      ],
+      "affected_count": 320,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "9b515304f79de66e",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "JetBrains TeamCity — CVE-2026-136858",
+      "summary": "JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability. JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent. Successful exploitation CISA due date: 2026-12-13. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "id": "555eb23e7c14e715",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Fortinet FortiAnalyzer and FortiManager — CVE-2026-147577",
+      "summary": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability. Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests. CISA due date: 2026-12-13. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "id": "1628f34dfee4bfe3",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Palo Alto Networks PAN-OS — CVE-2026-0342",
+      "summary": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability. Palo Alto Networks PAN-OS contains an improper verification of cryptographic signature vulnerability in SAML authentication that allows an unauthenticated attacker to cause a denial of service or cause the affected firewall to make unauthorized requests to int CISA due date: 2026-12-24. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "id": "0f40758484d2a8e3",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Microsoft Windows — CVE-2026-105519",
+      "summary": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability. Microsoft Windows Internet Information Services (IIS) contains an improper resolution of path equivalence vulnerability that allows an unauthenticated attacker to execute code over a network. Successful exploitation requires an affected application to use ASP. CISA due date: 2026-12-13. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "id": "1d8bad5a35552737",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Compunnel, Inc.",
+      "summary": "Official California AG breach filing. Breach date(s): 07/23/2026. Reported: 12/10/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634177",
+      "published_at": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "id": "763159a87d55fda8",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Onbe Inc.",
+      "summary": "Official California AG breach filing. Breach date(s): 10/25/2026. Reported: 12/10/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634174",
+      "published_at": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "id": "84c98a81f7879177",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Pyramid Advisors Limited Partnership d/b/a Pyramid Global Hospitality",
+      "summary": "Official California AG breach filing. Breach date(s): 08/13/2025. Reported: 12/10/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634159",
+      "published_at": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "id": "d8bbf5e8253ccf85",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Cleverbridge Inc. (Cleverbridge)",
+      "summary": "Official California AG breach filing. Breach date(s): 11/01/2026, 11/04/2026. Reported: 12/10/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634150",
+      "published_at": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "id": "cda48000be6cc335",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Workforce Business Services, Inc.",
+      "summary": "Official Texas AG breach filing. 524 Texans affected. Information types: Names, SSN / Identity.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "SSN / Identity"
+      ],
+      "affected_count": 524,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "id": "a4149fa0d243c730",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Mumzworld FZ LLC",
+      "summary": "Official Texas AG breach filing. 563 Texans affected. Information types: Names, Addresses, Financial Information (e.g. account number, Payment Card / Financial, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "Financial Information (e.g. account number",
+        "Payment Card / Financial",
+        "Date of Birth"
+      ],
+      "affected_count": 563,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "id": "f45bcc18703a5e03",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Meta Platforms WhatsApp — CVE-2026-23871",
+      "summary": "Meta Platforms WhatsApp Improper Input Validation Vulnerability. Meta Platforms WhatsApp contains an improper input validation that could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was r CISA due date: 2026-12-23. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "id": "40bafb72ccf9604a",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Linux Kernel — CVE-2026-52910",
+      "summary": "Linux Kernel BPF Reuseport Race Condition Vulnerability. Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker wit CISA due date: 2026-12-12. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "id": "20fd544d9e2cd4b2",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Microsoft .NET Framework — CVE-2026-142748",
+      "summary": "Microsoft .NET Framework Code Injection Vulnerability. Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application. CISA due date: 2026-12-12. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "id": "c47e4bd3b785fed5",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "F5 BIG-IP APM — CVE-2026-145717",
+      "summary": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability. F5 BIG-IP Access Policy Manager (APM) contains an improper neutralization of directives in dynamically evaluated code vulnerability when APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured. An unauthenticated remote attacker can CISA due date: 2026-12-12. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "id": "d48c61042897ad10",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "F5 AI Guardrails and Red Team — CVE-2026-144435",
+      "summary": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability. F5 AI Guardrails and F5 AI Red Team contains a server-side request forgery vulnerability. When configured with the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticated attacker with high-level administrative access may cause t CISA due date: 2026-12-23. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "id": "75d42f71d330224f",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Cisco Secure Email Gateway — CVE-2026-131530",
+      "summary": "Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability. Cisco AsyncOS Software for Cisco Secure Email Gateway contains an improper neutralization of directives in dynamically evaluated code vulnerability in the Anti-Spam engine's email-header parsing logic. An unauthenticated remote attacker can send a crafted emai CISA due date: 2026-12-12. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "id": "1b1e713b094f8b04",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Storer Transportation Services",
+      "summary": "Official California AG breach filing. Breach date(s): 06/28/2026, 07/07/2026. Reported: 12/09/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634114",
+      "published_at": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "id": "fe48de251ae2fbdb",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Workforce Business Services, Inc.",
+      "summary": "Official California AG breach filing. Breach date(s): 09/24/2026. Reported: 12/09/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634103",
+      "published_at": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "id": "b8470a5fc5024c6a",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Greater Austin Merchants Association",
+      "summary": "Official Texas AG breach filing. 2,407 Texans affected. Information types: Names, Addresses, SSN / Identity, Driver's License / Government ID, Payment Card / Financial, Financial Information (e.g. account number, Medical / HIPAA, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "SSN / Identity",
+        "Driver's License / Government ID",
+        "Payment Card / Financial",
+        "Financial Information (e.g. account number",
+        "Medical / HIPAA",
+        "Date of Birth"
+      ],
+      "affected_count": 2407,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "id": "9b093682f47e37b5",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "HIGH",
+      "title": "Abundant Home Health LLC",
+      "summary": "Official Texas AG breach filing. 15,411 Texans affected. Information types: Names, SSN / Identity, Medical / HIPAA, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "SSN / Identity",
+        "Medical / HIPAA",
+        "Date of Birth"
+      ],
+      "affected_count": 15411,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "id": "d5a279b66f973448",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Infoblox Inc. / Infoblox Federal, Inc.",
+      "summary": "Official Texas AG breach filing. 418 Texans affected. Information types: Names, Addresses, SSN / Identity, Financial Information (e.g. account number, Payment Card / Financial, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "SSN / Identity",
+        "Financial Information (e.g. account number",
+        "Payment Card / Financial",
+        "Date of Birth"
+      ],
+      "affected_count": 418,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "id": "2aa9a3ebb2d35d4b",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "CRITICAL",
+      "title": "Avant, LLC",
+      "summary": "Official Texas AG breach filing. 1,230,238 Texans affected. Information types: Names, Addresses, SSN / Identity, Driver's License / Government ID, Payment Card / Financial, Financial Information (e.g. account number, Other, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "SSN / Identity",
+        "Driver's License / Government ID",
+        "Payment Card / Financial",
+        "Financial Information (e.g. account number",
+        "Other",
+        "Date of Birth"
+      ],
+      "affected_count": 1230238,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "id": "071c27a23e301d23",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Continental Utility Solutions, Inc.",
+      "summary": "Official Texas AG breach filing. 2,149 Texans affected. Information types: Names, Addresses, Financial Information (e.g. account number, Payment Card / Financial.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "Financial Information (e.g. account number",
+        "Payment Card / Financial"
+      ],
+      "affected_count": 2149,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "id": "a51f7561b8bfd4c5",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Gemini Group",
+      "summary": "Official Texas AG breach filing. 2,251 Texans affected. Information types: Names, SSN / Identity, Driver's License / Government ID, Medical / HIPAA.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "SSN / Identity",
+        "Driver's License / Government ID",
+        "Medical / HIPAA"
+      ],
+      "affected_count": 2251,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-09T00:00:00.000Z"
+    },
+    {
       "id": "0975722e5ae55e91",
       "source": "Have I Been Pwned",
       "severity": "HIGH",
@@ -672,6 +1588,472 @@
         "Physical addresses"
       ],
       "affected_count": 273905108
+    },
+    {
+      "id": "66a697c569c36f5c",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Microsoft Exchange Server — CVE-2026-145693",
+      "summary": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability. Microsoft Exchange Server contains an improper neutralization of input during web page generation vulnerability in Outlook on the web. An unauthenticated attacker can send a specially crafted email that, when viewed by a user in OWA, can execute attacker-contr CISA due date: 2026-12-10. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-12-07T00:00:00.000Z"
+    },
+    {
+      "id": "d3a70c14f7253d8f",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Avant, LLC",
+      "summary": "Official California AG breach filing. Breach date(s): 04/08/2026. Reported: 12/07/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634041",
+      "published_at": "2026-12-07T00:00:00.000Z"
+    },
+    {
+      "id": "bf627fec77d474d0",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Hoag Memorial Hospital Presbyterian",
+      "summary": "Official California AG breach filing. Breach date(s): 10/08/2026. Reported: 12/07/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634017",
+      "published_at": "2026-12-07T00:00:00.000Z"
+    },
+    {
+      "id": "1ccafccd4923602b",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Infoblox Inc. / Infoblox Federal, Inc.",
+      "summary": "Official California AG breach filing. Breach date(s): 10/28/2026. Reported: 12/07/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633992",
+      "published_at": "2026-12-07T00:00:00.000Z"
+    },
+    {
+      "id": "797fa633828a7cce",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Self Insured Services Company, LLC doing business as Benefit Coordinators Corporation",
+      "summary": "Official California AG breach filing. Breach date(s): 10/21/2026. Reported: 12/07/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633974",
+      "published_at": "2026-12-07T00:00:00.000Z"
+    },
+    {
+      "id": "4a04302f5ed633bb",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Microsoft Azure API Management (APIM) — CVE-2026-139934",
+      "summary": "Microsoft Azure API Management Incorrect Authorization Vulnerability. Microsoft Azure API Management contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative operations, including  CISA due date: 2026-12-07. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "869567ac53bb40d5",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Ping Identity PingIDM — CVE-2026-80325",
+      "summary": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability. Ping Identity PingIDM contains an incorrect permission assignment for critical resource vulnerability that allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized CISA due date: 2026-12-07. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "61c7cd2832774621",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Ping Identity PingIDM — CVE-2026-80326",
+      "summary": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability. Ping Identity PingIDM contains an improper preservation of permissions vulnerability that allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unautho CISA due date: 2026-12-07. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "b63b4321796e0212",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Oroville Hospital",
+      "summary": "Official California AG breach filing. Breach date(s): 11/04/2026, 11/05/2026. Reported: 12/04/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633956",
+      "published_at": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "bd7364f7e2b6a561",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Hygiena, LLC",
+      "summary": "Official California AG breach filing. Breach date(s): 10/19/2026. Reported: 12/04/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633947",
+      "published_at": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "9dfa348ffbb95685",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Maritz Holdings, Inc.",
+      "summary": "Official California AG breach filing. Breach date(s): 10/05/2026, 10/12/2026. Reported: 12/04/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633907",
+      "published_at": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "f3df167aeda771e9",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "7-Eleven, Inc.",
+      "summary": "Official Texas AG breach filing. 557 Texans affected. Information types: Names, SSN / Identity, Driver's License / Government ID, Financial Information (e.g. account number, Payment Card / Financial.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "SSN / Identity",
+        "Driver's License / Government ID",
+        "Financial Information (e.g. account number",
+        "Payment Card / Financial"
+      ],
+      "affected_count": 557,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "c37a1c24e0a09408",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Accendo Insurance Company",
+      "summary": "Official Texas AG breach filing. 2,300 Texans affected. Information types: Names, Addresses, Medical / HIPAA, Other, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "Medical / HIPAA",
+        "Other",
+        "Date of Birth"
+      ],
+      "affected_count": 2300,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "75eb49d158cf742d",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Sherman Independent School District",
+      "summary": "Official Texas AG breach filing. 8,491 Texans affected. Information types: Names, SSN / Identity, Driver's License / Government ID, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "SSN / Identity",
+        "Driver's License / Government ID",
+        "Date of Birth"
+      ],
+      "affected_count": 8491,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "1fd4c43651c47f7d",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Harris Education Solutions",
+      "summary": "Official Texas AG breach filing. 674 Texans affected. Information types: Names, SSN / Identity, Driver's License / Government ID, Payment Card / Financial, Other, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "SSN / Identity",
+        "Driver's License / Government ID",
+        "Payment Card / Financial",
+        "Other",
+        "Date of Birth"
+      ],
+      "affected_count": 674,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "6f1a44884440e5bc",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Volt Information Sciences, Inc.",
+      "summary": "Official Texas AG breach filing. 1,886 Texans affected. Information types: Names, Addresses, SSN / Identity.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "SSN / Identity"
+      ],
+      "affected_count": 1886,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "dcd01f9d9f6580c6",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "CRITICAL",
+      "title": "Dorsata, Inc.",
+      "summary": "Official Texas AG breach filing. 132,824 Texans affected. Information types: Medical / HIPAA, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Medical / HIPAA",
+        "Date of Birth"
+      ],
+      "affected_count": 132824,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "977dcf86c05c8c4b",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Ultra Clean Holdings, Inc.",
+      "summary": "Official Texas AG breach filing. 807 Texans affected. Information types: Names, Addresses, SSN / Identity, Medical / HIPAA.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "SSN / Identity",
+        "Medical / HIPAA"
+      ],
+      "affected_count": 807,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "4404865ea6700e08",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "TGR Ventures Ltd",
+      "summary": "Official Texas AG breach filing. 422 Texans affected. Information types: Names, Addresses, Financial Information (e.g. account number, Payment Card / Financial, Other.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "Financial Information (e.g. account number",
+        "Payment Card / Financial",
+        "Other"
+      ],
+      "affected_count": 422,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "56980702354db29b",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Invitation Homes, Inc.",
+      "summary": "Official Texas AG breach filing. 587 Texans affected. Information types: Names, SSN / Identity, Driver's License / Government ID, Payment Card / Financial, Financial Information (e.g. account number, Medical / HIPAA.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "SSN / Identity",
+        "Driver's License / Government ID",
+        "Payment Card / Financial",
+        "Financial Information (e.g. account number",
+        "Medical / HIPAA"
+      ],
+      "affected_count": 587,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "9366efa68d9e8a09",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Enerflo, Inc.",
+      "summary": "Official Texas AG breach filing. 6,602 Texans affected. Information types: Names, Addresses, SSN / Identity, Other, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "SSN / Identity",
+        "Other",
+        "Date of Birth"
+      ],
+      "affected_count": 6602,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "221c26381f80d9f2",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "HIGH",
+      "title": "Austin Independent School District",
+      "summary": "Official Texas AG breach filing. 49,645 Texans affected. Information types: Names, Addresses, SSN / Identity, Other.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "SSN / Identity",
+        "Other"
+      ],
+      "affected_count": 49645,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "21451ef18e650e00",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Hoxton Wealth USA, LLC",
+      "summary": "Official Texas AG breach filing. 294 Texans affected. Information types: Names, Addresses, Financial Information (e.g. account number, Payment Card / Financial, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "Financial Information (e.g. account number",
+        "Payment Card / Financial",
+        "Date of Birth"
+      ],
+      "affected_count": 294,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "e1965bef63e7c09b",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Acronis Acronis Backup — CVE-2026-87887",
+      "summary": "Acronis Acronis Backup Incorrect Authorization Vulnerability. Acronis Backup plugin for cPanel & WHM and Acronis Backup extension for Plesk contain an incorrect authorization vulnerability that allows for sensitive information disclosure. CISA due date: 2026-12-17. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "c2d64dd04054d335",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "E Dating For Free, Inc. (ChristianDatingForFree.com)",
+      "summary": "Official California AG breach filing. Breach date(s): 10/31/2026. Reported: 12/03/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633868",
+      "published_at": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "0c88bd3b0d95917b",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Jewish Federation of the Greater San Gabriel and Pomona Valleys",
+      "summary": "Official California AG breach filing. Breach date(s): 10/08/2026, 10/15/2026. Reported: 12/03/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633788",
+      "published_at": "2026-12-03T00:00:00.000Z"
     },
     {
       "id": "3a7312cebf8efd55",
@@ -693,6 +2075,502 @@
       "affected_count": 1683676
     },
     {
+      "id": "657d5b4d73feabaa",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Dorsata, Inc.",
+      "summary": "Official California AG breach filing. Breach date(s): 08/10/2026, 08/12/2026. Reported: 12/02/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633772",
+      "published_at": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "addfad010f899564",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Volt Information Sciences, Inc.",
+      "summary": "Official California AG breach filing. Breach date(s): 06/19/2026. Reported: 12/02/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633769",
+      "published_at": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "043d9f32b7f46c8f",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Volt Information Sciences, Inc.",
+      "summary": "Official California AG breach filing. Breach date(s): 05/19/2026. Reported: 12/02/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633765",
+      "published_at": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "a550a97f563e210b",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Enerflo, Inc.",
+      "summary": "Official California AG breach filing. Breach date(s): 09/02/2026. Reported: 12/02/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633758",
+      "published_at": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "2b43eaf99a7c151d",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Onbe Inc.",
+      "summary": "Official California AG breach filing. Breach date(s): 10/25/2026. Reported: 12/02/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633753",
+      "published_at": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "20cc5babaad47f7d",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "7-Eleven, Inc.",
+      "summary": "Official California AG breach filing. Breach date(s): 04/08/2026. Reported: 12/02/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633728",
+      "published_at": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "1fd6f7d74e646c4f",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "HIGH",
+      "title": "Viking Enterprises, Inc. d/b/a City Ambulance Service",
+      "summary": "Official Texas AG breach filing. 14,324 Texans affected. Information types: Names, Addresses, SSN / Identity, Medical / HIPAA, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "SSN / Identity",
+        "Medical / HIPAA",
+        "Date of Birth"
+      ],
+      "affected_count": 14324,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "de94841648fd2110",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "CIBC Bank USA",
+      "summary": "Official Texas AG breach filing. 281 Texans affected. Information types: SSN / Identity, Financial Information (e.g. account number, Payment Card / Financial.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "SSN / Identity",
+        "Financial Information (e.g. account number",
+        "Payment Card / Financial"
+      ],
+      "affected_count": 281,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "e25c9d0d446dcd9e",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Edgewood ISD",
+      "summary": "Official Texas AG breach filing. 3,870 Texans affected. Information types: SSN / Identity.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "SSN / Identity"
+      ],
+      "affected_count": 3870,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "569a3d91993fe6a2",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Consilio LLC",
+      "summary": "Official Texas AG breach filing. 2,740 Texans affected. Information types: Names, Medical / HIPAA.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Medical / HIPAA"
+      ],
+      "affected_count": 2740,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "9f6251b0cfd0dd37",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "SitePro Rentals, LLC",
+      "summary": "Official Texas AG breach filing. 550 Texans affected. Information types: Names, Addresses, SSN / Identity, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "SSN / Identity",
+        "Date of Birth"
+      ],
+      "affected_count": 550,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "7d29739e78915036",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "FAT Brands, Inc.",
+      "summary": "Official Texas AG breach filing. 1,149 Texans affected. Information types: Names, Addresses, SSN / Identity, Driver's License / Government ID, Financial Information (e.g. account number, Payment Card / Financial, Medical / HIPAA.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "SSN / Identity",
+        "Driver's License / Government ID",
+        "Financial Information (e.g. account number",
+        "Payment Card / Financial",
+        "Medical / HIPAA"
+      ],
+      "affected_count": 1149,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "a23dfb0001e71e9f",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Darr Equipment Co.",
+      "summary": "Official Texas AG breach filing. 404 Texans affected. Information types: Names, SSN / Identity.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "SSN / Identity"
+      ],
+      "affected_count": 404,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "957a160a3d6cb41a",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Proliance Surgeons, Inc.",
+      "summary": "Official Texas AG breach filing. 6,255 Texans affected. Information types: Names, SSN / Identity, Medical / HIPAA, Other, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "SSN / Identity",
+        "Medical / HIPAA",
+        "Other",
+        "Date of Birth"
+      ],
+      "affected_count": 6255,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "4a00c440e758bd81",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Embrace Inc. (2RedBeans)",
+      "summary": "Official California AG breach filing. Breach date(s): 11/04/2026. Reported: 12/01/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633690",
+      "published_at": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "id": "45ad33a2f018e7fc",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "FAT Brands, Inc.",
+      "summary": "Official California AG breach filing. Breach date(s): 04/10/2026, 04/14/2026. Reported: 12/01/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633683",
+      "published_at": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "id": "c053672b966e9c1d",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "California State Employees Association",
+      "summary": "Official California AG breach filing. Breach date(s): 08/22/2026. Reported: 12/01/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633638",
+      "published_at": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "id": "231935e323c3ecbd",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "CIBC Bank USA",
+      "summary": "Official California AG breach filing. Breach date(s): Not listed. Reported: 12/01/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633620",
+      "published_at": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "id": "614fddb8ca09afda",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "CRITICAL",
+      "title": "Dorsata, Inc.",
+      "summary": "Official Texas AG breach filing. 132,821 Texans affected. Information types: Medical / HIPAA, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Medical / HIPAA",
+        "Date of Birth"
+      ],
+      "affected_count": 132821,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "id": "f980689df30e4d4b",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "See's Candies, Inc.",
+      "summary": "Official Texas AG breach filing. 1,016 Texans affected. Information types: Names, Addresses, SSN / Identity, Driver's License / Government ID, Payment Card / Financial, Medical / HIPAA, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "SSN / Identity",
+        "Driver's License / Government ID",
+        "Payment Card / Financial",
+        "Medical / HIPAA",
+        "Date of Birth"
+      ],
+      "affected_count": 1016,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "id": "84751e41c9d492c0",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Allay Primary Care",
+      "summary": "Official Texas AG breach filing. 501 Texans affected. Information types: Names, SSN / Identity, Driver's License / Government ID, Payment Card / Financial, Financial Information (e.g. account number, Medical / HIPAA.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "SSN / Identity",
+        "Driver's License / Government ID",
+        "Payment Card / Financial",
+        "Financial Information (e.g. account number",
+        "Medical / HIPAA"
+      ],
+      "affected_count": 501,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "id": "4c4130c4ea684981",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Gaytan & Leevan, LLP",
+      "summary": "Official Texas AG breach filing. 1,745 Texans affected. Information types: Names, Addresses, SSN / Identity, Driver's License / Government ID, Payment Card / Financial, Financial Information (e.g. account number, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "SSN / Identity",
+        "Driver's License / Government ID",
+        "Payment Card / Financial",
+        "Financial Information (e.g. account number",
+        "Date of Birth"
+      ],
+      "affected_count": 1745,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "id": "b52deec61f9e2088",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Zelenkofske Axelrod, LLC",
+      "summary": "Official Texas AG breach filing. 319 Texans affected. Information types: Names, Addresses, SSN / Identity, Driver's License / Government ID, Payment Card / Financial, Financial Information (e.g. account number, Medical / HIPAA, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "SSN / Identity",
+        "Driver's License / Government ID",
+        "Payment Card / Financial",
+        "Financial Information (e.g. account number",
+        "Medical / HIPAA",
+        "Date of Birth"
+      ],
+      "affected_count": 319,
+      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+      "published_at": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "id": "d5ece6522f4535a4",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "TYPO3 TYPO3 CMS — CVE-2026-125160",
+      "summary": "TYPO3 CMS Information Disclosure Vulnerability. TYPO3 CMS contains a generation of error message containing sensitive information vulnerability that could allow an unauthenticated remote attacker to disclose upload storage paths and determine the public URL of attacker-uploaded files, potentially enabling c CISA due date: 2026-12-14. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "d3b1df41288148f4",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Rejetto HTTP File Server (HFS) — CVE-2026-61500",
+      "summary": "Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability. Rejetto HTTP File Server (HFS) contains a use of cryptographically weak pseudo-random number generator vulnerability that allows an unauthenticated remote attacker to recover the session-cookie signing key from predictable values in login responses, forge an a CISA due date: 2026-12-03. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "f22958ae836d9222",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Ultra Clean Holdings, Inc.",
+      "summary": "Official California AG breach filing. Breach date(s): 07/16/2026. Reported: 11/30/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633583",
+      "published_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "2110ec951a491ab1",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Osaic Wealth, Inc.",
+      "summary": "Official California AG breach filing. Breach date(s): 11/01/2026, 11/09/2026. Reported: 11/30/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633513",
+      "published_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "fe20291508d47fab",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Proliance Surgeons, Inc.",
+      "summary": "Official California AG breach filing. Breach date(s): 07/30/2026. Reported: 11/30/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633493",
+      "published_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
       "id": "509f873f6bff922a",
       "source": "Have I Been Pwned",
       "severity": "HIGH",
@@ -709,6 +2587,342 @@
         "Purchases"
       ],
       "affected_count": 137535
+    },
+    {
+      "id": "e4378c2ee8127e30",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "OSGeo GeoServer — CVE-2026-120705",
+      "summary": "OSGeo GeoServer XML Injection Vulnerability. OsGeo GeoServer contains an XML injection vulnerability that allows an unauthenticated remote attacker to cause the server to read local text files accessible to the GeoServer process or fetch attacker-specified HTTP or HTTPS URLs via a crafted ID parameter in CISA due date: 2026-11-30. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-11-27T00:00:00.000Z"
+    },
+    {
+      "id": "9e540cd930163eb4",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "OSGeo GeoServer — CVE-2026-129243",
+      "summary": "OSGeo GeoServer Incorrect Authorization Vulnerability. GeoServer contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to bypass service-level role checks and invoke operations protected solely by those checks via a request with a prefixed service parameter. This vulnerab CISA due date: 2026-11-30. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-11-27T00:00:00.000Z"
+    },
+    {
+      "id": "2cf433254e685d7b",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Drupal Core — CVE-2026-136716",
+      "summary": "Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability. Drupal Core contains an improper check for unusual or exceptional conditions vulnerability that allows an unauthenticated remote attacker to take over a site via the exposed Drupal installer when the site is in one of the affected unusual or incomplete install CISA due date: 2026-11-30. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-11-27T00:00:00.000Z"
+    },
+    {
+      "id": "c27c12cced43cfd6",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "700Credit, LLC",
+      "summary": "Official California AG breach filing. Breach date(s): 10/28/2026, 10/30/2026. Reported: 11/27/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633471",
+      "published_at": "2026-11-27T00:00:00.000Z"
+    },
+    {
+      "id": "d5c3b29d794cd69d",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router — CVE-2026-103406",
+      "summary": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router OS Command Injection Vulnerability. Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router contain an OS command injection vulnerability that could allow a remote attacker to execute arbitrary commands as root via a specially crafted salt minion ID. CISA due date: 2026-11-28. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-11-25T00:00:00.000Z"
+    },
+    {
+      "id": "0b392f80d423f85a",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Vates Xen Orchestra — CVE-2026-133469",
+      "summary": "Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability. Vates Xen Orchestra contains an improper validation of specified type of input vulnerability that could allow an unauthenticated attacker to bypass authentication and perform actions with administrative privileges via a specially crafted authentication token c CISA due date: 2026-11-28. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-11-25T00:00:00.000Z"
+    },
+    {
+      "id": "e4f165b1fce47b06",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Danfoss AK-SM 800A Series — CVE-2025-41450",
+      "summary": "Danfoss AK-SM 800A Series Improper Authentication Vulnerability. Danfoss AK-SM 800A Series contains an improper authentication vulnerability that could allow an attacker to generate a web report exposing sensitive information, including internal IP addresses, usernames, and store names. CISA due date: 2026-12-09. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-11-25T00:00:00.000Z"
+    },
+    {
+      "id": "67af23355b4c7f3e",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Danfoss AK-SM 800A Series — CVE-2023-25914",
+      "summary": "Danfoss AK-SM 800A Series Path Traversal Vulnerability. Danfoss AK-SM 800A Series contains a path traversal vulnerability that could allow an attacker to access and read underlying server system files via the XML interface. CISA due date: 2026-11-28. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-11-25T00:00:00.000Z"
+    },
+    {
+      "id": "ef959bd7936f238f",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Danfoss AK-SM 800A Series — CVE-2023-25915",
+      "summary": "Danfoss AK-SM 800A Series Improper Input Validation Vulnerability. Danfoss AK-SM 800A Series contains an improper input validation vulnerability that could allow a remote attacker to run arbitrary commands on the affected system. CISA due date: 2026-11-28. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-11-25T00:00:00.000Z"
+    },
+    {
+      "id": "25ede032821a4aeb",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Mitel MiCollab — CVE-2026-133324",
+      "summary": "Mitel MiCollab Not Failing Securely Vulnerability. Mitel MiCollab contains a not failing securely vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to bypass authentication controls and perform unauthorized actions. CISA due date: 2026-11-28. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-11-25T00:00:00.000Z"
+    },
+    {
+      "id": "392377908e211484",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Mitel MiCollab — CVE-2026-133275",
+      "summary": "Mitel MiCollab Unrestricted Upload of File with Dangerous Type Vulnerability. Mitel MiCollab contains an unrestricted upload of file with dangerous type vulnerability in the Audio, Web and Video Conferencing (AWV) component due to insufficient file type validation that could allow an unauthenticated attacker to upload arbitrary files. CISA due date: 2026-11-28. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-11-25T00:00:00.000Z"
+    },
+    {
+      "id": "a9e071bbc471a43c",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Mitel MiCollab — CVE-2026-133311",
+      "summary": "Mitel MiCollab Weak Authentication Vulnerability. Mitel MiCollab contains a weak authentication vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to access sensitive information using a specific system-generated random identifier or pre-staged  CISA due date: 2026-12-09. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-11-25T00:00:00.000Z"
+    },
+    {
+      "id": "f9b87e51a827a7cc",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Mitel MiCollab — CVE-2026-133303",
+      "summary": "Mitel MiCollab XML Injection Vulnerability. Mitel MiCollab contains an XML injection vulnerability in its Audio, Web, and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute arbitrary commands using pre-staged malicious content. CISA due date: 2026-11-28. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-11-25T00:00:00.000Z"
+    },
+    {
+      "id": "5a878006fa643c11",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Mitel MiCollab — CVE-2026-133323",
+      "summary": "Mitel MiCollab OS Command Injection Vulnerability. Mitel MiCollab contains an improper neutralization of special elements used in an OS command (OS command injection) vulnerability in its Audio, Web, and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute arbitrary system CISA due date: 2026-11-28. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-11-25T00:00:00.000Z"
+    },
+    {
+      "id": "15fe28fd0068334f",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Mercadien, P.C. CPAs",
+      "summary": "Official California AG breach filing. Breach date(s): Not listed. Reported: 11/25/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633456",
+      "published_at": "2026-11-25T00:00:00.000Z"
+    },
+    {
+      "id": "8f81c1721b9c0b30",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Optimizely Web Experimentation — CVE-2026-132224",
+      "summary": "Optimizely Web Experimentation External Control of Critical State Data Vulnerability. Optimizely Web Experimentation contains an external control of critical state data vulnerability in its account signup flow that could allow an attacker to impersonate existing customer users and modify Project JavaScript. Successful exploitation can result in CISA due date: 2026-11-27. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-11-24T00:00:00.000Z"
+    },
+    {
+      "id": "edf46442fd738d9f",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Idunno AntiCsrf — CVE-2026-131914",
+      "summary": "Idunno AntiCsrf Deserialization of Untrusted Data Vulnerability. Idunno AntiCsrf contains a deserialization of untrusted data vulnerability that allows an unauthenticated remote attacker to execute arbitrary code via object injection. The impacted product(s) could be end-of-life (EoL) and/or end-of-service (EoS). Users are  CISA due date: 2026-11-27. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-11-24T00:00:00.000Z"
+    },
+    {
+      "id": "87bc12342c99104f",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Drupal Core — CVE-2026-132165",
+      "summary": "Drupal Core Remote Code Execution Vulnerability. Drupal Core contains a not failing securely vulnerability that could allow an unauthenticated attacker to take over an existing site or execute arbitrary code via the Drupal installer. Under specific conditions, the attacker can use install.php to attempt to r CISA due date: 2026-11-27. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-11-24T00:00:00.000Z"
+    },
+    {
+      "id": "a37462c42fe22454",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Project MONAI MONAI Label — CVE-2026-133968",
+      "summary": "Project MONAI MONAI Label Path Traversal Vulnerability. Project MONAI MONAI Label contains a path traversal vulnerability that allows an unauthenticated remote attacker to write arbitrary files outside the intended datastore directory, potentially resulting in remote code execution. CISA due date: 2026-11-26. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-11-23T00:00:00.000Z"
+    },
+    {
+      "id": "6fe33ed4f821e594",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "N-able MailAssure — CVE-2026-134624",
+      "summary": "N-able MailAssure (SpamExperts) Server-Side Request Forgery (SSRF) Vulnerability. N-able MailAssure (SpamExperts) contains a server-side request forgery vulnerability in the LDAP synchronization connection check that allows an authenticated API user to connect to arbitrary internal hosts and ports, determine which are reachable, and send cr CISA due date: 2026-11-26. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-11-23T00:00:00.000Z"
     },
     {
       "id": "55c02373d9f1c53c",
@@ -747,6 +2961,74 @@
         "Phone numbers"
       ],
       "affected_count": 3609421
+    },
+    {
+      "id": "574f2afb13ee94ac",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Apache Roller — CVE-2026-129448",
+      "summary": "Apache Roller Deserialization of Untrusted Data Vulnerability. Apache Roller contains a deserialization of untrusted data vulnerability that allows an unauthenticated remote attacker to execute arbitrary code via the XML-RPC endpoint, which accepts and deserializes vendor extension types before authentication. This CVE co CISA due date: 2026-11-23. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-11-20T00:00:00.000Z"
+    },
+    {
+      "id": "e74771aebf25135a",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Broadcom VMware vCenter — CVE-2026-123890",
+      "summary": "VMWare vCenter Authentication Bypass Using an Alternate Path or Channel Vulnerability. Broadcom VMware vCenter contains an authentication bypass using an alternate path or channel vulnerability in the VMware Directory Service that allows an unauthenticated attacker with network access to vCenter to bypass authentication and gain unauthorized acc CISA due date: 2026-11-23. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-11-20T00:00:00.000Z"
+    },
+    {
+      "id": "ac0bdc995382743d",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "SAP NetWeaver — CVE-2025-42884",
+      "summary": "SAP NetWeaver Improper Neutralization of Special Elements in Data Query Logic Vulnerability. SAP NetWeaver Enterprise Portal contains an improper neutralization of special elements in data query logic vulnerability that allows an unauthenticated attacker to disclose or modify server information via injected JNDI environment properties or a URL used du CISA due date: 2026-11-23. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-11-20T00:00:00.000Z"
+    },
+    {
+      "id": "59c440f71d47a063",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Cisco Expressway Series — CVE-2026-76466",
+      "summary": "Cisco Expressway Series Use of Hard-coded Credentials Vulnerability. Cisco Expressway Series contains a use of hard-coded credentials vulnerability that allows an unauthenticated, remote attacker with persistent cookies and network access to execute commands as root on a clustered device via the database service. CISA due date: 2026-11-23. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-11-20T00:00:00.000Z"
     }
   ]
 }

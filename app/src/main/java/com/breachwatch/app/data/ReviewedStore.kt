@@ -17,10 +17,16 @@ object ReviewedStore {
     fun isReviewed(context: Context, alertId: String): Boolean =
         alertId in reviewedIds(context)
 
+    fun replaceAll(context: Context, ids: Set<String>) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .edit().putStringSet(KEY_REVIEWED_IDS, ids).apply()
+    }
+
     fun setReviewed(context: Context, alertId: String, reviewed: Boolean) {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val ids = reviewedIds(context).toMutableSet()
         if (reviewed) ids.add(alertId) else ids.remove(alertId)
         prefs.edit().putStringSet(KEY_REVIEWED_IDS, ids).apply()
+        BackupManager.scheduleAutoBackup(context)
     }
 }
