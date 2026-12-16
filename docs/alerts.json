@@ -1,7 +1,187 @@
 {
-  "updated_at": "2026-12-16T06:50:39.841Z",
+  "updated_at": "2026-12-16T17:40:23.160Z",
   "total_alerts": 250,
   "alerts": [
+    {
+      "id": "c295182fb588593f",
+      "source": "DataBreaches.net",
+      "severity": "MEDIUM",
+      "title": "Almost 150,000 hit in latest data leak through VodafoneZiggo&#8217;s vendor",
+      "summary": "Dutch News reports: Names and email addresses of some 148,000 VodafoneZiggo customers and staff have been leaked after hackers attacked a company the telecoms firm uses to issue vouchers. The attack hit Frontwave, an ext",
+      "country": "Unknown",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://databreaches.net/2026/12/16/almost-150000-hit-in-latest-data-leak-through-vodafoneziggos-vendor/",
+      "published_at": "2026-12-16T15:02:01.000Z"
+    },
+    {
+      "id": "ec68de187a2ee7b6",
+      "source": "DataBreaches.net",
+      "severity": "MEDIUM",
+      "title": "Hong Kong Proposes 48-Hour Mandatory Data Breach Reporting, Fines up to $8M",
+      "summary": "TVB News reports: The government is amending the Privacy Ordinance to require organisations to report data breaches within 48 hours. Data leaks is becoming a serious problem, with organisations in Hong Kong being hacked ",
+      "country": "Unknown",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://databreaches.net/2026/12/16/hong-kong-proposes-48-hour-mandatory-data-breach-reporting-fines-up-to-8m/",
+      "published_at": "2026-12-16T15:01:12.000Z"
+    },
+    {
+      "id": "8d97b169a4b5a6e1",
+      "source": "Ransomware.live",
+      "severity": "HIGH",
+      "title": "Uwharrie Capital — Unknown",
+      "summary": "Sector: Financial Services | Country: US.",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://www.ransomware.live/",
+      "published_at": "2026-12-16T11:55:11.017639+00:00",
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
+    },
+    {
+      "id": "7f891175633d1482",
+      "source": "Ransomware.live",
+      "severity": "MEDIUM",
+      "title": "MUSSAP Mútua d'Assegurances — Unknown",
+      "summary": "Sector: Financial Services | Country: AD.",
+      "country": "AD",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://www.ransomware.live/",
+      "published_at": "2026-12-16T10:39:31.503525+00:00"
+    },
+    {
+      "id": "3ec3a55d8674c628",
+      "source": "Ransomware.live",
+      "severity": "MEDIUM",
+      "title": "Inspiria, Inc. — Unknown",
+      "summary": "Sector: Not Found | Country: N/A.",
+      "country": "Unknown",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://www.ransomware.live/",
+      "published_at": "2026-12-16T09:37:41.634071+00:00"
+    },
+    {
+      "id": "76188ffbc9ca2127",
+      "source": "Ransomware.live",
+      "severity": "HIGH",
+      "title": "Hoglund & Mrozik, P.L.L.C. — Unknown",
+      "summary": "Sector: Professional Services | Country: US.",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://www.ransomware.live/",
+      "published_at": "2026-12-16T09:37:01.520095+00:00",
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
+    },
+    {
+      "id": "069e3239507ec511",
+      "source": "Ransomware.live",
+      "severity": "MEDIUM",
+      "title": "Aereo Leste — Unknown",
+      "summary": "Sector: Transportation | Country: BR.",
+      "country": "BR",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://www.ransomware.live/",
+      "published_at": "2026-12-16T07:14:23.747108+00:00"
+    },
+    {
+      "id": "72a56411f51422ab",
+      "source": "Ransomware.live",
+      "severity": "HIGH",
+      "title": "C.R. Laurence Co., Inc. — Unknown",
+      "summary": "Sector: Manufacturing | Country: US.",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://www.ransomware.live/",
+      "published_at": "2026-12-16T07:01:24.759967+00:00",
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
+    },
+    {
+      "id": "e1e828c390236b96",
+      "source": "Ransomware.live",
+      "severity": "HIGH",
+      "title": "Lincoln Gustafson & Cercos — Unknown",
+      "summary": "Sector: Professional Services | Country: US.",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://www.ransomware.live/",
+      "published_at": "2026-12-16T03:01:35.684066+00:00",
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
+    },
+    {
+      "id": "2cf36cec502ec6fb",
+      "source": "Ransomware.live",
+      "severity": "HIGH",
+      "title": "Vanda Pharmaceuticals — Unknown",
+      "summary": "Sector: Healthcare | Country: US.",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://www.ransomware.live/",
+      "published_at": "2026-12-16T03:01:12.372541+00:00",
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
+    },
+    {
+      "id": "96d2f9615f7bd954",
+      "source": "Ransomware.live",
+      "severity": "HIGH",
+      "title": "ClinChoice Inc — Unknown",
+      "summary": "Sector: Healthcare | Country: US.",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://www.ransomware.live/",
+      "published_at": "2026-12-16T03:00:37.718423+00:00",
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
+    },
+    {
+      "id": "59e0385a81826652",
+      "source": "Ransomware.live",
+      "severity": "HIGH",
+      "title": "Veracyte, Inc. — Unknown",
+      "summary": "Sector: Healthcare | Country: US.",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://www.ransomware.live/",
+      "published_at": "2026-12-16T03:00:00.675009+00:00",
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
+    },
+    {
+      "id": "f85e31380699650c",
+      "source": "Ransomware.live",
+      "severity": "HIGH",
+      "title": "BioMarin — Unknown",
+      "summary": "Sector: Healthcare | Country: US.",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://www.ransomware.live/",
+      "published_at": "2026-12-16T02:59:25.439440+00:00",
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
+    },
     {
       "id": "b608b38c77ef9486",
       "source": "Ransomware.live",
@@ -3813,225 +3993,6 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "published_at": "2026-11-25T00:00:00.000Z"
-    },
-    {
-      "id": "0b392f80d423f85a",
-      "source": "CISA KEV",
-      "source_type": "CISA KEV",
-      "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
-      "title": "Vates Xen Orchestra — CVE-2026-133469",
-      "summary": "Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability. Vates Xen Orchestra contains an improper validation of specified type of input vulnerability that could allow an unauthenticated attacker to bypass authentication and perform actions with administrative privileges via a specially crafted authentication token c CISA due date: 2026-11-28. Known ransomware campaign use.",
-      "country": "US",
-      "us_state": "Nationwide",
-      "data_types": [
-        "Vulnerability (CISA KEV)"
-      ],
-      "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-11-25T00:00:00.000Z"
-    },
-    {
-      "id": "e4f165b1fce47b06",
-      "source": "CISA KEV",
-      "source_type": "CISA KEV",
-      "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
-      "title": "Danfoss AK-SM 800A Series — CVE-2025-41450",
-      "summary": "Danfoss AK-SM 800A Series Improper Authentication Vulnerability. Danfoss AK-SM 800A Series contains an improper authentication vulnerability that could allow an attacker to generate a web report exposing sensitive information, including internal IP addresses, usernames, and store names. CISA due date: 2026-12-09. Known ransomware campaign use.",
-      "country": "US",
-      "us_state": "Nationwide",
-      "data_types": [
-        "Vulnerability (CISA KEV)"
-      ],
-      "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-11-25T00:00:00.000Z"
-    },
-    {
-      "id": "67af23355b4c7f3e",
-      "source": "CISA KEV",
-      "source_type": "CISA KEV",
-      "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
-      "title": "Danfoss AK-SM 800A Series — CVE-2023-25914",
-      "summary": "Danfoss AK-SM 800A Series Path Traversal Vulnerability. Danfoss AK-SM 800A Series contains a path traversal vulnerability that could allow an attacker to access and read underlying server system files via the XML interface. CISA due date: 2026-11-28. Known ransomware campaign use.",
-      "country": "US",
-      "us_state": "Nationwide",
-      "data_types": [
-        "Vulnerability (CISA KEV)"
-      ],
-      "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-11-25T00:00:00.000Z"
-    },
-    {
-      "id": "ef959bd7936f238f",
-      "source": "CISA KEV",
-      "source_type": "CISA KEV",
-      "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
-      "title": "Danfoss AK-SM 800A Series — CVE-2023-25915",
-      "summary": "Danfoss AK-SM 800A Series Improper Input Validation Vulnerability. Danfoss AK-SM 800A Series contains an improper input validation vulnerability that could allow a remote attacker to run arbitrary commands on the affected system. CISA due date: 2026-11-28. Known ransomware campaign use.",
-      "country": "US",
-      "us_state": "Nationwide",
-      "data_types": [
-        "Vulnerability (CISA KEV)"
-      ],
-      "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-11-25T00:00:00.000Z"
-    },
-    {
-      "id": "25ede032821a4aeb",
-      "source": "CISA KEV",
-      "source_type": "CISA KEV",
-      "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
-      "title": "Mitel MiCollab — CVE-2026-133324",
-      "summary": "Mitel MiCollab Not Failing Securely Vulnerability. Mitel MiCollab contains a not failing securely vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to bypass authentication controls and perform unauthorized actions. CISA due date: 2026-11-28. Known ransomware campaign use.",
-      "country": "US",
-      "us_state": "Nationwide",
-      "data_types": [
-        "Vulnerability (CISA KEV)"
-      ],
-      "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-11-25T00:00:00.000Z"
-    },
-    {
-      "id": "392377908e211484",
-      "source": "CISA KEV",
-      "source_type": "CISA KEV",
-      "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
-      "title": "Mitel MiCollab — CVE-2026-133275",
-      "summary": "Mitel MiCollab Unrestricted Upload of File with Dangerous Type Vulnerability. Mitel MiCollab contains an unrestricted upload of file with dangerous type vulnerability in the Audio, Web and Video Conferencing (AWV) component due to insufficient file type validation that could allow an unauthenticated attacker to upload arbitrary files. CISA due date: 2026-11-28. Known ransomware campaign use.",
-      "country": "US",
-      "us_state": "Nationwide",
-      "data_types": [
-        "Vulnerability (CISA KEV)"
-      ],
-      "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-11-25T00:00:00.000Z"
-    },
-    {
-      "id": "a9e071bbc471a43c",
-      "source": "CISA KEV",
-      "source_type": "CISA KEV",
-      "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
-      "title": "Mitel MiCollab — CVE-2026-133311",
-      "summary": "Mitel MiCollab Weak Authentication Vulnerability. Mitel MiCollab contains a weak authentication vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to access sensitive information using a specific system-generated random identifier or pre-staged  CISA due date: 2026-12-09. Known ransomware campaign use.",
-      "country": "US",
-      "us_state": "Nationwide",
-      "data_types": [
-        "Vulnerability (CISA KEV)"
-      ],
-      "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-11-25T00:00:00.000Z"
-    },
-    {
-      "id": "f9b87e51a827a7cc",
-      "source": "CISA KEV",
-      "source_type": "CISA KEV",
-      "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
-      "title": "Mitel MiCollab — CVE-2026-133303",
-      "summary": "Mitel MiCollab XML Injection Vulnerability. Mitel MiCollab contains an XML injection vulnerability in its Audio, Web, and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute arbitrary commands using pre-staged malicious content. CISA due date: 2026-11-28. Known ransomware campaign use.",
-      "country": "US",
-      "us_state": "Nationwide",
-      "data_types": [
-        "Vulnerability (CISA KEV)"
-      ],
-      "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-11-25T00:00:00.000Z"
-    },
-    {
-      "id": "5a878006fa643c11",
-      "source": "CISA KEV",
-      "source_type": "CISA KEV",
-      "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
-      "title": "Mitel MiCollab — CVE-2026-133323",
-      "summary": "Mitel MiCollab OS Command Injection Vulnerability. Mitel MiCollab contains an improper neutralization of special elements used in an OS command (OS command injection) vulnerability in its Audio, Web, and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute arbitrary system CISA due date: 2026-11-28. Known ransomware campaign use.",
-      "country": "US",
-      "us_state": "Nationwide",
-      "data_types": [
-        "Vulnerability (CISA KEV)"
-      ],
-      "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-11-25T00:00:00.000Z"
-    },
-    {
-      "id": "15fe28fd0068334f",
-      "source": "California Attorney General",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Mercadien, P.C. CPAs",
-      "summary": "Official California AG breach filing. Breach date(s): Not listed. Reported: 11/25/2026. The public list does not state affected count or data categories; see the official notice.",
-      "country": "US",
-      "us_state": "CA",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633456",
-      "published_at": "2026-11-25T00:00:00.000Z"
-    },
-    {
-      "id": "8f81c1721b9c0b30",
-      "source": "CISA KEV",
-      "source_type": "CISA KEV",
-      "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
-      "title": "Optimizely Web Experimentation — CVE-2026-132224",
-      "summary": "Optimizely Web Experimentation External Control of Critical State Data Vulnerability. Optimizely Web Experimentation contains an external control of critical state data vulnerability in its account signup flow that could allow an attacker to impersonate existing customer users and modify Project JavaScript. Successful exploitation can result in CISA due date: 2026-11-27. Known ransomware campaign use.",
-      "country": "US",
-      "us_state": "Nationwide",
-      "data_types": [
-        "Vulnerability (CISA KEV)"
-      ],
-      "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-11-24T00:00:00.000Z"
-    },
-    {
-      "id": "edf46442fd738d9f",
-      "source": "CISA KEV",
-      "source_type": "CISA KEV",
-      "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
-      "title": "Idunno AntiCsrf — CVE-2026-131914",
-      "summary": "Idunno AntiCsrf Deserialization of Untrusted Data Vulnerability. Idunno AntiCsrf contains a deserialization of untrusted data vulnerability that allows an unauthenticated remote attacker to execute arbitrary code via object injection. The impacted product(s) could be end-of-life (EoL) and/or end-of-service (EoS). Users are  CISA due date: 2026-11-27. Known ransomware campaign use.",
-      "country": "US",
-      "us_state": "Nationwide",
-      "data_types": [
-        "Vulnerability (CISA KEV)"
-      ],
-      "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-11-24T00:00:00.000Z"
-    },
-    {
-      "id": "87bc12342c99104f",
-      "source": "CISA KEV",
-      "source_type": "CISA KEV",
-      "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
-      "title": "Drupal Core — CVE-2026-132165",
-      "summary": "Drupal Core Remote Code Execution Vulnerability. Drupal Core contains a not failing securely vulnerability that could allow an unauthenticated attacker to take over an existing site or execute arbitrary code via the Drupal installer. Under specific conditions, the attacker can use install.php to attempt to r CISA due date: 2026-11-27. Known ransomware campaign use.",
-      "country": "US",
-      "us_state": "Nationwide",
-      "data_types": [
-        "Vulnerability (CISA KEV)"
-      ],
-      "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-11-24T00:00:00.000Z"
     }
   ]
 }
