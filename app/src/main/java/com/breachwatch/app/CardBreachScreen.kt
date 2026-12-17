@@ -66,6 +66,9 @@ fun CardBreachScreen(
     var sortMode by remember { mutableStateOf("NEWEST") }
     var reviewedIds by remember { mutableStateOf(ReviewedStore.reviewedIds(context)) }
     var usaOnly by remember { mutableStateOf(WatchlistStore.usaOnly(context)) }
+    // US state filter with counts (v2.0): "ALL", a state code, or
+    // "Nationwide". Combines with USA Only, chips, KPI, search, sort.
+    var stateFilter by remember { mutableStateOf("ALL") }
     var query by remember { mutableStateOf("") }
     // Full saved copies (v1.8): the Saved mode reads from here, so a
     // bookmarked alert stays visible with all its actions even after it
@@ -116,7 +119,7 @@ fun CardBreachScreen(
     }
     val filtered = remember(
         alerts, countryFilter, modeFilter, kpiFilter, subFilter, sortMode, reviewedIds,
-        usaOnly, query, savedAlerts
+        usaOnly, stateFilter, query, savedAlerts
     ) {
         // Saved mode lists the on-device bookmarked copies instead of the
         // live feed. Search, category chips and sort still apply, but the
@@ -151,8 +154,12 @@ fun CardBreachScreen(
                 else -> true
             }
             val usaOk = savedMode || !usaOnly || BreachMetadata.isUs(a)
+            // State filter never hides saved alerts (same rule as USA
+            // Only / country / KPI): a bookmarked alert stays in Saved.
+            val stateOk = savedMode || stateFilter == "ALL" ||
+                BreachMetadata.usStateKey(a) == stateFilter
             val searchOk = BreachMetadata.matchesSearch(a, query)
-            countryOk && modeOk && kpiOk && subOk && usaOk && searchOk
+            countryOk && modeOk && kpiOk && subOk && usaOk && stateOk && searchOk
         }
         when (sortMode) {
             "IMPACT" -> base.sortedWith(
@@ -264,6 +271,13 @@ fun CardBreachScreen(
                 )
             }
         }
+        // US state filter with per-state counts (v2.0). Picking a state
+        // clears a conflicting country chip so the result is never a
+        // confusing empty list.
+        UsStateFilterRow(alerts, stateFilter) { picked ->
+            stateFilter = picked
+            if (picked != "ALL") countryFilter = "ALL"
+        }
         // Sub-filter chips, horizontally scrollable.
         Row(
             modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
@@ -343,7 +357,7 @@ fun CardBreachScreen(
             Text(
                 "Bookmarked alerts stay here on this phone even after they " +
                     "leave the live feed. Search, category chips and sort " +
-                    "apply; USA Only, country and KPI filters apply to the " +
+                    "apply; USA Only, country, state and KPI filters apply to the " +
                     "live feed only. Removing a bookmark removes it here too.",
                 color = Color(0xFF94A3B8), fontSize = 12.sp,
                 modifier = Modifier.padding(top = 4.dp)

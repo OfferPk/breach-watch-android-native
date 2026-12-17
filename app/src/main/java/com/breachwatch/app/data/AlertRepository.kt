@@ -29,9 +29,25 @@ data class BreachAlert(
     val exactSourceLink: Boolean = false
 )
 
+/**
+ * Per-source feed health (v2.0): how each backend source's last run
+ * went. Additive in alerts.json — older feeds without source_health
+ * parse to an empty list and everything else works as before.
+ */
+data class SourceHealth(
+    val source: String,
+    val status: String, // ok | error | offline | skipped | unknown
+    val lastAttemptAt: String = "",
+    val lastSuccessAt: String = "",
+    val fetchedThisRun: Int = 0,
+    val storedCount: Int = 0,
+    val error: String = ""
+)
+
 data class AlertsFeed(
     val updatedAt: String,
-    val alerts: List<BreachAlert>
+    val alerts: List<BreachAlert>,
+    val sourceHealth: List<SourceHealth> = emptyList()
 )
 
 /** Result of a conditional feed fetch. [notModified] is true on HTTP 304. */
@@ -64,7 +80,7 @@ object AlertRepository {
                 requestMethod = "GET"
                 connectTimeout = 15000
                 readTimeout = 15000
-                setRequestProperty("User-Agent", "BreachWatchAndroid/1.7")
+                setRequestProperty("User-Agent", "BreachWatchAndroid/2.0")
                 prefs.getString(KEY_ETAG, null)?.let { setRequestProperty("If-None-Match", it) }
                 prefs.getString(KEY_LAST_MODIFIED, null)?.let {
                     setRequestProperty("If-Modified-Since", it)
@@ -141,6 +157,23 @@ object AlertRepository {
                 )
             }
         }
-        return AlertsFeed(updatedAt, list)
+        val healthArr = root.optJSONArray("source_health")
+        val health = if (healthArr == null) emptyList() else buildList {
+            for (i in 0 until healthArr.length()) {
+                val h = healthArr.optJSONObject(i) ?: continue
+                add(
+                    SourceHealth(
+                        source = h.optString("source"),
+                        status = h.optString("status", "unknown"),
+                        lastAttemptAt = h.optString("last_attempt_at"),
+                        lastSuccessAt = h.optString("last_success_at"),
+                        fetchedThisRun = h.optInt("fetched_this_run", 0),
+                        storedCount = h.optInt("stored_count", 0),
+                        error = h.optString("error")
+                    )
+                )
+            }
+        }
+        return AlertsFeed(updatedAt, list, health)
     }
 }

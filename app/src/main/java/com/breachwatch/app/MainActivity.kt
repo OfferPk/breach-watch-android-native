@@ -266,6 +266,10 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
     var updatedAt by remember { mutableStateOf("Syncing...") }
     var query by remember { mutableStateOf("") }
     var severityFilter by remember { mutableStateOf("ALL") }
+    var stateFilter by remember { mutableStateOf("ALL") }
+    var sourceHealth by remember {
+        mutableStateOf<List<com.breachwatch.app.data.SourceHealth>>(emptyList())
+    }
     var loading by remember { mutableStateOf(true) }
 
     fun refreshFeed() {
@@ -276,6 +280,7 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
             }
             alerts = feed.alerts
             updatedAt = feed.updatedAt
+            sourceHealth = feed.sourceHealth
             loading = false
         }
     }
@@ -284,13 +289,14 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
         val cached = withContext(Dispatchers.IO) { AlertRepository.loadCachedFeed(context) }
         alerts = cached.alerts
         updatedAt = cached.updatedAt
+        sourceHealth = cached.sourceHealth
         refreshFeed()
     }
     LaunchedEffect(refreshSignal) {
         if (refreshSignal > 0) refreshFeed()
     }
 
-    val filtered = remember(alerts, query, severityFilter, keywords) {
+    val filtered = remember(alerts, query, severityFilter, stateFilter, keywords) {
         alerts.filter { a ->
             val sevOk = when (severityFilter) {
                 "ALL" -> true
@@ -303,7 +309,9 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
             // Company, source, country, state and data-type labels (v1.8);
             // every word must match, combined with the severity chips.
             val qOk = BreachMetadata.matchesSearch(a, query)
-            sevOk && qOk
+            val stateOk = stateFilter == "ALL" ||
+                BreachMetadata.usStateKey(a) == stateFilter
+            sevOk && qOk && stateOk
         }
     }
 
@@ -333,6 +341,13 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
                 )
             }
         }
+        // US state filter with counts (v2.0), combines with the
+        // severity chips and search above.
+        UsStateFilterRow(alerts, stateFilter) { stateFilter = it }
+        Spacer(Modifier.height(8.dp))
+        // Source health (v2.0): collapsed summary, tap to see which
+        // backend sources ran and which failed.
+        SourceHealthSection(sourceHealth)
         Text(
             text = "${filtered.size} alerts · Last sync: $updatedAt",
             color = Color.Gray,
@@ -380,6 +395,19 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
     var testAlertSent by remember { mutableStateOf(false) }
     var notificationsAllowed by remember {
         mutableStateOf(AlertSyncWorker.notificationsAllowed(context))
+    }
+    // Source health (v2.0): from the cached feed first, then refreshed.
+    var sourceHealth by remember {
+        mutableStateOf<List<com.breachwatch.app.data.SourceHealth>>(emptyList())
+    }
+    LaunchedEffect(Unit) {
+        sourceHealth = withContext(Dispatchers.IO) {
+            AlertRepository.loadCachedFeed(context).sourceHealth
+        }
+        val fresh = withContext(Dispatchers.IO) {
+            AlertRepository.fetchRemoteFeed(context)?.sourceHealth
+        }
+        if (!fresh.isNullOrEmpty()) sourceHealth = fresh
     }
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -558,6 +586,9 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
         key(historyReloadSignal) { ReportHistorySection() }
         HorizontalDivider(color = Color(0xFF1E293B))
         key("saved-$historyReloadSignal") { SavedAlertsSection() }
+        HorizontalDivider(color = Color(0xFF1E293B))
+        Text("Feed Sources", style = MaterialTheme.typography.titleMedium, color = Color.White)
+        SourceHealthSection(sourceHealth, initiallyExpanded = true)
         Text(
             "Tap a chip to remove it. Changes apply to the Feed immediately and survive restart.",
             color = Color.Gray, fontSize = 12.sp

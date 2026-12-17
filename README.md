@@ -15,6 +15,31 @@
    - Run **Breach Watch Feed Updater** to populate `docs/alerts.json`.
    - Run **Build Native Android APK** to auto-compile `app-debug.apk` in the cloud and download it from Artifacts.
 
+## v2.0 — Source health, US state filter, resilient Ransomware.live
+
+The hourly backend now writes **source health** into `docs/alerts.json`
+(additive `source_health` field; older app versions ignore it): for
+every source — CISA KEV, HHS OCR HIPAA, Texas/California/Maine AG,
+Have I Been Pwned, Ransomware.live and the RSS feeds — its status
+(ok / failed / offline / skipped), last attempt and last success time,
+records fetched this run, records stored in the feed, and a clear
+error when it fails. `last_success_at` is carried over across failed
+runs, and a failed source keeps its previously stored alerts. The app
+shows this on the **Feed** (tap "Source health") and expanded in
+**Watchlist > Feed Sources**.
+
+**US state filter with counts** in Feed and Card Breach — e.g.
+`CA (15)`, `TX (15)`, `Nationwide (n)` — combining with USA Only,
+category chips, KPI triage, search and sort. Saved/bookmarked alerts
+are never hidden by the state filter.
+
+**Ransomware.live resilience:** after the API returned HTTP 404 on a
+previous run, fetching now retries politely (3 attempts, 2s/5s
+backoff, `Retry-After` honoured, 20s timeout, clear user-agent) and
+validates the response shape. Persistent failure is recorded in
+source health, previously stored records are kept, and no record is
+ever fabricated.
+
 ## v1.9 — Alert detail view and HHS OCR HIPAA source
 
 Tapping any alert card — **Feed**, **Card Breach** or **Saved** — now opens

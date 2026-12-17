@@ -123,6 +123,38 @@ object BreachMetadata {
 
     fun isUs(alert: BreachAlert): Boolean = countryCode(alert) == "US"
 
+    /**
+     * State filter key for a US alert (v2.0): the 2-letter state code
+     * when the filing names one, else "Nationwide" (CISA KEV,
+     * ransomware claims and other US-wide reports). Empty for non-US.
+     */
+    fun usStateKey(alert: BreachAlert): String {
+        if (!isUs(alert)) return ""
+        val state = alert.usState.trim().uppercase()
+        return if (state.length == 2 && state.all { it.isLetter() }) state
+        else "Nationwide"
+    }
+
+    fun usStateName(code: String): String =
+        if (code == "Nationwide") "Nationwide" else usStateNames[code] ?: code
+
+    /**
+     * US state counts for the filter chips, e.g. CA (15), TX (15),
+     * Nationwide (n). Specific states first, biggest first;
+     * Nationwide last so state filings are easy to reach.
+     */
+    fun usStateCounts(alerts: List<BreachAlert>): List<Pair<String, Int>> {
+        val counts = alerts.map { usStateKey(it) }.filter { it.isNotEmpty() }
+            .groupingBy { it }.eachCount()
+        val states = counts.entries.filter { it.key != "Nationwide" }
+            .sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }
+                .thenBy { it.key })
+            .map { it.key to it.value }
+        val nationwide = counts["Nationwide"]?.let { listOf("Nationwide" to it) }
+            ?: emptyList()
+        return states + nationwide
+    }
+
     /** e.g. "US · CA" or "US · Nationwide" for US alerts, else country label. */
     fun usStateLabel(alert: BreachAlert): String {
         if (!isUs(alert)) return countryLabel(countryCode(alert))
