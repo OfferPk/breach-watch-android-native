@@ -244,6 +244,16 @@ fun AlertDetailSheet(
                 DetailRow("Source type", alert.sourceType)
             }
             DetailRow("Verification", verification)
+            if (alert.ransomwareKnown != null) {
+                DetailRow(
+                    "Ransomware use",
+                    if (alert.ransomwareKnown) {
+                        "Known ransomware campaign use (stated by CISA)"
+                    } else {
+                        "Not stated as known by CISA"
+                    }
+                )
+            }
             if (sourceUrl != null) {
                 DetailRow(
                     "Source link",
@@ -266,7 +276,12 @@ fun AlertDetailSheet(
             )
             if (labels.isEmpty()) {
                 Text(
-                    "Data types not confirmed in the source report.",
+                    if (BreachMetadata.isRansomware(alert)) {
+                        "Ransomware claim — exposed data types are not " +
+                            "confirmed by an official filing."
+                    } else {
+                        "Data types not confirmed in the source report."
+                    },
                     color = Color(0xFF94A3B8), fontSize = 13.sp
                 )
             } else {

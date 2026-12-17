@@ -9,7 +9,7 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 const WATCHLIST_PATH = path.join(ROOT_DIR, "watchlist.json");
 const ALERTS_PATH = path.join(ROOT_DIR, "docs", "alerts.json");
 const USER_AGENT =
-  "BreachWatchMonitor/2.4 (Zero-Firebase Defensive Monitor; polite hourly poll)";
+  "BreachWatchMonitor/2.5 (Zero-Firebase Defensive Monitor; polite hourly poll)";
 
 // ---- Source health (v2.0) ----
 // Every checker records how its run went so the feed (and the app) can
@@ -590,25 +590,70 @@ async function checkCrtSh(watchlist) {
 // Public official sources only, metadata labels and counts only. Actual
 // personal data values are never fetched, stored or shown.
 
+// CISA ransomware-use flag (v2.5 bug fix): the KEV field
+// knownRansomwareCampaignUse is exactly "Known" or "Unknown". Until
+// v2.4 it was tested with /known/i, which also matches "UnKNOWN" — so
+// every stored CISA alert was marked CRITICAL and its summary falsely
+// claimed "Known ransomware campaign use" (26 of 26 in the live feed;
+// CISA itself states Known for only a small minority). That false
+// claim could be shared in a report pack to a bank or agency. Now the
+// value must be exactly "Known", the boolean is stored explicitly as
+// ransomware_known, and already-stored CISA records are repaired from
+// the full catalog each run (see repairCisaRecord). If the catalog
+// fetch fails, stored records are kept untouched and repaired on the
+// next successful run — never guessed.
+const CISA_KNOWN_SENTENCE = " Known ransomware campaign use.";
+let cisaRansomwareByCve = null; // null = catalog not loaded this run
+function cisaRansomwareKnown(value) {
+  return String(value || "").trim().toLowerCase() === "known";
+}
+function repairCisaRecord(a, byCve) {
+  if (!a || a.source !== "CISA KEV" || !byCve) return a;
+  const cve = ((String(a.title || "").match(/CVE-\d{4}-\d+/i) ||
+    String(a.url || "").match(/CVE-\d{4}-\d+/i) || [])[0] || "").toUpperCase();
+  const known = cve ? byCve.get(cve) === true : false;
+  let summary = String(a.summary || "")
+    .replace(/\s*Known ransomware campaign use\./g, "").trim();
+  if (known) summary += CISA_KNOWN_SENTENCE;
+  return {
+    ...a,
+    summary,
+    severity: known ? "CRITICAL" : "HIGH",
+    ransomware_known: known,
+  };
+}
+
 async function checkCisaKev() {
   const items = [];
   try {
     const feed = await fetchJsonRetry(
       "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
     );
+    if (!Array.isArray(feed.vulnerabilities) || feed.vulnerabilities.length === 0) {
+      throw new Error("CISA KEV response shape changed (no vulnerabilities list)");
+    }
+    // Full catalog lookup so stored CISA records of any age can be
+    // repaired in normalizeRecord, not only this run's recent slice.
+    cisaRansomwareByCve = new Map(
+      feed.vulnerabilities
+        .filter((v) => v && v.cveID)
+        .map((v) => [String(v.cveID).toUpperCase(),
+          cisaRansomwareKnown(v.knownRansomwareCampaignUse)])
+    );
     const cutoff = Date.now() - 45 * 24 * 60 * 60 * 1000;
-    const recent = (feed.vulnerabilities || [])
+    const recent = feed.vulnerabilities
       .filter((v) => Date.parse(v.dateAdded || "") >= cutoff)
       .sort((a, b) => Date.parse(b.dateAdded) - Date.parse(a.dateAdded))
       .slice(0, 40);
     for (const v of recent) {
-      const ransomware = /known/i.test(v.knownRansomwareCampaignUse || "");
+      const ransomware = cisaRansomwareKnown(v.knownRansomwareCampaignUse);
       items.push({
         id: makeId(["cisa-kev", v.cveID || "", v.dateAdded || ""]),
         source: "CISA KEV",
         source_type: "CISA KEV",
         verification_tier: "CISA KEV",
         severity: ransomware ? "CRITICAL" : "HIGH",
+        ransomware_known: ransomware,
         title: `${v.vendorProject || ""} ${v.product || ""} — ${v.cveID || ""}`.trim(),
         summary: `${v.vulnerabilityName || ""}. ${(v.shortDescription || "").slice(0, 260)} ` +
           `CISA due date: ${v.dueDate || "Unknown"}.` +
@@ -1182,7 +1227,7 @@ async function main() {
       }
     }
     const isUs = code === "US";
-    return {
+    const base = {
       ...a,
       title,
       summary,
@@ -1195,6 +1240,14 @@ async function main() {
           : a.source === "Have I Been Pwned" ? "Verified" : "Advisory"),
       affected_count: Number(a.affected_count ?? a.affectedCount ?? 0),
     };
+    // v2.5: repair stored CISA severity/summary from the live catalog
+    // (false "Known ransomware campaign use" claims from the old
+    // /known/i bug). ransomware_known is a CISA-only field.
+    if (base.source === "CISA KEV") {
+      return repairCisaRecord(base, cisaRansomwareByCve);
+    }
+    delete base.ransomware_known;
+    return base;
   };
 
   const fresh = fetched.filter((i) => !seen.has(i.id) && (seen.add(i.id), true));
@@ -1314,4 +1367,5 @@ async function main() {
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
   main().catch((e) => { console.error(e); process.exit(1); });
 }
-export { decodeHtml, titleJurisdiction, checkMaineAg, sourceHealth };
+export { decodeHtml, titleJurisdiction, checkMaineAg, sourceHealth,
+  cisaRansomwareKnown, repairCisaRecord };

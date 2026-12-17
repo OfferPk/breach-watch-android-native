@@ -74,6 +74,7 @@ object BackupManager {
         put("source_type", a.sourceType)
         put("verification_tier", a.verificationTier)
         put("exact_source_link", BreachMetadata.isExactSourceLink(a))
+        a.ransomwareKnown?.let { put("ransomware_known", it) }
     }
 
     private fun alertFromJson(obj: JSONObject): BreachAlert = BreachAlert(
@@ -92,7 +93,10 @@ object BackupManager {
         usState = obj.optString("us_state"),
         sourceType = obj.optString("source_type"),
         verificationTier = obj.optString("verification_tier"),
-        exactSourceLink = obj.optBoolean("exact_source_link", false)
+        exactSourceLink = obj.optBoolean("exact_source_link", false),
+        ransomwareKnown = if (
+            obj.has("ransomware_known") && !obj.isNull("ransomware_known")
+        ) obj.optBoolean("ransomware_known") else null
     )
 
     // ---------- Backup schema ----------

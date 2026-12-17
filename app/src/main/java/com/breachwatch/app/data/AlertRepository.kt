@@ -26,7 +26,11 @@ data class BreachAlert(
     val verificationTier: String = "",
     // True when url points at the exact public report for this alert,
     // false when it is only the source homepage / listing page (v1.7).
-    val exactSourceLink: Boolean = false
+    val exactSourceLink: Boolean = false,
+    // CISA KEV only (v2.5): true when CISA itself states known
+    // ransomware campaign use, false when it does not state that,
+    // null for every other source / older feeds without the field.
+    val ransomwareKnown: Boolean? = null
 )
 
 /**
@@ -80,7 +84,7 @@ object AlertRepository {
                 requestMethod = "GET"
                 connectTimeout = 15000
                 readTimeout = 15000
-                setRequestProperty("User-Agent", "BreachWatchAndroid/2.2")
+                setRequestProperty("User-Agent", "BreachWatchAndroid/2.5")
                 prefs.getString(KEY_ETAG, null)?.let { setRequestProperty("If-None-Match", it) }
                 prefs.getString(KEY_LAST_MODIFIED, null)?.let {
                     setRequestProperty("If-Modified-Since", it)
@@ -152,7 +156,10 @@ object AlertRepository {
                         ),
                         exactSourceLink = obj.optBoolean(
                             "exact_source_link", obj.optBoolean("exactSourceLink", false)
-                        )
+                        ),
+                        ransomwareKnown = if (
+                            obj.has("ransomware_known") && !obj.isNull("ransomware_known")
+                        ) obj.optBoolean("ransomware_known") else null
                     )
                 )
             }
