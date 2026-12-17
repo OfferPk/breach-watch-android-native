@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.sp
 import com.breachwatch.app.data.BreachAlert
 import com.breachwatch.app.data.BreachMetadata
 import com.breachwatch.app.data.SourceHealth
+import java.time.Instant
 
 /**
  * US state filter chips with counts (v2.0), shared by Feed and Card
@@ -63,11 +64,50 @@ fun UsStateFilterRow(
 }
 
 /**
- * Source health (v2.0): which backend sources ran, which failed, when
- * each last succeeded, and how many records it fetched this run / has
- * stored in the feed. Shown collapsed on the Feed and expanded in
- * Watchlist. Older feeds without source_health show an honest note
- * instead of guessing.
+ * Stale check (v2.1): a source is stale when it has no recorded
+ * successful run and was not deliberately skipped (live case: Maine AG,
+ * portal HTTP 403, last_success_at null), or when its last success is
+ * older than ~48 hours. A skipped source (crt.sh with no authorized
+ * domains) never warns. Returns the warning label and its colour —
+ * amber past 48h, red when no success was ever recorded or the last
+ * success is over 7 days old — or null when the source is fresh.
+ */
+private fun staleWarning(h: SourceHealth, nowMs: Long): Pair<String, Color>? {
+    if (h.status == "skipped") return null
+    if (h.lastSuccessAt.isBlank()) {
+        return "⚠ STALE · no successful run recorded yet" to Color(0xFFEF4444)
+    }
+    val successMs = try {
+        Instant.parse(h.lastSuccessAt).toEpochMilli()
+    } catch (_: Exception) {
+        return "⚠ STALE · last success time unreadable: ${h.lastSuccessAt}" to
+            Color(0xFFF59E0B)
+    }
+    val ageMs = nowMs - successMs
+    val staleAfterMs = 48L * 60 * 60 * 1000
+    if (ageMs <= staleAfterMs) return null
+    val ageHours = ageMs / (60 * 60 * 1000)
+    val ageText = if (ageHours >= 48) {
+        "${ageHours / 24}d ${ageHours % 24}h ago"
+    } else {
+        "${ageHours}h ago"
+    }
+    val color = if (ageMs > 7L * 24 * 60 * 60 * 1000) {
+        Color(0xFFEF4444)
+    } else {
+        Color(0xFFF59E0B)
+    }
+    return "⚠ STALE · last success $ageText (over 48h)" to color
+}
+
+/**
+ * Source health (v2.0, stale warning v2.1): which backend sources ran,
+ * which failed, when each last succeeded, and how many records it
+ * fetched this run / has stored in the feed. Stale sources (no success
+ * recorded, or last success over ~48h old; skipped never counts) are
+ * counted in the header and flagged amber/red per source. Shown
+ * collapsed on the Feed and expanded in Watchlist. Older feeds without
+ * source_health show an honest note instead of guessing.
  */
 @Composable
 fun SourceHealthSection(
@@ -77,6 +117,10 @@ fun SourceHealthSection(
     var expanded by remember { mutableStateOf(initiallyExpanded) }
     val okCount = health.count { it.status == "ok" }
     val problemCount = health.count { it.status == "error" || it.status == "offline" }
+    val nowMs = remember(health) { System.currentTimeMillis() }
+    val staleCount = remember(health, nowMs) {
+        health.count { staleWarning(it, nowMs) != null }
+    }
     Surface(
         color = Color(0xFF111827),
         shape = RoundedCornerShape(12.dp),
@@ -88,6 +132,7 @@ fun SourceHealthSection(
                     if (health.isEmpty()) "" else
                         " · $okCount ok" +
                             (if (problemCount > 0) " · $problemCount failed/offline" else "") +
+                            (if (staleCount > 0) " · ⚠ $staleCount stale" else "") +
                             if (expanded) "  ▾" else "  ▸",
                 color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 14.sp
             )
@@ -113,6 +158,14 @@ fun SourceHealthSection(
                             color = badgeColor, fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold
                         )
+                        staleWarning(h, nowMs)?.let { (label, color) ->
+                            Text(
+                                label,
+                                color = color, fontSize = 12.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.padding(start = 8.dp)
+                            )
+                        }
                         Text(
                             buildString {
                                 append("Fetched this run: ${h.fetchedThisRun}")
@@ -136,7 +189,10 @@ fun SourceHealthSection(
                     Text(
                         "Health is written by the hourly backend run into " +
                             "alerts.json. A failed source never removes its " +
-                            "already-stored alerts.",
+                            "already-stored alerts. STALE means no successful " +
+                            "run recorded, or the last success is over 48 " +
+                            "hours old; a deliberately skipped source never " +
+                            "warns.",
                         color = Color(0xFF64748B), fontSize = 12.sp
                     )
                 }

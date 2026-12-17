@@ -15,6 +15,24 @@
    - Run **Breach Watch Feed Updater** to populate `docs/alerts.json`.
    - Run **Build Native Android APK** to auto-compile `app-debug.apk` in the cloud and download it from Artifacts.
 
+## v2.1 — HIBP records kept in feed, stale-source warning
+
+**Have I Been Pwned reserved feed space:** HIBP breaches carry an exact
+public `PwnedWebsites#Name` anchor link, but their added date can lag,
+so the newest-first 250 cap pushed every HIBP record out (fetched 5,
+stored 0). The backend now reserves 10 slots for HIBP alongside the
+official US sources, so those exact-link records stay in the feed.
+Metadata labels and counts only — never actual leaked values.
+
+**Stale-source warning:** Source health now flags a source as stale
+when it has no recorded successful run (and was not deliberately
+skipped — e.g. Maine AG, whose portal returns HTTP 403) or when its
+last success is older than about 48 hours. The section header shows a
+stale count, and each stale source gets an amber (over 48h) or red
+(no success recorded / over 7 days) warning line with how long ago it
+last succeeded. A skipped source such as crt.sh (no authorized
+domains configured) never warns.
+
 ## v2.0 — Source health, US state filter, resilient Ransomware.live
 
 The hourly backend now writes **source health** into `docs/alerts.json`

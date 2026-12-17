@@ -9,7 +9,7 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 const WATCHLIST_PATH = path.join(ROOT_DIR, "watchlist.json");
 const ALERTS_PATH = path.join(ROOT_DIR, "docs", "alerts.json");
 const USER_AGENT =
-  "BreachWatchMonitor/2.0 (Zero-Firebase Defensive Monitor; polite hourly poll)";
+  "BreachWatchMonitor/2.1 (Zero-Firebase Defensive Monitor; polite hourly poll)";
 
 // ---- Source health (v2.0) ----
 // Every checker records how its run went so the feed (and the app) can
@@ -807,6 +807,9 @@ async function main() {
   // pure newest-first cap lets high-volume ransomware claims push every
   // official filing out of the stored feed. Keep the newest filings per
   // official source, then fill the rest of the cap newest-first.
+  // v2.1 adds Have I Been Pwned: its breaches carry an exact public
+  // PwnedWebsites anchor link, but AddedDate can lag, so without reserved
+  // space every HIBP record was pushed out (fetched 5, stored 0).
   const cap = watchlist.max_alerts_stored || 250;
   const reservedPerSource = {
     "CISA KEV": 25,
@@ -814,6 +817,7 @@ async function main() {
     "Texas Attorney General": 15,
     "California Attorney General": 15,
     "Maine Attorney General": 10,
+    "Have I Been Pwned": 10,
   };
   const selected = new Map();
   for (const [source, keep] of Object.entries(reservedPerSource)) {
