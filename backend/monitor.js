@@ -9,7 +9,7 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 const WATCHLIST_PATH = path.join(ROOT_DIR, "watchlist.json");
 const ALERTS_PATH = path.join(ROOT_DIR, "docs", "alerts.json");
 const USER_AGENT =
-  "BreachWatchMonitor/2.3 (Zero-Firebase Defensive Monitor; polite hourly poll)";
+  "BreachWatchMonitor/2.4 (Zero-Firebase Defensive Monitor; polite hourly poll)";
 
 // ---- Source health (v2.0) ----
 // Every checker records how its run went so the feed (and the app) can
@@ -159,11 +159,65 @@ function usDateToIso(text) {
   const d = new Date(Date.UTC(+m[3], +m[1] - 1, +m[2]));
   return Number.isNaN(d.getTime()) ? null : d.toISOString();
 }
+// Decode HTML entities (v2.4): RSS titles arrived with raw numeric
+// entities ("VodafoneZiggo&#8217;s vendor") because only a few named
+// entities were handled, and the stored record then kept the raw text
+// forever. Tags are stripped BEFORE decoding so an encoded "&lt;tag&gt;"
+// stays literal text instead of being eaten as markup, and &amp; is
+// decoded last so "&amp;#8217;" stays the literal "&#8217;".
 function decodeHtml(text) {
+  const codePoint = (n) =>
+    Number.isInteger(n) && n >= 32 && n <= 0x10ffff &&
+    !(n >= 0xd800 && n <= 0xdfff)
+      ? String.fromCodePoint(n)
+      : " ";
   return String(text || "")
-    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
-    .replace(/&nbsp;/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&#[xX]([0-9a-fA-F]+);/g, (_, h) => codePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => codePoint(parseInt(d, 10)))
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&rsquo;/gi, "\u2019").replace(/&lsquo;/gi, "\u2018")
+    .replace(/&rdquo;/gi, "\u201D").replace(/&ldquo;/gi, "\u201C")
+    .replace(/&hellip;/gi, "\u2026")
+    .replace(/&mdash;/gi, "\u2014").replace(/&ndash;/gi, "\u2013")
+    .replace(/&quot;/gi, '"').replace(/&apos;/gi, "'")
+    .replace(/&lt;/gi, "<").replace(/&gt;/gi, ">")
+    .replace(/&amp;/gi, "&")
+    .replace(/\s+/g, " ").trim();
+}
+
+// Jurisdiction stated in the headline itself (v2.4). DataBreaches.net
+// prefixes headlines with the jurisdiction: "OH: City of Moraine ..."
+// (US state), "KR: Wonju ...", "UK: Alconbury ..." (country). Those
+// records were stored as country "Unknown", so a US filing was hidden
+// by the app's USA Only filter. Only the explicit "XX:" prefix is read
+// — a place name in prose is never guessed. US state codes win over
+// country codes (CA = California, IN = Indiana, DE = Delaware),
+// matching the source's convention; UK maps to the ISO code GB.
+const US_STATE_CODES = new Set((
+  "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI " +
+  "MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA PR RI SC SD TN TX UT " +
+  "VT VA WA WV WI WY"
+).split(" "));
+const PREFIX_COUNTRY_CODES = {
+  UK: "GB", GB: "GB", KR: "KR", JP: "JP", AU: "AU", NZ: "NZ", FR: "FR",
+  ES: "ES", IT: "IT", NL: "NL", BE: "BE", CH: "CH", AT: "AT", SE: "SE",
+  NO: "NO", DK: "DK", FI: "FI", IE: "IE", PL: "PL", CZ: "CZ", HU: "HU",
+  RO: "RO", BG: "BG", GR: "GR", PT: "PT", BR: "BR", MX: "MX", AR: "AR",
+  CL: "CL", CO: "CO", PE: "PE", ZA: "ZA", NG: "NG", KE: "KE", EG: "EG",
+  SA: "SA", AE: "AE", IL: "IL", TR: "TR", RU: "RU", UA: "UA", CN: "CN",
+  HK: "HK", TW: "TW", SG: "SG", MY: "MY", TH: "TH", VN: "VN", PH: "PH",
+  PK: "PK", BD: "BD", LK: "LK", NP: "NP",
+};
+function titleJurisdiction(title) {
+  const t = String(title || "").trim();
+  if (/^U\.S\.:\s/.test(t)) return { country: "US", us_state: "Nationwide" };
+  const m = t.match(/^([A-Z]{2}):\s/);
+  if (!m) return null;
+  if (m[1] === "US") return { country: "US", us_state: "Nationwide" };
+  if (US_STATE_CODES.has(m[1])) return { country: "US", us_state: m[1] };
+  const country = PREFIX_COUNTRY_CODES[m[1]];
+  return country ? { country, us_state: "" } : null;
 }
 // Map official filing wording to clean exposed-data category labels.
 // Labels only; actual personal values are never fetched or stored.
@@ -392,10 +446,10 @@ function parseRssItems(xml) {
     const extract = (tag) => {
       const m = block.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, "i"));
       if (!m) return "";
-      return m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      return decodeHtml(m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1"));
     };
     const categories = [...block.matchAll(/<category[^>]*>([\s\S]*?)<\/category>/gi)]
-      .map((m) => m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/<[^>]+>/g, " ").trim())
+      .map((m) => decodeHtml(m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")))
       .filter(Boolean);
     results.push({
       title: extract("title"), link: extract("link"),
@@ -712,26 +766,53 @@ async function checkTexasAg() {
 
 async function checkMaineAg() {
   const items = [];
+  const LIST_URL =
+    "https://www.maine.gov/agviewer/content/ag/985235c7-cb95-4be2-8792-a1252b4f8318/list.html";
+  // Maine AG took its public breach database offline after fake
+  // submissions; its official Data Security Breaches page still says
+  // "The public-facing database will remain offline until then"
+  // (verified 2026-12-18: the list URL redirects browsers to that
+  // notice page and answers HTTP 403 to this monitor's honest
+  // User-Agent). Until v2.3 that 403 was recorded as a source ERROR
+  // with no successful run ever, so the app showed a permanent red
+  // STALE warning and sent a stale-source notification for a source
+  // that is offline by the AG's own decision — a false alarm that
+  // trains the user to ignore real ones. Now: one polite probe per
+  // hourly run (no retry storm, no browser-UA spoofing); HTTP 403/404
+  // or the offline notice page records status "offline" with the
+  // reason; a returned filing table is parsed as before, so the
+  // source auto-resumes the hour it comes back. Network/5xx failures
+  // stay honest errors. Records are never fabricated.
+  const offline = (reason) => {
+    console.warn(`[Maine AG] Public database offline, skipped (${reason})`);
+    healthRecord("Maine Attorney General", "offline", 0,
+      "Official public breach database is offline (Maine AG notice). " +
+      "Checked hourly; auto-resumes when it returns.");
+    return items;
+  };
   try {
-    // Maine AG took its public breach database offline in June 2026 after
-    // fake submissions. This fetcher stays ready and fails gracefully
-    // until the official list returns; it never fabricates records.
-    const html = await fetchTextRetry(
-      "https://www.maine.gov/agviewer/content/ag/985235c7-cb95-4be2-8792-a1252b4f8318/list.html"
-    );
-    if (/offline|unavailable/i.test(html) && !/<tr/i.test(html)) {
-      console.warn("[Maine AG] Public database offline, skipped");
-      healthRecord("Maine Attorney General", "offline", 0,
-        "Official public breach database is offline");
-      return items;
+    const res = await fetch(LIST_URL, {
+      headers: { "User-Agent": USER_AGENT, Accept: "text/html" },
+      signal: AbortSignal.timeout(20000),
+    });
+    if (res.status === 403 || res.status === 404) {
+      return offline(`portal HTTP ${res.status}`);
+    }
+    if (!res.ok) throw new Error(`HTTP ${res.status} for ${LIST_URL}`);
+    const html = await res.text();
+    if (/database will remain offline|public-facing database/i.test(html) ||
+        !/<tr/i.test(html)) {
+      return offline("offline notice page");
     }
     const cutoff = Date.now() - 60 * 24 * 60 * 60 * 1000;
     const rows = html.match(/<tr[^>]*>[\s\S]*?<\/tr>/gi) || [];
+    let filingRows = 0;
     for (const row of rows) {
       const link = row.match(/href="([^"]+\.html)"/i);
       const text = decodeHtml(row);
       const dateMatch = text.match(/(\d{1,2}\/\d{1,2}\/\d{4})/);
       if (!link || !dateMatch) continue;
+      filingRows++;
       const reported = usDateToIso(dateMatch[1]);
       if (!reported || Date.parse(reported) < cutoff) continue;
       const name = text.split(dateMatch[1])[0].trim().slice(0, 120);
@@ -751,21 +832,20 @@ async function checkMaineAg() {
         us_state: "ME",
         data_types: [],
         affected_count: 0,
-        url: safeSourceUrl(url, "https://www.maine.gov/ag/consumer-protection/privacy-identity-theft-data-security-breaches"),
+        url: safeSourceUrl(url, "https://www.maine.gov/ag/consumer-protection/data-security-breaches"),
         published_at: reported,
       });
       if (items.length >= 40) break;
     }
+    if (filingRows === 0) return offline("no filing table found");
     healthOk("Maine Attorney General", items.length);
     console.log(`[Maine AG] ${items.length} recent filings`);
   } catch (err) {
-    console.warn("[Maine AG] Skipped (portal offline/unreachable):", err.message);
+    console.warn("[Maine AG] Skipped (portal unreachable):", err.message);
     healthFail("Maine Attorney General", err);
   }
   return items;
 }
-
-
 
 async function checkHhsOcr() {
   // HHS OCR HIPAA Breach Portal (v1.9, hardened v2.2): breaches of
@@ -1084,14 +1164,30 @@ async function main() {
   // stay claims, HIBP stays Verified, the rest Advisory, matching the
   // app's verification labels).
   const normalizeRecord = (a) => {
+    // v2.4 cleanup on every record, stored ones included: decode any
+    // raw HTML entities left in title/summary, and read the explicit
+    // "XX:" jurisdiction prefix when the country is still unknown, so
+    // a US filing (e.g. "OH: ...") is no longer hidden by USA Only.
+    const title = decodeHtml(a.title || "");
+    const summary = decodeHtml(a.summary || "");
     const country = String(a.country || "").toUpperCase();
-    const summaryCountry = (String(a.summary || "").match(/Country:\s*([A-Za-z]{2})\b/) || [])[1];
-    const code = country.length === 2 ? country : (summaryCountry || "").toUpperCase();
+    const summaryCountry = (summary.match(/Country:\s*([A-Za-z]{2})\b/) || [])[1];
+    let code = country.length === 2 ? country : (summaryCountry || "").toUpperCase();
+    let prefixState = "";
+    if (!code) {
+      const jurisdiction = titleJurisdiction(title);
+      if (jurisdiction) {
+        code = jurisdiction.country;
+        prefixState = jurisdiction.us_state;
+      }
+    }
     const isUs = code === "US";
     return {
       ...a,
+      title,
+      summary,
       country: code || a.country || "Unknown",
-      us_state: isUs ? (a.us_state || a.usState || "Nationwide") : "",
+      us_state: isUs ? (a.us_state || a.usState || prefixState || "Nationwide") : "",
       source_type: a.source_type || a.sourceType ||
         (a.source === "Ransomware.live" ? "Ransomware Claim" : a.source),
       verification_tier: a.verification_tier || a.verificationTier ||
@@ -1213,4 +1309,9 @@ async function main() {
   console.log(`Exact source links: ${exactCount}, homepage/listing links: ${merged.length - exactCount}`);
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+// Run only when invoked directly (the hourly workflow); importing the
+// module for local unit tests must not start a feed run.
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  main().catch((e) => { console.error(e); process.exit(1); });
+}
+export { decodeHtml, titleJurisdiction, checkMaineAg, sourceHealth };

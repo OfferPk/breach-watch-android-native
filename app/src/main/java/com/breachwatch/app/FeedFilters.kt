@@ -64,16 +64,20 @@ fun UsStateFilterRow(
 }
 
 /**
- * Stale check (v2.1): a source is stale when it has no recorded
- * successful run and was not deliberately skipped (live case: Maine AG,
- * portal HTTP 403, last_success_at null), or when its last success is
- * older than ~48 hours. A skipped source (crt.sh with no authorized
- * domains) never warns. Returns the warning label and its colour —
+ * Stale check (v2.1, offline rule v2.4): a source is stale when it
+ * has no recorded successful run, or when its last success is older
+ * than ~48 hours. A deliberately skipped source (crt.sh with no
+ * authorized domains) and a source the backend reports as "offline"
+ * (Maine AG: the AG took its public database offline and says it
+ * will remain offline; the backend probes it hourly and it
+ * auto-resumes) never warn — warning forever about a known-offline
+ * source is a false alarm. The OFFLINE badge and reason still show.
+ * Returns the warning label and its colour —
  * amber past 48h, red when no success was ever recorded or the last
  * success is over 7 days old — or null when the source is fresh.
  */
 private fun staleWarning(h: SourceHealth, nowMs: Long): Pair<String, Color>? {
-    if (h.status == "skipped") return null
+    if (h.status == "skipped" || h.status == "offline") return null
     if (h.lastSuccessAt.isBlank()) {
         return "⚠ STALE · no successful run recorded yet" to Color(0xFFEF4444)
     }
@@ -116,7 +120,8 @@ fun SourceHealthSection(
 ) {
     var expanded by remember { mutableStateOf(initiallyExpanded) }
     val okCount = health.count { it.status == "ok" }
-    val problemCount = health.count { it.status == "error" || it.status == "offline" }
+    val problemCount = health.count { it.status == "error" }
+    val offlineCount = health.count { it.status == "offline" }
     val nowMs = remember(health) { System.currentTimeMillis() }
     val staleCount = remember(health, nowMs) {
         health.count { staleWarning(it, nowMs) != null }
@@ -131,7 +136,8 @@ fun SourceHealthSection(
                 "Source health" +
                     if (health.isEmpty()) "" else
                         " · $okCount ok" +
-                            (if (problemCount > 0) " · $problemCount failed/offline" else "") +
+                            (if (problemCount > 0) " · $problemCount failed" else "") +
+                            (if (offlineCount > 0) " · $offlineCount offline" else "") +
                             (if (staleCount > 0) " · ⚠ $staleCount stale" else "") +
                             if (expanded) "  ▾" else "  ▸",
                 color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 14.sp
@@ -191,8 +197,8 @@ fun SourceHealthSection(
                             "alerts.json. A failed source never removes its " +
                             "already-stored alerts. STALE means no successful " +
                             "run recorded, or the last success is over 48 " +
-                            "hours old; a deliberately skipped source never " +
-                            "warns.",
+                            "hours old; a deliberately skipped or " +
+                            "known-offline source never warns.",
                         color = Color(0xFF64748B), fontSize = 12.sp
                     )
                 }

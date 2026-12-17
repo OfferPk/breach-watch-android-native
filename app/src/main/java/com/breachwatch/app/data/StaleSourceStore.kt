@@ -6,9 +6,11 @@ import java.time.Instant
 /**
  * Stale-source local notifications (v2.2, zero Firebase).
  *
- * A source is stale exactly as the Source Health UI defines it (v2.1):
- * it was not deliberately skipped and either no successful run was ever
- * recorded, or its last success is older than 48 hours. When a source
+ * A source is stale exactly as the Source Health UI defines it (v2.1,
+ * offline rule v2.4): it was not deliberately skipped, is not reported
+ * known-offline by the backend (Maine AG's database is offline by the
+ * AG's own decision and is probed hourly), and either no successful
+ * run was ever recorded, or its last success is older than 48 hours. When a source
  * crosses into stale, the background worker posts ONE local
  * notification for it; the source is then remembered here and never
  * notified again until it recovers (a fresh successful run), after
@@ -37,7 +39,7 @@ object StaleSourceStore {
 
     /** Same stale rule as the Source Health warning in FeedFilters.kt. */
     fun isStale(h: SourceHealth, nowMs: Long = System.currentTimeMillis()): Boolean {
-        if (h.status == "skipped") return false
+        if (h.status == "skipped" || h.status == "offline") return false
         if (h.lastSuccessAt.isBlank()) return true
         val successMs = try {
             Instant.parse(h.lastSuccessAt).toEpochMilli()
