@@ -109,7 +109,18 @@ object BreachMetadata {
 
     fun affectedLabel(alert: BreachAlert): String? {
         val count = affectedCount(alert) ?: return null
-        return NumberFormat.getNumberInstance(Locale.US).format(count) + " accounts affected"
+        // Unit the source itself uses (v2.6): until v2.5 every count was
+        // labelled "accounts affected", including Texas AG filings
+        // (Texans) and HHS OCR filings (individuals) — a report pack
+        // then misstated what the official number counts.
+        val unit = when {
+            alert.source.contains("Texas", ignoreCase = true) -> "Texans affected"
+            alert.source.contains("HHS", ignoreCase = true) -> "individuals affected"
+            alert.source.contains("Have I Been Pwned", ignoreCase = true) ->
+                "accounts affected"
+            else -> "affected"
+        }
+        return NumberFormat.getNumberInstance(Locale.US).format(count) + " " + unit
     }
 
     fun isCardOrFinancial(alert: BreachAlert): Boolean {
@@ -268,7 +279,6 @@ object BreachMetadata {
      */
     fun isExactSourceLink(alert: BreachAlert): Boolean {
         val url = safeSourceUrl(alert) ?: return false
-        if (alert.exactSourceLink) return true
         val uri = try { URI(url) } catch (_: Exception) { return false }
         val host = (uri.host ?: "").lowercase()
         val path = (uri.path ?: "").lowercase()
@@ -281,6 +291,10 @@ object BreachMetadata {
             host.endsWith("ocrportal.hhs.gov") -> false
             host.endsWith("cisa.gov") -> query.contains("search_api_fulltext=")
             host.endsWith("texasattorneygeneral.gov") -> false // listing page
+            // v2.6: the hard homepage/listing hosts above win over the
+            // feed's exact_source_link flag, so a stale or saved record
+            // can never label a homepage as the exact report.
+            alert.exactSourceLink -> true
             host.endsWith("oag.my.site.com") -> fragment.startsWith("BR-")
             host.endsWith("haveibeenpwned.com") -> fragment.isNotEmpty()
             host.endsWith("oag.ca.gov") -> path.contains("/databreach/reports/")
@@ -337,8 +351,12 @@ object BreachMetadata {
         if ("password" in labels) {
             score += 2; reasons += "Passwords exposed"
         }
-        val contactKinds = listOf("email", "phone", "address", "name", "date of birth")
-            .count { it in labels }
+        // v2.6: "Email Addresses exposed" is one kind, not email +
+        // address, and the friendly label is "Dates of birth exposed"
+        // (plural), which "date of birth" never matched.
+        val contactText = labels.replace("email addresses", "email")
+        val contactKinds = listOf("email", "phone", "address", "name", "birth")
+            .count { it in contactText }
         if (contactKinds > 0) {
             score += minOf(contactKinds, 3)
             reasons += "Personal contact details exposed"
@@ -374,9 +392,37 @@ object BreachMetadata {
         return actor.takeIf { it.isNotEmpty() && !it.equals("Unknown", ignoreCase = true) }
     }
 
+    /**
+     * Breach date only when the source report itself states one (v2.6).
+     * Until v2.5 this fell back to the reported/published date, so the
+     * detail sheet and the report pack labelled e.g. a Texas AG
+     * publication date, an HHS submission date or a CISA date-added as
+     * the "Breach date" — a claim the source never made, in a pack
+     * meant for a bank or authority. HIBP summaries state an ISO breach
+     * date and California AG summaries state "Breach date(s):
+     * MM/DD/YYYY"; every other source here does not state one in the
+     * feed, and now says so plainly instead of guessing.
+     */
     fun breachDate(alert: BreachAlert): String {
-        val match = Regex("""Breach date:\s*([0-9]{4}-[0-9]{2}-[0-9]{2})""").find(alert.summary)
-        return match?.groupValues?.get(1) ?: publishedDate(alert)
+        val iso = Regex("""Breach date:\s*([0-9]{4}-[0-9]{2}-[0-9]{2})""")
+            .find(alert.summary)?.groupValues?.get(1)
+        if (iso != null) return iso
+        val listed = Regex("""Breach date\(s\):\s*([^.]+)\.""")
+            .find(alert.summary)?.groupValues?.get(1) ?: return "Not stated in source report"
+        val dates = Regex("""([0-9]{1,2})/([0-9]{1,2})/([0-9]{4})""")
+            .findAll(listed).mapNotNull { m ->
+                try {
+                    LocalDate.of(
+                        m.groupValues[3].toInt(),
+                        m.groupValues[1].toInt(),
+                        m.groupValues[2].toInt()
+                    ).toString()
+                } catch (_: Exception) {
+                    null
+                }
+            }.toList()
+        return if (dates.isEmpty()) "Not stated in source report"
+        else dates.joinToString(", ")
     }
 
     /**

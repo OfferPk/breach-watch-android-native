@@ -9,7 +9,7 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 const WATCHLIST_PATH = path.join(ROOT_DIR, "watchlist.json");
 const ALERTS_PATH = path.join(ROOT_DIR, "docs", "alerts.json");
 const USER_AGENT =
-  "BreachWatchMonitor/2.5 (Zero-Firebase Defensive Monitor; polite hourly poll)";
+  "BreachWatchMonitor/2.6 (Zero-Firebase Defensive Monitor; polite hourly poll)";
 
 // ---- Source health (v2.0) ----
 // Every checker records how its run went so the feed (and the app) can
@@ -227,7 +227,13 @@ function usDataCategories(rawTypes) {
   for (const raw of rawTypes || []) {
     const t = String(raw).toLowerCase();
     if (/credit|debit|card/.test(t)) add("Payment Card / Financial");
-    else if (/bank|financial account/.test(t)) add("Payment Card / Financial");
+    // v2.6: Texas AG's "Financial Information (e.g. account number,
+    // payment card number...)" is split on its inner comma, leaving a
+    // fragment label "Financial Information (e.g. account number" that
+    // was stored and shown verbatim. Map any financial/account-number
+    // wording to the clean category; the v2.6 refresh then repairs
+    // already-stored Texas records on the next feed run.
+    else if (/bank|financial|account number/.test(t)) add("Payment Card / Financial");
     else if (/social security|ssn/.test(t)) add("SSN / Identity");
     else if (/driver|state id|passport|government id/.test(t)) add("Driver's License / Government ID");
     else if (/medical|health|hipaa/.test(t)) add("Medical / HIPAA");
@@ -1180,6 +1186,52 @@ async function checkHhsOcr() {
   return [];
 }
 
+// Amended-record refresh (v2.6): until v2.5 a stored alert was kept
+// verbatim forever once its id was seen — only its URL could be
+// upgraded to an exact link. Official filings get amended (Texas AG /
+// HHS affected counts and information types, HIBP account counts,
+// California AG breach dates), and the feed then kept serving the old
+// count/summary/severity indefinitely, so a report pack could carry a
+// figure the source itself had already corrected. Now a fetched
+// record with the same id replaces the stored one: the source's
+// current public statement wins. Two degradation guards: a fetched
+// record with no title/source is ignored, and a fetched affected
+// count of 0 never erases a known stored count (a partial parse must
+// not wipe a real figure; the whole stored record is kept instead).
+// Fields a fetcher does not carry (source_type / verification_tier /
+// us_state on some sources) are preserved from the stored record;
+// normalizeRecord re-derives the rest. Nothing is fabricated: every
+// refreshed field comes from this run's fetched public record.
+function refreshStoredRecords(existingAlerts, fetched) {
+  const fetchedById = new Map();
+  for (const f of fetched || []) {
+    if (f && f.id && !fetchedById.has(f.id)) fetchedById.set(f.id, f);
+  }
+  let refreshed = 0;
+  const records = (existingAlerts || []).map((a) => {
+    const f = fetchedById.get(a.id);
+    if (!f) return a;
+    if (!String(f.title || "").trim() || !String(f.source || "").trim()) return a;
+    const storedAffected = Number(a.affected_count ?? a.affectedCount ?? 0);
+    const fetchedAffected = Number(f.affected_count ?? f.affectedCount ?? 0);
+    if (storedAffected > 0 && !(fetchedAffected > 0)) return a;
+    const merged = { ...a, ...f };
+    if (!f.source_type && a.source_type) merged.source_type = a.source_type;
+    if (!f.verification_tier && a.verification_tier) {
+      merged.verification_tier = a.verification_tier;
+    }
+    if (!f.us_state && a.us_state) merged.us_state = a.us_state;
+    const changed = ["title", "summary", "severity", "url", "published_at",
+      "country"].some((k) => String(merged[k] || "") !== String(a[k] || "")) ||
+      fetchedAffected !== storedAffected ||
+      JSON.stringify(merged.data_types || []) !==
+        JSON.stringify(a.data_types || []);
+    if (changed) refreshed++;
+    return merged;
+  });
+  return { records, refreshed };
+}
+
 async function main() {
   const watchlist = loadJson(WATCHLIST_PATH, { keywords: [], countries: [], authorized_domains: [] });
   const existing = loadJson(ALERTS_PATH, { updated_at: null, total_alerts: 0, alerts: [] });
@@ -1251,17 +1303,13 @@ async function main() {
   };
 
   const fresh = fetched.filter((i) => !seen.has(i.id) && (seen.add(i.id), true));
-  // Alerts already stored with a homepage link get upgraded in place when
-  // this run fetched the exact per-report link for the same alert id
-  // (e.g. CISA CVE entry, Texas AG #BR- notice). Nothing else changes.
-  const fetchedById = new Map(fetched.map((i) => [i.id, i]));
-  const upgradedExisting = (existing.alerts || []).map((a) => {
-    const f = fetchedById.get(a.id);
-    if (f && isExactSourceLink(f.url) && !isExactSourceLink(a.url || "")) {
-      return { ...a, url: f.url };
-    }
-    return a;
-  });
+  // Amended-record refresh (v2.6, see refreshStoredRecords): a stored
+  // alert fetched again under the same id takes the source's current
+  // title/summary/severity/count/types/link, instead of serving the
+  // first-seen version forever.
+  const { records: upgradedExisting, refreshed: refreshedCount } =
+    refreshStoredRecords(existing.alerts || [], fetched);
+  console.log(`Stored records refreshed from amended source records: ${refreshedCount}`);
   // Dedup (v1.9): the same normalized title from the same source is one
   // alert reported twice — keep the newest. The same entity filed with
   // two different official sources (e.g. Texas AG and California AG
@@ -1368,4 +1416,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
   main().catch((e) => { console.error(e); process.exit(1); });
 }
 export { decodeHtml, titleJurisdiction, checkMaineAg, sourceHealth,
-  cisaRansomwareKnown, repairCisaRecord };
+  cisaRansomwareKnown, repairCisaRecord, refreshStoredRecords,
+  usDataCategories };
