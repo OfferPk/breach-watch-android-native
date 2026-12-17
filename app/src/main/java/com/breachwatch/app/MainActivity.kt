@@ -53,6 +53,7 @@ import com.breachwatch.app.data.CriticalNotificationStore
 import com.breachwatch.app.data.ReportHistoryEntry
 import com.breachwatch.app.data.ReportHistoryStore
 import com.breachwatch.app.data.ReviewedStore
+import com.breachwatch.app.data.StaleSourceStore
 import com.breachwatch.app.share.AlertCardSharer
 import com.breachwatch.app.data.WatchlistStore
 import com.breachwatch.app.tools.LinkScanner
@@ -130,6 +131,7 @@ class MainActivity : ComponentActivity() {
         const val EXTRA_CRITICAL_FILTER = "critical_filter"
         const val EXTRA_ALERT_ID = "alert_id"
         const val TAB_CARD_BREACH = 1
+        const val TAB_WATCHLIST = 4
     }
 }
 
@@ -392,6 +394,7 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
     var criticalNotify by remember { mutableStateOf(CriticalNotificationStore.enabled(context)) }
     var priorityCountry by remember { mutableStateOf(WatchlistStore.priorityCountry(context)) }
     var quietHours by remember { mutableStateOf(WatchlistStore.quietHoursEnabled(context)) }
+    var staleNotify by remember { mutableStateOf(StaleSourceStore.enabled(context)) }
     var testAlertSent by remember { mutableStateOf(false) }
     var notificationsAllowed by remember {
         mutableStateOf(AlertSyncWorker.notificationsAllowed(context))
@@ -524,6 +527,26 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
             color = Color(0xFF94A3B8), fontSize = 13.sp
         )
         Row(verticalAlignment = Alignment.CenterVertically) {
+            Switch(
+                checked = staleNotify,
+                onCheckedChange = {
+                    staleNotify = it
+                    StaleSourceStore.setEnabled(context, it)
+                }
+            )
+            Spacer(Modifier.width(8.dp))
+            Text("Stale source notification (48h)", color = Color.White)
+        }
+        Text(
+            "If a feed source has no successful run for over 48 hours " +
+                "(or none recorded yet), one local notification names it. " +
+                "It repeats only after the source recovers and goes stale " +
+                "again — never spam. Quiet hours silence it like other " +
+                "non-watchlist alerts. Tap opens this Watchlist tab's " +
+                "Feed Sources health list.",
+            color = Color(0xFF94A3B8), fontSize = 13.sp
+        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("Battery unrestricted", color = Color.White)
                 Text(
@@ -580,6 +603,7 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
             criticalNotify = CriticalNotificationStore.enabled(context)
             priorityCountry = WatchlistStore.priorityCountry(context)
             quietHours = WatchlistStore.quietHoursEnabled(context)
+            staleNotify = StaleSourceStore.enabled(context)
             historyReloadSignal++
         })
         HorizontalDivider(color = Color(0xFF1E293B))

@@ -108,6 +108,7 @@ object BackupManager {
                 put("criticalAlerts", CriticalNotificationStore.enabled(context))
                 put("notifyOnlyMatches", WatchlistStore.notifyOnlyMatches(context))
                 put("quietHours", WatchlistStore.quietHoursEnabled(context))
+                put("staleSourceAlerts", StaleSourceStore.enabled(context))
                 put("quietHoursWindow", "23:00-07:00")
                 put("usaOnly", WatchlistStore.usaOnly(context))
             })
@@ -217,6 +218,9 @@ object BackupManager {
             }
             if (prefs.has("quietHours")) {
                 WatchlistStore.setQuietHoursEnabled(context, prefs.optBoolean("quietHours", false))
+            }
+            if (prefs.has("staleSourceAlerts")) {
+                StaleSourceStore.setEnabled(context, prefs.optBoolean("staleSourceAlerts", true))
             }
             if (prefs.has("usaOnly")) {
                 WatchlistStore.setUsaOnly(context, prefs.optBoolean("usaOnly", true))

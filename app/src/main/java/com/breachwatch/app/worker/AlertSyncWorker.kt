@@ -23,6 +23,8 @@ import com.breachwatch.app.data.AlertRepository
 import com.breachwatch.app.data.BreachAlert
 import com.breachwatch.app.data.BreachMetadata
 import com.breachwatch.app.data.CriticalNotificationStore
+import com.breachwatch.app.data.SourceHealth
+import com.breachwatch.app.data.StaleSourceStore
 import com.breachwatch.app.data.WatchlistStore
 import java.util.concurrent.TimeUnit
 
@@ -35,10 +37,21 @@ class AlertSyncWorker(
         // Conditional polling: on HTTP 304 nothing changed, so skip all
         // parsing/notification processing for this run.
         val result = AlertRepository.fetchRemoteFeedConditional(applicationContext)
-        if (result.notModified) return Result.success()
-        val feed = result.feed ?: return Result.retry()
         val canNotify = notificationsAllowed(applicationContext)
         val quiet = WatchlistStore.inQuietHours(applicationContext)
+        if (result.notModified) {
+            // Feed unchanged (HTTP 304): no new alerts to process, but a
+            // source can still cross the 48h stale line purely with the
+            // passage of time, so run the stale check on the cached
+            // source health before finishing.
+            checkStaleSources(
+                AlertRepository.loadCachedFeed(applicationContext).sourceHealth,
+                canNotify, quiet
+            )
+            return Result.success()
+        }
+        val feed = result.feed ?: return Result.retry()
+        checkStaleSources(feed.sourceHealth, canNotify, quiet)
 
         // Critical alerts first: a new critical breach gets its own
         // high-importance notification as soon as this check sees it.
@@ -104,6 +117,62 @@ class AlertSyncWorker(
         return Result.success()
     }
 
+    /**
+     * Stale-source notification (v2.2): one local notification when a
+     * source crosses 48h without a successful run (or has none
+     * recorded), then silence for that source until it recovers and
+     * goes stale again — see StaleSourceStore. Several sources
+     * crossing together get one summary, not a flood. Respects the
+     * feature toggle, notification permission and quiet hours
+     * (silent channel); it is feed-health, not a watchlist match, so
+     * "notify only for watchlist matches" does not suppress it — its
+     * own toggle in Watchlist controls it.
+     */
+    private fun checkStaleSources(
+        health: List<SourceHealth>,
+        canNotify: Boolean,
+        quiet: Boolean
+    ) {
+        val fresh = StaleSourceStore.checkAndMark(
+            applicationContext, health,
+            canNotify = canNotify && StaleSourceStore.enabled(applicationContext)
+        )
+        if (fresh.isEmpty()) return
+        val title = if (fresh.size == 1) {
+            "⚠ Feed source stale: ${fresh[0].source}"
+        } else {
+            "⚠ ${fresh.size} feed sources stale"
+        }
+        val body = fresh.joinToString("\n") { h ->
+            "${h.source} — ${StaleSourceStore.staleAgeText(h)}" +
+                if (h.storedCount > 0) {
+                    ". Its ${h.storedCount} stored alerts are kept."
+                } else {
+                    "."
+                }
+        } + "\nTap to open Watchlist > Feed Sources for source health."
+        notify(
+            context = applicationContext,
+            channelId = STALE_CHANNEL_ID,
+            channelName = "Stale Feed Sources",
+            channelDescription =
+                "One notification when a feed source has no successful " +
+                    "run for over 48 hours; repeats only after recovery",
+            title = title,
+            body = body,
+            priority = NotificationCompat.PRIORITY_DEFAULT,
+            vibrationPattern = null,
+            alertId = null,
+            silent = quiet,
+            openTab = MainActivity.TAB_WATCHLIST,
+            importance = NotificationManager.IMPORTANCE_DEFAULT,
+            // Stable id per stale set: re-posting replaces, never stacks.
+            notificationId = ("stale:" + fresh.map { it.source }.sorted()
+                .joinToString(",")).hashCode(),
+            category = NotificationCompat.CATEGORY_STATUS
+        )
+    }
+
     private fun showCriticalNotification(alert: BreachAlert) =
         showCriticalNotification(applicationContext, alert)
 
@@ -160,6 +229,7 @@ class AlertSyncWorker(
 
     companion object {
         const val CRITICAL_CHANNEL_ID = "breach_watch_critical"
+        const val STALE_CHANNEL_ID = "breach_watch_stale_sources"
         const val QUIET_CHANNEL_ID = "breach_watch_quiet"
 
         fun showCriticalNotification(context: Context, alert: BreachAlert) {
@@ -202,7 +272,11 @@ class AlertSyncWorker(
             vibrationPattern: LongArray?,
             alertId: String?,
             silent: Boolean = false,
-            openCardBreach: Boolean = channelId == CRITICAL_CHANNEL_ID
+            openCardBreach: Boolean = channelId == CRITICAL_CHANNEL_ID,
+            openTab: Int? = if (openCardBreach) MainActivity.TAB_CARD_BREACH else null,
+            importance: Int = NotificationManager.IMPORTANCE_HIGH,
+            notificationId: Int? = null,
+            category: String = NotificationCompat.CATEGORY_ALARM
         ) {
             val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             // Quiet-hours notifications go to a separate low-importance channel
@@ -212,8 +286,7 @@ class AlertSyncWorker(
             val channel = NotificationChannel(
                 effectiveChannelId,
                 if (silent) "Quiet Hours Alerts" else channelName,
-                if (silent) NotificationManager.IMPORTANCE_LOW
-                else NotificationManager.IMPORTANCE_HIGH
+                if (silent) NotificationManager.IMPORTANCE_LOW else importance
             ).apply {
                 if (channelDescription != null) description = channelDescription
                 if (!silent && vibrationPattern != null) {
@@ -225,10 +298,12 @@ class AlertSyncWorker(
 
             val intent = Intent(context, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-                if (openCardBreach) {
-                    putExtra(MainActivity.EXTRA_OPEN_TAB, MainActivity.TAB_CARD_BREACH)
-                    putExtra(MainActivity.EXTRA_CRITICAL_FILTER, true)
-                    if (alertId != null) putExtra(MainActivity.EXTRA_ALERT_ID, alertId)
+                if (openTab != null) {
+                    putExtra(MainActivity.EXTRA_OPEN_TAB, openTab)
+                    if (openTab == MainActivity.TAB_CARD_BREACH) {
+                        putExtra(MainActivity.EXTRA_CRITICAL_FILTER, true)
+                        if (alertId != null) putExtra(MainActivity.EXTRA_ALERT_ID, alertId)
+                    }
                 }
             }
             val pendingIntent = PendingIntent.getActivity(
@@ -246,12 +321,14 @@ class AlertSyncWorker(
                 .setAutoCancel(true)
                 .setPriority(if (silent) NotificationCompat.PRIORITY_LOW else priority)
                 .setSilent(silent)
-                .setCategory(NotificationCompat.CATEGORY_ALARM)
+                .setCategory(category)
                 .setContentIntent(pendingIntent)
                 .build()
 
             manager.notify(
-                (channelId + (alertId ?: title) + System.currentTimeMillis()).hashCode(),
+                notificationId
+                    ?: (channelId + (alertId ?: title) +
+                        System.currentTimeMillis()).hashCode(),
                 notification
             )
         }

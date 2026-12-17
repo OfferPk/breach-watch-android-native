@@ -80,7 +80,7 @@ object AlertRepository {
                 requestMethod = "GET"
                 connectTimeout = 15000
                 readTimeout = 15000
-                setRequestProperty("User-Agent", "BreachWatchAndroid/2.1")
+                setRequestProperty("User-Agent", "BreachWatchAndroid/2.2")
                 prefs.getString(KEY_ETAG, null)?.let { setRequestProperty("If-None-Match", it) }
                 prefs.getString(KEY_LAST_MODIFIED, null)?.let {
                     setRequestProperty("If-Modified-Since", it)

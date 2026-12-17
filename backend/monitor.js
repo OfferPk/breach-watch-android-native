@@ -9,7 +9,7 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 const WATCHLIST_PATH = path.join(ROOT_DIR, "watchlist.json");
 const ALERTS_PATH = path.join(ROOT_DIR, "docs", "alerts.json");
 const USER_AGENT =
-  "BreachWatchMonitor/2.1 (Zero-Firebase Defensive Monitor; polite hourly poll)";
+  "BreachWatchMonitor/2.2 (Zero-Firebase Defensive Monitor; polite hourly poll)";
 
 // ---- Source health (v2.0) ----
 // Every checker records how its run went so the feed (and the app) can
@@ -297,40 +297,96 @@ async function checkRansomwareLive(watchlist) {
 function parseRssItems(xml) {
   const results = [];
   const itemMatches = xml.match(/<item[\s\S]*?<\/item>/gi) || [];
-  for (const block of itemMatches.slice(0, 25)) {
+  for (const block of itemMatches.slice(0, 40)) {
     const extract = (tag) => {
       const m = block.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, "i"));
       if (!m) return "";
       return m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     };
-    results.push({ title: extract("title"), link: extract("link"), pubDate: extract("pubDate"), description: extract("description") });
+    const categories = [...block.matchAll(/<category[^>]*>([\s\S]*?)<\/category>/gi)]
+      .map((m) => m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/<[^>]+>/g, " ").trim())
+      .filter(Boolean);
+    results.push({
+      title: extract("title"), link: extract("link"),
+      pubDate: extract("pubDate"), description: extract("description"),
+      categories,
+    });
   }
   return results;
 }
 
+// RSS relevance (v2.2). Until v2.1 an item had to match BOTH a generic
+// term AND a watchlist keyword (pakistan/bank/telecom/fintech/
+// healthcare/government), which was so narrow that BleepingComputer
+// fetched 0 run after run while DataBreaches.net scraped 2 — the feed
+// was effectively blind to security-press breach reporting. Now a
+// strong breach signal in the headline is enough on its own; the
+// watchlist keyword only raises severity. Description-only matches
+// need two distinct strong signals (or one plus a watchlist keyword),
+// so general malware/product news stays out. Only the public article
+// link and metadata labels are stored, never article body data.
+const RSS_STRONG_TERMS = [
+  /\bdata breach\b/i, /\bbreach(?:ed|es)?\b/i, /\bleak(?:ed|s|ing)?\b/i,
+  /\bransomware\b/i, /\bextortion\b/i, /\bexposed\b/i, /\bdata theft\b/i,
+  /\bstolen (?:data|records|information|files)\b/i, /\bcompromised\b/i,
+  /\bcyberattack\b/i, /\bhacked\b/i, /\bthreat actor/i,
+  /\brecords? (?:were |was )?(?:stolen|exposed|leaked)\b/i,
+];
+const RSS_EXCLUDE_TITLE =
+  /^(how to|deals?\b|review\b|best\b)|\b(removal guide|discount|coupon|giveaway|black friday|prime day)\b/i;
+function rssStrongHits(text) {
+  return RSS_STRONG_TERMS.filter((re) => re.test(text || "")).length;
+}
+function rssDataTypeLabels(text) {
+  const labels = [];
+  if (/ransomware|extortion/i.test(text)) labels.push("Ransomware");
+  if (/data breach|breached|leak/i.test(text)) labels.push("Data Breach Report");
+  if (/exposed/i.test(text)) labels.push("Exposed Data Report");
+  return labels;
+}
+
 async function checkRssFeeds(watchlist) {
   const items = [];
-  const terms = ["breach", "leak", "ransomware", "exposed", "data", "hack", "phishing"];
   for (const feed of watchlist.rss_feeds || []) {
     const before = items.length;
     try {
-      const xml = await fetchText(feed.url);
-      for (const entry of parseRssItems(xml)) {
-        const text = `${entry.title} ${entry.description}`;
-        if (!terms.some((t) => text.toLowerCase().includes(t)) || !matchesKeywords(text, watchlist.keywords)) continue;
+      const xml = await fetchTextRetry(feed.url,
+        "application/rss+xml, application/xml, text/xml");
+      const entries = parseRssItems(xml);
+      const seenLinks = new Set();
+      let watchlistHits = 0;
+      for (const entry of entries) {
+        if (!entry.title || RSS_EXCLUDE_TITLE.test(entry.title)) continue;
+        const linkKey = (entry.link || entry.title).toLowerCase();
+        if (seenLinks.has(linkKey)) continue;
+        const text = `${entry.title} ${entry.description} ${entry.categories.join(" ")}`;
+        const isWatch = matchesKeywords(text, watchlist.keywords);
+        const titleHits = rssStrongHits(entry.title);
+        const bodyHits = rssStrongHits(`${entry.description} ${entry.categories.join(" ")}`);
+        const relevant = titleHits >= 1 || bodyHits >= 2 || (bodyHits >= 1 && isWatch);
+        if (!relevant) continue;
+        seenLinks.add(linkKey);
+        if (isWatch) watchlistHits++;
+        const highSignal = isWatch ||
+          /ransomware|data breach|leak/i.test(entry.title);
         items.push({
           id: makeId(["rss", feed.name, entry.link || entry.title]),
           source: feed.name,
-          severity: "MEDIUM",
+          severity: highSignal ? "HIGH" : "MEDIUM",
           title: entry.title,
           summary: (entry.description || "").slice(0, 220),
           country: "Unknown",
-          data_types: [],
+          data_types: rssDataTypeLabels(text),
           affected_count: 0,
+          // Public reporting link only; safeSourceUrl drops anything
+          // that is not an allow-listed public host.
           url: safeSourceUrl(entry.link || "", safeSourceUrl(feed.url, "")),
           published_at: entry.pubDate ? new Date(entry.pubDate).toISOString() : new Date().toISOString(),
         });
+        if (items.length - before >= 12) break;
       }
+      console.log(`[RSS:${feed.name}] raw ${entries.length}, relevant ` +
+        `${items.length - before}, watchlist matches ${watchlistHits}`);
       healthOk(feed.name, items.length - before);
     } catch (err) {
       console.warn(`[RSS:${feed.name}] Skipped:`, err.message);
@@ -621,89 +677,234 @@ async function checkMaineAg() {
 
 
 async function checkHhsOcr() {
-  // HHS OCR HIPAA Breach Portal (v1.9): breaches of unsecured PHI
-  // affecting 500+ individuals, posted by the US Department of Health
-  // and Human Services as required by the HITECH Act. The portal is a
-  // session-based JSF app with no plain structured GET: load the
-  // frontpage (keeps the session cookie), submit "View HIPAA Breach
-  // Reports" with its ViewState, then read the results table the
-  // portal itself renders (newest first). Metadata labels and counts
-  // only: entity name, state, entity type, individuals affected,
-  // submission date, breach type and location labels. No personal
-  // data values exist in this table and none are fetched. The portal
-  // has no per-record public page, so the official listing URL is
-  // used and labelled homepage/listing, never exact. The whole flow
-  // is retried politely (fresh session, short delay) because the
-  // portal occasionally returns the frontpage instead of the table;
-  // any persistent layout change fails gracefully to [].
+  // HHS OCR HIPAA Breach Portal (v1.9, hardened v2.2): breaches of
+  // unsecured PHI affecting 500+ individuals, posted by the US
+  // Department of Health and Human Services as required by the HITECH
+  // Act. The portal is a session-based JSF app with no plain
+  // structured GET: load the frontpage (keeps the session cookie),
+  // submit "View HIPAA Breach Reports" with its ViewState, then read
+  // the results table the portal itself renders (newest first).
+  // Metadata labels and counts only: entity name, state, entity
+  // type, individuals affected, submission date, breach type and
+  // location labels. No personal data values exist in this table and
+  // none are fetched. The portal has no per-record public page, so
+  // the official listing URL is used and labelled homepage/listing,
+  // never exact.
+  //
+  // v2.2 hardening, after a run failed with "report table not found"
+  // (stored records were kept, but the source would have gone stale):
+  //  - every attempt starts from a FRESH session (new frontpage GET,
+  //    new cookies/ViewState) instead of re-POSTing a consumed
+  //    ViewState through the generic retry helper;
+  //  - all hidden form fields from the frontpage are submitted, not
+  //    just the ViewState, so a newly added JSF field cannot break
+  //    the post;
+  //  - two command-link parameter candidates are tried across
+  //    attempts: the jsfcljs {'id':'id'} pair and the anchor's own
+  //    component id;
+  //  - if the POST bounces back to the frontpage (session expired
+  //    mid-flow), the session is re-initialised from that response
+  //    (merged cookies + fresh ViewState) and posted once more;
+  //  - the results table is found by its header labels and columns
+  //    are mapped by header text, with the old fixed layout only as
+  //    a fallback, so a renamed table id or reordered column does
+  //    not stale the source;
+  //  - failures carry short stage diagnostics (which step, page
+  //    markers, length) into source health — never page content.
+  // Polite throughout: 30s timeout, 5 attempts max, 2s/5s/10s/15s
+  // backoff, clear user-agent. Any persistent failure returns [] and
+  // the caller keeps previously stored records; nothing is
+  // fabricated.
   const portalUrl = "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf";
-  let lastErr;
-  for (let attempt = 0; attempt < 3; attempt++) {
-    try {
-      const items = [];
-      const frontRes = await fetchWithRetry(portalUrl, { headers: { Accept: "text/html" } });
-      const front = await frontRes.text();
-      const cookies = (frontRes.headers.getSetCookie ? frontRes.headers.getSetCookie() : [])
-        .map((c) => c.split(";")[0]).join("; ");
-      const viewState = (front.match(/name="javax\.faces\.ViewState"[^>]*value="([^"]*)"/) || [])[1];
-      // The "View HIPAA Breach Reports" command link carries a generated
-      // component id; parse it from the page instead of hard-coding it.
-      const labelAt = front.indexOf("View HIPAA Breach Reports");
-      const param = labelAt >= 0
-        ? [...front.slice(Math.max(0, labelAt - 600), labelAt)
-            .matchAll(/\{'([^']+)':'([^']+)'\}/g)].pop()
-        : null;
-      if (!viewState || !param) throw new Error("HHS OCR frontpage layout changed");
-      const body = new URLSearchParams({
-        ocrForm: "ocrForm",
-        [param[1]]: param[2],
-        "javax.faces.ViewState": viewState,
-      });
-      const res = await fetchWithRetry(frontRes.url || portalUrl, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-          Accept: "text/html",
-          Referer: frontRes.url || portalUrl,
-          Cookie: cookies,
-        },
-        body: body.toString(),
-      });
-      const html = await res.text();
-      if (!/Name of Covered Entity/i.test(html) || !/Individuals Affected/i.test(html)) {
-        throw new Error("HHS OCR report table not found");
+  const diagnostics = [];
+
+  const mergeCookies = (existing, res) => {
+    const jar = new Map();
+    for (const part of String(existing || "").split(";")) {
+      const eq = part.indexOf("=");
+      if (eq > 0) jar.set(part.slice(0, eq).trim(), part.slice(eq + 1).trim());
+    }
+    const setCookies = res.headers.getSetCookie ? res.headers.getSetCookie() : [];
+    for (const c of setCookies) {
+      const first = c.split(";")[0];
+      const eq = first.indexOf("=");
+      if (eq > 0) jar.set(first.slice(0, eq).trim(), first.slice(eq + 1).trim());
+    }
+    return [...jar.entries()].map(([k, v]) => `${k}=${v}`).join("; ");
+  };
+
+  const hhsFetch = async (url, options = {}) => {
+    const res = await fetch(url, {
+      ...options,
+      headers: { "User-Agent": USER_AGENT, ...(options.headers || {}) },
+      signal: AbortSignal.timeout(30000),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+    return res;
+  };
+
+  // Parse the JSF form: ViewState (either attribute order), every
+  // hidden input, and the "View HIPAA Breach Reports" command-link
+  // parameter candidates.
+  const parseHhsForm = (html) => {
+    const hidden = {};
+    for (const m of html.matchAll(/<input[^>]*type="hidden"[^>]*>/gi)) {
+      const name = (m[0].match(/name="([^"]+)"/i) || [])[1];
+      const value = (m[0].match(/value="([^"]*)"/i) || [])[1];
+      if (name) hidden[name] = value || "";
+    }
+    const viewState = hidden["javax.faces.ViewState"] ||
+      (html.match(/name="javax\.faces\.ViewState"[^>]*value="([^"]*)"/) || [])[1] ||
+      (html.match(/value="([^"]*)"[^>]*name="javax\.faces\.ViewState"/) || [])[1];
+    const candidates = [];
+    const labelAt = html.indexOf("View HIPAA Breach Reports");
+    if (labelAt >= 0) {
+      const before = html.slice(Math.max(0, labelAt - 900), labelAt);
+      const jsf = [...before.matchAll(/\{'([^']+)':'([^']+)'\}/g)].pop();
+      if (jsf) candidates.push([jsf[1], jsf[2]]);
+      const anchorId = [...before.matchAll(/<a[^>]*\bid="([^"]+)"/gi)].pop();
+      if (anchorId && !candidates.some(([k]) => k === anchorId[1])) {
+        candidates.push([anchorId[1], anchorId[1]]);
       }
-      const tbody = (html.match(/id="ocrForm:reportResultTable_data"[^>]*>([\s\S]*?)<\/tbody>/i) || [])[1];
-      if (!tbody) throw new Error("HHS OCR results table missing");
+    }
+    return { viewState, hidden, candidates };
+  };
+
+  // Find the results table by header labels (any table id), map
+  // columns by header text, fall back to the v1.9 fixed layout.
+  // Returns { rows, rawRowCount } or null when no such table exists.
+  const parseHhsTable = (html) => {
+    const tables = html.match(/<table[^>]*>[\s\S]*?<\/table>/gi) || [];
+    const table = tables.find((t) =>
+      /covered entity/i.test(t) && /individuals affected/i.test(t)) ||
+      tables.find((t) => /reportResultTable/i.test(t));
+    if (!table) return null;
+    const headers = [...table.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/gi)]
+      .map((m) => decodeHtml(m[1]).toLowerCase());
+    const col = (re, fallback) => {
+      const i = headers.findIndex((h) => re.test(h));
+      return i >= 0 ? i : fallback;
+    };
+    // Fixed-layout fallbacks include the leading expand column.
+    const idx = {
+      name: col(/covered entity/, 1),
+      state: col(/^state/, 2),
+      entityType: col(/entity type/, 3),
+      affected: col(/individuals affected/, 4),
+      submitted: col(/submission date|date.*submission/, 5),
+      breachType: col(/type of breach/, 6),
+      location: col(/location/, 7),
+      baPresent: col(/business associate/, 8),
+    };
+    const tbody = (table.match(/<tbody[^>]*>([\s\S]*?)<\/tbody>/i) || [])[1] || table;
+    const rawRows = tbody.match(/<tr[^>]*>[\s\S]*?<\/tr>/gi) || [];
+    const rows = [];
+    for (const row of rawRows) {
+      const cells = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)]
+        .map((m) => decodeHtml(m[1]));
+      if (cells.length < 6) continue;
+      const get = (i) => (i >= 0 && i < cells.length ? cells[i] : "");
+      const name = get(idx.name);
+      if (!name || /covered entity/i.test(name)) continue;
+      rows.push({
+        name,
+        state: get(idx.state),
+        entityType: get(idx.entityType),
+        affectedRaw: get(idx.affected),
+        submitted: get(idx.submitted),
+        breachType: get(idx.breachType),
+        location: get(idx.location),
+        baPresent: get(idx.baPresent),
+      });
+    }
+    return { rows, rawRowCount: rawRows.length };
+  };
+
+  const postForm = async (form, candidate, cookies, referer) => {
+    const body = new URLSearchParams({
+      ocrForm: "ocrForm",
+      ...form.hidden,
+      [candidate[0]]: candidate[1],
+      "javax.faces.ViewState": form.viewState,
+    });
+    const res = await hhsFetch(referer || portalUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        Accept: "text/html",
+        Referer: referer || portalUrl,
+        ...(cookies ? { Cookie: cookies } : {}),
+      },
+      body: body.toString(),
+    });
+    return { html: await res.text(), cookies: mergeCookies(cookies, res), url: res.url };
+  };
+
+  let lastErr;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    try {
+      // Fresh session every attempt.
+      const frontRes = await hhsFetch(portalUrl, { headers: { Accept: "text/html" } });
+      const front = await frontRes.text();
+      let cookies = mergeCookies("", frontRes);
+      const form = parseHhsForm(front);
+      if (!form.viewState || form.candidates.length === 0) {
+        throw new Error(
+          `frontpage layout changed (viewState ${form.viewState ? "yes" : "no"}, ` +
+          `candidates ${form.candidates.length}, len ${front.length})`);
+      }
+      const candidate = form.candidates[attempt % form.candidates.length];
+      let { html, cookies: postCookies, url } =
+        await postForm(form, candidate, cookies, frontRes.url || portalUrl);
+      cookies = postCookies;
+      let parsed = parseHhsTable(html);
+      if (!parsed && /View HIPAA Breach Reports/i.test(html)) {
+        // Bounced back to the frontpage: session re-init from this
+        // very response (fresh ViewState + merged cookies), post once
+        // more within the same attempt.
+        diagnostics.push(`attempt ${attempt + 1}: post returned frontpage, re-init`);
+        const form2 = parseHhsForm(html);
+        if (form2.viewState && form2.candidates.length > 0) {
+          const retry = await postForm(
+            form2, form2.candidates[0], cookies, url || portalUrl);
+          html = retry.html;
+          parsed = parseHhsTable(html);
+        }
+      }
+      if (!parsed) {
+        throw new Error(
+          `report table not found (len ${html.length}, ` +
+          `frontpage ${/View HIPAA Breach Reports/i.test(html) ? "yes" : "no"}, ` +
+          `entity header ${/covered entity/i.test(html) ? "yes" : "no"})`);
+      }
+      if (parsed.rawRowCount > 0 && parsed.rows.length === 0) {
+        throw new Error(
+          `results table present but no rows parsed (${parsed.rawRowCount} raw rows)`);
+      }
+      if (parsed.rawRowCount === 0) {
+        throw new Error("results table present but empty");
+      }
       const cutoff = Date.now() - 60 * 24 * 60 * 60 * 1000;
-      const rows = tbody.match(/<tr[^>]*>[\s\S]*?<\/tr>/gi) || [];
-      for (const row of rows) {
-        const cells = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)]
-          .map((m) => decodeHtml(m[1]));
-        // Columns: expand, entity, state, entity type, individuals
-        // affected, submission date, breach type, location, business
-        // associate present, web description (not stored).
-        if (cells.length < 9) continue;
-        const [, name, state, entityType, affectedRaw, submitted, breachType, location, baPresent] = cells;
-        if (!name) continue;
-        const reported = usDateToIso(submitted);
+      const items = [];
+      for (const r of parsed.rows) {
+        const reported = usDateToIso(r.submitted);
         if (!reported || Date.parse(reported) < cutoff) continue;
-        const affected = Number(String(affectedRaw).replace(/[^0-9]/g, "")) || 0;
+        const affected = Number(String(r.affectedRaw).replace(/[^0-9]/g, "")) || 0;
         items.push({
-          id: makeId(["hhs-ocr", name, state, submitted, breachType, location]),
+          id: makeId(["hhs-ocr", r.name, r.state, r.submitted, r.breachType, r.location]),
           source: "HHS OCR HIPAA Breach Portal",
           source_type: "Official US Filing",
           verification_tier: "Official US Filing",
           severity: affected >= 100000 ? "CRITICAL" : affected >= 10000 ? "HIGH" : "MEDIUM",
-          title: name,
-          summary: `Official HHS OCR HIPAA breach filing. Entity type: ${entityType || "Not listed"}. ` +
+          title: r.name,
+          summary: `Official HHS OCR HIPAA breach filing. Entity type: ${r.entityType || "Not listed"}. ` +
             `${affected.toLocaleString()} individuals affected. ` +
-            `Type of breach: ${breachType || "Not listed"}. ` +
-            `Location of breached information: ${location || "Not listed"}. ` +
-            `Business associate present: ${baPresent || "Not listed"}. ` +
-            `Breach submission date: ${submitted}.`,
+            `Type of breach: ${r.breachType || "Not listed"}. ` +
+            `Location of breached information: ${r.location || "Not listed"}. ` +
+            `Business associate present: ${r.baPresent || "Not listed"}. ` +
+            `Breach submission date: ${r.submitted}.`,
           country: "US",
-          us_state: /^[A-Z]{2}$/.test(state) ? state : "Nationwide",
+          us_state: /^[A-Z]{2}$/.test(r.state) ? r.state : "Nationwide",
           data_types: ["Medical / HIPAA"],
           affected_count: affected,
           url: portalUrl,
@@ -712,15 +913,21 @@ async function checkHhsOcr() {
         if (items.length >= 40) break;
       }
       healthOk("HHS OCR HIPAA Breach Portal", items.length);
-      console.log(`[HHS OCR] ${items.length} recent HIPAA filings`);
+      console.log(`[HHS OCR] ${items.length} recent HIPAA filings ` +
+        `(attempt ${attempt + 1}${diagnostics.length ? "; " + diagnostics.join("; ") : ""})`);
       return items;
     } catch (err) {
       lastErr = err;
-      if (attempt < 2) await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));
+      diagnostics.push(`attempt ${attempt + 1}: ${err.message}`);
+      if (attempt < 4) {
+        await new Promise((r) => setTimeout(r, [2000, 5000, 10000, 15000][attempt]));
+      }
     }
   }
-  console.warn("[HHS OCR] Skipped:", lastErr && lastErr.message);
-  healthFail("HHS OCR HIPAA Breach Portal", lastErr);
+  const finalErr = new Error(
+    `HHS OCR failed after 5 attempts: ${diagnostics.join("; ")}`.slice(0, 200));
+  console.warn("[HHS OCR] Skipped:", finalErr.message);
+  healthFail("HHS OCR HIPAA Breach Portal", finalErr);
   return [];
 }
 

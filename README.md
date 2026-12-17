@@ -15,6 +15,37 @@
    - Run **Breach Watch Feed Updater** to populate `docs/alerts.json`.
    - Run **Build Native Android APK** to auto-compile `app-debug.apk` in the cloud and download it from Artifacts.
 
+## v2.2 — HHS hardening, BleepingComputer fix, stale-source notification
+
+**HHS OCR fetcher hardening:** after a feed run failed with "report
+table not found" (stored records kept, source at risk of going
+stale), the HHS fetcher now starts every attempt from a fresh
+session, submits all hidden JSF form fields, tries both command-link
+parameter forms, re-initialises the session if the post bounces back
+to the frontpage, and finds the results table by its header labels
+with columns mapped by header text. Five polite attempts with
+backoff; failures record short stage diagnostics in source health.
+Stored records are never lost and nothing is fabricated.
+
+**BleepingComputer fetched 0 — fixed:** RSS items previously had to
+match both a generic term and a watchlist keyword
+(pakistan/bank/telecom/fintech/healthcare/government), so
+BleepingComputer fetched 0 run after run. Now a strong breach signal
+in the headline (breach, leak, ransomware, extortion, exposed,
+stolen data…) is enough; a watchlist keyword only raises severity.
+Description-only matches need two strong signals, guides/deals are
+excluded, max 12 items per feed. Only public article links and
+metadata labels are stored.
+
+**Stale-source local notification:** when a source crosses 48 hours
+without a successful run (or has none recorded, like Maine AG), the
+background worker posts one local notification naming it — then
+silence for that source until it recovers and goes stale again, so
+never spam. Several sources crossing together get one summary.
+Toggle in Watchlist ("Stale source notification (48h)", on by
+default, included in backup); quiet hours silence it; tapping opens
+Watchlist > Feed Sources. Zero Firebase, WorkManager only.
+
 ## v2.1 — HIBP records kept in feed, stale-source warning
 
 **Have I Been Pwned reserved feed space:** HIBP breaches carry an exact
