@@ -15,6 +15,19 @@
    - Run **Breach Watch Feed Updater** to populate `docs/alerts.json`.
    - Run **Build Native Android APK** to auto-compile `app-debug.apk` in the cloud and download it from Artifacts.
 
+## v1.8 — Saved Alerts view and search
+
+Bookmarked alerts now have a dedicated home: the **Saved** mode in
+**Card Breach** (with count) and a **Saved Alerts** section in the
+**Watchlist** tab. Saved cards render from the full on-device copies, so
+they remain visible — with victim warning, report pack and share card
+working — even after the alert rotates out of the live feed; removing a
+bookmark removes it from Saved immediately. **Search** is now in both
+Feed and Card Breach: company, source, country (name or code), US state
+(name or code) and data-type labels, every word must match (try
+"texas card"), with a clear (✕) button, combined with USA Only, category
+chips, KPI triage and sort. Metadata labels only, still zero-Firebase.
+
 ## v1.7 — Urdu warnings, report history, exact source links
 
 The victim warning can now be shared in **English, Roman Urdu or Urdu

@@ -142,6 +142,58 @@ object BreachMetadata {
         return "$compact affected"
     }
 
+    // US state names so search matches "texas" as well as the "TX" code
+    // stored in usState.
+    private val usStateNames = mapOf(
+        "AL" to "Alabama", "AK" to "Alaska", "AZ" to "Arizona",
+        "AR" to "Arkansas", "CA" to "California", "CO" to "Colorado",
+        "CT" to "Connecticut", "DE" to "Delaware", "DC" to "District of Columbia",
+        "FL" to "Florida", "GA" to "Georgia", "HI" to "Hawaii",
+        "ID" to "Idaho", "IL" to "Illinois", "IN" to "Indiana",
+        "IA" to "Iowa", "KS" to "Kansas", "KY" to "Kentucky",
+        "LA" to "Louisiana", "ME" to "Maine", "MD" to "Maryland",
+        "MA" to "Massachusetts", "MI" to "Michigan", "MN" to "Minnesota",
+        "MS" to "Mississippi", "MO" to "Missouri", "MT" to "Montana",
+        "NE" to "Nebraska", "NV" to "Nevada", "NH" to "New Hampshire",
+        "NJ" to "New Jersey", "NM" to "New Mexico", "NY" to "New York",
+        "NC" to "North Carolina", "ND" to "North Dakota", "OH" to "Ohio",
+        "OK" to "Oklahoma", "OR" to "Oregon", "PA" to "Pennsylvania",
+        "RI" to "Rhode Island", "SC" to "South Carolina",
+        "SD" to "South Dakota", "TN" to "Tennessee", "TX" to "Texas",
+        "UT" to "Utah", "VT" to "Vermont", "VA" to "Virginia",
+        "WA" to "Washington", "WV" to "West Virginia", "WI" to "Wisconsin",
+        "WY" to "Wyoming"
+    )
+
+    /**
+     * Search match over metadata only (v1.8): company/title, summary,
+     * source, country code + name, US state code + name, data-type labels
+     * (friendly and raw), severity and verification label. Every word in
+     * the query must match somewhere, so "texas card" or
+     * "pakistan passwords" narrow the results. Actual personal data is
+     * never searched because none exists in the app.
+     */
+    fun matchesSearch(alert: BreachAlert, query: String): Boolean {
+        val terms = query.trim().lowercase()
+            .split(Regex("\\s+")).filter { it.isNotEmpty() }
+        if (terms.isEmpty()) return true
+        val haystack = buildString {
+            append(alert.title).append(' ')
+            append(alert.summary).append(' ')
+            append(alert.source).append(' ')
+            append(alert.severity).append(' ')
+            append(countryCode(alert)).append(' ')
+            append(countryLabel(countryCode(alert))).append(' ')
+            append(alert.usState).append(' ')
+            append(usStateNames[alert.usState.trim().uppercase()] ?: "").append(' ')
+            append(usStateLabel(alert)).append(' ')
+            append(dataTypeLabels(alert).joinToString(" ")).append(' ')
+            append(alert.dataTypes.joinToString(" ")).append(' ')
+            append(verificationLabel(alert))
+        }.lowercase()
+        return terms.all { it in haystack }
+    }
+
     fun isPaymentCard(alert: BreachAlert): Boolean {
         val labels = dataTypeLabels(alert).joinToString(" ").lowercase()
         return listOf("card", "payment", "bank", "financial").any { it in labels }

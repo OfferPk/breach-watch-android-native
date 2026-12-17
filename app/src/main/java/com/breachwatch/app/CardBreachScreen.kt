@@ -17,6 +17,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
@@ -71,9 +73,12 @@ fun CardBreachScreen(
     var sortMode by remember { mutableStateOf("NEWEST") }
     var reviewedIds by remember { mutableStateOf(ReviewedStore.reviewedIds(context)) }
     var usaOnly by remember { mutableStateOf(WatchlistStore.usaOnly(context)) }
-    var savedIds by remember {
-        mutableStateOf(BackupManager.savedAlerts(context).map { it.id }.toSet())
-    }
+    var query by remember { mutableStateOf("") }
+    // Full saved copies (v1.8): the Saved mode reads from here, so a
+    // bookmarked alert stays visible with all its actions even after it
+    // rotates out of the live feed.
+    var savedAlerts by remember { mutableStateOf(BackupManager.savedAlerts(context)) }
+    val savedIds = remember(savedAlerts) { savedAlerts.map { it.id }.toSet() }
     val watchlistKeywords = remember { WatchlistStore.keywords(context) }
     val priorityCountry = remember { WatchlistStore.priorityCountry(context) }
     // Opened from a critical notification while the app was already running.
@@ -118,16 +123,24 @@ fun CardBreachScreen(
     }
     val filtered = remember(
         alerts, countryFilter, modeFilter, kpiFilter, subFilter, sortMode, reviewedIds,
-        usaOnly
+        usaOnly, query, savedAlerts
     ) {
-        val base = alerts.filter { a ->
-            val countryOk = countryFilter == "ALL" || BreachMetadata.countryCode(a) == countryFilter
+        // Saved mode lists the on-device bookmarked copies instead of the
+        // live feed. Search, category chips and sort still apply, but the
+        // feed-triage filters (USA Only, country, KPI) do not hide saved
+        // alerts — a bookmarked non-US alert must never vanish from Saved
+        // just because USA Only defaults on.
+        val savedMode = modeFilter == "SAVED"
+        val source = if (savedMode) savedAlerts else alerts
+        val base = source.filter { a ->
+            val countryOk = savedMode || countryFilter == "ALL" ||
+                BreachMetadata.countryCode(a) == countryFilter
             val modeOk = when (modeFilter) {
                 "CRITICAL" -> BreachMetadata.isCritical(a)
                 "CARD" -> BreachMetadata.isCardOrFinancial(a)
                 else -> true
             }
-            val kpiOk = when (kpiFilter) {
+            val kpiOk = if (savedMode) true else when (kpiFilter) {
                 "NEW24" -> BreachMetadata.isNew24h(a)
                 "UNREVIEWED" -> a.id !in reviewedIds
                 "WATCHLIST_PK" -> isWatchlistOrPriority(a)
@@ -144,8 +157,9 @@ fun CardBreachScreen(
                 "UNREVIEWED" -> a.id !in reviewedIds
                 else -> true
             }
-            val usaOk = !usaOnly || BreachMetadata.isUs(a)
-            countryOk && modeOk && kpiOk && subOk && usaOk
+            val usaOk = savedMode || !usaOnly || BreachMetadata.isUs(a)
+            val searchOk = BreachMetadata.matchesSearch(a, query)
+            countryOk && modeOk && kpiOk && subOk && usaOk && searchOk
         }
         when (sortMode) {
             "IMPACT" -> base.sortedWith(
@@ -174,6 +188,24 @@ fun CardBreachScreen(
             color = Color(0xFF94A3B8), fontSize = 13.sp,
             modifier = Modifier.padding(vertical = 6.dp)
         )
+        // Search (v1.8): company, source, country, state or data-type
+        // label; combines with USA Only, chips, KPI and sort below.
+        OutlinedTextField(
+            value = query,
+            onValueChange = { query = it },
+            placeholder = { Text("Search company, source, country, state, data type...") },
+            leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search") },
+            trailingIcon = {
+                if (query.isNotEmpty()) {
+                    IconButton(onClick = { query = "" }) {
+                        Icon(Icons.Default.Close, contentDescription = "Clear search")
+                    }
+                }
+            },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(Modifier.height(8.dp))
         // Critical Triage Summary Bar: tap a KPI to filter, tap again to clear.
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -308,20 +340,51 @@ fun CardBreachScreen(
                 onClick = { modeFilter = "CARD" },
                 label = { Text("Card / financial / ID only") }
             )
+            FilterChip(
+                selected = modeFilter == "SAVED",
+                onClick = { modeFilter = "SAVED" },
+                label = { Text("Saved · ${savedAlerts.size}") }
+            )
+        }
+        if (modeFilter == "SAVED") {
+            Text(
+                "Bookmarked alerts stay here on this phone even after they " +
+                    "leave the live feed. Search, category chips and sort " +
+                    "apply; USA Only, country and KPI filters apply to the " +
+                    "live feed only. Removing a bookmark removes it here too.",
+                color = Color(0xFF94A3B8), fontSize = 12.sp,
+                modifier = Modifier.padding(top = 4.dp)
+            )
         }
         Text(
-            text = "${filtered.size} alerts · Last sync: $updatedAt",
+            text = if (modeFilter == "SAVED") {
+                "${filtered.size} saved alerts"
+            } else {
+                "${filtered.size} alerts · Last sync: $updatedAt"
+            },
             color = Color.Gray, fontSize = 12.sp,
             modifier = Modifier.padding(vertical = 6.dp)
         )
-        if (loading && filtered.isEmpty()) {
+        if (loading && filtered.isEmpty() && modeFilter != "SAVED") {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
             }
         } else if (filtered.isEmpty()) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text(
-                    "No alerts match this filter in the current feed.",
+                    when {
+                        modeFilter == "SAVED" && savedAlerts.isEmpty() ->
+                            "No saved alerts yet. Tap the bookmark icon on any " +
+                                "alert and it will stay here, even after it " +
+                                "leaves the live feed."
+                        query.isNotBlank() ->
+                            "No alerts match \"$query\" with these filters. " +
+                                "Tap the ✕ in the search box to clear it."
+                        modeFilter == "SAVED" ->
+                            "No saved alerts match these filters."
+                        else ->
+                            "No alerts match this filter in the current feed."
+                    },
                     color = Color.Gray
                 )
             }
@@ -345,9 +408,12 @@ fun CardBreachScreen(
                         saved = alert.id in savedIds,
                         onSavedChange = { value ->
                             BackupManager.setSaved(context, alert, value)
-                            savedIds = if (value) savedIds + alert.id
-                                       else savedIds - alert.id
-                        }
+                            // Reload the saved copies so Saved mode, the
+                            // chip count and bookmark icons stay in sync;
+                            // unbookmarking in Saved removes the card now.
+                            savedAlerts = BackupManager.savedAlerts(context)
+                        },
+                        alwaysShowActions = modeFilter == "SAVED"
                     )
                 }
             }
@@ -363,7 +429,11 @@ fun CardBreachCard(
     reviewed: Boolean = false,
     onReviewedChange: (Boolean) -> Unit = {},
     saved: Boolean = false,
-    onSavedChange: (Boolean) -> Unit = {}
+    onSavedChange: (Boolean) -> Unit = {},
+    // Saved views pass true: victim warning and report pack must stay
+    // available on a bookmarked alert even after recency decay means it
+    // no longer scores as critical.
+    alwaysShowActions: Boolean = false
 ) {
     val context = LocalContext.current
     val badgeColor = when (alert.severity) {
@@ -558,7 +628,9 @@ fun CardBreachCard(
                     )
                 }
             }
-            if (BreachMetadata.isCritical(alert) || BreachMetadata.isCardOrFinancial(alert)) {
+            if (alwaysShowActions || BreachMetadata.isCritical(alert) ||
+                BreachMetadata.isCardOrFinancial(alert)
+            ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = { showLanguagePicker = true }) {
                         Text("Victim warning")

@@ -21,10 +21,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Password
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
@@ -298,8 +300,9 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
                 )
                 else -> a.severity == severityFilter
             }
-            val qOk = query.isBlank() ||
-                "${a.title} ${a.summary} ${a.source}".contains(query, ignoreCase = true)
+            // Company, source, country, state and data-type labels (v1.8);
+            // every word must match, combined with the severity chips.
+            val qOk = BreachMetadata.matchesSearch(a, query)
             sevOk && qOk
         }
     }
@@ -308,7 +311,15 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
         OutlinedTextField(
             value = query,
             onValueChange = { query = it },
-            placeholder = { Text("Search org, country, source...") },
+            placeholder = { Text("Search company, source, country, state, data type...") },
+            leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search") },
+            trailingIcon = {
+                if (query.isNotEmpty()) {
+                    IconButton(onClick = { query = "" }) {
+                        Icon(Icons.Default.Close, contentDescription = "Clear search")
+                    }
+                }
+            },
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
@@ -334,7 +345,15 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
             }
         } else if (filtered.isEmpty()) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("No alerts yet. Pull Refresh or wait for the next feed update.", color = Color.Gray)
+                Text(
+                    if (query.isNotBlank()) {
+                        "No alerts match \"$query\" with this filter. " +
+                            "Tap the ✕ in the search box to clear it."
+                    } else {
+                        "No alerts yet. Pull Refresh or wait for the next feed update."
+                    },
+                    color = Color.Gray
+                )
             }
         } else {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -541,6 +560,8 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
         })
         HorizontalDivider(color = Color(0xFF1E293B))
         key(historyReloadSignal) { ReportHistorySection() }
+        HorizontalDivider(color = Color(0xFF1E293B))
+        key("saved-$historyReloadSignal") { SavedAlertsSection() }
         Text(
             "Tap a chip to remove it. Changes apply to the Feed immediately and survive restart.",
             color = Color.Gray, fontSize = 12.sp
@@ -908,6 +929,59 @@ fun ReportHistoryEntryRow(
                     onClick = { onNoteSaved(note) }
                 ) { Text("Save note") }
                 OutlinedButton(onClick = onDelete) { Text("Delete") }
+            }
+        }
+    }
+}
+
+/**
+ * Saved Alerts (v1.8): dedicated view of bookmarked alerts in the
+ * Watchlist tab. Cards render from the full on-device copies, so they
+ * stay here with victim warning, report pack and share card working
+ * even after the alert rotates out of the live feed. Removing the
+ * bookmark removes the card from this section immediately. The same
+ * saved list is also available as the "Saved" mode in Card Breach.
+ */
+@Composable
+fun SavedAlertsSection() {
+    val context = LocalContext.current
+    var savedAlerts by remember { mutableStateOf(BackupManager.savedAlerts(context)) }
+    var reviewedIds by remember { mutableStateOf(ReviewedStore.reviewedIds(context)) }
+    Text(
+        "Saved Alerts · ${savedAlerts.size}",
+        style = MaterialTheme.typography.titleMedium, color = Color.White
+    )
+    Text(
+        "Alerts you bookmarked, kept on this phone even after they leave " +
+            "the live feed. Victim warning, report pack and share card " +
+            "work here too. Tap the bookmark on a card to remove it from " +
+            "Saved. Included in Backup & Restore.",
+        color = Color(0xFF94A3B8), fontSize = 13.sp
+    )
+    if (savedAlerts.isEmpty()) {
+        Text(
+            "No saved alerts yet. Tap the bookmark icon on any alert in " +
+                "Feed or Card Breach and it will appear here.",
+            color = Color.Gray, fontSize = 13.sp
+        )
+    } else {
+        savedAlerts.forEach { alert ->
+            key(alert.id) {
+                CardBreachCard(
+                    alert = alert,
+                    reviewed = alert.id in reviewedIds,
+                    onReviewedChange = { value ->
+                        ReviewedStore.setReviewed(context, alert.id, value)
+                        reviewedIds = if (value) reviewedIds + alert.id
+                                      else reviewedIds - alert.id
+                    },
+                    saved = true,
+                    onSavedChange = { value ->
+                        BackupManager.setSaved(context, alert, value)
+                        savedAlerts = BackupManager.savedAlerts(context)
+                    },
+                    alwaysShowActions = true
+                )
             }
         }
     }
