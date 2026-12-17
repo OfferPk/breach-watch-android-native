@@ -59,6 +59,8 @@ function isExactSourceLink(url) {
     const host = u.hostname.toLowerCase();
     const path = u.pathname.toLowerCase();
     if (host.endsWith("ransomware.live")) return false;
+  // HHS OCR portal: official listing page, no per-record public page.
+  if (host.endsWith("ocrportal.hhs.gov")) return false;
     if (host.endsWith("cisa.gov")) return u.search.includes("search_api_fulltext=");
     if (host.endsWith("texasattorneygeneral.gov")) return false;
     if (host.endsWith("oag.my.site.com")) return u.hash.startsWith("#BR-");
@@ -524,6 +526,109 @@ async function checkMaineAg() {
 }
 
 
+
+async function checkHhsOcr() {
+  // HHS OCR HIPAA Breach Portal (v1.9): breaches of unsecured PHI
+  // affecting 500+ individuals, posted by the US Department of Health
+  // and Human Services as required by the HITECH Act. The portal is a
+  // session-based JSF app with no plain structured GET: load the
+  // frontpage (keeps the session cookie), submit "View HIPAA Breach
+  // Reports" with its ViewState, then read the results table the
+  // portal itself renders (newest first). Metadata labels and counts
+  // only: entity name, state, entity type, individuals affected,
+  // submission date, breach type and location labels. No personal
+  // data values exist in this table and none are fetched. The portal
+  // has no per-record public page, so the official listing URL is
+  // used and labelled homepage/listing, never exact. The whole flow
+  // is retried politely (fresh session, short delay) because the
+  // portal occasionally returns the frontpage instead of the table;
+  // any persistent layout change fails gracefully to [].
+  const portalUrl = "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf";
+  let lastErr;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const items = [];
+      const frontRes = await fetchWithRetry(portalUrl, { headers: { Accept: "text/html" } });
+      const front = await frontRes.text();
+      const cookies = (frontRes.headers.getSetCookie ? frontRes.headers.getSetCookie() : [])
+        .map((c) => c.split(";")[0]).join("; ");
+      const viewState = (front.match(/name="javax\.faces\.ViewState"[^>]*value="([^"]*)"/) || [])[1];
+      // The "View HIPAA Breach Reports" command link carries a generated
+      // component id; parse it from the page instead of hard-coding it.
+      const labelAt = front.indexOf("View HIPAA Breach Reports");
+      const param = labelAt >= 0
+        ? [...front.slice(Math.max(0, labelAt - 600), labelAt)
+            .matchAll(/\{'([^']+)':'([^']+)'\}/g)].pop()
+        : null;
+      if (!viewState || !param) throw new Error("HHS OCR frontpage layout changed");
+      const body = new URLSearchParams({
+        ocrForm: "ocrForm",
+        [param[1]]: param[2],
+        "javax.faces.ViewState": viewState,
+      });
+      const res = await fetchWithRetry(frontRes.url || portalUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Accept: "text/html",
+          Referer: frontRes.url || portalUrl,
+          Cookie: cookies,
+        },
+        body: body.toString(),
+      });
+      const html = await res.text();
+      if (!/Name of Covered Entity/i.test(html) || !/Individuals Affected/i.test(html)) {
+        throw new Error("HHS OCR report table not found");
+      }
+      const tbody = (html.match(/id="ocrForm:reportResultTable_data"[^>]*>([\s\S]*?)<\/tbody>/i) || [])[1];
+      if (!tbody) throw new Error("HHS OCR results table missing");
+      const cutoff = Date.now() - 60 * 24 * 60 * 60 * 1000;
+      const rows = tbody.match(/<tr[^>]*>[\s\S]*?<\/tr>/gi) || [];
+      for (const row of rows) {
+        const cells = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)]
+          .map((m) => decodeHtml(m[1]));
+        // Columns: expand, entity, state, entity type, individuals
+        // affected, submission date, breach type, location, business
+        // associate present, web description (not stored).
+        if (cells.length < 9) continue;
+        const [, name, state, entityType, affectedRaw, submitted, breachType, location, baPresent] = cells;
+        if (!name) continue;
+        const reported = usDateToIso(submitted);
+        if (!reported || Date.parse(reported) < cutoff) continue;
+        const affected = Number(String(affectedRaw).replace(/[^0-9]/g, "")) || 0;
+        items.push({
+          id: makeId(["hhs-ocr", name, state, submitted, breachType, location]),
+          source: "HHS OCR HIPAA Breach Portal",
+          source_type: "Official US Filing",
+          verification_tier: "Official US Filing",
+          severity: affected >= 100000 ? "CRITICAL" : affected >= 10000 ? "HIGH" : "MEDIUM",
+          title: name,
+          summary: `Official HHS OCR HIPAA breach filing. Entity type: ${entityType || "Not listed"}. ` +
+            `${affected.toLocaleString()} individuals affected. ` +
+            `Type of breach: ${breachType || "Not listed"}. ` +
+            `Location of breached information: ${location || "Not listed"}. ` +
+            `Business associate present: ${baPresent || "Not listed"}. ` +
+            `Breach submission date: ${submitted}.`,
+          country: "US",
+          us_state: /^[A-Z]{2}$/.test(state) ? state : "Nationwide",
+          data_types: ["Medical / HIPAA"],
+          affected_count: affected,
+          url: portalUrl,
+          published_at: reported,
+        });
+        if (items.length >= 40) break;
+      }
+      console.log(`[HHS OCR] ${items.length} recent HIPAA filings`);
+      return items;
+    } catch (err) {
+      lastErr = err;
+      if (attempt < 2) await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));
+    }
+  }
+  console.warn("[HHS OCR] Skipped:", lastErr && lastErr.message);
+  return [];
+}
+
 async function main() {
   const watchlist = loadJson(WATCHLIST_PATH, { keywords: [], countries: [], authorized_domains: [] });
   const existing = loadJson(ALERTS_PATH, { updated_at: null, total_alerts: 0, alerts: [] });
@@ -538,22 +643,30 @@ async function main() {
     checkCaliforniaAg(),
     checkTexasAg(),
     checkMaineAg(),
+    checkHhsOcr(),
   ])).flat();
 
-  // Normalize US metadata on every record, including older stored alerts.
-  const normalizeUs = (a) => {
+  // Normalize metadata on every record, including older stored alerts
+  // (v1.9 quality pass). Values are derived only from what the record
+  // already states — never guessed: us_state only on US records (empty
+  // elsewhere), source_type from the existing source name, and
+  // verification_tier from the existing source (Ransomware.live claims
+  // stay claims, HIBP stays Verified, the rest Advisory, matching the
+  // app's verification labels).
+  const normalizeRecord = (a) => {
     const country = String(a.country || "").toUpperCase();
     const summaryCountry = (String(a.summary || "").match(/Country:\s*([A-Za-z]{2})\b/) || [])[1];
     const code = country.length === 2 ? country : (summaryCountry || "").toUpperCase();
-    if (code !== "US") return a;
+    const isUs = code === "US";
     return {
       ...a,
-      country: "US",
-      us_state: a.us_state || a.usState || "Nationwide",
+      country: code || a.country || "Unknown",
+      us_state: isUs ? (a.us_state || a.usState || "Nationwide") : "",
       source_type: a.source_type || a.sourceType ||
         (a.source === "Ransomware.live" ? "Ransomware Claim" : a.source),
       verification_tier: a.verification_tier || a.verificationTier ||
-        (a.source === "Ransomware.live" ? "Ransomware Claim" : "Advisory"),
+        (a.source === "Ransomware.live" ? "Ransomware Claim"
+          : a.source === "Have I Been Pwned" ? "Verified" : "Advisory"),
       affected_count: Number(a.affected_count ?? a.affectedCount ?? 0),
     };
   };
@@ -570,10 +683,53 @@ async function main() {
     }
     return a;
   });
-  const merged = [...fresh, ...upgradedExisting].map(normalizeUs)
+  // Dedup (v1.9): the same normalized title from the same source is one
+  // alert reported twice — keep the newest. The same entity filed with
+  // two different official sources (e.g. Texas AG and California AG
+  // notices for one breach) is NOT a duplicate: each carries its own
+  // exact public notice, so both are kept.
+  const normalizedTitle = (t) => String(t || "").toLowerCase()
+    .replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
+  const deduped = [];
+  const seenTitleSource = new Set();
+  let duplicatesRemoved = 0;
+  for (const a of [...fresh, ...upgradedExisting]
+      .sort((x, y) => Date.parse(y.published_at || 0) - Date.parse(x.published_at || 0))) {
+    const key = `${normalizedTitle(a.title)}|${String(a.source || "").toLowerCase()}`;
+    if (seenTitleSource.has(key)) { duplicatesRemoved++; continue; }
+    seenTitleSource.add(key);
+    deduped.push(a);
+  }
+  const sorted = deduped.map(normalizeRecord)
     .map((a) => ({ ...a, exact_source_link: isExactSourceLink(a.url || "") }))
+    .sort((a, b) => Date.parse(b.published_at || 0) - Date.parse(a.published_at || 0));
+  // Reserved space for official US filings (v1.9): HHS OCR posts HIPAA
+  // filings weeks after submission and the state AG lists also lag, so a
+  // pure newest-first cap lets high-volume ransomware claims push every
+  // official filing out of the stored feed. Keep the newest filings per
+  // official source, then fill the rest of the cap newest-first.
+  const cap = watchlist.max_alerts_stored || 250;
+  const reservedPerSource = {
+    "CISA KEV": 25,
+    "HHS OCR HIPAA Breach Portal": 25,
+    "Texas Attorney General": 15,
+    "California Attorney General": 15,
+    "Maine Attorney General": 10,
+  };
+  const selected = new Map();
+  for (const [source, keep] of Object.entries(reservedPerSource)) {
+    for (const a of sorted.filter((x) => x.source === source).slice(0, keep)) {
+      selected.set(a.id, a);
+    }
+  }
+  for (const a of sorted) {
+    if (selected.size >= cap) break;
+    if (!selected.has(a.id)) selected.set(a.id, a);
+  }
+  const merged = [...selected.values()]
     .sort((a, b) => Date.parse(b.published_at || 0) - Date.parse(a.published_at || 0))
-    .slice(0, watchlist.max_alerts_stored || 250);
+    .slice(0, cap);
+  console.log(`Duplicates removed (same title + same source): ${duplicatesRemoved}`);
 
   fs.mkdirSync(path.dirname(ALERTS_PATH), { recursive: true });
   fs.writeFileSync(ALERTS_PATH, JSON.stringify({

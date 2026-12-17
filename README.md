@@ -15,6 +15,34 @@
    - Run **Breach Watch Feed Updater** to populate `docs/alerts.json`.
    - Run **Build Native Android APK** to auto-compile `app-debug.apk` in the cloud and download it from Artifacts.
 
+## v1.9 — Alert detail view and HHS OCR HIPAA source
+
+Tapping any alert card — **Feed**, **Card Breach** or **Saved** — now opens
+a **detail sheet** with everything in one place: severity and why it is
+critical, country/state, reported and breach dates, affected count,
+data-type labels, source name with its exact public link (or an honest
+homepage/listing label), verification badge, the Immediate Actions
+playbook, and every action together — Open Source, Victim Warning (with
+language picker), Report Pack, Share Card, Copy Advisory, Bookmark/Save
+and Reviewed. Card buttons keep working as before.
+
+New official source: the **HHS OCR HIPAA Breach Portal** (breaches of
+unsecured protected health information affecting 500+ individuals, posted
+by the US Department of Health and Human Services). The fetcher reads the
+portal's own public results table — entity name, state, entity type,
+individuals affected, submission date, breach type and location labels
+only, never personal data values — with timeout, polite retry and
+graceful fallback. The portal has no per-record public page, so its
+official listing link is labelled homepage/listing, never exact.
+Official US filings (CISA KEV, HHS OCR, Texas/California/Maine AG) now
+have reserved space in the stored feed so lagging official filings are
+not pushed out by high-volume ransomware claims. Feed quality pass:
+same-title duplicates from the same source are deduplicated (the same
+entity filed with two different official sources is kept, each with its
+own exact notice), and every record carries `source_type` and
+`verification_tier` derived from its existing source, with `us_state`
+only on US records. Metadata labels only, still zero-Firebase.
+
 ## v1.8 — Saved Alerts view and search
 
 Bookmarked alerts now have a dedicated home: the **Saved** mode in

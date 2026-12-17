@@ -244,6 +244,9 @@ object BreachMetadata {
         val fragment = uri.rawFragment ?: ""
         return when {
             host.endsWith("ransomware.live") -> false // homepage only, by design
+            // HHS OCR portal has no per-record public page; the link opens
+            // the official breach-report listing, never an exact report.
+            host.endsWith("ocrportal.hhs.gov") -> false
             host.endsWith("cisa.gov") -> query.contains("search_api_fulltext=")
             host.endsWith("texasattorneygeneral.gov") -> false // listing page
             host.endsWith("oag.my.site.com") -> fragment.startsWith("BR-")

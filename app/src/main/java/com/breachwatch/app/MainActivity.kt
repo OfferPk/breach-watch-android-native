@@ -361,11 +361,7 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
                     val isMatch = WatchlistStore.matchesText(
                         keywords, "${alert.title} ${alert.summary} ${alert.source}"
                     )
-                    AlertCard(alert, isMatch) {
-                        BreachMetadata.safeSourceUrl(alert)?.let { safeUrl ->
-                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(safeUrl)))
-                        }
-                    }
+                    AlertCard(alert, isMatch)
                 }
             }
         }
@@ -570,7 +566,7 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
 }
 
 @Composable
-fun AlertCard(alert: BreachAlert, isWatchlistMatch: Boolean, onClick: () -> Unit) {
+fun AlertCard(alert: BreachAlert, isWatchlistMatch: Boolean) {
     val context = LocalContext.current
     var reviewed by remember(alert.id) {
         mutableStateOf(ReviewedStore.isReviewed(context, alert.id))
@@ -578,6 +574,9 @@ fun AlertCard(alert: BreachAlert, isWatchlistMatch: Boolean, onClick: () -> Unit
     var saved by remember(alert.id) {
         mutableStateOf(BackupManager.isSaved(context, alert.id))
     }
+    // v1.9: tapping the card opens the detail sheet (all info + actions);
+    // Open Source lives inside it. Reviewed/bookmark/share still work here.
+    var showDetail by remember(alert.id) { mutableStateOf(false) }
     val badgeColor = when (alert.severity) {
         "CRITICAL", "HIGH" -> Color(0xFFEF4444)
         "MEDIUM" -> Color(0xFFF59E0B)
@@ -588,7 +587,7 @@ fun AlertCard(alert: BreachAlert, isWatchlistMatch: Boolean, onClick: () -> Unit
         shape = RoundedCornerShape(12.dp),
         modifier = Modifier.fillMaxWidth()
             .alpha(if (reviewed) 0.55f else 1f)
-            .clickable { onClick() }
+            .clickable { showDetail = true }
     ) {
         Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -620,8 +619,7 @@ fun AlertCard(alert: BreachAlert, isWatchlistMatch: Boolean, onClick: () -> Unit
             Text(
                 "${BreachMetadata.countryLabel(BreachMetadata.countryCode(alert))} · " +
                     "${BreachMetadata.publishedDate(alert)} · Source: ${alert.source}" +
-                    if (BreachMetadata.safeSourceUrl(alert) != null) " · Tap to open source report"
-                    else " · Source link not shown (not a verified public report)",
+                    " · Tap for details and all actions",
                 color = Color.Gray, fontSize = 12.sp
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -657,6 +655,22 @@ fun AlertCard(alert: BreachAlert, isWatchlistMatch: Boolean, onClick: () -> Unit
                 }
             }
         }
+    }
+    if (showDetail) {
+        AlertDetailSheet(
+            alert = alert,
+            reviewed = reviewed,
+            onReviewedChange = {
+                reviewed = it
+                ReviewedStore.setReviewed(context, alert.id, it)
+            },
+            saved = saved,
+            onSavedChange = {
+                saved = it
+                BackupManager.setSaved(context, alert, it)
+            },
+            onDismiss = { showDetail = false }
+        )
     }
 }
 

@@ -1,11 +1,5 @@
 package com.breachwatch.app
 
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
-import android.content.Intent
-import android.widget.Toast
-import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -36,7 +30,6 @@ import com.breachwatch.app.data.AlertRepository
 import com.breachwatch.app.data.BackupManager
 import com.breachwatch.app.data.BreachAlert
 import com.breachwatch.app.data.BreachMetadata
-import com.breachwatch.app.data.ReportHistoryStore
 import com.breachwatch.app.data.ReviewedStore
 import com.breachwatch.app.data.WatchlistStore
 import com.breachwatch.app.share.AlertCardSharer
@@ -445,12 +438,16 @@ fun CardBreachCard(
     val sourceUrl = BreachMetadata.safeSourceUrl(alert)
     var actionPlanExpanded by remember(alert.id) { mutableStateOf(false) }
     var showLanguagePicker by remember(alert.id) { mutableStateOf(false) }
+    // v1.9: tapping the card opens the full detail sheet with every
+    // action in one place; the buttons below keep working as before.
+    var showDetail by remember(alert.id) { mutableStateOf(false) }
 
     Surface(
         color = Color(0xFF111827),
         shape = RoundedCornerShape(12.dp),
         modifier = Modifier.fillMaxWidth()
             .alpha(if (reviewed) 0.55f else 1f)
+            .clickable { showDetail = true }
             .then(
             if (isHighlighted) Modifier.border(2.dp, Color(0xFFEF4444), RoundedCornerShape(12.dp))
             else Modifier
@@ -552,9 +549,7 @@ fun CardBreachCard(
             Spacer(Modifier.height(8.dp))
             Text("Source: ${alert.source}", color = Color.Gray, fontSize = 12.sp)
             if (sourceUrl != null) {
-                TextButton(onClick = {
-                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(sourceUrl)))
-                }) {
+                TextButton(onClick = { openAlertSource(context, alert) }) {
                     Text(
                         if (BreachMetadata.isExactSourceLink(alert)) {
                             "Open Source (exact report)"
@@ -569,6 +564,10 @@ fun CardBreachCard(
                     color = Color.Gray, fontSize = 12.sp
                 )
             }
+            Text(
+                "Tap card for full details and all actions",
+                color = Color(0xFF64748B), fontSize = 12.sp
+            )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(
                     checked = reviewed,
@@ -600,17 +599,7 @@ fun CardBreachCard(
                 OutlinedButton(onClick = { actionPlanExpanded = !actionPlanExpanded }) {
                     Text(if (actionPlanExpanded) "Hide Action Plan" else "Action Plan")
                 }
-                OutlinedButton(onClick = {
-                    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE)
-                        as ClipboardManager
-                    clipboard.setPrimaryClip(
-                        ClipData.newPlainText(
-                            "Breach Watch advisory",
-                            BreachMetadata.copyAdvisoryText(alert)
-                        )
-                    )
-                    Toast.makeText(context, "Advisory copied", Toast.LENGTH_SHORT).show()
-                }) {
+                OutlinedButton(onClick = { copyAdvisory(context, alert) }) {
                     Text("Copy Advisory")
                 }
             }
@@ -635,18 +624,7 @@ fun CardBreachCard(
                     Button(onClick = { showLanguagePicker = true }) {
                         Text("Victim warning")
                     }
-                    OutlinedButton(onClick = {
-                        // Keep an on-device record of this report-pack share;
-                        // add who it was sent to later in Watchlist > Report
-                        // History, or delete the record there.
-                        ReportHistoryStore.recordReportPack(context, alert)
-                        val share = Intent(Intent.ACTION_SEND).apply {
-                            type = "text/plain"
-                            putExtra(Intent.EXTRA_SUBJECT, "Breach Watch report pack: ${alert.title}")
-                            putExtra(Intent.EXTRA_TEXT, BreachMetadata.shareReportText(alert))
-                        }
-                        context.startActivity(Intent.createChooser(share, "Share report pack"))
-                    }) {
+                    OutlinedButton(onClick = { shareReportPack(context, alert) }) {
                         Text("Report pack")
                     }
                 }
@@ -660,44 +638,16 @@ fun CardBreachCard(
                 )
             }
     if (showLanguagePicker) {
-        AlertDialog(
-            onDismissRequest = { showLanguagePicker = false },
-            title = { Text("Victim warning language") },
-            text = {
-                Column {
-                    Text(
-                        "Choose the language for the warning message:",
-                        color = Color(0xFF94A3B8), fontSize = 13.sp
-                    )
-                    BreachMetadata.WarningLanguage.values().forEach { language ->
-                        TextButton(onClick = {
-                            showLanguagePicker = false
-                            val share = Intent(Intent.ACTION_SEND).apply {
-                                type = "text/plain"
-                                putExtra(
-                                    Intent.EXTRA_SUBJECT,
-                                    "Warning: data breach at ${alert.title}"
-                                )
-                                putExtra(
-                                    Intent.EXTRA_TEXT,
-                                    BreachMetadata.victimWarningText(alert, language)
-                                )
-                            }
-                            context.startActivity(
-                                Intent.createChooser(share, "Share victim warning")
-                            )
-                        }) {
-                            Text(language.label, fontSize = 16.sp)
-                        }
-                    }
-                }
-            },
-            confirmButton = {},
-            dismissButton = {
-                TextButton(onClick = { showLanguagePicker = false }) {
-                    Text("Cancel")
-                }
-            }
+        VictimWarningLanguagePicker(alert) { showLanguagePicker = false }
+    }
+    if (showDetail) {
+        AlertDetailSheet(
+            alert = alert,
+            reviewed = reviewed,
+            onReviewedChange = onReviewedChange,
+            saved = saved,
+            onSavedChange = onSavedChange,
+            onDismiss = { showDetail = false }
         )
     }
 
