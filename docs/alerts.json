@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T10:41:14.766Z",
+  "updated_at": "2026-12-17T11:54:50.262Z",
   "total_alerts": 250,
   "alerts": [
     {
@@ -12,7 +12,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-17T06:09:09.670948+00:00"
+      "published_at": "2026-12-17T06:09:09.670948+00:00",
+      "exact_source_link": false
     },
     {
       "id": "d3f882cd751ac7e6",
@@ -24,7 +25,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-17T02:28:36.923779+00:00"
+      "published_at": "2026-12-17T02:28:36.923779+00:00",
+      "exact_source_link": false
     },
     {
       "id": "9cc48e77d0eb7fb6",
@@ -36,7 +38,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-17T02:28:03.329510+00:00"
+      "published_at": "2026-12-17T02:28:03.329510+00:00",
+      "exact_source_link": false
     },
     {
       "id": "999e14c9ce71965f",
@@ -48,7 +51,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-17T00:41:13.397879+00:00"
+      "published_at": "2026-12-17T00:41:13.397879+00:00",
+      "exact_source_link": false
     },
     {
       "id": "bebc2608ae9bd232",
@@ -63,7 +67,8 @@
       "published_at": "2026-12-17T00:40:52.774403+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "0b3e4607012b3177",
@@ -78,7 +83,8 @@
       "published_at": "2026-12-17T00:40:32.047608+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "8166a3c22b458b0e",
@@ -93,7 +99,8 @@
       "published_at": "2026-12-16T23:29:45.527493+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "aa945fd0d0ad8703",
@@ -108,7 +115,8 @@
       "published_at": "2026-12-16T23:29:00.678763+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "38a988064927a841",
@@ -120,7 +128,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T23:28:38.022553+00:00"
+      "published_at": "2026-12-16T23:28:38.022553+00:00",
+      "exact_source_link": false
     },
     {
       "id": "bf9e8906b7fc6a9d",
@@ -135,7 +144,8 @@
       "published_at": "2026-12-16T23:27:51.050733+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "f4fdf042e59ea338",
@@ -150,7 +160,8 @@
       "published_at": "2026-12-16T23:27:28.288994+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "b78c92fa66568eeb",
@@ -162,7 +173,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T23:26:52.252466+00:00"
+      "published_at": "2026-12-16T23:26:52.252466+00:00",
+      "exact_source_link": false
     },
     {
       "id": "d406fbe5f3f7b763",
@@ -177,7 +189,8 @@
       "published_at": "2026-12-16T23:26:29.543010+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "5a4596e9b443a06f",
@@ -189,7 +202,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T23:26:07.121053+00:00"
+      "published_at": "2026-12-16T23:26:07.121053+00:00",
+      "exact_source_link": false
     },
     {
       "id": "973cc4bc077bf390",
@@ -201,7 +215,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T23:25:44.172704+00:00"
+      "published_at": "2026-12-16T23:25:44.172704+00:00",
+      "exact_source_link": false
     },
     {
       "id": "0743fa085c4e7255",
@@ -216,7 +231,8 @@
       "published_at": "2026-12-16T23:24:35.526541+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "a0f795e41384171a",
@@ -231,7 +247,8 @@
       "published_at": "2026-12-16T23:23:49.152038+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "8f3702abebb51b12",
@@ -243,7 +260,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T23:23:25.898094+00:00"
+      "published_at": "2026-12-16T23:23:25.898094+00:00",
+      "exact_source_link": false
     },
     {
       "id": "2acd43e1c908a304",
@@ -258,7 +276,8 @@
       "published_at": "2026-12-16T23:22:38.768744+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "5479c912b31f84d1",
@@ -273,7 +292,8 @@
       "published_at": "2026-12-16T23:22:15.637090+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "2f269bb897e25d72",
@@ -288,7 +308,8 @@
       "published_at": "2026-12-16T23:21:52.807890+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "62aefb7dc11c237d",
@@ -303,7 +324,8 @@
       "published_at": "2026-12-16T23:20:54.679337+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "3157bdc4c4cf3354",
@@ -318,7 +340,8 @@
       "published_at": "2026-12-16T23:20:19.616456+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "9472958c054e4e70",
@@ -330,7 +353,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T21:09:42.257363+00:00"
+      "published_at": "2026-12-16T21:09:42.257363+00:00",
+      "exact_source_link": false
     },
     {
       "id": "4be83c598c039fe7",
@@ -345,7 +369,8 @@
       "published_at": "2026-12-16T21:08:40.797948+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "5e817f450e9eb369",
@@ -360,7 +385,8 @@
       "published_at": "2026-12-16T19:39:47.867453+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "451fa1b203aa4573",
@@ -375,7 +401,8 @@
       "published_at": "2026-12-16T19:38:51.355714+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "aad63ef8def00fbe",
@@ -387,7 +414,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T19:37:56.414463+00:00"
+      "published_at": "2026-12-16T19:37:56.414463+00:00",
+      "exact_source_link": false
     },
     {
       "id": "5fbfa4eccaf73fe0",
@@ -402,7 +430,8 @@
       "published_at": "2026-12-16T19:28:43.367092+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "f97c7470045e7289",
@@ -414,7 +443,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T19:28:20.306943+00:00"
+      "published_at": "2026-12-16T19:28:20.306943+00:00",
+      "exact_source_link": false
     },
     {
       "id": "7d966e9b0bdf6cdf",
@@ -429,7 +459,8 @@
       "published_at": "2026-12-16T19:27:46.164147+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "79a7f8f243e161a3",
@@ -444,7 +475,8 @@
       "published_at": "2026-12-16T19:27:12.559777+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "9a0e3c8268950351",
@@ -456,7 +488,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T19:26:05.069410+00:00"
+      "published_at": "2026-12-16T19:26:05.069410+00:00",
+      "exact_source_link": false
     },
     {
       "id": "e1ea6a83afc3435c",
@@ -468,7 +501,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T19:25:31.265313+00:00"
+      "published_at": "2026-12-16T19:25:31.265313+00:00",
+      "exact_source_link": false
     },
     {
       "id": "b37b38238886699f",
@@ -483,7 +517,8 @@
       "published_at": "2026-12-16T19:24:56.761781+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "d664b8a8a5914db8",
@@ -498,7 +533,8 @@
       "published_at": "2026-12-16T19:24:22.488706+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "c84093d2c8bed74a",
@@ -510,7 +546,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T19:23:38.155286+00:00"
+      "published_at": "2026-12-16T19:23:38.155286+00:00",
+      "exact_source_link": false
     },
     {
       "id": "ebfcc4f8b3a5bba4",
@@ -522,7 +559,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T19:23:15.387712+00:00"
+      "published_at": "2026-12-16T19:23:15.387712+00:00",
+      "exact_source_link": false
     },
     {
       "id": "e597416d5fc0650b",
@@ -534,7 +572,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T19:22:52.629745+00:00"
+      "published_at": "2026-12-16T19:22:52.629745+00:00",
+      "exact_source_link": false
     },
     {
       "id": "461655acd4030eeb",
@@ -549,7 +588,8 @@
       "published_at": "2026-12-16T19:22:29.476212+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "c906a65fc7eea99b",
@@ -564,7 +604,8 @@
       "published_at": "2026-12-16T19:22:06.861784+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "b6bfafd5796bbc95",
@@ -576,7 +617,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T19:21:43.932455+00:00"
+      "published_at": "2026-12-16T19:21:43.932455+00:00",
+      "exact_source_link": false
     },
     {
       "id": "01f3f76913a53643",
@@ -588,7 +630,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T19:21:20.959288+00:00"
+      "published_at": "2026-12-16T19:21:20.959288+00:00",
+      "exact_source_link": false
     },
     {
       "id": "02d0a9df58e0bbe0",
@@ -603,7 +646,8 @@
       "published_at": "2026-12-16T19:20:57.054348+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "ebd969d915d98642",
@@ -618,7 +662,8 @@
       "published_at": "2026-12-16T19:20:34.520273+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "d3ba823fc7de9fcb",
@@ -633,7 +678,8 @@
       "published_at": "2026-12-16T18:26:43.185351+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "5bcbd72da0abffc6",
@@ -648,7 +694,8 @@
       "published_at": "2026-12-16T18:23:23.312030+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "9297d67611167b49",
@@ -663,7 +710,8 @@
       "published_at": "2026-12-16T18:08:12.332163+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "fd0c53428c5dfae6",
@@ -678,7 +726,8 @@
       "published_at": "2026-12-16T18:06:59.586968+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "0c6dc657178b7aad",
@@ -693,7 +742,8 @@
       "published_at": "2026-12-16T18:05:47.310465+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "79acec2a3a23a2e1",
@@ -708,7 +758,8 @@
       "published_at": "2026-12-16T18:05:10.813102+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "7ef6ebe05d697b96",
@@ -723,7 +774,8 @@
       "published_at": "2026-12-16T18:04:20.662696+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "035be9523edc43ed",
@@ -738,7 +790,8 @@
       "published_at": "2026-12-16T18:02:20.277095+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "667f71ace6c85558",
@@ -753,7 +806,8 @@
       "published_at": "2026-12-16T18:01:45.128230+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "8c5abff5938cfd96",
@@ -768,7 +822,8 @@
       "published_at": "2026-12-16T18:01:09.788242+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "904fca598a08af34",
@@ -783,7 +838,8 @@
       "published_at": "2026-12-16T17:59:54.276937+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "4e0c3b8b8f0c068d",
@@ -798,7 +854,8 @@
       "published_at": "2026-12-16T17:59:18.818113+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "25d23fc7710d343d",
@@ -813,7 +870,8 @@
       "published_at": "2026-12-16T17:58:43.599241+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "a89a6c70da8f31ca",
@@ -828,7 +886,8 @@
       "published_at": "2026-12-16T17:58:08.137124+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "e44bdbbae09156ae",
@@ -843,7 +902,8 @@
       "published_at": "2026-12-16T17:57:30.078993+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "e17b5c8b62303195",
@@ -858,7 +918,8 @@
       "published_at": "2026-12-16T17:56:54.539109+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "1b15c638462fd1f1",
@@ -873,7 +934,8 @@
       "published_at": "2026-12-16T17:55:07.395260+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "56972add1d5c7b41",
@@ -888,7 +950,8 @@
       "published_at": "2026-12-16T17:54:27.852867+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "0d1d93a81c4c1dfa",
@@ -903,7 +966,8 @@
       "published_at": "2026-12-16T17:53:51.880461+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "becdbc35b0a9ca52",
@@ -918,7 +982,8 @@
       "published_at": "2026-12-16T17:37:52.606851+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "9662865015e00047",
@@ -933,7 +998,8 @@
       "published_at": "2026-12-16T17:36:09.541902+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "5227b66eb4247c74",
@@ -945,7 +1011,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T17:32:50.657066+00:00"
+      "published_at": "2026-12-16T17:32:50.657066+00:00",
+      "exact_source_link": false
     },
     {
       "id": "bc7dc887a9ccbb11",
@@ -957,7 +1024,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T17:29:21.990896+00:00"
+      "published_at": "2026-12-16T17:29:21.990896+00:00",
+      "exact_source_link": false
     },
     {
       "id": "57edc34923493164",
@@ -972,7 +1040,8 @@
       "published_at": "2026-12-16T17:03:07.720219+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "2dd271a3c1502ad3",
@@ -984,7 +1053,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T17:02:00.302559+00:00"
+      "published_at": "2026-12-16T17:02:00.302559+00:00",
+      "exact_source_link": false
     },
     {
       "id": "ef3333a8d5bad874",
@@ -999,7 +1069,8 @@
       "published_at": "2026-12-16T17:01:26.528454+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "14dbb03bacb8fbb0",
@@ -1014,7 +1085,8 @@
       "published_at": "2026-12-16T16:59:42.122399+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "a6393c8de6c73ba8",
@@ -1026,7 +1098,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T16:59:19.598526+00:00"
+      "published_at": "2026-12-16T16:59:19.598526+00:00",
+      "exact_source_link": false
     },
     {
       "id": "d37bd03b076fa44d",
@@ -1041,7 +1114,8 @@
       "published_at": "2026-12-16T16:58:23.338135+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "bb4fe8ff54e9d82c",
@@ -1053,7 +1127,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T16:58:00.060875+00:00"
+      "published_at": "2026-12-16T16:58:00.060875+00:00",
+      "exact_source_link": false
     },
     {
       "id": "7d4e144e59d12050",
@@ -1065,7 +1140,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T16:57:36.638115+00:00"
+      "published_at": "2026-12-16T16:57:36.638115+00:00",
+      "exact_source_link": false
     },
     {
       "id": "defff9f2d2f06d30",
@@ -1077,7 +1153,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T16:57:13.482323+00:00"
+      "published_at": "2026-12-16T16:57:13.482323+00:00",
+      "exact_source_link": false
     },
     {
       "id": "28717f0c21af0381",
@@ -1092,7 +1169,8 @@
       "published_at": "2026-12-16T16:56:40.370744+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "ca23433bd1f50c28",
@@ -1107,7 +1185,8 @@
       "published_at": "2026-12-16T16:55:41.094461+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "e132e79bc1889007",
@@ -1122,7 +1201,8 @@
       "published_at": "2026-12-16T16:55:07.771834+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "3f000b6a7a970103",
@@ -1137,7 +1217,8 @@
       "published_at": "2026-12-16T16:53:57.308636+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "1150610e3c88ab7d",
@@ -1149,7 +1230,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T16:53:34.336961+00:00"
+      "published_at": "2026-12-16T16:53:34.336961+00:00",
+      "exact_source_link": false
     },
     {
       "id": "bc52071d87f5579a",
@@ -1161,7 +1243,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T16:52:48.689589+00:00"
+      "published_at": "2026-12-16T16:52:48.689589+00:00",
+      "exact_source_link": false
     },
     {
       "id": "615bd8bb9c290a51",
@@ -1176,7 +1259,8 @@
       "published_at": "2026-12-16T16:52:03.562906+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "989a23ff19c62c7e",
@@ -1188,7 +1272,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T16:50:54.848876+00:00"
+      "published_at": "2026-12-16T16:50:54.848876+00:00",
+      "exact_source_link": false
     },
     {
       "id": "89eb9e417381f4e3",
@@ -1200,7 +1285,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T16:50:20.345800+00:00"
+      "published_at": "2026-12-16T16:50:20.345800+00:00",
+      "exact_source_link": false
     },
     {
       "id": "c295182fb588593f",
@@ -1212,7 +1298,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://databreaches.net/2026/12/16/almost-150000-hit-in-latest-data-leak-through-vodafoneziggos-vendor/",
-      "published_at": "2026-12-16T15:02:01.000Z"
+      "published_at": "2026-12-16T15:02:01.000Z",
+      "exact_source_link": true
     },
     {
       "id": "ec68de187a2ee7b6",
@@ -1224,7 +1311,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://databreaches.net/2026/12/16/hong-kong-proposes-48-hour-mandatory-data-breach-reporting-fines-up-to-8m/",
-      "published_at": "2026-12-16T15:01:12.000Z"
+      "published_at": "2026-12-16T15:01:12.000Z",
+      "exact_source_link": true
     },
     {
       "id": "9b9e570f4f9a9186",
@@ -1239,7 +1327,8 @@
       "published_at": "2026-12-16T14:26:02.952841+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "8d97b169a4b5a6e1",
@@ -1254,7 +1343,8 @@
       "published_at": "2026-12-16T11:55:11.017639+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "7f891175633d1482",
@@ -1266,7 +1356,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T10:39:31.503525+00:00"
+      "published_at": "2026-12-16T10:39:31.503525+00:00",
+      "exact_source_link": false
     },
     {
       "id": "3ec3a55d8674c628",
@@ -1278,7 +1369,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T09:37:41.634071+00:00"
+      "published_at": "2026-12-16T09:37:41.634071+00:00",
+      "exact_source_link": false
     },
     {
       "id": "76188ffbc9ca2127",
@@ -1293,7 +1385,8 @@
       "published_at": "2026-12-16T09:37:01.520095+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "069e3239507ec511",
@@ -1305,7 +1398,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T07:14:23.747108+00:00"
+      "published_at": "2026-12-16T07:14:23.747108+00:00",
+      "exact_source_link": false
     },
     {
       "id": "72a56411f51422ab",
@@ -1320,7 +1414,8 @@
       "published_at": "2026-12-16T07:01:24.759967+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "e1e828c390236b96",
@@ -1335,7 +1430,8 @@
       "published_at": "2026-12-16T03:01:35.684066+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "2cf36cec502ec6fb",
@@ -1350,7 +1446,8 @@
       "published_at": "2026-12-16T03:01:12.372541+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "96d2f9615f7bd954",
@@ -1365,7 +1462,8 @@
       "published_at": "2026-12-16T03:00:37.718423+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "59e0385a81826652",
@@ -1380,7 +1478,8 @@
       "published_at": "2026-12-16T03:00:00.675009+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "f85e31380699650c",
@@ -1395,7 +1494,8 @@
       "published_at": "2026-12-16T02:59:25.439440+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "b608b38c77ef9486",
@@ -1407,7 +1507,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T00:20:41.198099+00:00"
+      "published_at": "2026-12-16T00:20:41.198099+00:00",
+      "exact_source_link": false
     },
     {
       "id": "311065a6506cd12d",
@@ -1423,8 +1524,9 @@
         "Vulnerability (CISA KEV)"
       ],
       "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-12-16T00:00:00.000Z"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-32793",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "4d12bb8df2fc2feb",
@@ -1440,8 +1542,9 @@
         "Vulnerability (CISA KEV)"
       ],
       "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-12-16T00:00:00.000Z"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-26771",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "dbffd99d1a838c4d",
@@ -1457,8 +1560,9 @@
         "Vulnerability (CISA KEV)"
       ],
       "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-12-16T00:00:00.000Z"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-3157",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "cd81d5354f8681fd",
@@ -1474,8 +1578,9 @@
         "Vulnerability (CISA KEV)"
       ],
       "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-12-16T00:00:00.000Z"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-120017",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "46f49260ae766d6b",
@@ -1491,8 +1596,9 @@
         "Vulnerability (CISA KEV)"
       ],
       "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-12-16T00:00:00.000Z"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-29927",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "6b354f002a729420",
@@ -1508,8 +1614,9 @@
         "Vulnerability (CISA KEV)"
       ],
       "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-12-16T00:00:00.000Z"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-86934",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "19c056ab6d69efa7",
@@ -1525,8 +1632,9 @@
         "Vulnerability (CISA KEV)"
       ],
       "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-12-16T00:00:00.000Z"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-58072",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "351d8d1d6d73917b",
@@ -1542,8 +1650,9 @@
         "Vulnerability (CISA KEV)"
       ],
       "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-12-16T00:00:00.000Z"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-58073",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "c22711a79ffccc70",
@@ -1559,8 +1668,9 @@
         "Vulnerability (CISA KEV)"
       ],
       "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-12-16T00:00:00.000Z"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-41225",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "e1977dcf7208979a",
@@ -1576,8 +1686,9 @@
         "Vulnerability (CISA KEV)"
       ],
       "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-12-16T00:00:00.000Z"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-54249",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "595ac151342c3dd2",
@@ -1593,8 +1704,9 @@
         "Vulnerability (CISA KEV)"
       ],
       "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-12-16T00:00:00.000Z"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4576",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "402f442f114f9ced",
@@ -1610,8 +1722,9 @@
         "Vulnerability (CISA KEV)"
       ],
       "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-12-16T00:00:00.000Z"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4123",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "4489f96336440663",
@@ -1627,8 +1740,9 @@
         "Vulnerability (CISA KEV)"
       ],
       "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-12-16T00:00:00.000Z"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4388",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "f86d44f1dfd2bd61",
@@ -1644,8 +1758,9 @@
         "Vulnerability (CISA KEV)"
       ],
       "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-12-16T00:00:00.000Z"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-46337",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "fc35eb666e876706",
@@ -1661,8 +1776,9 @@
         "Vulnerability (CISA KEV)"
       ],
       "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-12-16T00:00:00.000Z"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-38474",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "aefe1766fc570859",
@@ -1678,8 +1794,9 @@
         "Vulnerability (CISA KEV)"
       ],
       "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-12-16T00:00:00.000Z"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-25608",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "ee95a6edd3b2623e",
@@ -1695,8 +1812,9 @@
         "Vulnerability (CISA KEV)"
       ],
       "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-12-16T00:00:00.000Z"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-37152",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "a3c1152cd490b67d",
@@ -1712,8 +1830,9 @@
         "Vulnerability (CISA KEV)"
       ],
       "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-12-16T00:00:00.000Z"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2023-45648",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "80a2a9a77ff752ac",
@@ -1729,8 +1848,9 @@
         "Vulnerability (CISA KEV)"
       ],
       "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-12-16T00:00:00.000Z"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-0342",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "d376635580dc145a",
@@ -1746,8 +1866,9 @@
         "Vulnerability (CISA KEV)"
       ],
       "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-12-16T00:00:00.000Z"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142383",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "aefe16a1eb972550",
@@ -1763,8 +1884,9 @@
         "Vulnerability (CISA KEV)"
       ],
       "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-12-16T00:00:00.000Z"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-131524",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "5ddd6e19aeb3cd91",
@@ -1780,8 +1902,9 @@
         "Vulnerability (CISA KEV)"
       ],
       "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-12-16T00:00:00.000Z"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145705",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "fb03a33894ddfdaf",
@@ -1796,7 +1919,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634586",
-      "published_at": "2026-12-16T00:00:00.000Z"
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "37ba6b7af33dae24",
@@ -1811,7 +1935,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634532",
-      "published_at": "2026-12-16T00:00:00.000Z"
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "8d68919cca8faa0f",
@@ -1826,7 +1951,8 @@
       "published_at": "2026-12-15T22:45:46.048032+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "ea5598d401d3d32e",
@@ -1841,7 +1967,8 @@
       "published_at": "2026-12-15T20:54:09.027827+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "d90fe824202d0d47",
@@ -1856,7 +1983,8 @@
       "published_at": "2026-12-15T20:52:26.946141+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "9c3da7d0f650cbb5",
@@ -1871,7 +1999,8 @@
       "published_at": "2026-12-15T19:27:43.245359+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "09e97530dbf87bac",
@@ -1886,7 +2015,8 @@
       "published_at": "2026-12-15T19:27:04.065246+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "b97022edd0d191d5",
@@ -1898,7 +2028,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-15T19:26:24.247496+00:00"
+      "published_at": "2026-12-15T19:26:24.247496+00:00",
+      "exact_source_link": false
     },
     {
       "id": "0268e580e8183200",
@@ -1913,7 +2044,8 @@
       "published_at": "2026-12-15T19:25:16.032717+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "61083b2af3774564",
@@ -1928,7 +2060,8 @@
       "published_at": "2026-12-15T19:24:38.367132+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "ee70b4c92d087a6c",
@@ -1943,7 +2076,8 @@
       "published_at": "2026-12-15T19:24:03.549870+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "4c5ade97b0a4252b",
@@ -1958,7 +2092,8 @@
       "published_at": "2026-12-15T19:23:24.656296+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "4d11544c41ca4899",
@@ -1973,7 +2108,8 @@
       "published_at": "2026-12-15T19:22:13.335077+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "005cfa7f05e7efb6",
@@ -1988,7 +2124,8 @@
       "published_at": "2026-12-15T19:21:40.058482+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "41aac9b15b9f6dfb",
@@ -2003,7 +2140,8 @@
       "published_at": "2026-12-15T19:21:04.982638+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "5de3fabc507da59e",
@@ -2018,7 +2156,8 @@
       "published_at": "2026-12-15T18:25:11.494445+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "33e38fb5edf3d2a4",
@@ -2033,7 +2172,8 @@
       "published_at": "2026-12-15T18:24:28.084272+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "f79e2cf2d04291ea",
@@ -2048,7 +2188,8 @@
       "published_at": "2026-12-15T18:23:54.661929+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "e6ed1e96888d53c0",
@@ -2063,7 +2204,8 @@
       "published_at": "2026-12-15T18:23:19.415683+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "913c82235255dc78",
@@ -2078,7 +2220,8 @@
       "published_at": "2026-12-15T18:22:43.224414+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "022d5b63bbaa491c",
@@ -2093,7 +2236,8 @@
       "published_at": "2026-12-15T18:22:08.377165+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "84c8f29e312a452d",
@@ -2108,7 +2252,8 @@
       "published_at": "2026-12-15T18:21:35.018888+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "3616f85024c25ed3",
@@ -2123,7 +2268,8 @@
       "published_at": "2026-12-15T17:13:10.561774+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "b595e10b59453538",
@@ -2138,7 +2284,8 @@
       "published_at": "2026-12-15T17:11:12.016716+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "a8d53d9aae063dcc",
@@ -2153,7 +2300,8 @@
       "published_at": "2026-12-15T17:09:42.697253+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "d7efd89f48bbf97f",
@@ -2165,7 +2313,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://databreaches.net/2026/12/15/cyberattack-on-spanish-payment-platform-may-have-exposed-data-from-500000-bank-cards/",
-      "published_at": "2026-12-15T13:49:17.000Z"
+      "published_at": "2026-12-15T13:49:17.000Z",
+      "exact_source_link": true
     },
     {
       "id": "58e228d94db09557",
@@ -2177,7 +2326,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-15T13:28:13.134480+00:00"
+      "published_at": "2026-12-15T13:28:13.134480+00:00",
+      "exact_source_link": false
     },
     {
       "id": "c34b58e01a725b84",
@@ -2192,7 +2342,8 @@
       "published_at": "2026-12-15T09:45:11.238713+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "3e5286f71c86710f",
@@ -2204,7 +2355,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-15T05:56:52.088185+00:00"
+      "published_at": "2026-12-15T05:56:52.088185+00:00",
+      "exact_source_link": false
     },
     {
       "id": "e400870fff89d3e5",
@@ -2219,7 +2371,8 @@
       "published_at": "2026-12-15T05:56:16.346451+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "c53aff5aa0d27118",
@@ -2234,7 +2387,8 @@
       "published_at": "2026-12-15T05:55:40.467810+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "5e4ecb2c2444218e",
@@ -2249,7 +2403,8 @@
       "published_at": "2026-12-15T05:51:43.946954+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "65c414ecec98c608",
@@ -2265,8 +2420,9 @@
         "Vulnerability (CISA KEV)"
       ],
       "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-12-15T00:00:00.000Z"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142119",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "443d581b29789ed0",
@@ -2282,8 +2438,9 @@
         "Vulnerability (CISA KEV)"
       ],
       "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published_at": "2026-12-15T00:00:00.000Z"
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-123903",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "dbe3cf26efa725cb",
@@ -2298,7 +2455,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634419",
-      "published_at": "2026-12-15T00:00:00.000Z"
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "83248e157971c194",
@@ -2313,7 +2471,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634405",
-      "published_at": "2026-12-15T00:00:00.000Z"
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "173a46c920ef0e2e",
@@ -2328,7 +2487,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634380",
-      "published_at": "2026-12-15T00:00:00.000Z"
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "bc3df8deaebe3e35",
@@ -2347,8 +2507,9 @@
         "Date of Birth"
       ],
       "affected_count": 615,
-      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
-      "published_at": "2026-12-15T00:00:00.000Z"
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005612",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "a8f04eb9258a047c",
@@ -2367,8 +2528,9 @@
         "Payment Card / Financial"
       ],
       "affected_count": 3431,
-      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
-      "published_at": "2026-12-15T00:00:00.000Z"
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005613",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "a8bd9b2be4823fb1",
@@ -2389,8 +2551,9 @@
         "Medical / HIPAA"
       ],
       "affected_count": 21962,
-      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
-      "published_at": "2026-12-15T00:00:00.000Z"
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005614",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "aabd0bb8396db684",
@@ -2410,8 +2573,9 @@
         "Date of Birth"
       ],
       "affected_count": 37296,
-      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
-      "published_at": "2026-12-15T00:00:00.000Z"
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005615",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "fd1fcb6635cd955d",
@@ -2434,8 +2598,9 @@
         "Date of Birth"
       ],
       "affected_count": 1315174,
-      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
-      "published_at": "2026-12-15T00:00:00.000Z"
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005616",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "16d5c775d4dbd86d",
@@ -2454,8 +2619,9 @@
         "Date of Birth"
       ],
       "affected_count": 803,
-      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
-      "published_at": "2026-12-15T00:00:00.000Z"
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005617",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "5013fc37f68a5f60",
@@ -2475,8 +2641,9 @@
         "Payment Card / Financial"
       ],
       "affected_count": 3501,
-      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
-      "published_at": "2026-12-15T00:00:00.000Z"
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005618",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "a5790b5d9515ca24",
@@ -2497,8 +2664,9 @@
         "Date of Birth"
       ],
       "affected_count": 337,
-      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
-      "published_at": "2026-12-15T00:00:00.000Z"
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005619",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "03160ab50f06dc87",
@@ -2515,8 +2683,9 @@
         "SSN / Identity"
       ],
       "affected_count": 342,
-      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
-      "published_at": "2026-12-15T00:00:00.000Z"
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005620",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "de9607881f5f172e",
@@ -2537,8 +2706,9 @@
         "Medical / HIPAA"
       ],
       "affected_count": 378,
-      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
-      "published_at": "2026-12-15T00:00:00.000Z"
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005621",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "d358e62823958149",
@@ -2556,8 +2726,9 @@
         "SSN / Identity"
       ],
       "affected_count": 120132,
-      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
-      "published_at": "2026-12-15T00:00:00.000Z"
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005622",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "7841e2f8a2e4d46e",
@@ -2575,8 +2746,9 @@
         "Other"
       ],
       "affected_count": 5888,
-      "url": "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
-      "published_at": "2026-12-15T00:00:00.000Z"
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005623",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "228bc19a0cbacfc0",
@@ -2591,7 +2763,8 @@
       "published_at": "2026-12-14T23:36:50.461000+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "5af308cf545b1a30",
@@ -2606,7 +2779,8 @@
       "published_at": "2026-12-14T22:59:42.438763+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "ab6c37454c25cfdb",
@@ -2621,7 +2795,8 @@
       "published_at": "2026-12-14T21:46:46.098727+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "9bc57e4d180e147e",
@@ -2636,7 +2811,8 @@
       "published_at": "2026-12-14T20:48:55.437791+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "ae98ea5425a62d60",
@@ -2651,7 +2827,8 @@
       "published_at": "2026-12-14T18:35:32.728135+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "fdb35a811af5fdd2",
@@ -2666,7 +2843,8 @@
       "published_at": "2026-12-14T18:22:59.555340+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "db85cdb3fd8ccaaa",
@@ -2678,7 +2856,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-14T18:22:34.137029+00:00"
+      "published_at": "2026-12-14T18:22:34.137029+00:00",
+      "exact_source_link": false
     },
     {
       "id": "d122fcc9af65a3f5",
@@ -2690,7 +2869,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-14T18:22:11.362747+00:00"
+      "published_at": "2026-12-14T18:22:11.362747+00:00",
+      "exact_source_link": false
     },
     {
       "id": "6df15b2bcb19c0c0",
@@ -2705,7 +2885,8 @@
       "published_at": "2026-12-14T18:20:59.703254+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "32de7527718ccc59",
@@ -2717,7 +2898,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-14T18:20:35.812571+00:00"
+      "published_at": "2026-12-14T18:20:35.812571+00:00",
+      "exact_source_link": false
     },
     {
       "id": "cbd9390cfb871232",
@@ -2729,7 +2911,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-14T18:20:11.996272+00:00"
+      "published_at": "2026-12-14T18:20:11.996272+00:00",
+      "exact_source_link": false
     },
     {
       "id": "8993aa15749dd258",
@@ -2741,7 +2924,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://databreaches.net/2026/12/14/microsofts-nemesiis-nightmare-deepens-as-ransomware-crews-pile-on/",
-      "published_at": "2026-12-14T17:35:50.000Z"
+      "published_at": "2026-12-14T17:35:50.000Z",
+      "exact_source_link": true
     },
     {
       "id": "642947738566802c",
@@ -2756,7 +2940,8 @@
       "published_at": "2026-12-14T16:49:51.327611+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "a908db5fa7c584d7",
@@ -2768,7 +2953,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-14T16:23:15.274445+00:00"
+      "published_at": "2026-12-14T16:23:15.274445+00:00",
+      "exact_source_link": false
     },
     {
       "id": "412bd108c8fdda49",
@@ -2780,7 +2966,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-14T16:22:22.153264+00:00"
+      "published_at": "2026-12-14T16:22:22.153264+00:00",
+      "exact_source_link": false
     },
     {
       "id": "31717afd78f03ab8",
@@ -2792,7 +2979,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-14T16:20:40.374137+00:00"
+      "published_at": "2026-12-14T16:20:40.374137+00:00",
+      "exact_source_link": false
     },
     {
       "id": "a1c605574f8566b4",
@@ -2807,7 +2995,8 @@
       "published_at": "2026-12-14T15:47:31.450001+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "02dc1baaeb0a7596",
@@ -2819,7 +3008,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://databreaches.net/2026/12/14/u-s-space-energy-and-patent-agencies-hit-by-new-ai-hacking-wave-data-shows/",
-      "published_at": "2026-12-14T15:08:05.000Z"
+      "published_at": "2026-12-14T15:08:05.000Z",
+      "exact_source_link": true
     },
     {
       "id": "21a6b0c3c72a535d",
@@ -2831,7 +3021,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://databreaches.net/2026/12/14/avant-breach-exposes-identity-data-on-nearly-11-million-people/",
-      "published_at": "2026-12-14T14:37:11.000Z"
+      "published_at": "2026-12-14T14:37:11.000Z",
+      "exact_source_link": true
     },
     {
       "id": "16e715258f4d5dd8",
@@ -2846,7 +3037,8 @@
       "published_at": "2026-12-14T14:21:08.298087+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "32c3eecfed4b6a0b",
@@ -2861,7 +3053,8 @@
       "published_at": "2026-12-14T13:28:56.642740+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "fac2059efe579814",
@@ -2876,7 +3069,8 @@
       "published_at": "2026-12-14T11:40:13.839420+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "a39c0e7d3aa3be12",
@@ -2891,7 +3085,8 @@
       "published_at": "2026-12-14T10:44:46.510019+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "032bede861a3d030",
@@ -2903,7 +3098,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-14T07:56:54.483700+00:00"
+      "published_at": "2026-12-14T07:56:54.483700+00:00",
+      "exact_source_link": false
     },
     {
       "id": "25a4406b2a417085",
@@ -2918,7 +3114,8 @@
       "published_at": "2026-12-14T07:56:42.336981+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "ddc7297079366a8a",
@@ -2933,7 +3130,8 @@
       "published_at": "2026-12-14T05:22:36.924798+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "c186e591869df2bc",
@@ -2948,7 +3146,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634355",
-      "published_at": "2026-12-14T00:00:00.000Z"
+      "published_at": "2026-12-14T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "0cc25ab7a704ad02",
@@ -2963,7 +3162,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634353",
-      "published_at": "2026-12-14T00:00:00.000Z"
+      "published_at": "2026-12-14T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "1c0635c560578cf3",
@@ -2978,7 +3178,8 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634326",
-      "published_at": "2026-12-14T00:00:00.000Z"
+      "published_at": "2026-12-14T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "7b630ef631393843",
@@ -2992,7 +3193,8 @@
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "affected_count": 0
+      "affected_count": 0,
+      "exact_source_link": false
     },
     {
       "id": "582bff642abcdf4e",
@@ -3006,7 +3208,8 @@
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "affected_count": 0
+      "affected_count": 0,
+      "exact_source_link": false
     },
     {
       "id": "7caf1b66bc9c0f9a",
@@ -3020,7 +3223,8 @@
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "affected_count": 0
+      "affected_count": 0,
+      "exact_source_link": false
     },
     {
       "id": "1fcb24d44a000eef",
@@ -3034,7 +3238,8 @@
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "affected_count": 0
+      "affected_count": 0,
+      "exact_source_link": false
     },
     {
       "id": "242cc57b09bc502b",
@@ -3048,7 +3253,8 @@
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "affected_count": 0
+      "affected_count": 0,
+      "exact_source_link": false
     },
     {
       "id": "b3d106410dbc6e30",
@@ -3062,7 +3268,8 @@
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "affected_count": 0
+      "affected_count": 0,
+      "exact_source_link": false
     },
     {
       "id": "b32e64e73c7aac59",
@@ -3074,7 +3281,8 @@
       "published_at": "2026-12-13T16:14:48.822972+00:00",
       "country": "CH",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "exact_source_link": false
     },
     {
       "id": "4ea423b8ac86d56f",
@@ -3089,7 +3297,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "c6ad249d1528f390",
@@ -3104,7 +3313,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "55058c2ebe53ed8b",
@@ -3119,7 +3329,8 @@
       "published_at": "2026-12-13T07:13:24.914935+00:00",
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "886c4dd4388c0f2b",
@@ -3134,7 +3345,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "220e1bc62eb1106d",
@@ -3149,7 +3361,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "e08f834545420e73",
@@ -3164,7 +3377,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "a1ef5267f0c44094",
@@ -3179,7 +3393,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "daa8345e87c03dcd",
@@ -3194,7 +3409,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "97b17921342f43d7",
@@ -3206,7 +3422,8 @@
       "published_at": "2026-12-12T17:01:28.299244+00:00",
       "country": "CA",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "exact_source_link": false
     },
     {
       "id": "63ce3a3fb69f9c19",
@@ -3221,7 +3438,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "f1ebc175b1c8de06",
@@ -3236,7 +3454,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "4330309a1cdf41d1",
@@ -3251,7 +3470,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "5165c506d090f498",
@@ -3266,7 +3486,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "28124814b9d563d3",
@@ -3281,7 +3502,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "3c34ac69bcd8109e",
@@ -3296,7 +3518,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "a406bebe58b76a5d",
@@ -3311,7 +3534,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "3c6951266a36daa7",
@@ -3326,7 +3550,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "c268219c68f69601",
@@ -3341,7 +3566,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "9887e15f62aca1a3",
@@ -3356,7 +3582,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "b7dc67d5289e86e1",
@@ -3368,7 +3595,8 @@
       "published_at": "2026-12-12T06:59:49.519156+00:00",
       "country": "CA",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "exact_source_link": false
     },
     {
       "id": "c85f0e031e9180b0",
@@ -3383,7 +3611,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "2bd7055705ac446d",
@@ -3398,7 +3627,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "c5141021cdf60c04",
@@ -3413,7 +3643,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "e4ad5ee45481f8ae",
@@ -3428,7 +3659,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "4e60cc4cead692d4",
@@ -3443,7 +3675,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "c02e175b68068e64",
@@ -3458,7 +3691,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "2cc469523933fd8e",
@@ -3473,7 +3707,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "d5a12b552f4fcd98",
@@ -3488,7 +3723,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "fce32a3a84cff95e",
@@ -3503,7 +3739,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "526964ae4395caa1",
@@ -3518,7 +3755,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "cb6afeea34abad29",
@@ -3533,7 +3771,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "6bef0bfb968e490d",
@@ -3548,7 +3787,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "7d6437059e95054d",
@@ -3560,7 +3800,8 @@
       "published_at": "2026-12-11T20:22:24.751274+00:00",
       "country": "GB",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "exact_source_link": false
     },
     {
       "id": "a9778b49c65d1a17",
@@ -3575,7 +3816,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "19fbecc0cea86b79",
@@ -3590,7 +3832,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "ab7bc937713f2c0d",
@@ -3605,7 +3848,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "2c23ac8943ef77a9",
@@ -3620,7 +3864,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "4e159a39615ef097",
@@ -3635,7 +3880,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "302d6dc143635672",
@@ -3647,7 +3893,8 @@
       "published_at": "2026-12-11T16:56:10.482090+00:00",
       "country": "ZA",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "exact_source_link": false
     },
     {
       "id": "1fcd8ca0f6693567",
@@ -3662,7 +3909,8 @@
       "affected_count": 0,
       "us_state": "Nationwide",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "6e39ddfb39dc03f6",
@@ -3674,7 +3922,8 @@
       "published_at": "2026-12-11T16:55:49.891465+00:00",
       "country": "GB",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "exact_source_link": false
     },
     {
       "id": "56751c285f5e27c8",
@@ -3686,7 +3935,8 @@
       "published_at": "2026-12-11T16:55:43.185079+00:00",
       "country": "IN",
       "data_types": [],
-      "affected_count": 0
+      "affected_count": 0,
+      "exact_source_link": false
     }
   ]
 }
