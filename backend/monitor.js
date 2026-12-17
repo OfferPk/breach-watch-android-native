@@ -9,7 +9,7 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 const WATCHLIST_PATH = path.join(ROOT_DIR, "watchlist.json");
 const ALERTS_PATH = path.join(ROOT_DIR, "docs", "alerts.json");
 const USER_AGENT =
-  "BreachWatchMonitor/2.2 (Zero-Firebase Defensive Monitor; polite hourly poll)";
+  "BreachWatchMonitor/2.3 (Zero-Firebase Defensive Monitor; polite hourly poll)";
 
 // ---- Source health (v2.0) ----
 // Every checker records how its run went so the feed (and the app) can
@@ -228,30 +228,121 @@ async function checkHibp(watchlist) {
 // (capped), 20s timeout and a clear user-agent. On persistent failure
 // the caller keeps the previously stored records and the failure is
 // recorded in source health — records are never fabricated.
+// Ransomware.live v2 free API: documented rate limit is 1 request per
+// minute per endpoint, no auth (PRO needs a key, which the zero-key
+// guardrail forbids). v2.0-v2.2 retried after 2s/5s, breaking that
+// limit. v2.3: at most one retry, and only after a full 60s (or the
+// server's Retry-After when longer, capped at 120s; a longer
+// Retry-After means no retry this run). A 404 HTML page means the
+// endpoint is blocked/filtered from this network (seen locally while
+// the GitHub runner succeeds), so retrying cannot help and is skipped.
+// Errors are worded distinctly for source_health: 404-HTML blocked,
+// 429 rate-limited, non-JSON, or unexpected shape. Stored records are
+// kept on any failure by the caller; nothing is fabricated. Only
+// victim/group/date metadata labels are read; post_url still passes
+// safeSourceUrl so leak links never reach the feed.
+const RANSOMWARE_MIN_INTERVAL_MS = 60000;
+function ransomwareRecordValid(v) {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return false;
+  const victim = typeof v.victim === "string" ? v.victim.trim() : "";
+  const group = [v.group_name, v.group].find(
+    (g) => typeof g === "string" && g.trim()
+  );
+  const date = [v.published, v.discovered, v.attackdate].find(
+    (d) => typeof d === "string" && d.trim()
+  );
+  return Boolean(victim && group && date);
+}
 async function fetchRansomwareVictims() {
   const url = "https://api.ransomware.live/v2/recentvictims";
   let lastErr;
-  for (let attempt = 0; attempt < 3; attempt++) {
+  for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const res = await fetch(url, {
         headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
         signal: AbortSignal.timeout(20000),
       });
+      const contentType = (res.headers.get("content-type") || "").toLowerCase();
+      const retryAfterSec = Number(res.headers.get("retry-after")) || 0;
       if (!res.ok) {
-        const retryAfter = Number(res.headers.get("retry-after")) || 0;
-        const err = new Error(`HTTP ${res.status} for ${url}`);
-        err.retryAfterMs = Math.min(retryAfter * 1000, 30000);
+        let err;
+        if (res.status === 429) {
+          err = new Error(
+            `HTTP 429 rate-limited by ransomware.live (limit 1 req/min)` +
+              (retryAfterSec ? `; Retry-After ${retryAfterSec}s` : "") +
+              `; stored records kept`
+          );
+          err.retryWaitMs = Math.max(
+            RANSOMWARE_MIN_INTERVAL_MS,
+            retryAfterSec * 1000
+          );
+        } else if (contentType.includes("text/html")) {
+          err = new Error(
+            `HTTP ${res.status} returned HTML, not JSON: endpoint ` +
+              `blocked/filtered from this network; stored records kept`
+          );
+          err.noRetry = true; // retrying a blocked path cannot help
+        } else {
+          err = new Error(`HTTP ${res.status} for ${url}; stored records kept`);
+          err.retryWaitMs = Math.max(
+            RANSOMWARE_MIN_INTERVAL_MS,
+            retryAfterSec * 1000
+          );
+        }
         throw err;
       }
-      const data = await res.json();
-      if (!Array.isArray(data)) throw new Error("Unexpected response shape (not a list)");
-      return data;
+      const text = await res.text();
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch {
+        const err = new Error(
+          contentType.includes("text/html") || text.trimStart().startsWith("<")
+            ? "HTTP 200 returned HTML, not JSON: endpoint blocked/filtered " +
+              "from this network; stored records kept"
+            : "Response was not valid JSON (shape error); stored records kept"
+        );
+        err.noRetry = contentType.includes("text/html");
+        err.retryWaitMs = RANSOMWARE_MIN_INTERVAL_MS;
+        throw err;
+      }
+      if (!Array.isArray(data)) {
+        const err = new Error(
+          "Unexpected response shape (JSON but not a list); stored records kept"
+        );
+        err.retryWaitMs = RANSOMWARE_MIN_INTERVAL_MS;
+        throw err;
+      }
+      const valid = data.filter(ransomwareRecordValid);
+      if (data.length > 0 && valid.length === 0) {
+        const err = new Error(
+          `Unexpected response shape (${data.length} records, none with ` +
+            `victim/group/date fields); stored records kept`
+        );
+        err.retryWaitMs = RANSOMWARE_MIN_INTERVAL_MS;
+        throw err;
+      }
+      if (valid.length < data.length) {
+        console.warn(
+          `[Ransomware.live] dropped ${data.length - valid.length} ` +
+            `record(s) missing victim/group/date fields`
+        );
+      }
+      return valid;
     } catch (err) {
       lastErr = err;
-      if (attempt < 2) {
-        const backoff = err.retryAfterMs > 0 ? err.retryAfterMs : attempt === 0 ? 2000 : 5000;
-        console.warn(`[Ransomware.live] attempt ${attempt + 1} failed (${err.message}); retrying in ${backoff}ms`);
-        await new Promise((r) => setTimeout(r, backoff));
+      const waitMs = err.retryWaitMs || RANSOMWARE_MIN_INTERVAL_MS;
+      // Never retry inside the 1 req/min window, never retry a
+      // blocked-HTML response, and never wait out an excessive
+      // Retry-After inside an hourly run.
+      if (attempt === 0 && !err.noRetry && waitMs <= 120000) {
+        console.warn(
+          `[Ransomware.live] attempt 1 failed (${err.message}); ` +
+            `one polite retry in ${waitMs}ms (rate limit 1 req/min)`
+        );
+        await new Promise((r) => setTimeout(r, waitMs));
+      } else {
+        break;
       }
     }
   }
@@ -288,7 +379,7 @@ async function checkRansomwareLive(watchlist) {
     }
     healthOk("Ransomware.live", items.length);
   } catch (err) {
-    console.warn("[Ransomware.live] Skipped after retries:", err.message);
+    console.warn("[Ransomware.live] Skipped this run:", err.message);
     healthFail("Ransomware.live", err);
   }
   return items;

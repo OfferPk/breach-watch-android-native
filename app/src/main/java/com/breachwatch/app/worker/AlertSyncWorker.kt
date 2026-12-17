@@ -367,6 +367,37 @@ class AlertSyncWorker(
             showCriticalNotification(context.applicationContext, sample)
         }
 
+        /**
+         * TEST stale-source notification (v2.3): same channel, wording
+         * shape and Watchlist deep link as the real stale alert, clearly
+         * labelled TEST. It deliberately does NOT call
+         * StaleSourceStore.checkAndMark or touch the notified-episode
+         * set, so a real stale episode still notifies afterwards.
+         */
+        fun sendTestStaleAlert(context: Context) {
+            notify(
+                context = context.applicationContext,
+                channelId = STALE_CHANNEL_ID,
+                channelName = "Stale Feed Sources",
+                channelDescription =
+                    "One notification when a feed source has no successful " +
+                        "run for over 48 hours; repeats only after recovery",
+                title = "TEST \u2014 \u26a0 Feed source stale: Example Source",
+                body = "TEST notification (sample, not real). Example Source " +
+                    "\u2014 no successful run recorded yet. Its stored alerts " +
+                    "are kept.\nTap to open Watchlist > Feed Sources for " +
+                    "source health.",
+                priority = NotificationCompat.PRIORITY_DEFAULT,
+                vibrationPattern = null,
+                alertId = null,
+                silent = WatchlistStore.inQuietHours(context),
+                openTab = MainActivity.TAB_WATCHLIST,
+                importance = NotificationManager.IMPORTANCE_DEFAULT,
+                notificationId = "stale:test".hashCode(),
+                category = NotificationCompat.CATEGORY_STATUS
+            )
+        }
+
         fun schedule(context: Context) {
             val constraints = Constraints.Builder()
                 .setRequiredNetworkType(NetworkType.CONNECTED)

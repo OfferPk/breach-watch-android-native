@@ -396,6 +396,7 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
     var quietHours by remember { mutableStateOf(WatchlistStore.quietHoursEnabled(context)) }
     var staleNotify by remember { mutableStateOf(StaleSourceStore.enabled(context)) }
     var testAlertSent by remember { mutableStateOf(false) }
+    var staleTestSent by remember { mutableStateOf(false) }
     var notificationsAllowed by remember {
         mutableStateOf(AlertSyncWorker.notificationsAllowed(context))
     }
@@ -546,6 +547,18 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
                 "Feed Sources health list.",
             color = Color(0xFF94A3B8), fontSize = 13.sp
         )
+        Button(onClick = {
+            AlertSyncWorker.sendTestStaleAlert(context)
+            staleTestSent = true
+        }) { Text("Send test stale-source notification") }
+        if (staleTestSent) {
+            Text(
+                "TEST stale notification sent. Tap it: it should open " +
+                    "this Watchlist tab. It does not mark any real source " +
+                    "as notified, so a genuine stale alert will still come.",
+                color = Color(0xFF94A3B8), fontSize = 13.sp
+            )
+        }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("Battery unrestricted", color = Color.White)
