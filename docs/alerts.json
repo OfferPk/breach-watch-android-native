@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-17T19:32:47.191Z",
+  "updated_at": "2026-12-17T19:46:19.228Z",
   "total_alerts": 250,
   "source_health": [
     {
       "source": "CISA KEV",
       "status": "ok",
-      "last_attempt_at": "2026-12-17T19:32:45.167Z",
-      "last_success_at": "2026-12-17T19:32:45.167Z",
+      "last_attempt_at": "2026-12-17T19:46:18.117Z",
+      "last_success_at": "2026-12-17T19:46:18.117Z",
       "fetched_this_run": 40,
       "stored_count": 26,
       "error": ""
@@ -14,8 +14,8 @@
     {
       "source": "HHS OCR HIPAA Breach Portal",
       "status": "ok",
-      "last_attempt_at": "2026-12-17T19:32:47.179Z",
-      "last_success_at": "2026-12-17T19:32:47.179Z",
+      "last_attempt_at": "2026-12-17T19:46:19.220Z",
+      "last_success_at": "2026-12-17T19:46:19.220Z",
       "fetched_this_run": 40,
       "stored_count": 25,
       "error": ""
@@ -23,8 +23,8 @@
     {
       "source": "Texas Attorney General",
       "status": "ok",
-      "last_attempt_at": "2026-12-17T19:32:45.769Z",
-      "last_success_at": "2026-12-17T19:32:45.769Z",
+      "last_attempt_at": "2026-12-17T19:46:18.591Z",
+      "last_success_at": "2026-12-17T19:46:18.591Z",
       "fetched_this_run": 40,
       "stored_count": 15,
       "error": ""
@@ -32,8 +32,8 @@
     {
       "source": "California Attorney General",
       "status": "ok",
-      "last_attempt_at": "2026-12-17T19:32:45.218Z",
-      "last_success_at": "2026-12-17T19:32:45.218Z",
+      "last_attempt_at": "2026-12-17T19:46:18.340Z",
+      "last_success_at": "2026-12-17T19:46:18.340Z",
       "fetched_this_run": 40,
       "stored_count": 15,
       "error": ""
@@ -41,7 +41,7 @@
     {
       "source": "Maine Attorney General",
       "status": "offline",
-      "last_attempt_at": "2026-12-17T19:32:45.107Z",
+      "last_attempt_at": "2026-12-17T19:46:18.287Z",
       "last_success_at": null,
       "fetched_this_run": 0,
       "stored_count": 0,
@@ -50,8 +50,8 @@
     {
       "source": "Have I Been Pwned",
       "status": "ok",
-      "last_attempt_at": "2026-12-17T19:32:45.152Z",
-      "last_success_at": "2026-12-17T19:32:45.152Z",
+      "last_attempt_at": "2026-12-17T19:46:18.315Z",
+      "last_success_at": "2026-12-17T19:46:18.315Z",
       "fetched_this_run": 5,
       "stored_count": 5,
       "error": ""
@@ -59,8 +59,8 @@
     {
       "source": "Ransomware.live",
       "status": "ok",
-      "last_attempt_at": "2026-12-17T19:32:46.000Z",
-      "last_success_at": "2026-12-17T19:32:46.000Z",
+      "last_attempt_at": "2026-12-17T19:46:18.765Z",
+      "last_success_at": "2026-12-17T19:46:18.765Z",
       "fetched_this_run": 72,
       "stored_count": 149,
       "error": ""
@@ -68,8 +68,8 @@
     {
       "source": "BleepingComputer",
       "status": "ok",
-      "last_attempt_at": "2026-12-17T19:32:45.092Z",
-      "last_success_at": "2026-12-17T19:32:45.092Z",
+      "last_attempt_at": "2026-12-17T19:46:18.075Z",
+      "last_success_at": "2026-12-17T19:46:18.075Z",
       "fetched_this_run": 5,
       "stored_count": 5,
       "error": ""
@@ -77,7 +77,7 @@
     {
       "source": "crt.sh SSL Monitor",
       "status": "skipped",
-      "last_attempt_at": "2026-12-17T19:32:44.947Z",
+      "last_attempt_at": "2026-12-17T19:46:17.849Z",
       "last_success_at": null,
       "fetched_this_run": 0,
       "stored_count": 0,
@@ -86,8 +86,8 @@
     {
       "source": "DataBreaches.net",
       "status": "ok",
-      "last_attempt_at": "2026-12-17T19:32:45.215Z",
-      "last_success_at": "2026-12-17T19:32:45.215Z",
+      "last_attempt_at": "2026-12-17T19:46:18.250Z",
+      "last_success_at": "2026-12-17T19:46:18.250Z",
       "fetched_this_run": 6,
       "stored_count": 10,
       "error": ""
@@ -397,9 +397,9 @@
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "Barracuda Networks Email Security Gateway (ESG) — CVE-2026-151754",
-      "summary": "Barracuda Email Security Gateway OS Command Injection Vulnerability. Barracuda Email Security Gateway (ESG) contains an OS command injection vulnerability that allows an unauthenticated remote attacker with access to the web interface to execute arbitrary operating system commands. Successful exploitation may result in root-lev CISA due date: 2026-12-20. Known ransomware campaign use.",
+      "summary": "Barracuda Email Security Gateway OS Command Injection Vulnerability. Barracuda Email Security Gateway (ESG) contains an OS command injection vulnerability that allows an unauthenticated remote attacker with access to the web interface to execute arbitrary operating system commands. Successful exploitation may result in root-lev CISA due date: 2026-12-20.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -408,16 +408,17 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-151754",
       "published_at": "2026-12-17T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "94d0bcb5a62f3df2",
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "Drupal Core — CVE-2026-154269",
-      "summary": "Drupal Core Missing Authorization Vulnerability. Drupal Core contains a missing authorization vulnerability in the JSON:API component that does not sufficiently enforce access restrictions on certain data and values. An unauthenticated remote attacker could exploit this vulnerability to access and disclose i CISA due date: 2026-12-20. Known ransomware campaign use.",
+      "summary": "Drupal Core Missing Authorization Vulnerability. Drupal Core contains a missing authorization vulnerability in the JSON:API component that does not sufficiently enforce access restrictions on certain data and values. An unauthenticated remote attacker could exploit this vulnerability to access and disclose i CISA due date: 2026-12-20.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -426,7 +427,8 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-154269",
       "published_at": "2026-12-17T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "8166a3c22b458b0e",
@@ -2007,9 +2009,9 @@
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "Apple Multiple Products — CVE-2022-32793",
-      "summary": "Apple Multiple Products Out-of-Bounds Write Vulnerability. Apple iOS, iPadOS, macOS, tvOS, and watchOS contain an out-of-bounds write vulnerability in the GPU Drivers component that may allow an application to disclose kernel memory. CISA due date: 2026-12-19. Known ransomware campaign use.",
+      "summary": "Apple Multiple Products Out-of-Bounds Write Vulnerability. Apple iOS, iPadOS, macOS, tvOS, and watchOS contain an out-of-bounds write vulnerability in the GPU Drivers component that may allow an application to disclose kernel memory. CISA due date: 2026-12-19.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -2018,16 +2020,17 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-32793",
       "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "4d12bb8df2fc2feb",
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "Apple Multiple Products — CVE-2022-26771",
-      "summary": "Apple Multiple Products Out-of-Bounds Write Vulnerability. Apple iOS, iPadOS, watchOS, and tvOS contain a memory corruption vulnerability that could allow a malicious application to execute arbitrary code with kernel privileges. Apple identifies the affected component as IOSurfaceAccelerator. CISA due date: 2026-12-19. Known ransomware campaign use.",
+      "summary": "Apple Multiple Products Out-of-Bounds Write Vulnerability. Apple iOS, iPadOS, watchOS, and tvOS contain a memory corruption vulnerability that could allow a malicious application to execute arbitrary code with kernel privileges. Apple identifies the affected component as IOSurfaceAccelerator. CISA due date: 2026-12-19.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -2036,16 +2039,17 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-26771",
       "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "dbffd99d1a838c4d",
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "Google Chromium — CVE-2024-3157",
-      "summary": "Google Chromium Out-of-Bounds Write Vulnerability. Google Chromium contains an out-of-bounds write vulnerability in the Compositing component that may allow a remote attacker who has compromised the GPU process to potentially perform a sandbox escape via specific UI gestures. This vulnerability could affect mu CISA due date: 2026-12-30. Known ransomware campaign use.",
+      "summary": "Google Chromium Out-of-Bounds Write Vulnerability. Google Chromium contains an out-of-bounds write vulnerability in the Compositing component that may allow a remote attacker who has compromised the GPU process to potentially perform a sandbox escape via specific UI gestures. This vulnerability could affect mu CISA due date: 2026-12-30.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -2054,16 +2058,17 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-3157",
       "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "cd81d5354f8681fd",
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "SAP NetWeaver AS ABAP and ABAP Platform — CVE-2026-120017",
-      "summary": "SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability. SAP NetWeaver AS ABAP and ABAP Platform contain an improper verification of cryptographic signature vulnerability that, under certain configurations, could allow an unauthenticated attacker to bypass authentication and impersonate users, including privileged a CISA due date: 2026-12-19. Known ransomware campaign use.",
+      "summary": "SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability. SAP NetWeaver AS ABAP and ABAP Platform contain an improper verification of cryptographic signature vulnerability that, under certain configurations, could allow an unauthenticated attacker to bypass authentication and impersonate users, including privileged a CISA due date: 2026-12-19.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -2072,16 +2077,17 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-120017",
       "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "46f49260ae766d6b",
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "Vercel Next.js — CVE-2025-29927",
-      "summary": "Vercel Next.js Improper Authorization Vulnerability. \"Vercel Next.js contains an improper authorization vulnerability that could allow an attacker to bypass authorization checks when an application relies on Next.js middleware to enforce them. This could allow unauthorized access to protected application resourc CISA due date: 2026-12-19. Known ransomware campaign use.",
+      "summary": "Vercel Next.js Improper Authorization Vulnerability. \"Vercel Next.js contains an improper authorization vulnerability that could allow an attacker to bypass authorization checks when an application relies on Next.js middleware to enforce them. This could allow unauthorized access to protected application resourc CISA due date: 2026-12-19.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -2090,16 +2096,17 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-29927",
       "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "6b354f002a729420",
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "Claris FileMaker Server — CVE-2026-86934",
-      "summary": "Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability. Claris FileMaker Server contains an authorization bypass vulnerability that could allow a request containing an extended privilege header to bypass the disabled Custom Web Publishing with XML setting and access the XML Web Publishing interface. CISA due date: 2026-12-19. Known ransomware campaign use.",
+      "summary": "Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability. Claris FileMaker Server contains an authorization bypass vulnerability that could allow a request containing an extended privilege header to bypass the disabled Custom Web Publishing with XML setting and access the XML Web Publishing interface. CISA due date: 2026-12-19.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -2108,16 +2115,17 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-86934",
       "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "19c056ab6d69efa7",
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "Veeam Service Provider Console — CVE-2026-58072",
-      "summary": "Veeam Service Provider Console Path Traversal Vulnerability. Veeam Service Provider Console contains a path traversal vulnerability that could allow an attacker to write arbitrary files to the management server, potentially resulting in remote code execution. CISA due date: 2026-12-19. Known ransomware campaign use.",
+      "summary": "Veeam Service Provider Console Path Traversal Vulnerability. Veeam Service Provider Console contains a path traversal vulnerability that could allow an attacker to write arbitrary files to the management server, potentially resulting in remote code execution. CISA due date: 2026-12-19.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -2126,16 +2134,17 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-58072",
       "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "351d8d1d6d73917b",
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "Veeam Service Provider Console — CVE-2026-58073",
-      "summary": "Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability. Veeam Service Provider Console contains an authentication bypass using an alternate path or channel vulnerability that could allow an unauthenticated attacker to impersonate a managed agent and obtain that agent’s credentials. CISA due date: 2026-12-19. Known ransomware campaign use.",
+      "summary": "Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability. Veeam Service Provider Console contains an authentication bypass using an alternate path or channel vulnerability that could allow an unauthenticated attacker to impersonate a managed agent and obtain that agent’s credentials. CISA due date: 2026-12-19.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -2144,16 +2153,17 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-58073",
       "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "c22711a79ffccc70",
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "F5 BIG-IP — CVE-2026-41225",
-      "summary": "F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability. F5 BIG-IP contains an incorrect use of privileged APIs vulnerability in iControl REST that could allow a highly privileged, authenticated attacker with at least the Manager role to create configuration objects that run arbitrary commands. CISA due date: 2026-12-19. Known ransomware campaign use.",
+      "summary": "F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability. F5 BIG-IP contains an incorrect use of privileged APIs vulnerability in iControl REST that could allow a highly privileged, authenticated attacker with at least the Manager role to create configuration objects that run arbitrary commands. CISA due date: 2026-12-19.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -2162,16 +2172,17 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-41225",
       "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "e1977dcf7208979a",
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "Adobe Experience Manager — CVE-2025-54249",
-      "summary": "Adobe Experience Manager Server-Side Request Forgery Vulnerability. Adobe Experience Manager contains a server-side request forgery vulnerability that could allow a low-privileged attacker to manipulate server-side requests, bypass security controls, and obtain unauthorized read access CISA due date: 2026-12-30. Known ransomware campaign use.",
+      "summary": "Adobe Experience Manager Server-Side Request Forgery Vulnerability. Adobe Experience Manager contains a server-side request forgery vulnerability that could allow a low-privileged attacker to manipulate server-side requests, bypass security controls, and obtain unauthorized read access CISA due date: 2026-12-30.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -2180,16 +2191,17 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-54249",
       "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "595ac151342c3dd2",
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "Liferay Portal and DXP — CVE-2025-4576",
-      "summary": "Liferay Portal and DXP Cross-Site Scripting Vulnerability. Liferay Portal and Liferay DXP contain a reflected cross-site scripting vulnerability in the blogs component that could allow an unauthenticated remote attacker to inject JavaScript into a blog entry’s cover image caption. The script could execute in a user’s CISA due date: 2026-12-19. Known ransomware campaign use.",
+      "summary": "Liferay Portal and DXP Cross-Site Scripting Vulnerability. Liferay Portal and Liferay DXP contain a reflected cross-site scripting vulnerability in the blogs component that could allow an unauthenticated remote attacker to inject JavaScript into a blog entry’s cover image caption. The script could execute in a user’s CISA due date: 2026-12-19.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -2198,16 +2210,17 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4576",
       "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "402f442f114f9ced",
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "Grafana Grafana — CVE-2025-4123",
-      "summary": "Grafana Cross-Site Scripting and Open Redirect Vulnerability. Grafana contains a cross-site scripting involving client-side path traversal and an open redirect vulnerability where an attacker could redirect a user to a site hosting a malicious frontend plugin, resulting in arbitrary JavaScript execution in the user’s bro CISA due date: 2026-12-30. Known ransomware campaign use.",
+      "summary": "Grafana Cross-Site Scripting and Open Redirect Vulnerability. Grafana contains a cross-site scripting involving client-side path traversal and an open redirect vulnerability where an attacker could redirect a user to a site hosting a malicious frontend plugin, resulting in arbitrary JavaScript execution in the user’s bro CISA due date: 2026-12-30.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -2216,16 +2229,17 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4123",
       "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "4489f96336440663",
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "Liferay Portal and DXP — CVE-2025-4388",
-      "summary": "Liferay Portal and DXP Cross-Site Scripting Vulnerability. Liferay Portal and Liferay DXP contain a reflected cross-site scripting vulnerability in the Marketplace App Manager component that could allow an unauthenticated remote attacker to inject JavaScript that executes in a user’s browser. CISA due date: 2026-12-19. Known ransomware campaign use.",
+      "summary": "Liferay Portal and DXP Cross-Site Scripting Vulnerability. Liferay Portal and Liferay DXP contain a reflected cross-site scripting vulnerability in the Marketplace App Manager component that could allow an unauthenticated remote attacker to inject JavaScript that executes in a user’s browser. CISA due date: 2026-12-19.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -2234,16 +2248,17 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4388",
       "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "f86d44f1dfd2bd61",
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "ADOdb ADOdb — CVE-2025-46337",
-      "summary": "ADOdb SQL Injection Vulnerability. ADOdb contains an SQL injection vulnerability that could allow an attacker to execute arbitrary SQL statements when an application connects to a PostgreSQL database and passes user-supplied data to the affected pg_insert_id() method. CISA due date: 2026-12-19. Known ransomware campaign use.",
+      "summary": "ADOdb SQL Injection Vulnerability. ADOdb contains an SQL injection vulnerability that could allow an attacker to execute arbitrary SQL statements when an application connects to a PostgreSQL database and passes user-supplied data to the affected pg_insert_id() method. CISA due date: 2026-12-19.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -2252,16 +2267,17 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-46337",
       "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "fc35eb666e876706",
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "Apache HTTP Server — CVE-2024-38474",
-      "summary": "Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability. Apache HTTP Server contains an improper encoding or escaping of output vulnerability in mod_rewrite that could allow an attacker to execute scripts in directories permitted by the server configuration but not directly reachable by a URL, or disclose the source CISA due date: 2026-12-19. Known ransomware campaign use.",
+      "summary": "Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability. Apache HTTP Server contains an improper encoding or escaping of output vulnerability in mod_rewrite that could allow an attacker to execute scripts in directories permitted by the server configuration but not directly reachable by a URL, or disclose the source CISA due date: 2026-12-19.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -2270,16 +2286,17 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-38474",
       "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "aefe1766fc570859",
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "Liferay Portal and DXP — CVE-2024-25608",
-      "summary": "Liferay Portal and DXP Open Redirect Vulnerability. Liferay Portal and Liferay DXP contain an open redirect vulnerability that could allow a remote attacker to bypass redirect validation and send users to an arbitrary external URL. CISA due date: 2026-12-30. Known ransomware campaign use.",
+      "summary": "Liferay Portal and DXP Open Redirect Vulnerability. Liferay Portal and Liferay DXP contain an open redirect vulnerability that could allow a remote attacker to bypass redirect validation and send users to an arbitrary external URL. CISA due date: 2026-12-30.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -2288,16 +2305,17 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-25608",
       "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "ee95a6edd3b2623e",
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "Argo Project Argo CD — CVE-2024-37152",
-      "summary": "Argo Project Argo CD Improper Authentication Vulnerability. Argo CD contains an improper authentication vulnerability that could allow an unauthenticated attacker to access settings through the /api/v1/settings endpoint. The affected response hides other sensitive settings but exposes the passwordPattern setting. CISA due date: 2026-12-19. Known ransomware campaign use.",
+      "summary": "Argo Project Argo CD Improper Authentication Vulnerability. Argo CD contains an improper authentication vulnerability that could allow an unauthenticated attacker to access settings through the /api/v1/settings endpoint. The affected response hides other sensitive settings but exposes the passwordPattern setting. CISA due date: 2026-12-19.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -2306,16 +2324,17 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-37152",
       "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "a3c1152cd490b67d",
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "Apache Tomcat — CVE-2023-45648",
-      "summary": "Apache Tomcat Improper Input Validation Vulnerability. Apache Tomcat contains an improper input validation vulnerability in the parsing of HTTP trailer headers. An unauthenticated remote attacker can submit a specially crafted invalid trailer header that may cause Tomcat to treat a single request as multiple reque CISA due date: 2026-12-19. Known ransomware campaign use.",
+      "summary": "Apache Tomcat Improper Input Validation Vulnerability. Apache Tomcat contains an improper input validation vulnerability in the parsing of HTTP trailer headers. An unauthenticated remote attacker can submit a specially crafted invalid trailer header that may cause Tomcat to treat a single request as multiple reque CISA due date: 2026-12-19.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -2324,16 +2343,17 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2023-45648",
       "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "80a2a9a77ff752ac",
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "Zyxel Multiple Firewalls — CVE-2022-0342",
-      "summary": "Zyxel Multiple Firewalls Improper Authentication Vulnerability. Zyxel USG/ZyWALL, USG FLEX, ATP, VPN, and NSG series firewalls contain an improper authentication vulnerability in the CGI program due to a lack of a proper access control mechanism. An unauthenticated remote attacker could exploit this vulnerability to bypass CISA due date: 2026-12-19. Known ransomware campaign use.",
+      "summary": "Zyxel Multiple Firewalls Improper Authentication Vulnerability. Zyxel USG/ZyWALL, USG FLEX, ATP, VPN, and NSG series firewalls contain an improper authentication vulnerability in the CGI program due to a lack of a proper access control mechanism. An unauthenticated remote attacker could exploit this vulnerability to bypass CISA due date: 2026-12-19.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -2342,16 +2362,17 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-0342",
       "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "d376635580dc145a",
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "Fortinet FortiWeb — CVE-2026-142383",
-      "summary": "Fortinet FortiWeb Path Traversal Vulnerability. Fortinet FortiWeb contains a path traversal vulnerability in the GUI that may allow an unauthenticated remote attacker to bypass authentication and execute requests as an administrator. CISA due date: 2026-12-19. Known ransomware campaign use.",
+      "summary": "Fortinet FortiWeb Path Traversal Vulnerability. Fortinet FortiWeb contains a path traversal vulnerability in the GUI that may allow an unauthenticated remote attacker to bypass authentication and execute requests as an administrator. CISA due date: 2026-12-19.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -2360,16 +2381,17 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142383",
       "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "aefe16a1eb972550",
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software — CVE-2026-131524",
-      "summary": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability. Cisco Secure Firewall ASA Software and Secure Firewall FTD Software contain a heap-based buffer overflow vulnerability that could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device. CISA due date: 2026-12-19. Known ransomware campaign use.",
+      "summary": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability. Cisco Secure Firewall ASA Software and Secure Firewall FTD Software contain a heap-based buffer overflow vulnerability that could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device. CISA due date: 2026-12-19.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -2378,16 +2400,17 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-131524",
       "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "5ddd6e19aeb3cd91",
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "Microsoft Windows — CVE-2026-145705",
-      "summary": "Microsoft Windows Out-of-bounds Read Vulnerability. Microsoft Windows contains an out-of-bounds read vulnerability in HTTP.sys that allows an unauthenticated remote attacker to disclose sensitive memory by sending crafted HTTP requests. CISA due date: 2026-12-19. Known ransomware campaign use.",
+      "summary": "Microsoft Windows Out-of-bounds Read Vulnerability. Microsoft Windows contains an out-of-bounds read vulnerability in HTTP.sys that allows an unauthenticated remote attacker to disclose sensitive memory by sending crafted HTTP requests. CISA due date: 2026-12-19.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -2396,7 +2419,8 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145705",
       "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "fb03a33894ddfdaf",
@@ -2915,9 +2939,9 @@
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "ONLYOFFICE Workspace — CVE-2026-142119",
-      "summary": "ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability. ONLYOFFICE Workspace contains an insufficient verification of data authenticity vulnerability in Linux deployments running on Mono. The affected authentication page does not validate the integrity of ViewState data, allowing an unauthenticated remote attacker CISA due date: 2026-12-18. Known ransomware campaign use.",
+      "summary": "ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability. ONLYOFFICE Workspace contains an insufficient verification of data authenticity vulnerability in Linux deployments running on Mono. The affected authentication page does not validate the integrity of ViewState data, allowing an unauthenticated remote attacker CISA due date: 2026-12-18.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -2926,7 +2950,8 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142119",
       "published_at": "2026-12-15T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "bc3df8deaebe3e35",
@@ -3241,9 +3266,9 @@
       "source": "CISA KEV",
       "source_type": "CISA KEV",
       "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "title": "Broadcom VMware vCenter Server — CVE-2026-123903",
-      "summary": "Broadcom VMware vCenter Server Improper Authentication Vulnerability. Broadcom VMware vCenter Server contains an improper authentication vulnerability in VMware Directory Service (vmdir). An unauthenticated remote attacker with network access to the affected service can bypass authentication and perform unauthorized privileged d CISA due date: 2026-12-18. Known ransomware campaign use.",
+      "summary": "Broadcom VMware vCenter Server Improper Authentication Vulnerability. Broadcom VMware vCenter Server contains an improper authentication vulnerability in VMware Directory Service (vmdir). An unauthenticated remote attacker with network access to the affected service can bypass authentication and perform unauthorized privileged d CISA due date: 2026-12-18.",
       "country": "US",
       "us_state": "Nationwide",
       "data_types": [
@@ -3252,7 +3277,8 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-123903",
       "published_at": "2026-12-15T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "ransomware_known": false
     },
     {
       "id": "228bc19a0cbacfc0",
@@ -3591,65 +3617,96 @@
       "exact_source_link": true
     },
     {
-      "id": "4326ae3eabc0e7a6",
+      "id": "5a36689b39c2e7ca",
       "source": "Texas Attorney General",
       "source_type": "Official US Filing",
       "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Cleverbridge Inc. (Cleverbridge)",
-      "summary": "Official Texas AG breach filing BR-0005608. 4,007 Texans affected. Information types: Names, Financial Information (e.g. account number, Payment Card / Financial.",
+      "severity": "HIGH",
+      "title": "Katy Internal Medicine Associates",
+      "summary": "Official Texas AG breach filing BR-0005604. 23,668 Texans affected. Information types: SSN / Identity.",
       "country": "US",
       "us_state": "TX",
       "data_types": [
-        "Names",
-        "Financial Information (e.g. account number",
-        "Payment Card / Financial"
-      ],
-      "affected_count": 4007,
-      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005608",
-      "published_at": "2026-12-11T00:00:00.000Z",
-      "exact_source_link": true
-    },
-    {
-      "id": "8087aebc81868693",
-      "source": "Texas Attorney General",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Onbe, Inc.",
-      "summary": "Official Texas AG breach filing BR-0005609. 2,167 Texans affected. Information types: Names, Addresses, SSN / Identity.",
-      "country": "US",
-      "us_state": "TX",
-      "data_types": [
-        "Names",
-        "Addresses",
         "SSN / Identity"
       ],
-      "affected_count": 2167,
-      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005609",
+      "affected_count": 23668,
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005604",
       "published_at": "2026-12-11T00:00:00.000Z",
       "exact_source_link": true
     },
     {
-      "id": "f03993a77343c0fa",
+      "id": "8404172b0d27c270",
       "source": "Texas Attorney General",
       "source_type": "Official US Filing",
       "verification_tier": "Official US Filing",
       "severity": "MEDIUM",
-      "title": "Compunnel, Inc.",
-      "summary": "Official Texas AG breach filing BR-0005610. 3,872 Texans affected. Information types: Names, Addresses, SSN / Identity, Driver's License / Government ID, Payment Card / Financial, Date of Birth.",
+      "title": "Hill Country Transit District",
+      "summary": "Official Texas AG breach filing BR-0005605. 497 Texans affected. Information types: Names, Addresses, SSN / Identity, Financial Information (e.g. account number, Payment Card / Financial.",
       "country": "US",
       "us_state": "TX",
       "data_types": [
         "Names",
         "Addresses",
         "SSN / Identity",
-        "Driver's License / Government ID",
-        "Payment Card / Financial",
+        "Financial Information (e.g. account number",
+        "Payment Card / Financial"
+      ],
+      "affected_count": 497,
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005605",
+      "published_at": "2026-12-11T00:00:00.000Z",
+      "exact_source_link": true
+    },
+    {
+      "id": "0df4b48ac519f363",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Squire Patton Boggs (US) LLP",
+      "summary": "Official Texas AG breach filing BR-0005607. 335 Texans affected. Information types: Names, Addresses, SSN / Identity, Medical / HIPAA, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "SSN / Identity",
+        "Medical / HIPAA",
         "Date of Birth"
       ],
-      "affected_count": 3872,
-      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005610",
+      "affected_count": 335,
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005607",
+      "published_at": "2026-12-11T00:00:00.000Z",
+      "exact_source_link": true
+    },
+    {
+      "id": "f9ad66fcc12df6c6",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Jiva Health",
+      "summary": "Official California AG breach filing. Breach date(s): 07/24/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634287",
+      "published_at": "2026-12-11T00:00:00.000Z",
+      "exact_source_link": true
+    },
+    {
+      "id": "3f20bb031b0ce17e",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Deloitte LLP",
+      "summary": "Official California AG breach filing. Breach date(s): 09/21/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634281",
       "published_at": "2026-12-11T00:00:00.000Z",
       "exact_source_link": true
     },
@@ -3730,38 +3787,6 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634290",
-      "published_at": "2026-12-11T00:00:00.000Z",
-      "exact_source_link": true
-    },
-    {
-      "id": "b2b0d6f761e42a79",
-      "source": "California Attorney General",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Binti, Inc.",
-      "summary": "Official California AG breach filing. Breach date(s): 08/10/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
-      "country": "US",
-      "us_state": "CA",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634179",
-      "published_at": "2026-12-11T00:00:00.000Z",
-      "exact_source_link": true
-    },
-    {
-      "id": "13a59fc49f9bfe19",
-      "source": "California Attorney General",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Mercadien, P.C. CPAs",
-      "summary": "Official California AG breach filing. Breach date(s): Not listed. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
-      "country": "US",
-      "us_state": "CA",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634289",
       "published_at": "2026-12-11T00:00:00.000Z",
       "exact_source_link": true
     },
@@ -4231,6 +4256,60 @@
       "exact_source_link": false
     },
     {
+      "id": "f9682fc220d467ab",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "AltaMed Health Services Corporation",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 4,853 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Email. Business associate present: No. Breach submission date: 11/06/2026.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 4853,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-06T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "3fcaa21f42135c40",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Denise C. Wolken, MD, PLLC",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 3,574 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Email. Business associate present: No. Breach submission date: 11/06/2026.",
+      "country": "US",
+      "us_state": "NY",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 3574,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-06T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "2c1db9ab87f1b24a",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Blue Nile Medical Center, P.C.",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 8,227 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server, Other. Business associate present: No. Breach submission date: 11/06/2026.",
+      "country": "US",
+      "us_state": "VA",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 8227,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-06T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
       "id": "3190a5474bdac8c0",
       "source": "HHS OCR HIPAA Breach Portal",
       "source_type": "Official US Filing",
@@ -4280,60 +4359,6 @@
         "Medical / HIPAA"
       ],
       "affected_count": 555,
-      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
-      "published_at": "2026-11-06T00:00:00.000Z",
-      "exact_source_link": false
-    },
-    {
-      "id": "9fd10cca58ca4059",
-      "source": "HHS OCR HIPAA Breach Portal",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Enara Health, Inc",
-      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Business Associate. 5,066 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server, Other. Business associate present: Yes. Breach submission date: 11/06/2026.",
-      "country": "US",
-      "us_state": "CA",
-      "data_types": [
-        "Medical / HIPAA"
-      ],
-      "affected_count": 5066,
-      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
-      "published_at": "2026-11-06T00:00:00.000Z",
-      "exact_source_link": false
-    },
-    {
-      "id": "5cbfcd6cead4ae9d",
-      "source": "HHS OCR HIPAA Breach Portal",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "HIGH",
-      "title": "Santa Barbara Endodontics",
-      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 20,000 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server. Business associate present: No. Breach submission date: 11/06/2026.",
-      "country": "US",
-      "us_state": "CA",
-      "data_types": [
-        "Medical / HIPAA"
-      ],
-      "affected_count": 20000,
-      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
-      "published_at": "2026-11-06T00:00:00.000Z",
-      "exact_source_link": false
-    },
-    {
-      "id": "152c18aa739583f9",
-      "source": "HHS OCR HIPAA Breach Portal",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "HIGH",
-      "title": "Nephrology Associates P.C.",
-      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 50,000 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Email, Network Server. Business associate present: No. Breach submission date: 11/06/2026.",
-      "country": "US",
-      "us_state": "CT",
-      "data_types": [
-        "Medical / HIPAA"
-      ],
-      "affected_count": 50000,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-06T00:00:00.000Z",
       "exact_source_link": false
