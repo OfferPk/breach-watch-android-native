@@ -711,11 +711,20 @@ async function checkHhsOcr() {
   //    not stale the source;
   //  - failures carry short stage diagnostics (which step, page
   //    markers, length) into source health — never page content.
-  // Polite throughout: 30s timeout, 5 attempts max, 2s/5s/10s/15s
+  // Diagnosis (same day): the JSF post intermittently lands on the
+  // "File a HIPAA Breach" wizard (breach_report_hip.jsf is where the
+  // correct post redirects; the wizard is wizard_breach_hip.jsf) —
+  // the portal cluster appears to lose the session between the
+  // frontpage GET and the POST. A direct GET of the portal's own
+  // public report page, breach_report_hip.jsf, renders the same
+  // table reliably, so each attempt tries that first and keeps the
+  // full JSF flow as fallback if the direct page ever changes.
+  // Polite throughout: 30s timeout, 4 attempts max, 2s/5s/10s
   // backoff, clear user-agent. Any persistent failure returns [] and
   // the caller keeps previously stored records; nothing is
   // fabricated.
   const portalUrl = "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf";
+  const reportUrl = "https://ocrportal.hhs.gov/ocr/breach/breach_report_hip.jsf";
   const diagnostics = [];
 
   const mergeCookies = (existing, res) => {
@@ -840,10 +849,67 @@ async function checkHhsOcr() {
     return { html: await res.text(), cookies: mergeCookies(cookies, res), url: res.url };
   };
 
+  const itemsFromParsed = (parsed) => {
+    if (parsed.rawRowCount > 0 && parsed.rows.length === 0) {
+      throw new Error(
+        `results table present but no rows parsed (${parsed.rawRowCount} raw rows)`);
+    }
+    if (parsed.rawRowCount === 0) {
+      throw new Error("results table present but empty");
+    }
+    const cutoff = Date.now() - 60 * 24 * 60 * 60 * 1000;
+    const items = [];
+    for (const r of parsed.rows) {
+      const reported = usDateToIso(r.submitted);
+      if (!reported || Date.parse(reported) < cutoff) continue;
+      const affected = Number(String(r.affectedRaw).replace(/[^0-9]/g, "")) || 0;
+      items.push({
+        id: makeId(["hhs-ocr", r.name, r.state, r.submitted, r.breachType, r.location]),
+        source: "HHS OCR HIPAA Breach Portal",
+        source_type: "Official US Filing",
+        verification_tier: "Official US Filing",
+        severity: affected >= 100000 ? "CRITICAL" : affected >= 10000 ? "HIGH" : "MEDIUM",
+        title: r.name,
+        summary: `Official HHS OCR HIPAA breach filing. Entity type: ${r.entityType || "Not listed"}. ` +
+          `${affected.toLocaleString()} individuals affected. ` +
+          `Type of breach: ${r.breachType || "Not listed"}. ` +
+          `Location of breached information: ${r.location || "Not listed"}. ` +
+          `Business associate present: ${r.baPresent || "Not listed"}. ` +
+          `Breach submission date: ${r.submitted}.`,
+        country: "US",
+        us_state: /^[A-Z]{2}$/.test(r.state) ? r.state : "Nationwide",
+        data_types: ["Medical / HIPAA"],
+        affected_count: affected,
+        url: portalUrl,
+        published_at: reported,
+      });
+      if (items.length >= 40) break;
+    }
+    return items;
+  };
+
   let lastErr;
-  for (let attempt = 0; attempt < 5; attempt++) {
+  for (let attempt = 0; attempt < 4; attempt++) {
     try {
-      // Fresh session every attempt.
+      // Direct public report page first (see diagnosis above).
+      try {
+        const directRes = await hhsFetch(reportUrl, { headers: { Accept: "text/html" } });
+        const directHtml = await directRes.text();
+        const directParsed = parseHhsTable(directHtml);
+        if (directParsed) {
+          const items = itemsFromParsed(directParsed);
+          healthOk("HHS OCR HIPAA Breach Portal", items.length);
+          console.log(`[HHS OCR] ${items.length} recent HIPAA filings ` +
+            `(direct report page, attempt ${attempt + 1}` +
+            `${diagnostics.length ? "; " + diagnostics.join("; ") : ""})`);
+          return items;
+        }
+        diagnostics.push(
+          `attempt ${attempt + 1} direct: no table (len ${directHtml.length})`);
+      } catch (directErr) {
+        diagnostics.push(`attempt ${attempt + 1} direct: ${directErr.message}`);
+      }
+      // JSF fallback, fresh session every attempt.
       const frontRes = await hhsFetch(portalUrl, { headers: { Accept: "text/html" } });
       const front = await frontRes.text();
       let cookies = mergeCookies("", frontRes);
@@ -874,58 +940,25 @@ async function checkHhsOcr() {
       if (!parsed) {
         throw new Error(
           `report table not found (len ${html.length}, ` +
+          `path ${(url || "").split("?")[0].split("/").pop()}, ` +
           `frontpage ${/View HIPAA Breach Reports/i.test(html) ? "yes" : "no"}, ` +
           `entity header ${/covered entity/i.test(html) ? "yes" : "no"})`);
       }
-      if (parsed.rawRowCount > 0 && parsed.rows.length === 0) {
-        throw new Error(
-          `results table present but no rows parsed (${parsed.rawRowCount} raw rows)`);
-      }
-      if (parsed.rawRowCount === 0) {
-        throw new Error("results table present but empty");
-      }
-      const cutoff = Date.now() - 60 * 24 * 60 * 60 * 1000;
-      const items = [];
-      for (const r of parsed.rows) {
-        const reported = usDateToIso(r.submitted);
-        if (!reported || Date.parse(reported) < cutoff) continue;
-        const affected = Number(String(r.affectedRaw).replace(/[^0-9]/g, "")) || 0;
-        items.push({
-          id: makeId(["hhs-ocr", r.name, r.state, r.submitted, r.breachType, r.location]),
-          source: "HHS OCR HIPAA Breach Portal",
-          source_type: "Official US Filing",
-          verification_tier: "Official US Filing",
-          severity: affected >= 100000 ? "CRITICAL" : affected >= 10000 ? "HIGH" : "MEDIUM",
-          title: r.name,
-          summary: `Official HHS OCR HIPAA breach filing. Entity type: ${r.entityType || "Not listed"}. ` +
-            `${affected.toLocaleString()} individuals affected. ` +
-            `Type of breach: ${r.breachType || "Not listed"}. ` +
-            `Location of breached information: ${r.location || "Not listed"}. ` +
-            `Business associate present: ${r.baPresent || "Not listed"}. ` +
-            `Breach submission date: ${r.submitted}.`,
-          country: "US",
-          us_state: /^[A-Z]{2}$/.test(r.state) ? r.state : "Nationwide",
-          data_types: ["Medical / HIPAA"],
-          affected_count: affected,
-          url: portalUrl,
-          published_at: reported,
-        });
-        if (items.length >= 40) break;
-      }
+      const items = itemsFromParsed(parsed);
       healthOk("HHS OCR HIPAA Breach Portal", items.length);
       console.log(`[HHS OCR] ${items.length} recent HIPAA filings ` +
-        `(attempt ${attempt + 1}${diagnostics.length ? "; " + diagnostics.join("; ") : ""})`);
+        `(JSF flow, attempt ${attempt + 1}${diagnostics.length ? "; " + diagnostics.join("; ") : ""})`);
       return items;
     } catch (err) {
       lastErr = err;
       diagnostics.push(`attempt ${attempt + 1}: ${err.message}`);
-      if (attempt < 4) {
-        await new Promise((r) => setTimeout(r, [2000, 5000, 10000, 15000][attempt]));
+      if (attempt < 3) {
+        await new Promise((r) => setTimeout(r, [2000, 5000, 10000][attempt]));
       }
     }
   }
   const finalErr = new Error(
-    `HHS OCR failed after 5 attempts: ${diagnostics.join("; ")}`.slice(0, 200));
+    `HHS OCR failed after 4 attempts: ${diagnostics.join("; ")}`.slice(0, 200));
   console.warn("[HHS OCR] Skipped:", finalErr.message);
   healthFail("HHS OCR HIPAA Breach Portal", finalErr);
   return [];

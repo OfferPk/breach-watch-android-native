@@ -25,7 +25,12 @@ parameter forms, re-initialises the session if the post bounces back
 to the frontpage, and finds the results table by its header labels
 with columns mapped by header text. Five polite attempts with
 backoff; failures record short stage diagnostics in source health.
-Stored records are never lost and nothing is fabricated.
+Stored records are never lost and nothing is fabricated. Diagnosis
+found the portal intermittently loses the session between frontpage
+and post (landing on the "File a HIPAA Breach" wizard), while its
+own public report page `breach_report_hip.jsf` renders the same
+table reliably — each attempt now tries that direct page first and
+keeps the full JSF flow as fallback.
 
 **BleepingComputer fetched 0 — fixed:** RSS items previously had to
 match both a generic term and a watchlist keyword
