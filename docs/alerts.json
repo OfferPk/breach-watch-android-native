@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T11:54:50.262Z",
+  "updated_at": "2026-12-17T12:10:08.155Z",
   "total_alerts": 250,
   "alerts": [
     {
@@ -13,7 +13,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-17T06:09:09.670948+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "d3f882cd751ac7e6",
@@ -26,7 +29,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-17T02:28:36.923779+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "9cc48e77d0eb7fb6",
@@ -39,7 +45,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-17T02:28:03.329510+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "999e14c9ce71965f",
@@ -52,7 +61,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-17T00:41:13.397879+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "bebc2608ae9bd232",
@@ -129,7 +141,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T23:28:38.022553+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "bf9e8906b7fc6a9d",
@@ -174,7 +189,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T23:26:52.252466+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "d406fbe5f3f7b763",
@@ -203,7 +221,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T23:26:07.121053+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "973cc4bc077bf390",
@@ -216,7 +237,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T23:25:44.172704+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "0743fa085c4e7255",
@@ -261,7 +285,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T23:23:25.898094+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "2acd43e1c908a304",
@@ -354,7 +381,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T21:09:42.257363+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "4be83c598c039fe7",
@@ -389,22 +419,6 @@
       "exact_source_link": false
     },
     {
-      "id": "451fa1b203aa4573",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "R. S. & Associates, CPA-PSC. — Unknown",
-      "summary": "Sector: Professional Services | Country: US.",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-16T19:38:51.355714+00:00",
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
       "id": "aad63ef8def00fbe",
       "source": "Ransomware.live",
       "severity": "MEDIUM",
@@ -415,7 +429,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T19:37:56.414463+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "5fbfa4eccaf73fe0",
@@ -444,7 +461,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T19:28:20.306943+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "7d966e9b0bdf6cdf",
@@ -489,7 +509,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T19:26:05.069410+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "e1ea6a83afc3435c",
@@ -502,7 +525,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T19:25:31.265313+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "b37b38238886699f",
@@ -547,7 +573,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T19:23:38.155286+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "ebfcc4f8b3a5bba4",
@@ -560,7 +589,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T19:23:15.387712+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "e597416d5fc0650b",
@@ -573,7 +605,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T19:22:52.629745+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "461655acd4030eeb",
@@ -618,7 +653,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T19:21:43.932455+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "01f3f76913a53643",
@@ -631,7 +669,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T19:21:20.959288+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "02d0a9df58e0bbe0",
@@ -1012,7 +1053,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T17:32:50.657066+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "bc7dc887a9ccbb11",
@@ -1025,7 +1069,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T17:29:21.990896+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "57edc34923493164",
@@ -1054,7 +1101,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T17:02:00.302559+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "ef3333a8d5bad874",
@@ -1099,7 +1149,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T16:59:19.598526+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "d37bd03b076fa44d",
@@ -1128,7 +1181,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T16:58:00.060875+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "7d4e144e59d12050",
@@ -1141,7 +1197,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T16:57:36.638115+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "defff9f2d2f06d30",
@@ -1154,7 +1213,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T16:57:13.482323+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "28717f0c21af0381",
@@ -1231,7 +1293,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T16:53:34.336961+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "bc52071d87f5579a",
@@ -1244,7 +1309,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T16:52:48.689589+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "615bd8bb9c290a51",
@@ -1273,7 +1341,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T16:50:54.848876+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "89eb9e417381f4e3",
@@ -1286,7 +1357,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T16:50:20.345800+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "c295182fb588593f",
@@ -1299,7 +1373,10 @@
       "affected_count": 0,
       "url": "https://databreaches.net/2026/12/16/almost-150000-hit-in-latest-data-leak-through-vodafoneziggos-vendor/",
       "published_at": "2026-12-16T15:02:01.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "us_state": "",
+      "source_type": "DataBreaches.net",
+      "verification_tier": "Advisory"
     },
     {
       "id": "ec68de187a2ee7b6",
@@ -1312,7 +1389,10 @@
       "affected_count": 0,
       "url": "https://databreaches.net/2026/12/16/hong-kong-proposes-48-hour-mandatory-data-breach-reporting-fines-up-to-8m/",
       "published_at": "2026-12-16T15:01:12.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "us_state": "",
+      "source_type": "DataBreaches.net",
+      "verification_tier": "Advisory"
     },
     {
       "id": "9b9e570f4f9a9186",
@@ -1357,7 +1437,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T10:39:31.503525+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "3ec3a55d8674c628",
@@ -1370,7 +1453,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T09:37:41.634071+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "76188ffbc9ca2127",
@@ -1399,7 +1485,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T07:14:23.747108+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "72a56411f51422ab",
@@ -1508,7 +1597,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T00:20:41.198099+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "311065a6506cd12d",
@@ -2029,7 +2121,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T19:26:24.247496+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "0268e580e8183200",
@@ -2314,7 +2409,10 @@
       "affected_count": 0,
       "url": "https://databreaches.net/2026/12/15/cyberattack-on-spanish-payment-platform-may-have-exposed-data-from-500000-bank-cards/",
       "published_at": "2026-12-15T13:49:17.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "us_state": "",
+      "source_type": "DataBreaches.net",
+      "verification_tier": "Advisory"
     },
     {
       "id": "58e228d94db09557",
@@ -2327,7 +2425,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T13:28:13.134480+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "c34b58e01a725b84",
@@ -2356,7 +2457,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T05:56:52.088185+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "e400870fff89d3e5",
@@ -2439,54 +2543,6 @@
       ],
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-123903",
-      "published_at": "2026-12-15T00:00:00.000Z",
-      "exact_source_link": true
-    },
-    {
-      "id": "dbe3cf26efa725cb",
-      "source": "California Attorney General",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Sound Inpatient Physicians, Inc.",
-      "summary": "Official California AG breach filing. Breach date(s): 06/15/2026. Reported: 12/15/2026. The public list does not state affected count or data categories; see the official notice.",
-      "country": "US",
-      "us_state": "CA",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634419",
-      "published_at": "2026-12-15T00:00:00.000Z",
-      "exact_source_link": true
-    },
-    {
-      "id": "83248e157971c194",
-      "source": "California Attorney General",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Morrison & Forester LLP",
-      "summary": "Official California AG breach filing. Breach date(s): Not listed. Reported: 12/15/2026. The public list does not state affected count or data categories; see the official notice.",
-      "country": "US",
-      "us_state": "CA",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634405",
-      "published_at": "2026-12-15T00:00:00.000Z",
-      "exact_source_link": true
-    },
-    {
-      "id": "173a46c920ef0e2e",
-      "source": "California Attorney General",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Swatch Group",
-      "summary": "Official California AG breach filing. Breach date(s): 11/27/2026. Reported: 12/15/2026. The public list does not state affected count or data categories; see the official notice.",
-      "country": "US",
-      "us_state": "CA",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634380",
       "published_at": "2026-12-15T00:00:00.000Z",
       "exact_source_link": true
     },
@@ -2751,6 +2807,54 @@
       "exact_source_link": true
     },
     {
+      "id": "dbe3cf26efa725cb",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Sound Inpatient Physicians, Inc.",
+      "summary": "Official California AG breach filing. Breach date(s): 06/15/2026. Reported: 12/15/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634419",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "exact_source_link": true
+    },
+    {
+      "id": "83248e157971c194",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Morrison & Forester LLP",
+      "summary": "Official California AG breach filing. Breach date(s): Not listed. Reported: 12/15/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634405",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "exact_source_link": true
+    },
+    {
+      "id": "173a46c920ef0e2e",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Swatch Group",
+      "summary": "Official California AG breach filing. Breach date(s): 11/27/2026. Reported: 12/15/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634380",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "exact_source_link": true
+    },
+    {
       "id": "228bc19a0cbacfc0",
       "source": "Ransomware.live",
       "severity": "HIGH",
@@ -2857,7 +2961,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-14T18:22:34.137029+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "d122fcc9af65a3f5",
@@ -2870,7 +2977,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-14T18:22:11.362747+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "6df15b2bcb19c0c0",
@@ -2899,7 +3009,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-14T18:20:35.812571+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "cbd9390cfb871232",
@@ -2912,7 +3025,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-14T18:20:11.996272+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "8993aa15749dd258",
@@ -2925,7 +3041,10 @@
       "affected_count": 0,
       "url": "https://databreaches.net/2026/12/14/microsofts-nemesiis-nightmare-deepens-as-ransomware-crews-pile-on/",
       "published_at": "2026-12-14T17:35:50.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "us_state": "",
+      "source_type": "DataBreaches.net",
+      "verification_tier": "Advisory"
     },
     {
       "id": "642947738566802c",
@@ -2954,7 +3073,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-14T16:23:15.274445+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "412bd108c8fdda49",
@@ -2967,7 +3089,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-14T16:22:22.153264+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "31717afd78f03ab8",
@@ -2980,7 +3105,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-14T16:20:40.374137+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "a1c605574f8566b4",
@@ -3009,7 +3137,10 @@
       "affected_count": 0,
       "url": "https://databreaches.net/2026/12/14/u-s-space-energy-and-patent-agencies-hit-by-new-ai-hacking-wave-data-shows/",
       "published_at": "2026-12-14T15:08:05.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "us_state": "",
+      "source_type": "DataBreaches.net",
+      "verification_tier": "Advisory"
     },
     {
       "id": "21a6b0c3c72a535d",
@@ -3022,7 +3153,10 @@
       "affected_count": 0,
       "url": "https://databreaches.net/2026/12/14/avant-breach-exposes-identity-data-on-nearly-11-million-people/",
       "published_at": "2026-12-14T14:37:11.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "us_state": "",
+      "source_type": "DataBreaches.net",
+      "verification_tier": "Advisory"
     },
     {
       "id": "16e715258f4d5dd8",
@@ -3099,7 +3233,10 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-14T07:56:54.483700+00:00",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "25a4406b2a417085",
@@ -3282,7 +3419,10 @@
       "country": "CH",
       "data_types": [],
       "affected_count": 0,
-      "exact_source_link": false
+      "exact_source_link": false,
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim"
     },
     {
       "id": "4ea423b8ac86d56f",
@@ -3397,545 +3537,645 @@
       "exact_source_link": false
     },
     {
-      "id": "daa8345e87c03dcd",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "The Recreational Group — Unknown",
-      "summary": "Sector: Hospitality | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T19:38:53.610638+00:00",
+      "id": "9708661726b91b50",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Vite Vite — CVE-2026-140097",
+      "summary": "Vite Improper Encoding or Escaping of Output Vulnerability. Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution. CISA due date: 2026-12-14. Known ransomware campaign use.",
       "country": "US",
-      "data_types": [],
-      "affected_count": 0,
       "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-140097",
+      "published_at": "2026-12-11T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
-      "id": "97b17921342f43d7",
-      "source": "Ransomware.live",
+      "id": "5a36689b39c2e7ca",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "HIGH",
+      "title": "Katy Internal Medicine Associates",
+      "summary": "Official Texas AG breach filing BR-0005604. 23,668 Texans affected. Information types: SSN / Identity.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "SSN / Identity"
+      ],
+      "affected_count": 23668,
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005604",
+      "published_at": "2026-12-11T00:00:00.000Z",
+      "exact_source_link": true
+    },
+    {
+      "id": "8404172b0d27c270",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
       "severity": "MEDIUM",
-      "title": "State of Alberta (Canada) — Unknown",
-      "summary": "Sector: Government & Defense | Country: CA.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T17:01:28.299244+00:00",
-      "country": "CA",
-      "data_types": [],
-      "affected_count": 0,
-      "exact_source_link": false
-    },
-    {
-      "id": "63ce3a3fb69f9c19",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "Pure Grown Diamonds — Unknown",
-      "summary": "Sector: Retail & E-Commerce | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T16:52:24.525685+00:00",
+      "title": "Hill Country Transit District",
+      "summary": "Official Texas AG breach filing BR-0005605. 497 Texans affected. Information types: Names, Addresses, SSN / Identity, Financial Information (e.g. account number, Payment Card / Financial.",
       "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "SSN / Identity",
+        "Financial Information (e.g. account number",
+        "Payment Card / Financial"
+      ],
+      "affected_count": 497,
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005605",
+      "published_at": "2026-12-11T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
-      "id": "f1ebc175b1c8de06",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "The Bradley Law Firm — Unknown",
-      "summary": "Sector: Professional Services | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T15:52:58.627768+00:00",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "4330309a1cdf41d1",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "James W. Fowler — Unknown",
-      "summary": "Sector: Not Found | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T15:11:50.934979+00:00",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "5165c506d090f498",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "Donor Alliance — Unknown",
-      "summary": "Sector: Healthcare | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T10:50:32.800858+00:00",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "28124814b9d563d3",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "Fallon County Federal Credit Union — Unknown",
-      "summary": "Sector: Financial Services | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T08:59:08.387377+00:00",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "3c34ac69bcd8109e",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "Bob Rogers Travel, Inc — Unknown",
-      "summary": "Sector: Hospitality | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T08:58:48.577737+00:00",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "a406bebe58b76a5d",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "Hunton Andrews Kurth — Unknown",
-      "summary": "Sector: Professional Services | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T08:00:22.740010+00:00",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "3c6951266a36daa7",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "First Stop Health — Unknown",
-      "summary": "Sector: Healthcare | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T07:59:58.656235+00:00",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "c268219c68f69601",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "Wellnite — Unknown",
-      "summary": "Sector: Healthcare | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T07:59:21.933116+00:00",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "9887e15f62aca1a3",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "Industries of the Blind — Unknown",
-      "summary": "Sector: Manufacturing | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T07:00:28.856759+00:00",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "b7dc67d5289e86e1",
-      "source": "Ransomware.live",
+      "id": "0df4b48ac519f363",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
       "severity": "MEDIUM",
-      "title": "Madrone Environmental Services — Unknown",
-      "summary": "Sector: Professional Services | Country: CA.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T06:59:49.519156+00:00",
-      "country": "CA",
-      "data_types": [],
-      "affected_count": 0,
-      "exact_source_link": false
-    },
-    {
-      "id": "c85f0e031e9180b0",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "City of Moraine — Unknown",
-      "summary": "Sector: Government & Defense | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T06:59:12.287270+00:00",
+      "title": "Squire Patton Boggs (US) LLP",
+      "summary": "Official Texas AG breach filing BR-0005607. 335 Texans affected. Information types: Names, Addresses, SSN / Identity, Medical / HIPAA, Date of Birth.",
       "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "SSN / Identity",
+        "Medical / HIPAA",
+        "Date of Birth"
+      ],
+      "affected_count": 335,
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005607",
+      "published_at": "2026-12-11T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
-      "id": "2bd7055705ac446d",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "Supply Chain Services International — Unknown",
-      "summary": "Sector: Professional Services | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T06:58:34.607632+00:00",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "c5141021cdf60c04",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "American Global Logistics — Unknown",
-      "summary": "Sector: Transportation | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T06:57:07.311164+00:00",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "e4ad5ee45481f8ae",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "Santa Clara Pueblo — Unknown",
-      "summary": "Sector: Government & Defense | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T06:56:20.030346+00:00",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "4e60cc4cead692d4",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "CONSPEC Controls — Unknown",
-      "summary": "Sector: Manufacturing | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T06:55:35.277895+00:00",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "c02e175b68068e64",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "CommunityHealth — Unknown",
-      "summary": "Sector: Healthcare | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T06:54:57.938431+00:00",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "2cc469523933fd8e",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "Tennsco — Unknown",
-      "summary": "Sector: Manufacturing | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T04:28:32.130574+00:00",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "d5a12b552f4fcd98",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "busykid.com — Unknown",
-      "summary": "Sector: Retail & E-Commerce | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T04:22:05.098155+00:00",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "fce32a3a84cff95e",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "Pizza Hut, LLC — Unknown",
-      "summary": "Sector: Hospitality | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-12T03:22:23.378794+00:00",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "526964ae4395caa1",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "Mono Wind Casino — Unknown",
-      "summary": "Sector: Hospitality | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T22:41:59.523322+00:00",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "cb6afeea34abad29",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "Hubbard Supply — Unknown",
-      "summary": "Sector: Retail & E-Commerce | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T21:55:29.966965+00:00",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "6bef0bfb968e490d",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "Project Courage & Chemical Abuse Services Agency — Unknown",
-      "summary": "Sector: Healthcare | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T21:21:14.317794+00:00",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "7d6437059e95054d",
-      "source": "Ransomware.live",
+      "id": "61f70bf4880a90b2",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
       "severity": "MEDIUM",
-      "title": "Trident Wines — Unknown",
-      "summary": "Sector: Retail & E-Commerce | Country: GB.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T20:22:24.751274+00:00",
-      "country": "GB",
-      "data_types": [],
-      "affected_count": 0,
-      "exact_source_link": false
-    },
-    {
-      "id": "a9778b49c65d1a17",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "BGC Group, Inc. — Unknown",
-      "summary": "Sector: Financial Services | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T20:21:42.364764+00:00",
+      "title": "OPN Healthcare, Inc.",
+      "summary": "Official California AG breach filing. Breach date(s): 06/03/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
       "country": "US",
+      "us_state": "CA",
       "data_types": [],
       "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634290",
+      "published_at": "2026-12-11T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
-      "id": "19fbecc0cea86b79",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "Tracerfy / FastAppend — Unknown",
-      "summary": "Sector: Technology | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T19:21:26.168113+00:00",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "ab7bc937713f2c0d",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "finishline — Unknown",
-      "summary": "Sector: Retail & E-Commerce | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T17:49:59.391888+00:00",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "2c23ac8943ef77a9",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "woodgrain — Unknown",
-      "summary": "Sector: Manufacturing | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T17:48:54.308456+00:00",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "4e159a39615ef097",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "AFC Industries — Unknown",
-      "summary": "Sector: Manufacturing | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T16:56:24.161146+00:00",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "302d6dc143635672",
-      "source": "Ransomware.live",
+      "id": "13a59fc49f9bfe19",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
       "severity": "MEDIUM",
-      "title": "Right to Care NPC — Unknown",
-      "summary": "Sector: Healthcare | Country: ZA.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T16:56:10.482090+00:00",
-      "country": "ZA",
-      "data_types": [],
-      "affected_count": 0,
-      "exact_source_link": false
-    },
-    {
-      "id": "1fcd8ca0f6693567",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "Eagle Creek Renewable Energy — Unknown",
-      "summary": "Sector: Energy & Utilities | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T16:56:03.741593+00:00",
+      "title": "Mercadien, P.C. CPAs",
+      "summary": "Official California AG breach filing. Breach date(s): Not listed. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
       "country": "US",
+      "us_state": "CA",
       "data_types": [],
       "affected_count": 0,
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634289",
+      "published_at": "2026-12-11T00:00:00.000Z",
+      "exact_source_link": true
+    },
+    {
+      "id": "f9ad66fcc12df6c6",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Jiva Health",
+      "summary": "Official California AG breach filing. Breach date(s): 07/24/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634287",
+      "published_at": "2026-12-11T00:00:00.000Z",
+      "exact_source_link": true
+    },
+    {
+      "id": "3f20bb031b0ce17e",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Deloitte LLP",
+      "summary": "Official California AG breach filing. Breach date(s): 09/21/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634281",
+      "published_at": "2026-12-11T00:00:00.000Z",
+      "exact_source_link": true
+    },
+    {
+      "id": "60ba04558cce5b42",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Graphic Packaging International (GPI)",
+      "summary": "Official California AG breach filing. Breach date(s): 11/26/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634277",
+      "published_at": "2026-12-11T00:00:00.000Z",
+      "exact_source_link": true
+    },
+    {
+      "id": "36d6208590a8e9ee",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "NCD Agency LLC",
+      "summary": "Official California AG breach filing. Breach date(s): 07/15/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634261",
+      "published_at": "2026-12-11T00:00:00.000Z",
+      "exact_source_link": true
+    },
+    {
+      "id": "deeba129e4dea086",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Kirkland & Ellis LLP",
+      "summary": "Official California AG breach filing. Breach date(s): 10/05/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634222",
+      "published_at": "2026-12-11T00:00:00.000Z",
+      "exact_source_link": true
+    },
+    {
+      "id": "aec671d04c10bd57",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Accura FMS",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Business Associate. 850 individuals affected. Type of breach: Improper Disposal. Location of breached information: Email. Business associate present: Yes. Breach submission date: 11/18/2026.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 850,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-18T00:00:00.000Z",
       "exact_source_link": false
     },
     {
-      "id": "6e39ddfb39dc03f6",
-      "source": "Ransomware.live",
-      "severity": "MEDIUM",
-      "title": "Attention Plus Care — Unknown",
-      "summary": "Sector: Healthcare | Country: GB.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T16:55:49.891465+00:00",
-      "country": "GB",
-      "data_types": [],
-      "affected_count": 0,
+      "id": "0bd11ed7bd4b074a",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "CRITICAL",
+      "title": "Healthcents Holdings, LLC d/b/a PayrHealth",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Business Associate. 121,894 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server, Other. Business associate present: Yes. Breach submission date: 11/17/2026.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 121894,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-17T00:00:00.000Z",
       "exact_source_link": false
     },
     {
-      "id": "56751c285f5e27c8",
-      "source": "Ransomware.live",
+      "id": "17b8a1b3ae3f6ae1",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
       "severity": "MEDIUM",
-      "title": "ITS InfoCom — Unknown",
-      "summary": "Sector: Technology | Country: IN.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-11T16:55:43.185079+00:00",
-      "country": "IN",
-      "data_types": [],
-      "affected_count": 0,
+      "title": "Privia Medical Group, LLC",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 1,300 individuals affected. Type of breach: Theft. Location of breached information: Laptop. Business associate present: No. Breach submission date: 11/16/2026.",
+      "country": "US",
+      "us_state": "VA",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 1300,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-16T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "ef562a916a0195ac",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Margaret Mary Health",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 7,532 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server, Other. Business associate present: Yes. Breach submission date: 11/14/2026.",
+      "country": "US",
+      "us_state": "IN",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 7532,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-14T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "8d317b8805c3fdd7",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Arizona Vascular Medical Equipment",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 501 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server. Business associate present: No. Breach submission date: 11/13/2026.",
+      "country": "US",
+      "us_state": "AZ",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 501,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-13T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "318679f9ca0a488e",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Boston Scientific Corporation",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Business Associate. 500 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Email, Network Server, Other. Business associate present: Yes. Breach submission date: 11/13/2026.",
+      "country": "US",
+      "us_state": "MA",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 500,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-13T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "16531a3a98c525fd",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "CRITICAL",
+      "title": "MPOWERHealth Holdings LLC",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Business Associate. 1,831,295 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server. Business associate present: Yes. Breach submission date: 11/13/2026.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 1831295,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-13T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "4d806fd100090d21",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "CRITICAL",
+      "title": "MedCom Solutions, Inc.",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Business Associate. 503,779 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server. Business associate present: Yes. Breach submission date: 11/13/2026.",
+      "country": "US",
+      "us_state": "PA",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 503779,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-13T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "fc5eaacc0ee4aaaf",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Choices for Life Foster Care, Inc.",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 501 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server. Business associate present: No. Breach submission date: 11/13/2026.",
+      "country": "US",
+      "us_state": "OK",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 501,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-13T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "c7a9d5ff886c1c8d",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "AHRC New York City",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 977 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Email. Business associate present: No. Breach submission date: 11/12/2026.",
+      "country": "US",
+      "us_state": "NY",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 977,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-12T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "0157aab0eeb36630",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Pediatric Ophthalmology of New York",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 6,834 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Email. Business associate present: No. Breach submission date: 11/12/2026.",
+      "country": "US",
+      "us_state": "NY",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 6834,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-12T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "4566b67463767393",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Medfinancial, LLC",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Business Associate. 829 individuals affected. Type of breach: Unauthorized Access/Disclosure. Location of breached information: Paper/Films. Business associate present: Yes. Breach submission date: 11/11/2026.",
+      "country": "US",
+      "us_state": "TN",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 829,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-11T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "3b84d5883355a3be",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Bethany Nursing Home and Health Related Facility (Bethany Village)",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 501 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server. Business associate present: No. Breach submission date: 11/11/2026.",
+      "country": "US",
+      "us_state": "NY",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 501,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-11T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "5d3637f44a2ef600",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Integrated Insurance Agency, Inc",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 2,400 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server. Business associate present: No. Breach submission date: 11/10/2026.",
+      "country": "US",
+      "us_state": "MN",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 2400,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-10T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "4378aaa52c249c48",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Mind and Spirit Counseling Center",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 5,765 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server. Business associate present: No. Breach submission date: 11/10/2026.",
+      "country": "US",
+      "us_state": "IL",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 5765,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-10T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "30b56619d02a76f5",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "St Luke Residential Health Care Facility Inc",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 500 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server. Business associate present: No. Breach submission date: 11/10/2026.",
+      "country": "US",
+      "us_state": "NY",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 500,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-10T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "d8a2a3768d950beb",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Geisinger Health",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 1,978 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Email. Business associate present: No. Breach submission date: 11/09/2026.",
+      "country": "US",
+      "us_state": "CO",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 1978,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-09T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "5c0d133ba8f0d0c9",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Gator Town Pediatrics, Family and Urgent Care PLLC",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 639 individuals affected. Type of breach: Unauthorized Access/Disclosure. Location of breached information: Network Server. Business associate present: No. Breach submission date: 11/09/2026.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 639,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-09T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "b51c0f008bf82e93",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Village of Peace, LLC",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 1,050 individuals affected. Type of breach: Theft. Location of breached information: Other Portable Electronic Device. Business associate present: No. Breach submission date: 11/07/2026.",
+      "country": "US",
+      "us_state": "LA",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 1050,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-07T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "f9682fc220d467ab",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "AltaMed Health Services Corporation",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 4,853 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Email. Business associate present: No. Breach submission date: 11/06/2026.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 4853,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-06T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "3fcaa21f42135c40",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Denise C. Wolken, MD, PLLC",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 3,574 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Email. Business associate present: No. Breach submission date: 11/06/2026.",
+      "country": "US",
+      "us_state": "NY",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 3574,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-06T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "2c1db9ab87f1b24a",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Blue Nile Medical Center, P.C.",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 8,227 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server, Other. Business associate present: No. Breach submission date: 11/06/2026.",
+      "country": "US",
+      "us_state": "VA",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 8227,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-06T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "3190a5474bdac8c0",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Keep Smiling Dental",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 501 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server. Business associate present: No. Breach submission date: 11/06/2026.",
+      "country": "US",
+      "us_state": "OH",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 501,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-06T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "6b5ac3b39b9cd947",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "CRITICAL",
+      "title": "Premise Health Holding Corp.",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Business Associate. 2,760,000 individuals affected. Type of breach: Unauthorized Access/Disclosure. Location of breached information: Network Server, Other. Business associate present: Yes. Breach submission date: 11/06/2026.",
+      "country": "US",
+      "us_state": "TN",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 2760000,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-06T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "88e2b1f78b20bf02",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "PUTNAM GI LLC",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 555 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server. Business associate present: No. Breach submission date: 11/06/2026.",
+      "country": "US",
+      "us_state": "NY",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 555,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-06T00:00:00.000Z",
       "exact_source_link": false
     }
   ]
