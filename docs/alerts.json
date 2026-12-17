@@ -1,30 +1,30 @@
 {
-  "updated_at": "2026-12-17T18:09:01.073Z",
+  "updated_at": "2026-12-17T18:20:00.032Z",
   "total_alerts": 250,
   "source_health": [
     {
       "source": "CISA KEV",
       "status": "ok",
-      "last_attempt_at": "2026-12-17T18:08:52.999Z",
-      "last_success_at": "2026-12-17T18:08:52.999Z",
+      "last_attempt_at": "2026-12-17T18:19:27.357Z",
+      "last_success_at": "2026-12-17T18:19:27.357Z",
       "fetched_this_run": 40,
-      "stored_count": 25,
+      "stored_count": 26,
       "error": ""
     },
     {
       "source": "HHS OCR HIPAA Breach Portal",
       "status": "error",
-      "last_attempt_at": "2026-12-17T18:09:01.068Z",
+      "last_attempt_at": "2026-12-17T18:20:00.023Z",
       "last_success_at": "2026-12-17T17:46:16.314Z",
       "fetched_this_run": 0,
       "stored_count": 25,
-      "error": "HHS OCR report table not found"
+      "error": "HHS OCR failed after 5 attempts: attempt 1: report table not found (len 19790, frontpage no, entity header no); attempt 2: report table not found (len 19788, frontpage no, entity header no); attempt 3"
     },
     {
       "source": "Texas Attorney General",
       "status": "ok",
-      "last_attempt_at": "2026-12-17T18:08:53.601Z",
-      "last_success_at": "2026-12-17T18:08:53.601Z",
+      "last_attempt_at": "2026-12-17T18:19:27.731Z",
+      "last_success_at": "2026-12-17T18:19:27.731Z",
       "fetched_this_run": 40,
       "stored_count": 15,
       "error": ""
@@ -32,8 +32,8 @@
     {
       "source": "California Attorney General",
       "status": "ok",
-      "last_attempt_at": "2026-12-17T18:08:52.934Z",
-      "last_success_at": "2026-12-17T18:08:52.934Z",
+      "last_attempt_at": "2026-12-17T18:19:27.815Z",
+      "last_success_at": "2026-12-17T18:19:27.815Z",
       "fetched_this_run": 40,
       "stored_count": 15,
       "error": ""
@@ -41,7 +41,7 @@
     {
       "source": "Maine Attorney General",
       "status": "error",
-      "last_attempt_at": "2026-12-17T18:08:57.318Z",
+      "last_attempt_at": "2026-12-17T18:19:31.971Z",
       "last_success_at": null,
       "fetched_this_run": 0,
       "stored_count": 0,
@@ -50,8 +50,8 @@
     {
       "source": "Have I Been Pwned",
       "status": "ok",
-      "last_attempt_at": "2026-12-17T18:08:52.880Z",
-      "last_success_at": "2026-12-17T18:08:52.880Z",
+      "last_attempt_at": "2026-12-17T18:19:27.655Z",
+      "last_success_at": "2026-12-17T18:19:27.655Z",
       "fetched_this_run": 5,
       "stored_count": 5,
       "error": ""
@@ -59,25 +59,25 @@
     {
       "source": "Ransomware.live",
       "status": "ok",
-      "last_attempt_at": "2026-12-17T18:08:53.514Z",
-      "last_success_at": "2026-12-17T18:08:53.514Z",
+      "last_attempt_at": "2026-12-17T18:19:27.922Z",
+      "last_success_at": "2026-12-17T18:19:27.922Z",
       "fetched_this_run": 13,
-      "stored_count": 158,
+      "stored_count": 149,
       "error": ""
     },
     {
       "source": "BleepingComputer",
       "status": "ok",
-      "last_attempt_at": "2026-12-17T18:08:52.765Z",
-      "last_success_at": "2026-12-17T18:08:52.765Z",
-      "fetched_this_run": 0,
-      "stored_count": 0,
+      "last_attempt_at": "2026-12-17T18:19:27.286Z",
+      "last_success_at": "2026-12-17T18:19:27.286Z",
+      "fetched_this_run": 4,
+      "stored_count": 4,
       "error": ""
     },
     {
       "source": "crt.sh SSL Monitor",
       "status": "skipped",
-      "last_attempt_at": "2026-12-17T18:08:52.710Z",
+      "last_attempt_at": "2026-12-17T18:19:27.176Z",
       "last_success_at": null,
       "fetched_this_run": 0,
       "stored_count": 0,
@@ -86,14 +86,51 @@
     {
       "source": "DataBreaches.net",
       "status": "ok",
-      "last_attempt_at": "2026-12-17T18:08:52.818Z",
-      "last_success_at": "2026-12-17T18:08:52.818Z",
-      "fetched_this_run": 2,
-      "stored_count": 7,
+      "last_attempt_at": "2026-12-17T18:19:27.542Z",
+      "last_success_at": "2026-12-17T18:19:27.542Z",
+      "fetched_this_run": 6,
+      "stored_count": 11,
       "error": ""
     }
   ],
   "alerts": [
+    {
+      "id": "4f41500ee36ca67d",
+      "source": "BleepingComputer",
+      "severity": "HIGH",
+      "title": "NemesIIS exploitation: From reconnaissance to ransomware",
+      "summary": "NemesIIS attacks have escalated from reconnaissance to ransomware deployment, highlighting the risks of returning compromised IIS servers to service. ThreatLocker examines how organizations can investigate potential comp",
+      "country": "Unknown",
+      "data_types": [
+        "Ransomware"
+      ],
+      "affected_count": 0,
+      "url": "https://www.bleepingcomputer.com/news/security/nemesiis-exploitation-from-reconnaissance-to-ransomware/",
+      "published_at": "2026-12-17T15:01:11.000Z",
+      "us_state": "",
+      "source_type": "BleepingComputer",
+      "verification_tier": "Advisory",
+      "exact_source_link": true
+    },
+    {
+      "id": "c8f43018742bf33b",
+      "source": "DataBreaches.net",
+      "severity": "HIGH",
+      "title": "KR: Wonju disability center hit by ransomware",
+      "summary": "Jeong Dong-jin reports: The Wonju Comprehensive Welfare Center for People with Disabilities has begun restoring its computer systems and assessing the damage after its server was infected with ransomware. Although no act",
+      "country": "Unknown",
+      "data_types": [
+        "Ransomware",
+        "Data Breach Report"
+      ],
+      "affected_count": 0,
+      "url": "https://databreaches.net/2026/12/17/kr-wonju-disability-center-hit-by-ransomware/",
+      "published_at": "2026-12-17T13:51:32.000Z",
+      "us_state": "",
+      "source_type": "DataBreaches.net",
+      "verification_tier": "Advisory",
+      "exact_source_link": true
+    },
     {
       "id": "d79acdf708089b6c",
       "source": "DataBreaches.net",
@@ -105,6 +142,41 @@
       "affected_count": 0,
       "url": "https://databreaches.net/2026/12/17/alberta-government-hit-by-cyberattack-personal-data-accessed-minister/",
       "published_at": "2026-12-17T13:50:33.000Z",
+      "us_state": "",
+      "source_type": "DataBreaches.net",
+      "verification_tier": "Advisory",
+      "exact_source_link": true
+    },
+    {
+      "id": "1c5fc9000f876c1a",
+      "source": "DataBreaches.net",
+      "severity": "HIGH",
+      "title": "OH: City of Moraine investigating claimed cyberattack",
+      "summary": "Dayton 24/7 reports in Ohio: The City of Moraine says it is investigating a cybersecurity incident and has not yet determined whether sensitive or personal information was accessed. In a statement released Dec. 16, the c",
+      "country": "Unknown",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://databreaches.net/2026/12/17/oh-city-of-moraine-investigating-claimed-cyberattack/",
+      "published_at": "2026-12-17T13:50:29.000Z",
+      "us_state": "",
+      "source_type": "DataBreaches.net",
+      "verification_tier": "Advisory",
+      "exact_source_link": true
+    },
+    {
+      "id": "45b3a58bbd989f0c",
+      "source": "DataBreaches.net",
+      "severity": "HIGH",
+      "title": "UK: Alconbury and Brampton Surgeries statement after data breach",
+      "summary": "An incorrect attachment to a message on an app has the same impact as when a wrong attachment was sent out in a mass email. Oliver Murphy reports: A doctor&#8217;s surgery in Cambridgeshire has responded after thousands ",
+      "country": "Unknown",
+      "data_types": [
+        "Data Breach Report",
+        "Exposed Data Report"
+      ],
+      "affected_count": 0,
+      "url": "https://databreaches.net/2026/12/17/uk-alconbury-and-brampton-surgeries-statement-after-data-breach/",
+      "published_at": "2026-12-17T13:49:58.000Z",
       "us_state": "",
       "source_type": "DataBreaches.net",
       "verification_tier": "Advisory",
@@ -223,6 +295,24 @@
       "verification_tier": "Ransomware Claim"
     },
     {
+      "id": "69a03315e91aed23",
+      "source": "BleepingComputer",
+      "severity": "MEDIUM",
+      "title": "US Justice Department confirms cyberattack amid AI hacking wave",
+      "summary": "The U.S. Department of Justice (DOJ) is investigating a data breach after hackers compromised its emergency communications system in an AI-powered cyberattack exploiting the critical NemesIIS vulnerability. [...]",
+      "country": "Unknown",
+      "data_types": [
+        "Data Breach Report"
+      ],
+      "affected_count": 0,
+      "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
+      "published_at": "2026-12-17T01:34:34.000Z",
+      "us_state": "",
+      "source_type": "BleepingComputer",
+      "verification_tier": "Advisory",
+      "exact_source_link": true
+    },
+    {
       "id": "999e14c9ce71965f",
       "source": "Ransomware.live",
       "severity": "MEDIUM",
@@ -269,6 +359,42 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
+    },
+    {
+      "id": "333fcff3485d3e70",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Barracuda Networks Email Security Gateway (ESG) — CVE-2026-151754",
+      "summary": "Barracuda Email Security Gateway OS Command Injection Vulnerability. Barracuda Email Security Gateway (ESG) contains an OS command injection vulnerability that allows an unauthenticated remote attacker with access to the web interface to execute arbitrary operating system commands. Successful exploitation may result in root-lev CISA due date: 2026-12-20. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-151754",
+      "published_at": "2026-12-17T00:00:00.000Z",
+      "exact_source_link": true
+    },
+    {
+      "id": "94d0bcb5a62f3df2",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Drupal Core — CVE-2026-154269",
+      "summary": "Drupal Core Missing Authorization Vulnerability. Drupal Core contains a missing authorization vulnerability in the JSON:API component that does not sufficiently enforce access restrictions on certain data and values. An unauthenticated remote attacker could exploit this vulnerability to access and disclose i CISA due date: 2026-12-20. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-154269",
+      "published_at": "2026-12-17T00:00:00.000Z",
+      "exact_source_link": true
     },
     {
       "id": "8166a3c22b458b0e",
@@ -541,6 +667,60 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
+    },
+    {
+      "id": "a4d1256174cad29b",
+      "source": "DataBreaches.net",
+      "severity": "HIGH",
+      "title": "Exclusive: Two small school districts hacked and leaked; access allegedly linked to credentials found on infostealer logs",
+      "summary": "On December 11, a new forum user on a clearnet hacking forum leaked data purportedly from Wellsville USD 289 in Kansas. The user claimed: this breach was done by me on 2026/12/2 and contains the full SIS databases for we",
+      "country": "Unknown",
+      "data_types": [
+        "Data Breach Report"
+      ],
+      "affected_count": 0,
+      "url": "https://databreaches.net/2026/12/16/exclusive-two-small-school-districts-hacked-and-leaked-access-allegedly-linked-to-credentials-found-on-infostealer-logs/",
+      "published_at": "2026-12-16T22:54:34.000Z",
+      "us_state": "",
+      "source_type": "DataBreaches.net",
+      "verification_tier": "Advisory",
+      "exact_source_link": true
+    },
+    {
+      "id": "7376280571671b6f",
+      "source": "BleepingComputer",
+      "severity": "HIGH",
+      "title": "Luxury watchmaker OMEGA discloses data breach impacting customers",
+      "summary": "Luxury Swiss watchmaker OMEGA disclosed that hackers exploited a vulnerability in a third-party component to access customers' personal data. [...]",
+      "country": "Unknown",
+      "data_types": [
+        "Data Breach Report"
+      ],
+      "affected_count": 0,
+      "url": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/",
+      "published_at": "2026-12-16T22:32:21.000Z",
+      "us_state": "",
+      "source_type": "BleepingComputer",
+      "verification_tier": "Advisory",
+      "exact_source_link": true
+    },
+    {
+      "id": "a7c52aa4d00c93b5",
+      "source": "BleepingComputer",
+      "severity": "HIGH",
+      "title": "Hostelworld data breach exposes guest bookings, contact details",
+      "summary": "Online booking platform Hostelworld is notifying customers about a data breach in which attackers exploited a vulnerability in its IT systems to access guest booking information. [...]",
+      "country": "Unknown",
+      "data_types": [
+        "Data Breach Report"
+      ],
+      "affected_count": 0,
+      "url": "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/",
+      "published_at": "2026-12-16T21:37:40.000Z",
+      "us_state": "",
+      "source_type": "BleepingComputer",
+      "verification_tier": "Advisory",
+      "exact_source_link": true
     },
     {
       "id": "9472958c054e4e70",
@@ -2701,24 +2881,6 @@
       "exact_source_link": true
     },
     {
-      "id": "443d581b29789ed0",
-      "source": "CISA KEV",
-      "source_type": "CISA KEV",
-      "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
-      "title": "Broadcom VMware vCenter Server — CVE-2026-123903",
-      "summary": "Broadcom VMware vCenter Server Improper Authentication Vulnerability. Broadcom VMware vCenter Server contains an improper authentication vulnerability in VMware Directory Service (vmdir). An unauthenticated remote attacker with network access to the affected service can bypass authentication and perform unauthorized privileged d CISA due date: 2026-12-18. Known ransomware campaign use.",
-      "country": "US",
-      "us_state": "Nationwide",
-      "data_types": [
-        "Vulnerability (CISA KEV)"
-      ],
-      "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-123903",
-      "published_at": "2026-12-15T00:00:00.000Z",
-      "exact_source_link": true
-    },
-    {
       "id": "bc3df8deaebe3e35",
       "source": "Texas Attorney General",
       "source_type": "Official US Filing",
@@ -3023,6 +3185,24 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634380",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "exact_source_link": true
+    },
+    {
+      "id": "443d581b29789ed0",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "CRITICAL",
+      "title": "Broadcom VMware vCenter Server — CVE-2026-123903",
+      "summary": "Broadcom VMware vCenter Server Improper Authentication Vulnerability. Broadcom VMware vCenter Server contains an improper authentication vulnerability in VMware Directory Service (vmdir). An unauthenticated remote attacker with network access to the affected service can bypass authentication and perform unauthorized privileged d CISA due date: 2026-12-18. Known ransomware campaign use.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-123903",
       "published_at": "2026-12-15T00:00:00.000Z",
       "exact_source_link": true
     },
@@ -3363,86 +3543,6 @@
       "exact_source_link": false
     },
     {
-      "id": "fac2059efe579814",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "Alameda County Community Food Bank — Unknown",
-      "summary": "Sector: Agriculture and Food Production | Country: US.",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-14T11:40:13.839420+00:00",
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "a39c0e7d3aa3be12",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "Relias.com / Nurse.com — Unknown",
-      "summary": "Sector: Healthcare | Country: US.",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-14T10:44:46.510019+00:00",
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "032bede861a3d030",
-      "source": "Ransomware.live",
-      "severity": "MEDIUM",
-      "title": "Globe Telecom — Unknown",
-      "summary": "Sector: Technology | Country: PH.",
-      "country": "PH",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-14T07:56:54.483700+00:00",
-      "exact_source_link": false,
-      "us_state": "",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
-    },
-    {
-      "id": "25a4406b2a417085",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "Smithfield Foods — Unknown",
-      "summary": "Sector: Agriculture and Food Production | Country: US.",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-14T07:56:42.336981+00:00",
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "ddc7297079366a8a",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "Preface: Data Breaches — Unknown",
-      "summary": "Sector: Not Found | Country: US.",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-14T05:22:36.924798+00:00",
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
       "id": "c186e591869df2bc",
       "source": "California Attorney General",
       "source_type": "Official US Filing",
@@ -3491,143 +3591,96 @@
       "exact_source_link": true
     },
     {
-      "id": "7b630ef631393843",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "GAO RFID — Unknown",
-      "summary": "Sector: Manufacturing | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-13T22:49:30.277915+00:00",
-      "country": "US",
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "affected_count": 0,
-      "exact_source_link": false
-    },
-    {
-      "id": "582bff642abcdf4e",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "VROM Automation — Unknown",
-      "summary": "Sector: Manufacturing | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-13T22:13:19.282180+00:00",
-      "country": "US",
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "affected_count": 0,
-      "exact_source_link": false
-    },
-    {
-      "id": "7caf1b66bc9c0f9a",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "Domingue Szabo & Associates — Unknown",
-      "summary": "Sector: Professional Services | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-13T22:12:19.347573+00:00",
-      "country": "US",
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "affected_count": 0,
-      "exact_source_link": false
-    },
-    {
-      "id": "1fcb24d44a000eef",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "Interfaith Community Services — Unknown",
-      "summary": "Sector: Other | Country: US.",
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-13T21:26:35.717899+00:00",
-      "country": "US",
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "affected_count": 0,
-      "exact_source_link": false
-    },
-    {
-      "id": "9708661726b91b50",
-      "source": "CISA KEV",
-      "source_type": "CISA KEV",
-      "verification_tier": "CISA KEV",
-      "severity": "CRITICAL",
-      "title": "Vite Vite — CVE-2026-140097",
-      "summary": "Vite Improper Encoding or Escaping of Output Vulnerability. Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution. CISA due date: 2026-12-14. Known ransomware campaign use.",
-      "country": "US",
-      "us_state": "Nationwide",
-      "data_types": [
-        "Vulnerability (CISA KEV)"
-      ],
-      "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-140097",
-      "published_at": "2026-12-11T00:00:00.000Z",
-      "exact_source_link": true
-    },
-    {
-      "id": "4326ae3eabc0e7a6",
+      "id": "5a36689b39c2e7ca",
       "source": "Texas Attorney General",
       "source_type": "Official US Filing",
       "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Cleverbridge Inc. (Cleverbridge)",
-      "summary": "Official Texas AG breach filing BR-0005608. 4,007 Texans affected. Information types: Names, Financial Information (e.g. account number, Payment Card / Financial.",
+      "severity": "HIGH",
+      "title": "Katy Internal Medicine Associates",
+      "summary": "Official Texas AG breach filing BR-0005604. 23,668 Texans affected. Information types: SSN / Identity.",
       "country": "US",
       "us_state": "TX",
       "data_types": [
-        "Names",
-        "Financial Information (e.g. account number",
-        "Payment Card / Financial"
-      ],
-      "affected_count": 4007,
-      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005608",
-      "published_at": "2026-12-11T00:00:00.000Z",
-      "exact_source_link": true
-    },
-    {
-      "id": "8087aebc81868693",
-      "source": "Texas Attorney General",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Onbe, Inc.",
-      "summary": "Official Texas AG breach filing BR-0005609. 2,167 Texans affected. Information types: Names, Addresses, SSN / Identity.",
-      "country": "US",
-      "us_state": "TX",
-      "data_types": [
-        "Names",
-        "Addresses",
         "SSN / Identity"
       ],
-      "affected_count": 2167,
-      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005609",
+      "affected_count": 23668,
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005604",
       "published_at": "2026-12-11T00:00:00.000Z",
       "exact_source_link": true
     },
     {
-      "id": "f03993a77343c0fa",
+      "id": "8404172b0d27c270",
       "source": "Texas Attorney General",
       "source_type": "Official US Filing",
       "verification_tier": "Official US Filing",
       "severity": "MEDIUM",
-      "title": "Compunnel, Inc.",
-      "summary": "Official Texas AG breach filing BR-0005610. 3,872 Texans affected. Information types: Names, Addresses, SSN / Identity, Driver's License / Government ID, Payment Card / Financial, Date of Birth.",
+      "title": "Hill Country Transit District",
+      "summary": "Official Texas AG breach filing BR-0005605. 497 Texans affected. Information types: Names, Addresses, SSN / Identity, Financial Information (e.g. account number, Payment Card / Financial.",
       "country": "US",
       "us_state": "TX",
       "data_types": [
         "Names",
         "Addresses",
         "SSN / Identity",
-        "Driver's License / Government ID",
-        "Payment Card / Financial",
+        "Financial Information (e.g. account number",
+        "Payment Card / Financial"
+      ],
+      "affected_count": 497,
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005605",
+      "published_at": "2026-12-11T00:00:00.000Z",
+      "exact_source_link": true
+    },
+    {
+      "id": "0df4b48ac519f363",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Squire Patton Boggs (US) LLP",
+      "summary": "Official Texas AG breach filing BR-0005607. 335 Texans affected. Information types: Names, Addresses, SSN / Identity, Medical / HIPAA, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "SSN / Identity",
+        "Medical / HIPAA",
         "Date of Birth"
       ],
-      "affected_count": 3872,
-      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005610",
+      "affected_count": 335,
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005607",
+      "published_at": "2026-12-11T00:00:00.000Z",
+      "exact_source_link": true
+    },
+    {
+      "id": "13a59fc49f9bfe19",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Mercadien, P.C. CPAs",
+      "summary": "Official California AG breach filing. Breach date(s): Not listed. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634289",
+      "published_at": "2026-12-11T00:00:00.000Z",
+      "exact_source_link": true
+    },
+    {
+      "id": "f9ad66fcc12df6c6",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Jiva Health",
+      "summary": "Official California AG breach filing. Breach date(s): 07/24/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634287",
       "published_at": "2026-12-11T00:00:00.000Z",
       "exact_source_link": true
     },
@@ -3708,38 +3761,6 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634188",
-      "published_at": "2026-12-11T00:00:00.000Z",
-      "exact_source_link": true
-    },
-    {
-      "id": "b2b0d6f761e42a79",
-      "source": "California Attorney General",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Binti, Inc.",
-      "summary": "Official California AG breach filing. Breach date(s): 08/10/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
-      "country": "US",
-      "us_state": "CA",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634179",
-      "published_at": "2026-12-11T00:00:00.000Z",
-      "exact_source_link": true
-    },
-    {
-      "id": "61f70bf4880a90b2",
-      "source": "California Attorney General",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "OPN Healthcare, Inc.",
-      "summary": "Official California AG breach filing. Breach date(s): 06/03/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
-      "country": "US",
-      "us_state": "CA",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634290",
       "published_at": "2026-12-11T00:00:00.000Z",
       "exact_source_link": true
     },
