@@ -23,7 +23,10 @@ data class BreachAlert(
     // USA Breach Intelligence metadata (v1.6): state, source kind, tier.
     val usState: String = "",
     val sourceType: String = "",
-    val verificationTier: String = ""
+    val verificationTier: String = "",
+    // True when url points at the exact public report for this alert,
+    // false when it is only the source homepage / listing page (v1.7).
+    val exactSourceLink: Boolean = false
 )
 
 data class AlertsFeed(
@@ -61,7 +64,7 @@ object AlertRepository {
                 requestMethod = "GET"
                 connectTimeout = 15000
                 readTimeout = 15000
-                setRequestProperty("User-Agent", "BreachWatchAndroid/1.6")
+                setRequestProperty("User-Agent", "BreachWatchAndroid/1.7")
                 prefs.getString(KEY_ETAG, null)?.let { setRequestProperty("If-None-Match", it) }
                 prefs.getString(KEY_LAST_MODIFIED, null)?.let {
                     setRequestProperty("If-Modified-Since", it)
@@ -130,6 +133,9 @@ object AlertRepository {
                         sourceType = obj.optString("source_type", obj.optString("sourceType")),
                         verificationTier = obj.optString(
                             "verification_tier", obj.optString("verificationTier")
+                        ),
+                        exactSourceLink = obj.optBoolean(
+                            "exact_source_link", obj.optBoolean("exactSourceLink", false)
                         )
                     )
                 )

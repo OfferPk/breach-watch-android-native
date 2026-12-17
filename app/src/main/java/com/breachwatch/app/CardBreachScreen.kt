@@ -34,6 +34,7 @@ import com.breachwatch.app.data.AlertRepository
 import com.breachwatch.app.data.BackupManager
 import com.breachwatch.app.data.BreachAlert
 import com.breachwatch.app.data.BreachMetadata
+import com.breachwatch.app.data.ReportHistoryStore
 import com.breachwatch.app.data.ReviewedStore
 import com.breachwatch.app.data.WatchlistStore
 import com.breachwatch.app.share.AlertCardSharer
@@ -373,6 +374,7 @@ fun CardBreachCard(
     val labels = BreachMetadata.dataTypeLabels(alert)
     val sourceUrl = BreachMetadata.safeSourceUrl(alert)
     var actionPlanExpanded by remember(alert.id) { mutableStateOf(false) }
+    var showLanguagePicker by remember(alert.id) { mutableStateOf(false) }
 
     Surface(
         color = Color(0xFF111827),
@@ -483,7 +485,13 @@ fun CardBreachCard(
                 TextButton(onClick = {
                     context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(sourceUrl)))
                 }) {
-                    Text("Open Source")
+                    Text(
+                        if (BreachMetadata.isExactSourceLink(alert)) {
+                            "Open Source (exact report)"
+                        } else {
+                            "Open Source (source homepage)"
+                        }
+                    )
                 }
             } else {
                 Text(
@@ -552,17 +560,14 @@ fun CardBreachCard(
             }
             if (BreachMetadata.isCritical(alert) || BreachMetadata.isCardOrFinancial(alert)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = {
-                        val share = Intent(Intent.ACTION_SEND).apply {
-                            type = "text/plain"
-                            putExtra(Intent.EXTRA_SUBJECT, "Warning: data breach at ${alert.title}")
-                            putExtra(Intent.EXTRA_TEXT, BreachMetadata.victimWarningText(alert))
-                        }
-                        context.startActivity(Intent.createChooser(share, "Share victim warning"))
-                    }) {
+                    Button(onClick = { showLanguagePicker = true }) {
                         Text("Victim warning")
                     }
                     OutlinedButton(onClick = {
+                        // Keep an on-device record of this report-pack share;
+                        // add who it was sent to later in Watchlist > Report
+                        // History, or delete the record there.
+                        ReportHistoryStore.recordReportPack(context, alert)
                         val share = Intent(Intent.ACTION_SEND).apply {
                             type = "text/plain"
                             putExtra(Intent.EXTRA_SUBJECT, "Breach Watch report pack: ${alert.title}")
@@ -574,12 +579,56 @@ fun CardBreachCard(
                     }
                 }
                 Text(
-                    "Victim warning is a ready public message with words to say to the bank. " +
+                    "Victim warning is a ready public message with words to say to the bank, " +
+                        "in English, Roman Urdu or Urdu — pick the language when sharing. " +
                         "Report pack is metadata, source link and safety advice for NCCIA or the " +
-                        "bank/company. Neither contains personal data values.",
+                        "bank/company; sharing it adds a record in Watchlist > Report History. " +
+                        "Neither contains personal data values.",
                     color = Color.Gray, fontSize = 12.sp
                 )
             }
+    if (showLanguagePicker) {
+        AlertDialog(
+            onDismissRequest = { showLanguagePicker = false },
+            title = { Text("Victim warning language") },
+            text = {
+                Column {
+                    Text(
+                        "Choose the language for the warning message:",
+                        color = Color(0xFF94A3B8), fontSize = 13.sp
+                    )
+                    BreachMetadata.WarningLanguage.values().forEach { language ->
+                        TextButton(onClick = {
+                            showLanguagePicker = false
+                            val share = Intent(Intent.ACTION_SEND).apply {
+                                type = "text/plain"
+                                putExtra(
+                                    Intent.EXTRA_SUBJECT,
+                                    "Warning: data breach at ${alert.title}"
+                                )
+                                putExtra(
+                                    Intent.EXTRA_TEXT,
+                                    BreachMetadata.victimWarningText(alert, language)
+                                )
+                            }
+                            context.startActivity(
+                                Intent.createChooser(share, "Share victim warning")
+                            )
+                        }) {
+                            Text(language.label, fontSize = 16.sp)
+                        }
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = {
+                TextButton(onClick = { showLanguagePicker = false }) {
+                    Text("Cancel")
+                }
+            }
+        )
+    }
+
         }
     }
 }

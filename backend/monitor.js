@@ -48,6 +48,30 @@ function safeSourceUrl(url, fallback) {
   }
 }
 
+// Exact per-alert public report link vs source homepage/listing (v1.7).
+// Exact: HIBP breach anchor, CA AG notice, TX AG notice anchor (#BR-...),
+// CISA KEV catalog entry for the CVE, crt.sh cert, news article.
+// Homepage: Ransomware.live (its victim pages embed leak/magnet links, so
+// they are never linked), TX AG listing page, bare CISA catalog.
+function isExactSourceLink(url) {
+  try {
+    const u = new URL(url);
+    const host = u.hostname.toLowerCase();
+    const path = u.pathname.toLowerCase();
+    if (host.endsWith("ransomware.live")) return false;
+    if (host.endsWith("cisa.gov")) return u.search.includes("search_api_fulltext=");
+    if (host.endsWith("texasattorneygeneral.gov")) return false;
+    if (host.endsWith("oag.my.site.com")) return u.hash.startsWith("#BR-");
+    if (host.endsWith("haveibeenpwned.com")) return u.hash.length > 1;
+    if (host.endsWith("oag.ca.gov")) return path.includes("/databreach/reports/");
+    if (host.endsWith("crt.sh")) return u.search.includes("id=");
+    if (path === "/" || path === "") return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function matchesKeywords(text, keywords) {
   if (!keywords || keywords.length === 0) return true;
   const hay = (text || "").toLowerCase();
@@ -307,7 +331,11 @@ async function checkCisaKev() {
         us_state: "Nationwide",
         data_types: ["Vulnerability (CISA KEV)"],
         affected_count: 0,
-        url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        // Exact KEV catalog entry for this CVE (catalog search deep link);
+        // falls back to the catalog homepage if the CVE id is malformed.
+        url: /^CVE-\d{4}-\d+$/i.test(v.cveID || "")
+          ? `https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=${encodeURIComponent(v.cveID)}`
+          : "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
         published_at: v.dateAdded
           ? new Date(`${v.dateAdded}T00:00:00Z`).toISOString()
           : new Date().toISOString(),
@@ -411,6 +439,10 @@ async function checkTexasAg() {
         .split(/[;,]/).map((t) => t.trim()).filter(Boolean);
       const categories = usDataCategories(rawTypes);
       const name = decodeHtml(r.Business_Name__c || "Unnamed entity");
+      // Official report number, e.g. BR-0005622. The public list page
+      // anchors each notice as DataSecurityReportsPage#BR-xxxxxxx.
+      const reportNo = /^BR-\d+$/.test(String(r.Name || "").trim())
+        ? String(r.Name).trim() : "";
       items.push({
         id: makeId(["tx-ag", r.Name || name, r.Published_at_AG_website_Date__c || ""]),
         source: "Texas Attorney General",
@@ -418,13 +450,18 @@ async function checkTexasAg() {
         verification_tier: "Official US Filing",
         severity: affected >= 100000 ? "CRITICAL" : affected >= 10000 ? "HIGH" : "MEDIUM",
         title: name,
-        summary: `Official Texas AG breach filing. ${affected.toLocaleString()} Texans affected. ` +
+        summary: `Official Texas AG breach filing${reportNo ? ` ${reportNo}` : ""}. ` +
+          `${affected.toLocaleString()} Texans affected. ` +
           `Information types: ${categories.join(", ") || "Not listed"}.`,
         country: "US",
         us_state: "TX",
         data_types: categories,
         affected_count: affected,
-        url: "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+        // Exact official notice anchor when the report number is known;
+        // otherwise the official listing page (never a guessed link).
+        url: reportNo
+          ? `${pageUrl}#${encodeURIComponent(reportNo)}`
+          : "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
         published_at: new Date(ms).toISOString(),
       });
     }
@@ -522,7 +559,19 @@ async function main() {
   };
 
   const fresh = fetched.filter((i) => !seen.has(i.id) && (seen.add(i.id), true));
-  const merged = [...fresh, ...(existing.alerts || [])].map(normalizeUs)
+  // Alerts already stored with a homepage link get upgraded in place when
+  // this run fetched the exact per-report link for the same alert id
+  // (e.g. CISA CVE entry, Texas AG #BR- notice). Nothing else changes.
+  const fetchedById = new Map(fetched.map((i) => [i.id, i]));
+  const upgradedExisting = (existing.alerts || []).map((a) => {
+    const f = fetchedById.get(a.id);
+    if (f && isExactSourceLink(f.url) && !isExactSourceLink(a.url || "")) {
+      return { ...a, url: f.url };
+    }
+    return a;
+  });
+  const merged = [...fresh, ...upgradedExisting].map(normalizeUs)
+    .map((a) => ({ ...a, exact_source_link: isExactSourceLink(a.url || "") }))
     .sort((a, b) => Date.parse(b.published_at || 0) - Date.parse(a.published_at || 0))
     .slice(0, watchlist.max_alerts_stored || 250);
 
@@ -537,6 +586,8 @@ async function main() {
   const usCount = merged.filter((a) => a.country === "US").length;
   console.log(`Done. Fetched: ${fetched.length}, New: ${fresh.length}, Total stored: ${merged.length}, US: ${usCount}`);
   console.log("By source:", JSON.stringify(bySource));
+  const exactCount = merged.filter((a) => a.exact_source_link).length;
+  console.log(`Exact source links: ${exactCount}, homepage/listing links: ${merged.length - exactCount}`);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

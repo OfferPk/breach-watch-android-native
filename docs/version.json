@@ -1,9 +1,1 @@
-{
-  "apkUrl": "https://github.com/OfferPk/breach-watch-android-native/releases/download/v1.6/breach-watch-debug.apk",
-  "downloadUrl": "https://github.com/OfferPk/breach-watch-android-native/releases/download/v1.6/breach-watch-debug.apk",
-  "versionCode": 7,
-  "versionName": "1.6",
-  "latestVersionCode": 7,
-  "latestVersion": "1.6",
-  "changelog": "USA Breach Intelligence: CISA KEV, California and Texas AG official filings, USA Only mode and US filters, US action playbooks, plus Backup & Restore with bookmarks and auto-backup folder."
-}
+{"apkUrl":"https://github.com/OfferPk/breach-watch-android-native/releases/download/v1.7/breach-watch-debug.apk","changelog":"Victim warning in English, Roman Urdu and Urdu script (pick language when sharing), on-device Report History with notes in the Watchlist tab (included in backup), and exact per-alert public source links (CISA KEV CVE entry, Texas AG notice, CA AG notice, HIBP anchor) labelled exact vs source homepage.","downloadUrl":"https://github.com/OfferPk/breach-watch-android-native/releases/download/v1.7/breach-watch-debug.apk","latestVersion":"1.7","latestVersionCode":8,"versionCode":8,"versionName":"1.7"}

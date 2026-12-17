@@ -25,7 +25,9 @@ object BackupManager {
     private const val KEY_AUTO_FOLDER_URI = "auto_backup_folder_uri"
     private const val KEY_LAST_AUTO_AT = "last_auto_backup_at"
     private const val KEY_SAVED_ALERTS = "saved_alerts_json"
-    const val SCHEMA_VERSION = 1
+    // v2 (app v1.7) adds reportHistory. Schema v1 backups still restore:
+    // they simply have no reportHistory field, so existing history is kept.
+    const val SCHEMA_VERSION = 2
     const val AUTO_BACKUP_FILENAME = "breach-watch-autobackup.json"
 
     // ---------- Saved / bookmarked alerts ----------
@@ -71,6 +73,7 @@ object BackupManager {
         put("us_state", a.usState)
         put("source_type", a.sourceType)
         put("verification_tier", a.verificationTier)
+        put("exact_source_link", BreachMetadata.isExactSourceLink(a))
     }
 
     private fun alertFromJson(obj: JSONObject): BreachAlert = BreachAlert(
@@ -88,7 +91,8 @@ object BackupManager {
         affectedCount = obj.optLong("affected_count", 0),
         usState = obj.optString("us_state"),
         sourceType = obj.optString("source_type"),
-        verificationTier = obj.optString("verification_tier")
+        verificationTier = obj.optString("verification_tier"),
+        exactSourceLink = obj.optBoolean("exact_source_link", false)
     )
 
     // ---------- Backup schema ----------
@@ -111,6 +115,11 @@ object BackupManager {
             val saved = JSONArray()
             savedAlerts(context).forEach { saved.put(alertToJson(it)) }
             put("savedAlerts", saved)
+            val history = JSONArray()
+            ReportHistoryStore.entries(context).forEach {
+                history.put(ReportHistoryStore.entryToJson(it))
+            }
+            put("reportHistory", history)
         }
         return root.toString(2)
     }
@@ -118,7 +127,8 @@ object BackupManager {
     data class RestoreSummary(
         val watchlistCount: Int,
         val reviewedCount: Int,
-        val savedCount: Int
+        val savedCount: Int,
+        val historyCount: Int = 0
     )
 
     /**
@@ -153,6 +163,20 @@ object BackupManager {
                 }
             }.filter { it.id.isNotBlank() }
         } ?: emptyList()
+
+        // Report history: absent in schema v1 backups. Null means the
+        // backup predates the feature, so current history is kept as-is
+        // in both Merge and Replace instead of being wiped.
+        val backupHistory: List<ReportHistoryEntry>? =
+            root.optJSONArray("reportHistory")?.let { arr ->
+                buildList {
+                    for (i in 0 until arr.length()) {
+                        arr.optJSONObject(i)?.let {
+                            add(ReportHistoryStore.entryFromJson(it))
+                        }
+                    }
+                }.filter { it.id.isNotBlank() }
+            }
 
         // Watchlist
         val currentKeywords = WatchlistStore.keywords(context)
@@ -198,8 +222,24 @@ object BackupManager {
                 WatchlistStore.setUsaOnly(context, prefs.optBoolean("usaOnly", true))
             }
         }
+        // Report history
+        val finalHistory = when {
+            backupHistory == null -> ReportHistoryStore.entries(context)
+            merge -> {
+                val byId = ReportHistoryStore.entries(context)
+                    .associateBy { it.id }.toMutableMap()
+                backupHistory.forEach { byId[it.id] = it }
+                byId.values.sortedByDescending { it.sharedAt }
+            }
+            else -> backupHistory
+        }
+        ReportHistoryStore.replaceAll(context, finalHistory)
+
         scheduleAutoBackup(context)
-        return RestoreSummary(finalKeywords.size, finalReviewed.size, finalSaved.size)
+        return RestoreSummary(
+            finalKeywords.size, finalReviewed.size, finalSaved.size,
+            finalHistory.size
+        )
     }
 
     // ---------- Export / restore bookkeeping ----------

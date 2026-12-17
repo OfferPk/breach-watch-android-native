@@ -15,6 +15,22 @@
    - Run **Breach Watch Feed Updater** to populate `docs/alerts.json`.
    - Run **Build Native Android APK** to auto-compile `app-debug.apk` in the cloud and download it from Artifacts.
 
+## v1.7 — Urdu warnings, report history, exact source links
+
+The victim warning can now be shared in **English, Roman Urdu or Urdu
+script** — pick the language when sharing; every version carries company/
+source, country, date, data-type labels, words to say to the bank, an
+OTP/PIN/CVV warning and the public source link. Sharing a **report pack**
+keeps an on-device record in **Watchlist > Report History** (date/time,
+alert title, source) where a note can be added for who it was sent to and
+records can be deleted; history is included in Backup & Restore (backup
+schema v2, older v1 backups still restore). Source links now point at the
+**exact public report** where one exists — HIBP breach anchor, California
+and Texas AG official notices, CISA KEV catalog entry for the CVE — and
+cards label links "exact report" vs "source homepage" honestly.
+Ransomware.live alerts keep the homepage link because its victim pages
+embed leak/magnet links. Metadata labels only, still zero-Firebase.
+
 ## v1.5 — Critical triage view
 
 The Card Breach tab is now an actionable triage view: a clickable KPI strip

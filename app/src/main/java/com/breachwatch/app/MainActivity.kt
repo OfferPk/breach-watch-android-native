@@ -48,6 +48,8 @@ import com.breachwatch.app.data.BackupManager
 import com.breachwatch.app.data.BreachAlert
 import com.breachwatch.app.data.BreachMetadata
 import com.breachwatch.app.data.CriticalNotificationStore
+import com.breachwatch.app.data.ReportHistoryEntry
+import com.breachwatch.app.data.ReportHistoryStore
 import com.breachwatch.app.data.ReviewedStore
 import com.breachwatch.app.share.AlertCardSharer
 import com.breachwatch.app.data.WatchlistStore
@@ -528,13 +530,17 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
         }
 
         HorizontalDivider(color = Color(0xFF1E293B))
+        var historyReloadSignal by remember { mutableStateOf(0) }
         BackupRestoreSection(onStateReloaded = {
             onKeywordsChanged(WatchlistStore.keywords(context))
             onlyMatches = WatchlistStore.notifyOnlyMatches(context)
             criticalNotify = CriticalNotificationStore.enabled(context)
             priorityCountry = WatchlistStore.priorityCountry(context)
             quietHours = WatchlistStore.quietHoursEnabled(context)
+            historyReloadSignal++
         })
+        HorizontalDivider(color = Color(0xFF1E293B))
+        key(historyReloadSignal) { ReportHistorySection() }
         Text(
             "Tap a chip to remove it. Changes apply to the Feed immediately and survive restart.",
             color = Color.Gray, fontSize = 12.sp
@@ -735,7 +741,8 @@ fun BackupRestoreSection(onStateReloaded: () -> Unit) {
                     context,
                     "Restored ${summary.watchlistCount} watchlist items, " +
                         "${summary.reviewedCount} reviewed alerts, " +
-                        "${summary.savedCount} saved alerts, settings",
+                        "${summary.savedCount} saved alerts, " +
+                        "${summary.historyCount} report history records, settings",
                     Toast.LENGTH_LONG
                 ).show()
             } catch (e: IllegalArgumentException) {
@@ -750,7 +757,8 @@ fun BackupRestoreSection(onStateReloaded: () -> Unit) {
 
     Text("Backup & Restore", style = MaterialTheme.typography.titleMedium, color = Color.White)
     Text(
-        "Save your watchlist, settings, reviewed alerts and bookmarked alerts " +
+        "Save your watchlist, settings, reviewed alerts, bookmarked alerts and " +
+            "report history " +
             "to a JSON file you control (Downloads, Documents or Google Drive). " +
             "No account, no Firebase, no storage permission needed.",
         color = Color(0xFF94A3B8), fontSize = 13.sp
@@ -825,5 +833,82 @@ fun BackupRestoreSection(onStateReloaded: () -> Unit) {
                 }
             }
         )
+    }
+}
+
+/**
+ * Report History (v1.7): on-device records of report packs the user has
+ * shared, with a note field (who it was sent to) and delete. Stored only
+ * on the phone and included in Backup & Restore.
+ */
+@Composable
+fun ReportHistorySection() {
+    val context = LocalContext.current
+    var entries by remember { mutableStateOf(ReportHistoryStore.entries(context)) }
+    Text("Report History", style = MaterialTheme.typography.titleMedium, color = Color.White)
+    Text(
+        "When you share a report pack, a record is kept here on this phone " +
+            "with the date/time, alert title and source. Add a note for who " +
+            "you sent it to, or delete a record. Included in Backup & Restore.",
+        color = Color(0xFF94A3B8), fontSize = 13.sp
+    )
+    if (entries.isEmpty()) {
+        Text("No report packs shared yet.", color = Color.Gray, fontSize = 13.sp)
+    } else {
+        entries.forEach { entry ->
+            key(entry.id) {
+                ReportHistoryEntryRow(
+                    entry = entry,
+                    onNoteSaved = { note ->
+                        ReportHistoryStore.setNote(context, entry.id, note)
+                        entries = ReportHistoryStore.entries(context)
+                    },
+                    onDelete = {
+                        ReportHistoryStore.delete(context, entry.id)
+                        entries = ReportHistoryStore.entries(context)
+                    }
+                )
+            }
+        }
+        OutlinedButton(onClick = {
+            ReportHistoryStore.clearAll(context)
+            entries = emptyList()
+        }) { Text("Clear all history") }
+    }
+}
+
+@Composable
+fun ReportHistoryEntryRow(
+    entry: ReportHistoryEntry,
+    onNoteSaved: (String) -> Unit,
+    onDelete: () -> Unit
+) {
+    var note by remember(entry.id) { mutableStateOf(entry.note) }
+    Surface(
+        color = Color(0xFF111827),
+        shape = RoundedCornerShape(12.dp),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(entry.alertTitle, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+            Text(
+                "${entry.kind} · ${entry.sharedAt.replace("T", " ").take(19)} UTC · Source: ${entry.source}",
+                color = Color.Gray, fontSize = 12.sp
+            )
+            OutlinedTextField(
+                value = note,
+                onValueChange = { note = it },
+                label = { Text("Note: who did you send it to?") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
+                    enabled = note.trim() != entry.note,
+                    onClick = { onNoteSaved(note) }
+                ) { Text("Save note") }
+                OutlinedButton(onClick = onDelete) { Text("Delete") }
+            }
+        }
     }
 }

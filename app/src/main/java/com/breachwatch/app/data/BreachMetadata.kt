@@ -175,6 +175,34 @@ object BreachMetadata {
         return if (allowed) url else null
     }
 
+    /**
+     * True when the safe source URL points at the exact public report for
+     * this alert (HIBP breach anchor, CA/TX AG official notice, CISA KEV
+     * catalog entry for the CVE, news article), false when it is only the
+     * source homepage / listing page. Derived from the URL itself so older
+     * cached feeds are classified correctly too.
+     */
+    fun isExactSourceLink(alert: BreachAlert): Boolean {
+        val url = safeSourceUrl(alert) ?: return false
+        if (alert.exactSourceLink) return true
+        val uri = try { URI(url) } catch (_: Exception) { return false }
+        val host = (uri.host ?: "").lowercase()
+        val path = (uri.path ?: "").lowercase()
+        val query = uri.rawQuery ?: ""
+        val fragment = uri.rawFragment ?: ""
+        return when {
+            host.endsWith("ransomware.live") -> false // homepage only, by design
+            host.endsWith("cisa.gov") -> query.contains("search_api_fulltext=")
+            host.endsWith("texasattorneygeneral.gov") -> false // listing page
+            host.endsWith("oag.my.site.com") -> fragment.startsWith("BR-")
+            host.endsWith("haveibeenpwned.com") -> fragment.isNotEmpty()
+            host.endsWith("oag.ca.gov") -> path.contains("/databreach/reports/")
+            host.endsWith("crt.sh") -> query.contains("id=")
+            path == "/" || path.isEmpty() -> false
+            else -> true // article / report page path
+        }
+    }
+
     fun safetyAdvice(alert: BreachAlert): String {
         val labels = dataTypeLabels(alert).joinToString(" ").lowercase()
         val advice = mutableListOf<String>()
@@ -286,9 +314,14 @@ object BreachMetadata {
             "Source name: ${alert.source}"
         )
         val sourceUrl = safeSourceUrl(alert)
-        if (sourceUrl != null) {
+        if (sourceUrl != null && isExactSourceLink(alert)) {
             lines += "Exact public source link (verbatim): $sourceUrl"
             lines += "Open the link above to verify this report at the original public source."
+        } else if (sourceUrl != null) {
+            lines += "Public source link (verbatim): $sourceUrl"
+            lines += "Note: this opens the source homepage/listing page; an exact " +
+                "per-report public page is not available for this alert. Search the " +
+                "alert title there to verify the report."
         } else {
             lines += "Exact public source link: not included."
             lines += "Reason: the available link was not a verified public report " +
@@ -311,31 +344,119 @@ object BreachMetadata {
         return lines.joinToString("\n")
     }
 
+    /** Language choices for the victim warning share (v1.7). */
+    enum class WarningLanguage(val label: String) {
+        ENGLISH("English"),
+        ROMAN_URDU("Roman Urdu"),
+        URDU("اردو (Urdu)")
+    }
+
+    private fun urduCountryLabel(code: String): String = when (code) {
+        "PK" -> "پاکستان (PK)"
+        "US" -> "امریکا (US)"
+        "GB" -> "برطانیہ (GB)"
+        "CA" -> "کینیڈا (CA)"
+        "IN" -> "بھارت (IN)"
+        "AE" -> "متحدہ عرب امارات (AE)"
+        "SA" -> "سعودی عرب (SA)"
+        "BD" -> "بنگلہ دیش (BD)"
+        "Unknown" -> "ملک معلوم نہیں"
+        else -> countryLabel(code)
+    }
+
+    private fun warningSourceLines(
+        alert: BreachAlert, exactLabel: String, homepageLabel: String
+    ): List<String> {
+        val url = safeSourceUrl(alert) ?: return emptyList()
+        val label = if (isExactSourceLink(alert)) exactLabel else homepageLabel
+        return listOf("", "$label: $url")
+    }
+
     /**
-     * Ready public warning message for potential victims. Company/source,
-     * country, date and data-type labels only, plus words to say to the bank.
-     * No victim name, mobile, email, card number, CVV, SSN or address.
+     * Ready public warning message for potential victims, in English,
+     * Roman Urdu or Urdu script (v1.7). Company/source, country, date and
+     * data-type labels only, plus words to say to the bank and the exact
+     * public source link when one exists. No victim name, mobile, email,
+     * card number, CVV, SSN or address.
      */
-    fun victimWarningText(alert: BreachAlert): String {
+    fun victimWarningText(
+        alert: BreachAlert,
+        language: WarningLanguage = WarningLanguage.ENGLISH
+    ): String {
         val labels = dataTypeLabels(alert)
-        val lines = mutableListOf(
-            "WARNING: Data breach alert",
-            "Company / source: ${alert.title} (${alert.source})",
-            "Country: ${countryLabel(countryCode(alert))}",
-            "Date reported: ${publishedDate(alert)}",
-            "Data that may be exposed: " +
-                if (labels.isEmpty()) "Not confirmed in the source report"
-                else labels.joinToString(", "),
-            "",
-            "If you are a customer of this company, scammers may call, SMS or email you pretending to be the bank or the company. Never share your OTP, PIN, CVV or full card number with anyone.",
-            "",
-            "Call your bank yourself on the number printed on your card and say:",
-            "\"Mera data breach ho gaya hai. Mera card block karke naya card dein, aur recent transactions check karke batayein ke koi unknown charge to nahi.\"",
-            "",
-            "Also change reused passwords and turn on two-factor authentication."
-        )
-        safeSourceUrl(alert)?.let { lines += ""; lines += "Exact public source link (verbatim): $it" }
-        lines += "Shared via Breach Watch. This warning contains breach metadata only, no personal data."
+        val country = countryLabel(countryCode(alert))
+        val date = publishedDate(alert)
+        val lines = when (language) {
+            WarningLanguage.ENGLISH -> mutableListOf(
+                "WARNING: Data breach alert",
+                "Company / source: ${alert.title} (${alert.source})",
+                "Country: $country",
+                "Date reported: $date",
+                "Data that may be exposed: " +
+                    if (labels.isEmpty()) "Not confirmed in the source report"
+                    else labels.joinToString(", "),
+                "",
+                "If you are a customer of this company, scammers may call, SMS or email you pretending to be the bank or the company. Never share your OTP, PIN, CVV or full card number with anyone — your bank will never ask for them.",
+                "",
+                "Call your bank yourself on the number printed on your card and say:",
+                "\"My data has been breached. Please block my card, issue a new one, and check my recent transactions for any unknown charge.\"",
+                "",
+                "Also change reused passwords and turn on two-factor authentication."
+            ).apply {
+                addAll(warningSourceLines(
+                    alert,
+                    "Exact public source link (verbatim)",
+                    "Public source link (source homepage; exact report page not available)"
+                ))
+                add("Shared via Breach Watch. This warning contains breach metadata only, no personal data.")
+            }
+            WarningLanguage.ROMAN_URDU -> mutableListOf(
+                "KHABARDAR: Data breach alert",
+                "Company / source: ${alert.title} (${alert.source})",
+                "Mulk: $country",
+                "Report ki tareekh: $date",
+                "Jo data leak ho sakta hai: " +
+                    if (labels.isEmpty()) "Source report mein tasdeeq nahi"
+                    else labels.joinToString(", "),
+                "",
+                "Agar aap is company ke customer hain to thag (scammer) bank ya company ban kar call, SMS ya email kar sakte hain. Apna OTP, PIN, CVV ya poora card number kisi ko kabhi na dein — bank bhi ye kabhi nahi mangta.",
+                "",
+                "Apne card par chhape number par khud bank ko call karke ye kahen:",
+                "\"Mera data breach ho gaya hai. Mera card block karke naya card dein, aur recent transactions check karke batayein ke koi unknown charge to nahi.\"",
+                "",
+                "Jo password dobara istemal kiya hai wo badal dein aur two-factor authentication on kar dein."
+            ).apply {
+                addAll(warningSourceLines(
+                    alert,
+                    "Exact public source link (verbatim)",
+                    "Public source link (source homepage; exact report page mojood nahi)"
+                ))
+                add("Breach Watch ke zariye bheja gaya. Is paighaam mein sirf breach ki maloomat (metadata) hain, kisi ka zaati data nahi.")
+            }
+            WarningLanguage.URDU -> mutableListOf(
+                "خبردار: ڈیٹا بریچ الرٹ",
+                "کمپنی / ماخذ: ${alert.title} (${alert.source})",
+                "ملک: ${urduCountryLabel(countryCode(alert))}",
+                "رپورٹ کی تاریخ: $date",
+                "جو ڈیٹا لیک ہو سکتا ہے: " +
+                    if (labels.isEmpty()) "ماخذ رپورٹ میں تصدیق نہیں"
+                    else labels.joinToString(", "),
+                "",
+                "اگر آپ اس کمپنی کے گاہک ہیں تو دھوکے باز بینک یا کمپنی بن کر کال، ایس ایم ایس یا ای میل کر سکتے ہیں۔ اپنا OTP، PIN، CVV یا مکمل کارڈ نمبر کسی کو کبھی نہ دیں — بینک بھی یہ کبھی نہیں مانگتا۔",
+                "",
+                "اپنے کارڈ پر چھپے نمبر پر خود بینک کو کال کر کے یہ کہیں:",
+                "\"میرا ڈیٹا بریچ ہو گیا ہے۔ میرا کارڈ بلاک کر کے نیا کارڈ دیں، اور حالیہ لین دین چیک کر کے بتائیں کہ کوئی نامعلوم چارج تو نہیں۔\"",
+                "",
+                "جو پاس ورڈ دوبارہ استعمال کیا ہے وہ بدل دیں اور ٹو فیکٹر تصدیق (2FA) آن کر دیں۔"
+            ).apply {
+                addAll(warningSourceLines(
+                    alert,
+                    "اصل عوامی ماخذ کا لنک (Exact public source link)",
+                    "عوامی ماخذ کا لنک (ماخذ کا ہوم پیج؛ اصل رپورٹ صفحہ موجود نہیں)"
+                ))
+                add("بریچ واچ کے ذریعے بھیجا گیا۔ اس پیغام میں صرف بریچ کی معلومات ہیں، کسی کا ذاتی ڈیٹا نہیں۔")
+            }
+        }
         return lines.joinToString("\n")
     }
 
