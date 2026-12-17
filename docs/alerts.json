@@ -1,6 +1,98 @@
 {
-  "updated_at": "2026-12-17T17:00:34.203Z",
+  "updated_at": "2026-12-17T17:46:16.319Z",
   "total_alerts": 250,
+  "source_health": [
+    {
+      "source": "CISA KEV",
+      "status": "ok",
+      "last_attempt_at": "2026-12-17T17:46:09.088Z",
+      "last_success_at": "2026-12-17T17:46:09.088Z",
+      "fetched_this_run": 40,
+      "stored_count": 25,
+      "error": ""
+    },
+    {
+      "source": "HHS OCR HIPAA Breach Portal",
+      "status": "ok",
+      "last_attempt_at": "2026-12-17T17:46:16.314Z",
+      "last_success_at": "2026-12-17T17:46:16.314Z",
+      "fetched_this_run": 40,
+      "stored_count": 25,
+      "error": ""
+    },
+    {
+      "source": "Texas Attorney General",
+      "status": "ok",
+      "last_attempt_at": "2026-12-17T17:46:09.747Z",
+      "last_success_at": "2026-12-17T17:46:09.747Z",
+      "fetched_this_run": 40,
+      "stored_count": 15,
+      "error": ""
+    },
+    {
+      "source": "California Attorney General",
+      "status": "ok",
+      "last_attempt_at": "2026-12-17T17:46:09.612Z",
+      "last_success_at": "2026-12-17T17:46:09.612Z",
+      "fetched_this_run": 40,
+      "stored_count": 15,
+      "error": ""
+    },
+    {
+      "source": "Maine Attorney General",
+      "status": "error",
+      "last_attempt_at": "2026-12-17T17:46:13.802Z",
+      "last_success_at": null,
+      "fetched_this_run": 0,
+      "stored_count": 0,
+      "error": "HTTP 403 for https://www.maine.gov/agviewer/content/ag/985235c7-cb95-4be2-8792-a1252b4f8318/list.html"
+    },
+    {
+      "source": "Have I Been Pwned",
+      "status": "ok",
+      "last_attempt_at": "2026-12-17T17:46:09.275Z",
+      "last_success_at": "2026-12-17T17:46:09.275Z",
+      "fetched_this_run": 5,
+      "stored_count": 0,
+      "error": ""
+    },
+    {
+      "source": "Ransomware.live",
+      "status": "ok",
+      "last_attempt_at": "2026-12-17T17:46:09.645Z",
+      "last_success_at": "2026-12-17T17:46:09.645Z",
+      "fetched_this_run": 13,
+      "stored_count": 163,
+      "error": ""
+    },
+    {
+      "source": "BleepingComputer",
+      "status": "ok",
+      "last_attempt_at": "2026-12-17T17:46:09.036Z",
+      "last_success_at": "2026-12-17T17:46:09.036Z",
+      "fetched_this_run": 0,
+      "stored_count": 0,
+      "error": ""
+    },
+    {
+      "source": "crt.sh SSL Monitor",
+      "status": "skipped",
+      "last_attempt_at": "2026-12-17T17:46:08.907Z",
+      "last_success_at": null,
+      "fetched_this_run": 0,
+      "stored_count": 0,
+      "error": "No authorized domains configured in watchlist.json"
+    },
+    {
+      "source": "DataBreaches.net",
+      "status": "ok",
+      "last_attempt_at": "2026-12-17T17:46:09.317Z",
+      "last_success_at": "2026-12-17T17:46:09.317Z",
+      "fetched_this_run": 2,
+      "stored_count": 7,
+      "error": ""
+    }
+  ],
   "alerts": [
     {
       "id": "d79acdf708089b6c",
@@ -17,6 +109,22 @@
       "source_type": "DataBreaches.net",
       "verification_tier": "Advisory",
       "exact_source_link": true
+    },
+    {
+      "id": "9269a7714f330308",
+      "source": "Ransomware.live",
+      "severity": "HIGH",
+      "title": "Marshall Municipal Utilities — qilin",
+      "summary": "Sector: Energy & Utilities | Country: US.",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://www.ransomware.live/",
+      "published_at": "2026-12-17T12:53:04.849348+00:00",
+      "us_state": "Nationwide",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
     },
     {
       "id": "e4bdb8e9b61b0e22",
@@ -3521,22 +3629,6 @@
       "exact_source_link": false
     },
     {
-      "id": "55058c2ebe53ed8b",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "Mississippi Department of Transportation — Unknown",
-      "summary": "Sector: Transportation | Country: US.",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-13T07:13:24.914935+00:00",
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
       "id": "9708661726b91b50",
       "source": "CISA KEV",
       "source_type": "CISA KEV",
@@ -3555,65 +3647,96 @@
       "exact_source_link": true
     },
     {
-      "id": "4326ae3eabc0e7a6",
+      "id": "5a36689b39c2e7ca",
       "source": "Texas Attorney General",
       "source_type": "Official US Filing",
       "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Cleverbridge Inc. (Cleverbridge)",
-      "summary": "Official Texas AG breach filing BR-0005608. 4,007 Texans affected. Information types: Names, Financial Information (e.g. account number, Payment Card / Financial.",
+      "severity": "HIGH",
+      "title": "Katy Internal Medicine Associates",
+      "summary": "Official Texas AG breach filing BR-0005604. 23,668 Texans affected. Information types: SSN / Identity.",
       "country": "US",
       "us_state": "TX",
       "data_types": [
-        "Names",
-        "Financial Information (e.g. account number",
-        "Payment Card / Financial"
-      ],
-      "affected_count": 4007,
-      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005608",
-      "published_at": "2026-12-11T00:00:00.000Z",
-      "exact_source_link": true
-    },
-    {
-      "id": "8087aebc81868693",
-      "source": "Texas Attorney General",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Onbe, Inc.",
-      "summary": "Official Texas AG breach filing BR-0005609. 2,167 Texans affected. Information types: Names, Addresses, SSN / Identity.",
-      "country": "US",
-      "us_state": "TX",
-      "data_types": [
-        "Names",
-        "Addresses",
         "SSN / Identity"
       ],
-      "affected_count": 2167,
-      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005609",
+      "affected_count": 23668,
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005604",
       "published_at": "2026-12-11T00:00:00.000Z",
       "exact_source_link": true
     },
     {
-      "id": "f03993a77343c0fa",
+      "id": "8404172b0d27c270",
       "source": "Texas Attorney General",
       "source_type": "Official US Filing",
       "verification_tier": "Official US Filing",
       "severity": "MEDIUM",
-      "title": "Compunnel, Inc.",
-      "summary": "Official Texas AG breach filing BR-0005610. 3,872 Texans affected. Information types: Names, Addresses, SSN / Identity, Driver's License / Government ID, Payment Card / Financial, Date of Birth.",
+      "title": "Hill Country Transit District",
+      "summary": "Official Texas AG breach filing BR-0005605. 497 Texans affected. Information types: Names, Addresses, SSN / Identity, Financial Information (e.g. account number, Payment Card / Financial.",
       "country": "US",
       "us_state": "TX",
       "data_types": [
         "Names",
         "Addresses",
         "SSN / Identity",
-        "Driver's License / Government ID",
-        "Payment Card / Financial",
+        "Financial Information (e.g. account number",
+        "Payment Card / Financial"
+      ],
+      "affected_count": 497,
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005605",
+      "published_at": "2026-12-11T00:00:00.000Z",
+      "exact_source_link": true
+    },
+    {
+      "id": "0df4b48ac519f363",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Squire Patton Boggs (US) LLP",
+      "summary": "Official Texas AG breach filing BR-0005607. 335 Texans affected. Information types: Names, Addresses, SSN / Identity, Medical / HIPAA, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "SSN / Identity",
+        "Medical / HIPAA",
         "Date of Birth"
       ],
-      "affected_count": 3872,
-      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005610",
+      "affected_count": 335,
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005607",
+      "published_at": "2026-12-11T00:00:00.000Z",
+      "exact_source_link": true
+    },
+    {
+      "id": "36d6208590a8e9ee",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "NCD Agency LLC",
+      "summary": "Official California AG breach filing. Breach date(s): 07/15/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634261",
+      "published_at": "2026-12-11T00:00:00.000Z",
+      "exact_source_link": true
+    },
+    {
+      "id": "deeba129e4dea086",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Kirkland & Ellis LLP",
+      "summary": "Official California AG breach filing. Breach date(s): 10/05/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634222",
       "published_at": "2026-12-11T00:00:00.000Z",
       "exact_source_link": true
     },
@@ -3694,38 +3817,6 @@
       "data_types": [],
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634287",
-      "published_at": "2026-12-11T00:00:00.000Z",
-      "exact_source_link": true
-    },
-    {
-      "id": "3f20bb031b0ce17e",
-      "source": "California Attorney General",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Deloitte LLP",
-      "summary": "Official California AG breach filing. Breach date(s): 09/21/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
-      "country": "US",
-      "us_state": "CA",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634281",
-      "published_at": "2026-12-11T00:00:00.000Z",
-      "exact_source_link": true
-    },
-    {
-      "id": "60ba04558cce5b42",
-      "source": "California Attorney General",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Graphic Packaging International (GPI)",
-      "summary": "Official California AG breach filing. Breach date(s): 11/26/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
-      "country": "US",
-      "us_state": "CA",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634277",
       "published_at": "2026-12-11T00:00:00.000Z",
       "exact_source_link": true
     },
@@ -4072,6 +4163,60 @@
       "exact_source_link": false
     },
     {
+      "id": "3190a5474bdac8c0",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Keep Smiling Dental",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 501 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server. Business associate present: No. Breach submission date: 11/06/2026.",
+      "country": "US",
+      "us_state": "OH",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 501,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-06T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "6b5ac3b39b9cd947",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "CRITICAL",
+      "title": "Premise Health Holding Corp.",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Business Associate. 2,760,000 individuals affected. Type of breach: Unauthorized Access/Disclosure. Location of breached information: Network Server, Other. Business associate present: Yes. Breach submission date: 11/06/2026.",
+      "country": "US",
+      "us_state": "TN",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 2760000,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-06T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "88e2b1f78b20bf02",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "PUTNAM GI LLC",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 555 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server. Business associate present: No. Breach submission date: 11/06/2026.",
+      "country": "US",
+      "us_state": "NY",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 555,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-06T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
       "id": "9fd10cca58ca4059",
       "source": "HHS OCR HIPAA Breach Portal",
       "source_type": "Official US Filing",
@@ -4121,60 +4266,6 @@
         "Medical / HIPAA"
       ],
       "affected_count": 50000,
-      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
-      "published_at": "2026-11-06T00:00:00.000Z",
-      "exact_source_link": false
-    },
-    {
-      "id": "f9682fc220d467ab",
-      "source": "HHS OCR HIPAA Breach Portal",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "AltaMed Health Services Corporation",
-      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 4,853 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Email. Business associate present: No. Breach submission date: 11/06/2026.",
-      "country": "US",
-      "us_state": "CA",
-      "data_types": [
-        "Medical / HIPAA"
-      ],
-      "affected_count": 4853,
-      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
-      "published_at": "2026-11-06T00:00:00.000Z",
-      "exact_source_link": false
-    },
-    {
-      "id": "3fcaa21f42135c40",
-      "source": "HHS OCR HIPAA Breach Portal",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Denise C. Wolken, MD, PLLC",
-      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 3,574 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Email. Business associate present: No. Breach submission date: 11/06/2026.",
-      "country": "US",
-      "us_state": "NY",
-      "data_types": [
-        "Medical / HIPAA"
-      ],
-      "affected_count": 3574,
-      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
-      "published_at": "2026-11-06T00:00:00.000Z",
-      "exact_source_link": false
-    },
-    {
-      "id": "2c1db9ab87f1b24a",
-      "source": "HHS OCR HIPAA Breach Portal",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Blue Nile Medical Center, P.C.",
-      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 8,227 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server, Other. Business associate present: No. Breach submission date: 11/06/2026.",
-      "country": "US",
-      "us_state": "VA",
-      "data_types": [
-        "Medical / HIPAA"
-      ],
-      "affected_count": 8227,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-06T00:00:00.000Z",
       "exact_source_link": false
