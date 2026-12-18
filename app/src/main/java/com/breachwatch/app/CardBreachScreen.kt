@@ -489,7 +489,7 @@ fun CardBreachCard(
                 val verificationColor = when (verification) {
                     "Verified", "Official US Filing" -> Color(0xFF22C55E)
                     "CISA KEV" -> Color(0xFF7DD3FC)
-                    "Ransomware Claim" -> Color(0xFFF59E0B)
+                    "Ransomware Claim", "Unverified (HIBP)" -> Color(0xFFF59E0B)
                     else -> Color(0xFF38BDF8)
                 }
                 Box(

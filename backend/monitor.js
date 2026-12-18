@@ -9,7 +9,7 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 const WATCHLIST_PATH = path.join(ROOT_DIR, "watchlist.json");
 const ALERTS_PATH = path.join(ROOT_DIR, "docs", "alerts.json");
 const USER_AGENT =
-  "BreachWatchMonitor/2.6 (Zero-Firebase Defensive Monitor; polite hourly poll)";
+  "BreachWatchMonitor/2.7 (Zero-Firebase Defensive Monitor; polite hourly poll)";
 
 // ---- Source health (v2.0) ----
 // Every checker records how its run went so the feed (and the app) can
@@ -248,24 +248,88 @@ function usDataCategories(rawTypes) {
   return cats;
 }
 
+// HIBP verification truth (v2.7): the breaches API states IsVerified /
+// IsFabricated / IsRetired per breach, but until v2.6 none of them was
+// read — every HIBP alert was stored with verification_tier "Verified"
+// and the app labelled it Verified, even though HIBP itself has not
+// verified 42 of its 1,062 listed breaches (checked 2026-12-18) and
+// marks 3 as fabricated (data that was made up, not a real breach).
+// An unverified breach over the 1M threshold, or a fabricated one
+// matching a watchlist keyword, would have entered the feed as a
+// "Verified" HIGH alert and could be carried into a report pack for a
+// bank or authority — the same false-claim class as the v2.5 CISA
+// "Known ransomware" bug. Now: fabricated and retired breaches never
+// become alerts (and a stored one is removed once the catalog says
+// so), hibp_verified is stored explicitly, and the tier says
+// "Unverified (HIBP)" unless HIBP itself verified the breach. The
+// full catalog status map repairs already-stored HIBP records of any
+// age each run, like repairCisaRecord; if the fetch fails the map
+// stays null and stored records are kept untouched, never guessed.
+let hibpStatusByName = null; // null = catalog not loaded this run
+function hibpTier(verified) {
+  return verified ? "Verified" : "Unverified (HIBP)";
+}
+function repairHibpRecord(a, byName) {
+  if (!a || a.source !== "Have I Been Pwned" || !byName) return a;
+  const name = decodeURIComponent(
+    String(a.url || "").split("#")[1] || ""
+  ).trim();
+  const status = name ? byName.get(name) : undefined;
+  if (!status) return a; // not in catalog: keep stored statement as-is
+  return {
+    ...a,
+    hibp_verified: status.verified,
+    verification_tier: hibpTier(status.verified),
+  };
+}
+function hibpRecordRemoved(a, byName) {
+  if (!a || a.source !== "Have I Been Pwned" || !byName) return false;
+  const name = decodeURIComponent(
+    String(a.url || "").split("#")[1] || ""
+  ).trim();
+  const status = name ? byName.get(name) : undefined;
+  return Boolean(status && (status.fabricated || status.retired));
+}
+
 async function checkHibp(watchlist) {
   const items = [];
   try {
     const breaches = await fetchJson("https://haveibeenpwned.com/api/v3/breaches");
+    if (!Array.isArray(breaches) || breaches.length === 0) {
+      throw new Error("HIBP response shape changed (no breaches list)");
+    }
+    hibpStatusByName = new Map(
+      breaches
+        .filter((b) => b && b.Name)
+        .map((b) => [String(b.Name), {
+          verified: b.IsVerified === true,
+          fabricated: b.IsFabricated === true,
+          retired: b.IsRetired === true,
+        }])
+    );
     const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
     for (const b of breaches) {
+      // Fabricated = HIBP determined the data was made up; retired =
+      // HIBP withdrew it. Neither is a real breach alert.
+      if (b.IsFabricated === true || b.IsRetired === true) continue;
       const addedMs = Date.parse(b.AddedDate || "");
       if (Number.isNaN(addedMs) || addedMs < cutoff) continue;
       const summaryText = `${b.Name} ${b.Title} ${b.Domain} ${b.Description || ""} ${(b.DataClasses || []).join(" ")}`;
       const isWatch = matchesKeywords(summaryText, watchlist.keywords);
       const isMajor = (b.PwnCount || 0) >= 1000000;
       if (!isWatch && !isMajor) continue;
+      const verified = b.IsVerified === true;
       items.push({
         id: makeId(["hibp", b.Name, b.AddedDate]),
         source: "Have I Been Pwned",
+        source_type: "Have I Been Pwned",
+        verification_tier: hibpTier(verified),
+        hibp_verified: verified,
         severity: isMajor || isWatch ? "HIGH" : "MEDIUM",
         title: `${b.Title} (${Number(b.PwnCount || 0).toLocaleString()} accounts)`,
-        summary: `Exposed: ${(b.DataClasses || []).slice(0, 6).join(", ")}. Breach date: ${b.BreachDate || "Unknown"}.`,
+        summary: `Exposed: ${(b.DataClasses || []).slice(0, 6).join(", ")}. Breach date: ${b.BreachDate || "Unknown"}.` +
+          (verified ? "" :
+            " Have I Been Pwned has not verified this breach; treat it with caution."),
         // Metadata only: labels and counts, never actual leaked values.
         country: "Unknown",
         data_types: b.DataClasses || [],
@@ -1296,9 +1360,17 @@ async function main() {
     // (false "Known ransomware campaign use" claims from the old
     // /known/i bug). ransomware_known is a CISA-only field.
     if (base.source === "CISA KEV") {
+      delete base.hibp_verified;
       return repairCisaRecord(base, cisaRansomwareByCve);
     }
     delete base.ransomware_known;
+    // v2.7: repair stored HIBP verification from the live catalog
+    // (every HIBP alert used to be labelled Verified whether HIBP had
+    // verified it or not). hibp_verified is an HIBP-only field.
+    if (base.source === "Have I Been Pwned") {
+      return repairHibpRecord(base, hibpStatusByName);
+    }
+    delete base.hibp_verified;
     return base;
   };
 
@@ -1327,7 +1399,16 @@ async function main() {
     seenTitleSource.add(key);
     deduped.push(a);
   }
-  const sorted = deduped.map(normalizeRecord)
+  // v2.7: a stored HIBP record the catalog now marks fabricated or
+  // retired is not a real breach and leaves the feed; when the HIBP
+  // fetch failed (map null) nothing is removed on a guess.
+  const hibpRemoved = deduped.filter((a) => hibpRecordRemoved(a, hibpStatusByName));
+  if (hibpRemoved.length > 0) {
+    console.log(`HIBP fabricated/retired records removed: ${hibpRemoved.length}`);
+  }
+  const sorted = deduped
+    .filter((a) => !hibpRecordRemoved(a, hibpStatusByName))
+    .map(normalizeRecord)
     .map((a) => ({ ...a, exact_source_link: isExactSourceLink(a.url || "") }))
     .sort((a, b) => Date.parse(b.published_at || 0) - Date.parse(a.published_at || 0));
   // Reserved space for official US filings (v1.9): HHS OCR posts HIPAA
@@ -1417,4 +1498,4 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
 }
 export { decodeHtml, titleJurisdiction, checkMaineAg, sourceHealth,
   cisaRansomwareKnown, repairCisaRecord, refreshStoredRecords,
-  usDataCategories };
+  usDataCategories, hibpTier, repairHibpRecord, hibpRecordRemoved };

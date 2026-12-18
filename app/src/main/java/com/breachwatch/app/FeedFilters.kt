@@ -57,7 +57,17 @@ fun UsStateFilterRow(
             FilterChip(
                 selected = selectedState == code,
                 onClick = { onSelect(if (selectedState == code) "ALL" else code) },
-                label = { Text("$code ($count)") }
+                // v2.7: the Nationwide bucket also holds US claims
+                // whose state the source never stated.
+                label = {
+                    Text(
+                        if (code == "Nationwide") {
+                            "Nationwide / state not stated ($count)"
+                        } else {
+                            "$code ($count)"
+                        }
+                    )
+                }
             )
         }
     }

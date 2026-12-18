@@ -30,7 +30,13 @@ data class BreachAlert(
     // CISA KEV only (v2.5): true when CISA itself states known
     // ransomware campaign use, false when it does not state that,
     // null for every other source / older feeds without the field.
-    val ransomwareKnown: Boolean? = null
+    val ransomwareKnown: Boolean? = null,
+    // Have I Been Pwned only (v2.7): true when HIBP itself verified
+    // the breach, false when HIBP lists it without verification,
+    // null for every other source / older feeds without the field.
+    // Until v2.6 the app labelled every HIBP alert "Verified" whether
+    // HIBP had verified it or not.
+    val hibpVerified: Boolean? = null
 )
 
 /**
@@ -84,7 +90,7 @@ object AlertRepository {
                 requestMethod = "GET"
                 connectTimeout = 15000
                 readTimeout = 15000
-                setRequestProperty("User-Agent", "BreachWatchAndroid/2.6")
+                setRequestProperty("User-Agent", "BreachWatchAndroid/2.7")
                 prefs.getString(KEY_ETAG, null)?.let { setRequestProperty("If-None-Match", it) }
                 prefs.getString(KEY_LAST_MODIFIED, null)?.let {
                     setRequestProperty("If-Modified-Since", it)
@@ -159,7 +165,10 @@ object AlertRepository {
                         ),
                         ransomwareKnown = if (
                             obj.has("ransomware_known") && !obj.isNull("ransomware_known")
-                        ) obj.optBoolean("ransomware_known") else null
+                        ) obj.optBoolean("ransomware_known") else null,
+                        hibpVerified = if (
+                            obj.has("hibp_verified") && !obj.isNull("hibp_verified")
+                        ) obj.optBoolean("hibp_verified") else null
                     )
                 )
             }

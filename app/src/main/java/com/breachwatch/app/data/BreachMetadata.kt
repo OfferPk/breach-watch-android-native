@@ -78,8 +78,20 @@ object BreachMetadata {
     }
 
     private fun friendlyLabel(raw: String): String {
-        val lower = raw.lowercase()
+        val lower = raw.lowercase().trim()
         return when {
+            // v2.7: category labels that are not data types must not
+            // gain an invented "exposed" — the report pack listed
+            // "Ransomware exposed", "Data Breach Report exposed" and
+            // "Exposed Data Report exposed" as exposed data types,
+            // and Texas AG's "Other" (other personal information
+            // types) read as "Other exposed".
+            lower == "ransomware" -> "Ransomware"
+            lower == "data breach report" -> "Data Breach Report"
+            lower == "exposed data report" -> "Exposed Data Report"
+            lower == "other" -> "Other personal information exposed"
+            lower.endsWith(" exposed") ->
+                raw.trim().replaceFirstChar { it.uppercase() }
             "credit card" in lower || "debit card" in lower || lower == "cards" ||
                 "card number" in lower -> "Card numbers exposed"
             "cvv" in lower || "security code" in lower -> "Card security codes exposed"
@@ -107,20 +119,22 @@ object BreachMetadata {
         return match.groupValues[1].replace(",", "").toLongOrNull()
     }
 
+    // Unit the source itself uses (v2.6): until v2.5 every count was
+    // labelled "accounts affected", including Texas AG filings
+    // (Texans) and HHS OCR filings (individuals) — a report pack
+    // then misstated what the official number counts.
+    private fun affectedUnit(alert: BreachAlert): String = when {
+        alert.source.contains("Texas", ignoreCase = true) -> "Texans affected"
+        alert.source.contains("HHS", ignoreCase = true) -> "individuals affected"
+        alert.source.contains("Have I Been Pwned", ignoreCase = true) ->
+            "accounts affected"
+        else -> "affected"
+    }
+
     fun affectedLabel(alert: BreachAlert): String? {
         val count = affectedCount(alert) ?: return null
-        // Unit the source itself uses (v2.6): until v2.5 every count was
-        // labelled "accounts affected", including Texas AG filings
-        // (Texans) and HHS OCR filings (individuals) — a report pack
-        // then misstated what the official number counts.
-        val unit = when {
-            alert.source.contains("Texas", ignoreCase = true) -> "Texans affected"
-            alert.source.contains("HHS", ignoreCase = true) -> "individuals affected"
-            alert.source.contains("Have I Been Pwned", ignoreCase = true) ->
-                "accounts affected"
-            else -> "affected"
-        }
-        return NumberFormat.getNumberInstance(Locale.US).format(count) + " " + unit
+        return NumberFormat.getNumberInstance(Locale.US).format(count) +
+            " " + affectedUnit(alert)
     }
 
     fun isCardOrFinancial(alert: BreachAlert): Boolean {
@@ -147,7 +161,12 @@ object BreachMetadata {
     }
 
     fun usStateName(code: String): String =
-        if (code == "Nationwide") "Nationwide" else usStateNames[code] ?: code
+        // v2.7: the Nationwide bucket mixes the federal CISA catalog
+        // with US ransomware claims/news whose state the source never
+        // stated; calling all of them "Nationwide" claimed a scope
+        // the source did not state.
+        if (code == "Nationwide") "Nationwide / state not stated"
+        else usStateNames[code] ?: code
 
     /**
      * US state counts for the filter chips, e.g. CA (15), TX (15),
@@ -166,11 +185,23 @@ object BreachMetadata {
         return states + nationwide
     }
 
-    /** e.g. "US · CA" or "US · Nationwide" for US alerts, else country label. */
+    /**
+     * e.g. "US · CA" for US alerts, else country label. "Nationwide"
+     * is stated only for the federal CISA KEV catalog (v2.7): a US
+     * ransomware claim or news report whose state the source never
+     * named is "State not stated", not nationwide — 106 of the 133
+     * "Nationwide" records in the live feed were such claims.
+     */
     fun usStateLabel(alert: BreachAlert): String {
         if (!isUs(alert)) return countryLabel(countryCode(alert))
         val state = alert.usState.trim()
-        return if (state.isEmpty()) "US" else "US · $state"
+        return when {
+            state.isEmpty() -> "US"
+            state.equals("Nationwide", ignoreCase = true) ->
+                if (isCisaKev(alert)) "US · Nationwide"
+                else "US · State not stated"
+            else -> "US · $state"
+        }
     }
 
     /** Compact affected pill, e.g. "85K affected" or "1.2M affected". */
@@ -362,9 +393,17 @@ object BreachMetadata {
             reasons += "Personal contact details exposed"
         }
         val affected = affectedCount(alert) ?: 0
+        // v2.7: same source unit as affectedLabel — until v2.6 the
+        // "Why critical" line still said "1M+ accounts affected" for
+        // HHS filings counting individuals and Texas AG filings
+        // counting Texans, in the detail sheet and the report pack.
         when {
-            affected >= 1_000_000 -> { score += 2; reasons += "1M+ accounts affected" }
-            affected >= 100_000 -> { score += 1; reasons += "100k+ accounts affected" }
+            affected >= 1_000_000 -> {
+                score += 2; reasons += "1M+ " + affectedUnit(alert)
+            }
+            affected >= 100_000 -> {
+                score += 1; reasons += "100k+ " + affectedUnit(alert)
+            }
         }
         val days = daysSincePublished(alert)
         when {
@@ -613,8 +652,12 @@ object BreachMetadata {
 
     /**
      * Verification status derived from the feed source only:
-     * HIBP / official sources are Verified, Ransomware.live entries are
+     * HIBP-verified / official sources are Verified, an HIBP breach
+     * HIBP itself has not verified says so (v2.7 — until v2.6 every
+     * HIBP alert was labelled Verified), Ransomware.live entries are
      * unverified Ransomware Claims, everything else is an Advisory.
+     * Older feeds without hibp_verified keep the previous label; the
+     * backend repairs the field from the HIBP catalog each run.
      */
     fun verificationLabel(alert: BreachAlert): String {
         val source = alert.source.lowercase()
@@ -623,6 +666,9 @@ object BreachMetadata {
             alert.verificationTier.equals("CISA KEV", true) -> "CISA KEV"
             alert.verificationTier.equals("Official US Filing", true) ->
                 "Official US Filing"
+            alert.hibpVerified == false ||
+                alert.verificationTier.equals("Unverified (HIBP)", true) ->
+                "Unverified (HIBP)"
             "have i been pwned" in source || host.endsWith("haveibeenpwned.com") ||
                 host.endsWith(".gov.pk") || host.endsWith(".gov") ||
                 host.endsWith("oag.my.site.com") -> "Verified"
@@ -639,7 +685,9 @@ object BreachMetadata {
         val labels = dataTypeLabels(alert).joinToString(" ").lowercase()
         return listOf(
             "password", "email", "phone", "address", "name", "ssn",
-            "government id", "passport", "driver", "date of birth"
+            // v2.7: friendly label is "Dates of birth exposed"
+            // (plural); "date of birth" never matched it.
+            "government id", "passport", "driver", "birth"
         ).any { it in labels }
     }
 
