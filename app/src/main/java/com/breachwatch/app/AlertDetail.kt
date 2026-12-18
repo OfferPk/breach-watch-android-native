@@ -146,7 +146,8 @@ fun AlertDetailSheet(
 ) {
     val context = LocalContext.current
     var showLanguagePicker by remember(alert.id) { mutableStateOf(false) }
-    val badgeColor = when (alert.severity) {
+    val displaySeverity = BreachMetadata.displaySeverity(alert)
+    val badgeColor = when (displaySeverity) {
         "CRITICAL", "HIGH" -> Color(0xFFEF4444)
         "MEDIUM" -> Color(0xFFF59E0B)
         else -> Color(0xFF22C55E)
@@ -175,21 +176,9 @@ fun AlertDetailSheet(
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                DetailBadge(alert.severity, badgeColor)
+                DetailBadge(displaySeverity, badgeColor)
                 Spacer(Modifier.width(8.dp))
                 DetailBadge(verification, verificationColor)
-                if (criticalReasons.isNotEmpty()) {
-                    Spacer(Modifier.width(8.dp))
-                    Box(
-                        Modifier.background(Color(0xFFEF4444), RoundedCornerShape(20.dp))
-                            .padding(horizontal = 8.dp, vertical = 2.dp)
-                    ) {
-                        Text(
-                            "CRITICAL", color = Color.White,
-                            fontSize = 11.sp, fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
                 if (BreachMetadata.isNew24h(alert)) {
                     Spacer(Modifier.width(8.dp))
                     Box(
@@ -219,7 +208,9 @@ fun AlertDetailSheet(
             }
             if (criticalReasons.isNotEmpty()) {
                 Text(
-                    "Why critical: " + criticalReasons.joinToString("; "),
+                    (if (displaySeverity == "CRITICAL") "Why critical: "
+                    else "Why this is high risk: ") +
+                        criticalReasons.joinToString("; "),
                     color = Color(0xFFFCA5A5), fontSize = 13.sp
                 )
             }
@@ -262,6 +253,16 @@ fun AlertDetailSheet(
                     } else {
                         "Not verified by Have I Been Pwned — treat with caution"
                     }
+                )
+            }
+            when (alert.hibpKind) {
+                "malware" -> DetailRow(
+                    "HIBP type",
+                    "Malware-collected data (not a company breach)"
+                )
+                "stealer-log" -> DetailRow(
+                    "HIBP type",
+                    "Stealer-log collection (not one company's breach)"
                 )
             }
             if (sourceUrl != null) {

@@ -84,10 +84,12 @@ class AlertSyncWorker(
 
         val newAlerts = AlertRepository.findNewAlertsAndMarkSeen(applicationContext, feed.alerts)
             .filter { it.id !in criticalHandledIds }
-        // VIP matching: any new High or Critical alert matching a watchlist
-        // keyword or the selected Priority Country (default Pakistan) gets
-        // a high-priority "[WATCHLIST]" notification, even in quiet hours.
-        // Lower-severity keyword matches keep the previous behaviour.
+        // VIP matching (v2.9): any new High or Critical alert (the
+        // one display severity) matching a watchlist keyword gets a
+        // high-priority "[WATCHLIST]" notification, even in quiet
+        // hours. Priority Country alone no longer makes an alert
+        // VIP. Lower-severity keyword matches keep the previous
+        // behaviour.
         val matching = newAlerts.filter {
             WatchlistStore.isVipMatch(applicationContext, it) ||
                 WatchlistStore.matches(applicationContext, it)
@@ -106,8 +108,12 @@ class AlertSyncWorker(
         val others = newAlerts - matching.toSet()
         if (!onlyMatches && others.isNotEmpty()) {
             showLocalNotification(
-                title = if (others.size == 1) "[${others[0].severity}] ${others[0].source}"
-                        else "${others.size} New Security Alerts",
+                title = if (others.size == 1) {
+                    "[${BreachMetadata.displaySeverity(others[0])}] " +
+                        others[0].source
+                } else {
+                    "${others.size} New Security Alerts"
+                },
                 body = if (others.size == 1) others[0].title
                        else "${others[0].title} (+${others.size - 1} more)",
                 priority = false,

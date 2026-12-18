@@ -115,6 +115,37 @@ private fun staleWarning(h: SourceHealth, nowMs: Long): Pair<String, Color>? {
 }
 
 /**
+ * Newest-record line (v2.9): how old the newest record a source
+ * itself offered is. A source can run green every hour while
+ * publishing nothing new (HHS newest filing was 30 days old), which
+ * the stale warning cannot see. Amber only, never red and never in
+ * the stale count or a notification: slow official filings lag
+ * legitimately, so this is information, not an alarm. Fast sources
+ * warn past 14 days, slow official filings past 60.
+ */
+private fun newestRecordLine(h: SourceHealth, nowMs: Long): Pair<String, Color>? {
+    if (h.newestRecordAt.isBlank()) return null
+    val ms = try {
+        Instant.parse(h.newestRecordAt).toEpochMilli()
+    } catch (_: Exception) {
+        return null
+    }
+    val ageDays = maxOf(0L, (nowMs - ms) / (24L * 60 * 60 * 1000))
+    val slow = h.source in setOf(
+        "HHS OCR HIPAA Breach Portal", "Texas Attorney General",
+        "California Attorney General", "Maine Attorney General"
+    )
+    val limitDays = if (slow) 60L else 14L
+    val date = h.newestRecordAt.take(10)
+    return if (ageDays > limitDays && h.status == "ok") {
+        "⚠ Newest record: $date (${ageDays}d old) — no new records " +
+            "in ${ageDays}d" to Color(0xFFF59E0B)
+    } else {
+        "Newest record: $date (${ageDays}d old)" to Color(0xFF94A3B8)
+    }
+}
+
+/**
  * Source health (v2.0, stale warning v2.1): which backend sources ran,
  * which failed, when each last succeeded, and how many records it
  * fetched this run / has stored in the feed. Stale sources (no success
@@ -182,9 +213,19 @@ fun SourceHealthSection(
                                 modifier = Modifier.padding(start = 8.dp)
                             )
                         }
+                        newestRecordLine(h, nowMs)?.let { (label, color) ->
+                            Text(
+                                label,
+                                color = color, fontSize = 12.sp,
+                                modifier = Modifier.padding(start = 8.dp)
+                            )
+                        }
                         Text(
                             buildString {
                                 append("Fetched this run: ${h.fetchedThisRun}")
+                                if (h.parsedThisRun > 0) {
+                                    append(" · Parsed: ${h.parsedThisRun}")
+                                }
                                 append(" · In feed: ${h.storedCount}")
                                 if (h.lastSuccessAt.isNotBlank()) {
                                     append("\nLast success: ${h.lastSuccessAt}")
@@ -208,7 +249,10 @@ fun SourceHealthSection(
                             "already-stored alerts. STALE means no successful " +
                             "run recorded, or the last success is over 48 " +
                             "hours old; a deliberately skipped or " +
-                            "known-offline source never warns.",
+                            "known-offline source never warns. Newest record " +
+                            "is the newest date the source itself offered; " +
+                            "amber there only means nothing new lately, " +
+                            "not a failure.",
                         color = Color(0xFF64748B), fontSize = 12.sp
                     )
                 }

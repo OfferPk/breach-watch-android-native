@@ -76,7 +76,6 @@ fun CardBreachScreen(
     var savedAlerts by remember { mutableStateOf(BackupManager.savedAlerts(context)) }
     val savedIds = remember(savedAlerts) { savedAlerts.map { it.id }.toSet() }
     val watchlistKeywords = remember { WatchlistStore.keywords(context) }
-    val priorityCountry = remember { WatchlistStore.priorityCountry(context) }
     // Opened from a critical notification while the app was already running.
     LaunchedEffect(initialCriticalFilter, highlightAlertId) {
         if (initialCriticalFilter) modeFilter = "CRITICAL"
@@ -105,15 +104,19 @@ fun CardBreachScreen(
         alerts.groupingBy { BreachMetadata.countryCode(it) }.eachCount()
             .entries.sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { it.key })
     }
-    val criticalCount = remember(alerts) { alerts.count { BreachMetadata.isCritical(it) } }
-    fun isWatchlistOrPriority(a: BreachAlert): Boolean =
-        WatchlistStore.matchesText(watchlistKeywords, "${a.title} ${a.summary} ${a.source}") ||
-            BreachMetadata.countryCode(a) == priorityCountry
+    // One display severity (v2.9) for the Critical count/filter/sort.
+    val criticalCount = remember(alerts) {
+        alerts.count { BreachMetadata.displaySeverity(it) == "CRITICAL" }
+    }
+    // Watchlist KPI is keyword-only since v2.9 (Priority Country
+    // alone counted 147 of 250 alerts as "watchlist").
+    fun isWatchlistMatch(a: BreachAlert): Boolean =
+        WatchlistStore.matchesText(watchlistKeywords, "${a.title} ${a.summary} ${a.source}")
     val kpiCounts = remember(alerts, reviewedIds) {
         mapOf(
             "NEW24" to alerts.count { BreachMetadata.isNew24h(it) },
             "UNREVIEWED" to alerts.count { it.id !in reviewedIds },
-            "WATCHLIST_PK" to alerts.count { isWatchlistOrPriority(it) },
+            "WATCHLIST_PK" to alerts.count { isWatchlistMatch(it) },
             "CARD" to alerts.count { BreachMetadata.isCardOrFinancial(it) }
         )
     }
@@ -132,14 +135,14 @@ fun CardBreachScreen(
             val countryOk = savedMode || countryFilter == "ALL" ||
                 BreachMetadata.countryCode(a) == countryFilter
             val modeOk = when (modeFilter) {
-                "CRITICAL" -> BreachMetadata.isCritical(a)
+                "CRITICAL" -> BreachMetadata.displaySeverity(a) == "CRITICAL"
                 "CARD" -> BreachMetadata.isCardOrFinancial(a)
                 else -> true
             }
             val kpiOk = if (savedMode) true else when (kpiFilter) {
                 "NEW24" -> BreachMetadata.isNew24h(a)
                 "UNREVIEWED" -> a.id !in reviewedIds
-                "WATCHLIST_PK" -> isWatchlistOrPriority(a)
+                "WATCHLIST_PK" -> isWatchlistMatch(a)
                 "CARD" -> BreachMetadata.isCardOrFinancial(a)
                 else -> true
             }
@@ -171,7 +174,9 @@ fun CardBreachScreen(
                     .thenByDescending { it.publishedAt }
             )
             else -> base.sortedWith(
-                compareByDescending<BreachAlert> { BreachMetadata.isCritical(it) }
+                compareByDescending<BreachAlert> {
+                    BreachMetadata.displaySeverity(it) == "CRITICAL"
+                }
                     .thenByDescending { it.publishedAt }
             )
         }
@@ -214,7 +219,7 @@ fun CardBreachScreen(
             listOf(
                 "NEW24" to "New (24h)",
                 "UNREVIEWED" to "Unreviewed",
-                "WATCHLIST_PK" to "Watchlist / $priorityCountry",
+                "WATCHLIST_PK" to "Watchlist",
                 "CARD" to "Card / Financial"
             ).forEach { (key, label) ->
                 val selected = kpiFilter == key
@@ -443,7 +448,8 @@ fun CardBreachCard(
     alwaysShowActions: Boolean = false
 ) {
     val context = LocalContext.current
-    val badgeColor = when (alert.severity) {
+    val displaySeverity = BreachMetadata.displaySeverity(alert)
+    val badgeColor = when (displaySeverity) {
         "CRITICAL", "HIGH" -> Color(0xFFEF4444)
         "MEDIUM" -> Color(0xFFF59E0B)
         else -> Color(0xFF22C55E)
@@ -473,7 +479,7 @@ fun CardBreachCard(
                     Modifier.background(badgeColor.copy(alpha = 0.2f), RoundedCornerShape(20.dp))
                         .padding(horizontal = 8.dp, vertical = 2.dp)
                 ) {
-                    Text(alert.severity, color = badgeColor, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text(displaySeverity, color = badgeColor, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 }
                 Spacer(Modifier.width(8.dp))
                 Text(
@@ -517,15 +523,10 @@ fun CardBreachCard(
             val criticalReasons = BreachMetadata.criticalReasons(alert)
             if (criticalReasons.isNotEmpty()) {
                 Spacer(Modifier.height(6.dp))
-                Box(
-                    Modifier.background(Color(0xFFEF4444), RoundedCornerShape(20.dp))
-                        .padding(horizontal = 8.dp, vertical = 2.dp)
-                ) {
-                    Text("CRITICAL", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                }
-                Spacer(Modifier.height(4.dp))
                 Text(
-                    "Why critical: " + criticalReasons.joinToString("; "),
+                    (if (displaySeverity == "CRITICAL") "Why critical: "
+                    else "Why this is high risk: ") +
+                        criticalReasons.joinToString("; "),
                     color = Color(0xFFFCA5A5), fontSize = 13.sp
                 )
             }
@@ -631,6 +632,9 @@ fun CardBreachCard(
                     )
                 }
             }
+            // Action buttons key off the personal-data score, not
+            // the display label: a capped unconfirmed claim with a
+            // high score still needs its victim-warning button.
             if (alwaysShowActions || BreachMetadata.isCritical(alert) ||
                 BreachMetadata.isCardOrFinancial(alert)
             ) {

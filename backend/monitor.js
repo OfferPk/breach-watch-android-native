@@ -9,7 +9,7 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 const WATCHLIST_PATH = path.join(ROOT_DIR, "watchlist.json");
 const ALERTS_PATH = path.join(ROOT_DIR, "docs", "alerts.json");
 const USER_AGENT =
-  "BreachWatchMonitor/2.8 (Zero-Firebase Defensive Monitor; polite hourly poll)";
+  "BreachWatchMonitor/2.9 (Zero-Firebase Defensive Monitor; polite hourly poll)";
 
 // ---- Source health (v2.0) ----
 // Every checker records how its run went so the feed (and the app) can
@@ -19,7 +19,23 @@ const USER_AGENT =
 // names, timestamps, counts and short error text are stored.
 const sourceHealth = new Map();
 let previousHealth = new Map();
-function healthRecord(source, status, fetched, error) {
+// Zero-yield guard + newest_record_at (v2.9): until v2.8 a checker
+// whose parser silently returned 0 records (source page layout
+// changed) still recorded health "ok" and last_success_at advanced
+// every hour, so the app's 48h stale warning could never fire for a
+// source that had quietly died. Each checker now also reports
+// parsed_this_run (records parsed from the source, before
+// relevance/cutoff filters — items 0 can be legitimate, parsed 0
+// never is for these list sources) and newest_record_at (the newest
+// record date the source itself offered this run, before cutoffs),
+// so "source runs" and "source still publishes new records" are
+// separate, truthful answers (HHS newest filing was 30 days old
+// while health was green). On an error/offline/skipped run both
+// last_success_at and newest_record_at carry over from the previous
+// feed, so the app can show when the source last really worked and
+// how old its newest record is. Additive fields: older app versions
+// ignore them.
+function healthRecord(source, status, fetched, error, extra = {}) {
   const now = new Date().toISOString();
   const prev = previousHealth.get(source) || {};
   sourceHealth.set(source, {
@@ -28,11 +44,29 @@ function healthRecord(source, status, fetched, error) {
     last_attempt_at: now,
     last_success_at: status === "ok" ? now : prev.last_success_at || null,
     fetched_this_run: fetched,
+    parsed_this_run: extra.parsed ?? prev.parsed_this_run ?? 0,
+    newest_record_at: status === "ok"
+      ? (extra.newest ?? prev.newest_record_at ?? null)
+      : (prev.newest_record_at ?? null),
     stored_count: 0, // filled in after the merge/cap in main()
     error: error ? String(error).slice(0, 200) : "",
   });
 }
-const healthOk = (source, fetched) => healthRecord(source, "ok", fetched, "");
+const healthOk = (source, fetched, extra) =>
+  healthRecord(source, "ok", fetched, "", extra);
+function zeroYieldError(what) {
+  return new Error(
+    `zero-yield: ${what} parsed but 0 records — source layout may ` +
+    `have changed; stored records kept`);
+}
+function newestIso(dates) {
+  let best = null;
+  for (const d of dates || []) {
+    const ms = typeof d === "number" ? d : Date.parse(d || "");
+    if (!Number.isNaN(ms) && (best === null || ms > best)) best = ms;
+  }
+  return best === null ? null : new Date(best).toISOString();
+}
 const healthFail = (source, err) =>
   healthRecord(source, "error", 0, (err && err.message) || String(err));
 
@@ -119,6 +153,14 @@ function matchesKeywords(text, keywords) {
   if (!keywords || keywords.length === 0) return true;
   return keywords.some((kw) => keywordMatches(text, kw));
 }
+// Severity-raising keyword hit (v2.9): unlike matchesKeywords (whose
+// empty-keywords = match-all is inclusion semantics), an empty
+// watchlist must never raise severity.
+function keywordHit(text, keywords) {
+  return Boolean(keywords && keywords.length > 0 &&
+    matchesKeywords(text, keywords));
+}
+let watchlistKeywords = []; // set in main(), used by stored repairs
 
 async function fetchJson(url) {
   const res = await fetch(url, {
@@ -262,47 +304,128 @@ function usDataCategories(rawTypes) {
   return cats;
 }
 
-// HIBP verification truth (v2.7): the breaches API states IsVerified /
-// IsFabricated / IsRetired per breach, but until v2.6 none of them was
-// read — every HIBP alert was stored with verification_tier "Verified"
-// and the app labelled it Verified, even though HIBP itself has not
-// verified 42 of its 1,062 listed breaches (checked 2026-12-18) and
-// marks 3 as fabricated (data that was made up, not a real breach).
-// An unverified breach over the 1M threshold, or a fabricated one
+// HIBP verification truth (v2.7) + kind truth (v2.9): the breaches
+// API states IsVerified / IsFabricated / IsRetired per breach, but
+// until v2.6 none of them was read — every HIBP alert was stored
+// with verification_tier "Verified" and the app labelled it
+// Verified, even though HIBP itself has not verified 42 of its
+// 1,062 listed breaches (checked 2026-12-18) and marks 3 as
+// fabricated (data that was made up, not a real breach). An
+// unverified breach over the 1M threshold, or a fabricated one
 // matching a watchlist keyword, would have entered the feed as a
-// "Verified" HIGH alert and could be carried into a report pack for a
-// bank or authority — the same false-claim class as the v2.5 CISA
-// "Known ransomware" bug. Now: fabricated and retired breaches never
+// "Verified" HIGH alert and could be carried into a report pack for
+// a bank or authority — the same false-claim class as the v2.5 CISA
+// "Known ransomware" bug. Fabricated and retired breaches never
 // become alerts (and a stored one is removed once the catalog says
 // so), hibp_verified is stored explicitly, and the tier says
-// "Unverified (HIBP)" unless HIBP itself verified the breach. The
-// full catalog status map repairs already-stored HIBP records of any
-// age each run, like repairCisaRecord; if the fetch fails the map
-// stays null and stored records are kept untouched, never guessed.
+// "Unverified (HIBP)" unless HIBP itself verified the breach.
+//
+// v2.9 reads the catalog's three remaining status flags, which were
+// still unread (catalog 2026-12-18: IsSpamList 16, IsMalware 10,
+// IsStealerLog 6 of 1,062): a spam list is by HIBP's own definition
+// not a breach, so like fabricated/retired it never becomes an
+// alert and a stored one is removed. Malware-collected data and
+// stealer-log collections are a real credential risk but not a
+// breach of the named company, so they alert with hibp_kind
+// "malware" / "stealer-log", a plain summary sentence, and severity
+// capped at HIGH (CRITICAL is reserved for a verified actual
+// breach). The full catalog map also repairs already-stored HIBP
+// records of any age each run — count, data classes, title, summary
+// and severity, not only verification (until v2.8 a stored record
+// past the 30-day cutoff kept its first-seen count/classes forever
+// even when HIBP corrected them). A catalog count of 0 or empty
+// classes never erases a known stored value. If the fetch fails the
+// map stays null and stored records are kept untouched, never
+// guessed. Metadata labels and counts only, as always.
 let hibpStatusByName = null; // null = catalog not loaded this run
 function hibpTier(verified) {
   return verified ? "Verified" : "Unverified (HIBP)";
 }
-function repairHibpRecord(a, byName) {
+function hibpKind(b) {
+  if (b && b.IsStealerLog === true) return "stealer-log";
+  if (b && b.IsMalware === true) return "malware";
+  return "breach";
+}
+const HIBP_KIND_SENTENCE = {
+  "malware":
+    " This is malware-collected data listed by Have I Been Pwned, " +
+    "not a breach of the named service.",
+  "stealer-log":
+    " This is a stealer-log collection listed by Have I Been Pwned " +
+    "(credentials stolen from many infected devices), not a breach " +
+    "of one company.",
+};
+// One severity table for HIBP (v2.9): a verified actual breach is
+// CRITICAL at 10M+ accounts, or 1M+ with sensitive classes
+// (passwords/SSN/card/government ID) — until v2.8 HIBP could never
+// be CRITICAL, so a verified 273.9M-account breach sat at HIGH
+// below a 100k Texas filing. Unverified, malware and stealer-log
+// records are capped at HIGH: what HIBP has not verified, or what
+// is not one company's breach, never takes the top rank.
+function hibpSeverity({ count, classes, verified, kind, isWatch }) {
+  const n = Number(count || 0);
+  const sensitive = (classes || []).some((c) =>
+    /password|social security|credit card|government issued id/i
+      .test(String(c)));
+  let severity = n >= 1000000 || isWatch ? "HIGH" : "MEDIUM";
+  if (verified && kind === "breach" &&
+      (n >= 10000000 || (n >= 1000000 && sensitive))) {
+    severity = "CRITICAL";
+  }
+  return severity;
+}
+function hibpSummary({ classes, breachDate, verified, kind }) {
+  return `Exposed: ${(classes || []).slice(0, 6).join(", ")}. ` +
+    `Breach date: ${breachDate || "Unknown"}.` +
+    (HIBP_KIND_SENTENCE[kind] || "") +
+    (verified ? "" :
+      " Have I Been Pwned has not verified this breach; treat it with caution.");
+}
+function hibpNameFromUrl(url) {
+  try {
+    return decodeURIComponent(String(url || "").split("#")[1] || "").trim();
+  } catch {
+    return "";
+  }
+}
+function repairHibpRecord(a, byName, keywords = []) {
   if (!a || a.source !== "Have I Been Pwned" || !byName) return a;
-  const name = decodeURIComponent(
-    String(a.url || "").split("#")[1] || ""
-  ).trim();
+  const name = hibpNameFromUrl(a.url);
   const status = name ? byName.get(name) : undefined;
   if (!status) return a; // not in catalog: keep stored statement as-is
+  // Degradation guards (v2.6 refresh rule): a catalog count of 0 or
+  // empty class list never erases a known stored value.
+  const storedCount = Number(a.affected_count ?? a.affectedCount ?? 0);
+  const count = status.pwnCount > 0 ? status.pwnCount : storedCount;
+  const classes = status.dataClasses.length > 0
+    ? status.dataClasses : (a.data_types || []);
+  const isWatch = keywordHit(
+    `${a.title || ""} ${a.summary || ""} ${classes.join(" ")}`, keywords);
   return {
     ...a,
     hibp_verified: status.verified,
+    hibp_kind: status.kind,
     verification_tier: hibpTier(status.verified),
+    affected_count: count,
+    data_types: classes,
+    title: status.title
+      ? `${status.title} (${count.toLocaleString()} accounts)` : a.title,
+    summary: hibpSummary({
+      classes, breachDate: status.breachDate,
+      verified: status.verified, kind: status.kind,
+    }),
+    severity: hibpSeverity({
+      count, classes, verified: status.verified,
+      kind: status.kind, isWatch,
+    }),
   };
 }
 function hibpRecordRemoved(a, byName) {
   if (!a || a.source !== "Have I Been Pwned" || !byName) return false;
-  const name = decodeURIComponent(
-    String(a.url || "").split("#")[1] || ""
-  ).trim();
+  const name = hibpNameFromUrl(a.url);
   const status = name ? byName.get(name) : undefined;
-  return Boolean(status && (status.fabricated || status.retired));
+  return Boolean(status &&
+    (status.fabricated || status.retired || status.spamList));
 }
 
 async function checkHibp(watchlist) {
@@ -310,7 +433,7 @@ async function checkHibp(watchlist) {
   try {
     const breaches = await fetchJson("https://haveibeenpwned.com/api/v3/breaches");
     if (!Array.isArray(breaches) || breaches.length === 0) {
-      throw new Error("HIBP response shape changed (no breaches list)");
+      throw zeroYieldError("HIBP catalog");
     }
     hibpStatusByName = new Map(
       breaches
@@ -319,13 +442,21 @@ async function checkHibp(watchlist) {
           verified: b.IsVerified === true,
           fabricated: b.IsFabricated === true,
           retired: b.IsRetired === true,
+          spamList: b.IsSpamList === true,
+          kind: hibpKind(b),
+          pwnCount: Number(b.PwnCount || 0),
+          dataClasses: Array.isArray(b.DataClasses) ? b.DataClasses : [],
+          title: b.Title || "",
+          breachDate: b.BreachDate || "",
         }])
     );
     const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
     for (const b of breaches) {
       // Fabricated = HIBP determined the data was made up; retired =
-      // HIBP withdrew it. Neither is a real breach alert.
-      if (b.IsFabricated === true || b.IsRetired === true) continue;
+      // HIBP withdrew it; spam list = HIBP says it is not a breach
+      // at all. None of them is a real breach alert.
+      if (b.IsFabricated === true || b.IsRetired === true ||
+          b.IsSpamList === true) continue;
       const addedMs = Date.parse(b.AddedDate || "");
       if (Number.isNaN(addedMs) || addedMs < cutoff) continue;
       const summaryText = `${b.Name} ${b.Title} ${b.Domain} ${b.Description || ""} ${(b.DataClasses || []).join(" ")}`;
@@ -333,17 +464,22 @@ async function checkHibp(watchlist) {
       const isMajor = (b.PwnCount || 0) >= 1000000;
       if (!isWatch && !isMajor) continue;
       const verified = b.IsVerified === true;
+      const kind = hibpKind(b);
       items.push({
         id: makeId(["hibp", b.Name, b.AddedDate]),
         source: "Have I Been Pwned",
         source_type: "Have I Been Pwned",
         verification_tier: hibpTier(verified),
         hibp_verified: verified,
-        severity: isMajor || isWatch ? "HIGH" : "MEDIUM",
+        hibp_kind: kind,
+        severity: hibpSeverity({
+          count: b.PwnCount, classes: b.DataClasses,
+          verified, kind, isWatch: keywordHit(summaryText, watchlist.keywords),
+        }),
         title: `${b.Title} (${Number(b.PwnCount || 0).toLocaleString()} accounts)`,
-        summary: `Exposed: ${(b.DataClasses || []).slice(0, 6).join(", ")}. Breach date: ${b.BreachDate || "Unknown"}.` +
-          (verified ? "" :
-            " Have I Been Pwned has not verified this breach; treat it with caution."),
+        summary: hibpSummary({
+          classes: b.DataClasses, breachDate: b.BreachDate, verified, kind,
+        }),
         // Metadata only: labels and counts, never actual leaked values.
         country: "Unknown",
         data_types: b.DataClasses || [],
@@ -352,7 +488,10 @@ async function checkHibp(watchlist) {
         published_at: b.AddedDate || new Date().toISOString(),
       });
     }
-    healthOk("Have I Been Pwned", items.length);
+    healthOk("Have I Been Pwned", items.length, {
+      parsed: breaches.length, // catalog size, before cutoff/filters
+      newest: newestIso(breaches.map((b) => b.AddedDate)),
+    });
   } catch (err) {
     console.warn("[HIBP] Skipped:", err.message);
     healthFail("Have I Been Pwned", err);
@@ -492,7 +631,10 @@ async function checkRansomwareLive(watchlist) {
   const countries = (watchlist.countries || []).map((c) => c.toUpperCase());
   try {
     const victims = await fetchRansomwareVictims();
-    for (const v of Array.isArray(victims) ? victims.slice(0, 100) : []) {
+    if (!Array.isArray(victims) || victims.length === 0) {
+      throw zeroYieldError("Ransomware.live victims list");
+    }
+    for (const v of victims.slice(0, 100)) {
       const country = (v.country || "").toUpperCase();
       const text = `${v.victim || ""} ${v.activity || ""} ${v.description || ""} ${country}`;
       const countryMatch = countries.length > 0 && countries.includes(country);
@@ -501,7 +643,12 @@ async function checkRansomwareLive(watchlist) {
       items.push({
         id: makeId(["ransomware", v.victim || "", v.group_name || "", v.published || ""]),
         source: "Ransomware.live",
-        severity: countryMatch ? "HIGH" : "MEDIUM",
+        // v2.9: country alone no longer makes a claim HIGH (109 US
+        // claims were HIGH and 38 non-US claims MEDIUM for the same
+        // unverified claim — a country is not a severity). A claim
+        // is MEDIUM, HIGH only on a watchlist keyword match; stored
+        // records are repaired the same way in normalizeRecord.
+        severity: keywordHit(text, watchlist.keywords) ? "HIGH" : "MEDIUM",
         // API has used both group_name and group; id below keeps the
         // original fields so already-stored alerts keep their identity.
         title: `${v.victim || "Unnamed Org"} — ${v.group_name || v.group || "Unknown"}`,
@@ -515,7 +662,11 @@ async function checkRansomwareLive(watchlist) {
         published_at: v.published || v.discovered || v.attackdate || new Date().toISOString(),
       });
     }
-    healthOk("Ransomware.live", items.length);
+    healthOk("Ransomware.live", items.length, {
+      parsed: victims.length, // shape-valid victims, before filters
+      newest: newestIso(victims.map(
+        (v) => v.published || v.discovered || v.attackdate)),
+    });
   } catch (err) {
     console.warn("[Ransomware.live] Skipped this run:", err.message);
     healthFail("Ransomware.live", err);
@@ -597,6 +748,7 @@ async function checkRssFeeds(watchlist) {
       const xml = await fetchTextRetry(feed.url,
         "application/rss+xml, application/xml, text/xml");
       const entries = parseRssItems(xml);
+      if (entries.length === 0) throw zeroYieldError(`${feed.name} RSS feed`);
       const seenLinks = new Set();
       let watchlistHits = 0;
       for (const entry of entries) {
@@ -631,7 +783,10 @@ async function checkRssFeeds(watchlist) {
       }
       console.log(`[RSS:${feed.name}] raw ${entries.length}, relevant ` +
         `${items.length - before}, watchlist matches ${watchlistHits}`);
-      healthOk(feed.name, items.length - before);
+      healthOk(feed.name, items.length - before, {
+        parsed: entries.length, // <item> count, before relevance
+        newest: newestIso(entries.map((e) => e.pubDate)),
+      });
     } catch (err) {
       console.warn(`[RSS:${feed.name}] Skipped:`, err.message);
       healthFail(feed.name, err);
@@ -651,9 +806,15 @@ async function checkCrtSh(watchlist) {
   }
   let failures = 0;
   let lastErr = null;
+  let parsedCerts = 0;
+  const certDates = [];
   for (const domain of domains) {
     try {
       const certs = await fetchJson(`https://crt.sh/?q=%25.${encodeURIComponent(domain)}&output=json`);
+      if (Array.isArray(certs)) {
+        parsedCerts += certs.length;
+        for (const c of certs) certDates.push(c.entry_timestamp);
+      }
       const seen = new Set();
       for (const c of Array.isArray(certs) ? certs.slice(0, 50) : []) {
         const ms = Date.parse(c.entry_timestamp || "");
@@ -681,7 +842,9 @@ async function checkCrtSh(watchlist) {
     }
   }
   if (failures === domains.length) healthFail("crt.sh SSL Monitor", lastErr);
-  else healthOk("crt.sh SSL Monitor", items.length);
+  else healthOk("crt.sh SSL Monitor", items.length, {
+    parsed: parsedCerts, newest: newestIso(certDates),
+  });
   return items;
 }
 
@@ -729,7 +892,7 @@ async function checkCisaKev() {
       "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
     );
     if (!Array.isArray(feed.vulnerabilities) || feed.vulnerabilities.length === 0) {
-      throw new Error("CISA KEV response shape changed (no vulnerabilities list)");
+      throw zeroYieldError("CISA KEV catalog");
     }
     // Full catalog lookup so stored CISA records of any age can be
     // repaired in normalizeRecord, not only this run's recent slice.
@@ -771,7 +934,10 @@ async function checkCisaKev() {
           : new Date().toISOString(),
       });
     }
-    healthOk("CISA KEV", items.length);
+    healthOk("CISA KEV", items.length, {
+      parsed: feed.vulnerabilities.length, // full catalog size
+      newest: newestIso(feed.vulnerabilities.map((v) => v.dateAdded)),
+    });
     console.log(`[CISA KEV] ${items.length} recent entries`);
   } catch (err) {
     console.warn("[CISA KEV] Skipped:", err.message);
@@ -786,13 +952,18 @@ async function checkCaliforniaAg() {
     const html = await fetchTextRetry("https://oag.ca.gov/privacy/databreach/list");
     const cutoff = Date.now() - 45 * 24 * 60 * 60 * 1000;
     const rows = html.match(/<tr[^>]*>[\s\S]*?<\/tr>/gi) || [];
+    let parsedRows = 0; // filing rows parsed, before the cutoff
+    const reportedDates = [];
     for (const row of rows) {
       const link = row.match(/href="(https:\/\/oag\.ca\.gov\/ecrime\/databreach\/reports\/[^"]+)"/i);
       const org = row.match(/views-field-field-sb24-org-name[^>]*>\s*<a[^>]*>([\s\S]*?)<\/a>/i);
       if (!link || !org) continue;
+      parsedRows++;
       const dates = [...row.matchAll(/(\d{2}\/\d{2}\/\d{4})/g)].map((m) => m[1]);
       const reported = dates.length ? usDateToIso(dates[dates.length - 1]) : null;
+      if (reported) reportedDates.push(reported);
       if (!reported || Date.parse(reported) < cutoff) continue;
+      if (items.length >= 40) continue;
       const breachDates = dates.slice(0, -1).join(", ");
       const name = decodeHtml(org[1]);
       items.push({
@@ -812,9 +983,11 @@ async function checkCaliforniaAg() {
         url: link[1],
         published_at: reported,
       });
-      if (items.length >= 40) break;
     }
-    healthOk("California Attorney General", items.length);
+    if (parsedRows === 0) throw zeroYieldError("California AG filing list");
+    healthOk("California Attorney General", items.length, {
+      parsed: parsedRows, newest: newestIso(reportedDates),
+    });
     console.log(`[California AG] ${items.length} recent filings`);
   } catch (err) {
     console.warn("[California AG] Skipped:", err.message);
@@ -861,6 +1034,7 @@ async function checkTexasAg() {
     const payload = await res.json();
     const records = Array.isArray(payload) && payload[0] ? payload[0].result : null;
     if (!Array.isArray(records)) throw new Error("Texas OAG response shape changed");
+    if (records.length === 0) throw zeroYieldError("Texas AG filing list");
     const cutoff = Date.now() - 60 * 24 * 60 * 60 * 1000;
     const recent = records
       .map((r) => ({ r, ms: Number(r.Published_at_AG_website_Date__c) || Date.parse(r.Published_at_AG_website_Date__c || "") }))
@@ -899,7 +1073,12 @@ async function checkTexasAg() {
         published_at: new Date(ms).toISOString(),
       });
     }
-    healthOk("Texas Attorney General", items.length);
+    healthOk("Texas Attorney General", items.length, {
+      parsed: records.length, // all filings returned, before cutoff
+      newest: newestIso(records.map((r) =>
+        Number(r.Published_at_AG_website_Date__c) ||
+        Date.parse(r.Published_at_AG_website_Date__c || ""))),
+    });
     console.log(`[Texas AG] ${items.length} recent filings`);
   } catch (err) {
     console.warn("[Texas AG] Skipped:", err.message);
@@ -951,6 +1130,7 @@ async function checkMaineAg() {
     const cutoff = Date.now() - 60 * 24 * 60 * 60 * 1000;
     const rows = html.match(/<tr[^>]*>[\s\S]*?<\/tr>/gi) || [];
     let filingRows = 0;
+    const reportedDates = [];
     for (const row of rows) {
       const link = row.match(/href="([^"]+\.html)"/i);
       const text = decodeHtml(row);
@@ -958,6 +1138,7 @@ async function checkMaineAg() {
       if (!link || !dateMatch) continue;
       filingRows++;
       const reported = usDateToIso(dateMatch[1]);
+      if (reported) reportedDates.push(reported);
       if (!reported || Date.parse(reported) < cutoff) continue;
       const name = text.split(dateMatch[1])[0].trim().slice(0, 120);
       if (!name) continue;
@@ -981,8 +1162,13 @@ async function checkMaineAg() {
       });
       if (items.length >= 40) break;
     }
-    if (filingRows === 0) return offline("no filing table found");
-    healthOk("Maine Attorney General", items.length);
+    // A table came back but no filing row parsed: the layout
+    // changed (v2.9 zero-yield), which is an error to alarm on,
+    // not the known-offline state.
+    if (filingRows === 0) throw zeroYieldError("Maine AG filing table");
+    healthOk("Maine Attorney General", items.length, {
+      parsed: filingRows, newest: newestIso(reportedDates),
+    });
     console.log(`[Maine AG] ${items.length} recent filings`);
   } catch (err) {
     console.warn("[Maine AG] Skipped (portal unreachable):", err.message);
@@ -1174,6 +1360,9 @@ async function checkHhsOcr() {
     }
     const cutoff = Date.now() - 60 * 24 * 60 * 60 * 1000;
     const items = [];
+    // Newest submission the portal offered, before the cutoff, so
+    // health can say how old the newest HHS filing really is.
+    const newest = newestIso(parsed.rows.map((r) => usDateToIso(r.submitted)));
     for (const r of parsed.rows) {
       const reported = usDateToIso(r.submitted);
       if (!reported || Date.parse(reported) < cutoff) continue;
@@ -1200,7 +1389,7 @@ async function checkHhsOcr() {
       });
       if (items.length >= 40) break;
     }
-    return items;
+    return { items, parsed: parsed.rows.length, newest };
   };
 
   let lastErr;
@@ -1212,8 +1401,11 @@ async function checkHhsOcr() {
         const directHtml = await directRes.text();
         const directParsed = parseHhsTable(directHtml);
         if (directParsed) {
-          const items = itemsFromParsed(directParsed);
-          healthOk("HHS OCR HIPAA Breach Portal", items.length);
+          const { items, parsed: parsedCount, newest } =
+            itemsFromParsed(directParsed);
+          healthOk("HHS OCR HIPAA Breach Portal", items.length, {
+            parsed: parsedCount, newest,
+          });
           console.log(`[HHS OCR] ${items.length} recent HIPAA filings ` +
             `(direct report page, attempt ${attempt + 1}` +
             `${diagnostics.length ? "; " + diagnostics.join("; ") : ""})`);
@@ -1259,8 +1451,10 @@ async function checkHhsOcr() {
           `frontpage ${/View HIPAA Breach Reports/i.test(html) ? "yes" : "no"}, ` +
           `entity header ${/covered entity/i.test(html) ? "yes" : "no"})`);
       }
-      const items = itemsFromParsed(parsed);
-      healthOk("HHS OCR HIPAA Breach Portal", items.length);
+      const { items, parsed: parsedCount, newest } = itemsFromParsed(parsed);
+      healthOk("HHS OCR HIPAA Breach Portal", items.length, {
+        parsed: parsedCount, newest,
+      });
       console.log(`[HHS OCR] ${items.length} recent HIPAA filings ` +
         `(JSF flow, attempt ${attempt + 1}${diagnostics.length ? "; " + diagnostics.join("; ") : ""})`);
       return items;
@@ -1333,6 +1527,7 @@ async function main() {
       .map((h) => [h.source, h])
   );
   const seen = new Set((existing.alerts || []).map((a) => a.id));
+  watchlistKeywords = watchlist.keywords || [];
 
   const fetched = (await Promise.all([
     checkHibp(watchlist),
@@ -1397,6 +1592,24 @@ async function main() {
           : a.source === "Have I Been Pwned" ? "Verified" : "Advisory"),
       affected_count: Number(a.affected_count ?? a.affectedCount ?? 0),
     };
+    // v2.9 claim severity cap + ransomware severity repair: an
+    // unconfirmed record (ransomware claim, HIBP-unverified, news
+    // advisory) never stores CRITICAL, and a ransomware claim is
+    // HIGH only on a watchlist keyword match — until v2.8 every US
+    // claim was HIGH on country alone (109 of 147 claims), which
+    // also made each one VIP-eligible in the app. Repair is
+    // idempotent: the same title/summary/keywords give the same
+    // severity every run.
+    if (base.source === "Ransomware.live") {
+      base.severity = keywordHit(
+        `${base.title} ${base.summary}`, watchlistKeywords)
+        ? "HIGH" : "MEDIUM";
+    }
+    if (["Ransomware Claim", "Unverified (HIBP)", "Advisory"]
+          .includes(base.verification_tier) &&
+        base.severity === "CRITICAL") {
+      base.severity = "HIGH";
+    }
     // v2.8: repair stored legal/policy follow-up headlines that
     // entered as HIGH new-breach alerts (settlement/indictment/
     // proposal about an old breach); see rssFollowupTitle.
@@ -1410,16 +1623,26 @@ async function main() {
     // /known/i bug). ransomware_known is a CISA-only field.
     if (base.source === "CISA KEV") {
       delete base.hibp_verified;
+      delete base.hibp_kind;
       return repairCisaRecord(base, cisaRansomwareByCve);
     }
     delete base.ransomware_known;
-    // v2.7: repair stored HIBP verification from the live catalog
-    // (every HIBP alert used to be labelled Verified whether HIBP had
-    // verified it or not). hibp_verified is an HIBP-only field.
+    // v2.7/v2.9: repair stored HIBP verification, kind, count,
+    // classes and severity from the live catalog (every HIBP alert
+    // used to be labelled Verified whether HIBP had verified it or
+    // not, and spam-list/malware/stealer-log flags were unread).
+    // hibp_verified / hibp_kind are HIBP-only fields.
     if (base.source === "Have I Been Pwned") {
-      return repairHibpRecord(base, hibpStatusByName);
+      const repaired = repairHibpRecord(
+        base, hibpStatusByName, watchlistKeywords);
+      if (repaired.severity === "CRITICAL" &&
+          repaired.verification_tier === "Unverified (HIBP)") {
+        repaired.severity = "HIGH"; // claim cap, belt and braces
+      }
+      return repaired;
     }
     delete base.hibp_verified;
+    delete base.hibp_kind;
     return base;
   };
 
@@ -1448,12 +1671,14 @@ async function main() {
     seenTitleSource.add(key);
     deduped.push(a);
   }
-  // v2.7: a stored HIBP record the catalog now marks fabricated or
-  // retired is not a real breach and leaves the feed; when the HIBP
-  // fetch failed (map null) nothing is removed on a guess.
+  // v2.7/v2.9: a stored HIBP record the catalog now marks
+  // fabricated, retired or spam-list is not a real breach and
+  // leaves the feed; when the HIBP fetch failed (map null) nothing
+  // is removed on a guess.
   const hibpRemoved = deduped.filter((a) => hibpRecordRemoved(a, hibpStatusByName));
   if (hibpRemoved.length > 0) {
-    console.log(`HIBP fabricated/retired records removed: ${hibpRemoved.length}`);
+    console.log(`HIBP fabricated/retired/spam-list records removed: ` +
+      `${hibpRemoved.length} (${hibpRemoved.map((a) => a.title).join("; ")})`);
   }
   const sorted = deduped
     .filter((a) => !hibpRecordRemoved(a, hibpStatusByName))
@@ -1513,6 +1738,8 @@ async function main() {
         last_attempt_at: prev.last_attempt_at || null,
         last_success_at: prev.last_success_at || null,
         fetched_this_run: 0, stored_count: bySource[source],
+        parsed_this_run: prev.parsed_this_run ?? 0,
+        newest_record_at: prev.newest_record_at ?? null,
         error: prev.error || "",
       });
     }
@@ -1547,5 +1774,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
 }
 export { decodeHtml, titleJurisdiction, checkMaineAg, sourceHealth,
   cisaRansomwareKnown, repairCisaRecord, refreshStoredRecords,
-  usDataCategories, hibpTier, repairHibpRecord, hibpRecordRemoved,
-  keywordMatches, rssFollowupTitle };
+  usDataCategories, hibpTier, hibpKind, hibpSeverity, hibpSummary,
+  repairHibpRecord, hibpRecordRemoved, keywordMatches, keywordHit,
+  rssFollowupTitle, healthRecord, zeroYieldError, newestIso };

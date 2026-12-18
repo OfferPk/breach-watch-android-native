@@ -289,7 +289,7 @@ object BreachMetadata {
             append(alert.title).append(' ')
             append(alert.summary).append(' ')
             append(alert.source).append(' ')
-            append(alert.severity).append(' ')
+            append(displaySeverity(alert)).append(' ')
             append(countryCode(alert)).append(' ')
             append(countryLabel(countryCode(alert))).append(' ')
             append(alert.usState).append(' ')
@@ -449,6 +449,83 @@ object BreachMetadata {
 
     fun isCritical(alert: BreachAlert): Boolean = criticalReasons(alert).isNotEmpty()
 
+    /**
+     * True when the source has not confirmed a breach of the named
+     * company (v2.9): a ransomware-group claim, an HIBP breach HIBP
+     * has not verified, a news/advisory report, or HIBP
+     * malware/stealer-log data (real credential risk, but not one
+     * company's breach). Every share text, the severity cap and the
+     * victim-warning wording key off this one helper so the status
+     * wording can only change in one place.
+     */
+    fun isUnconfirmed(alert: BreachAlert): Boolean =
+        verificationLabel(alert) in setOf(
+            "Ransomware Claim", "Unverified (HIBP)", "Advisory"
+        ) || alert.hibpKind == "malware" || alert.hibpKind == "stealer-log"
+
+    /**
+     * The one display severity (v2.9). Until v2.8 the app carried
+     * two CRITICAL definitions at once — feed severity (6 of 250)
+     * and the app critical score (20 of 250) — shown together as
+     * "CRITICAL · HIGH" badges and "Severity: HIGH (CRITICAL)" in
+     * the report pack, while filters, KPIs and notifications each
+     * picked a different one. Now every badge, filter, KPI, share
+     * text and notification uses this: an unconfirmed record is
+     * capped at HIGH (what is not confirmed never takes the top
+     * rank, including a saved record whose stored severity was
+     * CRITICAL); a confirmed record is CRITICAL when the feed says
+     * so or the personal-data score does; otherwise the feed
+     * severity stands.
+     */
+    fun displaySeverity(alert: BreachAlert): String {
+        val feed = alert.severity.trim().uppercase().ifBlank { "INFO" }
+        if (isUnconfirmed(alert)) return if (feed == "CRITICAL") "HIGH" else feed
+        return if (feed == "CRITICAL" || isCritical(alert)) "CRITICAL" else feed
+    }
+
+    /** Plain caution for an unconfirmed alert, shared by share texts. */
+    fun cautionLine(alert: BreachAlert): String? =
+        when (verificationLabel(alert)) {
+            "Ransomware Claim" ->
+                "Caution: this is an unverified ransomware-group claim " +
+                    "reported by Ransomware.live; the company has not " +
+                    "confirmed a breach in this report. Treat it as a " +
+                    "claim to verify, not a confirmed breach."
+            "Unverified (HIBP)" ->
+                "Caution: Have I Been Pwned lists this breach but has " +
+                    "not verified it; treat it with caution."
+            "Advisory" ->
+                "Caution: this is a news/advisory report, not an " +
+                    "official filing; verify it at the public source link."
+            else -> null
+        }
+
+    /** HIBP malware/stealer-log type line for share texts (v2.9). */
+    fun hibpKindLine(alert: BreachAlert): String? = when (alert.hibpKind) {
+        "malware" ->
+            "Type: malware-collected data listed by Have I Been Pwned " +
+                "— not a breach of the named service."
+        "stealer-log" ->
+            "Type: stealer-log collection listed by Have I Been Pwned " +
+                "(credentials stolen from many infected devices) — not " +
+                "a breach of one company."
+        else -> null
+    }
+
+    // "Why critical" only when the display label really is
+    // CRITICAL; a capped claim with a high score says why it is
+    // high risk without claiming critical (v2.9).
+    private fun whyRiskLine(alert: BreachAlert): String? {
+        val reasons = criticalReasons(alert)
+        if (reasons.isEmpty()) return null
+        val label = if (displaySeverity(alert) == "CRITICAL") {
+            "Why critical"
+        } else {
+            "Why this is high risk"
+        }
+        return "$label: " + reasons.joinToString("; ")
+    }
+
     private fun daysSincePublished(alert: BreachAlert): Long? {
         return try {
             val date = LocalDate.parse(alert.publishedAt.take(10))
@@ -513,7 +590,7 @@ object BreachMetadata {
         val lines = mutableListOf(
             "Breach Watch report pack",
             "Alert title: ${alert.title}",
-            "Severity: ${alert.severity}" + if (isCritical(alert)) " (CRITICAL)" else "",
+            "Severity: ${displaySeverity(alert)}",
             "Country: ${countryLabel(countryCode(alert))}",
             "Breach date: ${breachDate(alert)}",
             "Reported date: ${publishedDate(alert)}",
@@ -528,19 +605,8 @@ object BreachMetadata {
             // the pack, like the copy advisory's Status line.
             "Verification status: ${verificationLabel(alert)}"
         )
-        when (verificationLabel(alert)) {
-            "Ransomware Claim" -> lines +=
-                "Caution: this is an unverified ransomware-group claim " +
-                    "reported by Ransomware.live; the company has not " +
-                    "confirmed a breach in this report. Treat it as a " +
-                    "claim to verify, not a confirmed breach."
-            "Unverified (HIBP)" -> lines +=
-                "Caution: Have I Been Pwned lists this breach but has " +
-                    "not verified it; treat it with caution."
-            "Advisory" -> lines +=
-                "Caution: this is a news/advisory report, not an " +
-                    "official filing; verify it at the public source link."
-        }
+        cautionLine(alert)?.let { lines += it }
+        hibpKindLine(alert)?.let { lines += it }
         val sourceUrl = safeSourceUrl(alert)
         if (sourceUrl != null && isExactSourceLink(alert)) {
             lines += "Exact public source link (verbatim): $sourceUrl"
@@ -559,10 +625,22 @@ object BreachMetadata {
         lines += "Threat actor (as named in public report): " +
             (threatActor(alert) ?: "Not named in the public report")
         affectedLabel(alert)?.let { lines += "Affected: $it" }
-        lines += "Exposed data types (labels only): " +
-            if (labels.isEmpty()) "Not confirmed in source report" else labels.joinToString(", ")
-        val reasons = criticalReasons(alert)
-        if (reasons.isNotEmpty()) lines += "Why critical: " + reasons.joinToString("; ")
+        lines += when (verificationLabel(alert)) {
+            "Ransomware Claim" ->
+                "Exposed data types (claimed by the ransomware group, " +
+                    "not confirmed; labels only): " +
+                    if (labels.isEmpty()) "Not confirmed in source report"
+                    else labels.joinToString(", ")
+            "Advisory" ->
+                "Exposed data types (as reported; labels only): " +
+                    if (labels.isEmpty()) "Not confirmed in source report"
+                    else labels.joinToString(", ")
+            else ->
+                "Exposed data types (labels only): " +
+                    if (labels.isEmpty()) "Not confirmed in source report"
+                    else labels.joinToString(", ")
+        }
+        whyRiskLine(alert)?.let { lines += it }
         lines += "Safety advice: ${safetyAdvice(alert)}"
         lines += "Information retrieved: $retrievedAt"
         lines += "Note: This report pack contains breach metadata only. No personal data values are included. " +
@@ -619,6 +697,54 @@ object BreachMetadata {
         // claim or an HIBP breach HIBP has not verified. The safety
         // advice stays, but the message now says plainly that the
         // breach is not confirmed yet, in the chosen language.
+        // v2.9: the headline and the words to say to the bank are
+        // softened the same way (a victim must not tell their bank
+        // "my data has been breached" on a mere claim), Advisory
+        // reports get their note too, and HIBP malware/stealer-log
+        // data says it is not one company's breach. Safety advice
+        // is unchanged in every case.
+        val unconfirmed = isUnconfirmed(alert)
+        val kindNote = when (alert.hibpKind) {
+            "malware" -> when (language) {
+                WarningLanguage.ENGLISH ->
+                    "NOTE: This data was collected by malware and listed " +
+                        "by Have I Been Pwned; it is not a breach of this " +
+                        "company. If you used this password anywhere, " +
+                        "change it and turn on two-factor authentication."
+                WarningLanguage.ROMAN_URDU ->
+                    "NOTE: Ye data malware ke zariye chori hua aur Have " +
+                        "I Been Pwned ne list kiya hai; ye is company ka " +
+                        "breach nahi hai. Agar ye password kahin istemal " +
+                        "kiya hai to badal dein aur two-factor " +
+                        "authentication on kar dein."
+                WarningLanguage.URDU ->
+                    "نوٹ: یہ ڈیٹا میل ویئر کے ذریعے چوری ہوا اور Have I " +
+                        "Been Pwned نے درج کیا ہے؛ یہ اس کمپنی کی بریچ نہیں " +
+                        "ہے۔ اگر یہ پاس ورڈ کہیں استعمال کیا ہے تو بدل دیں " +
+                        "اور ٹو فیکٹر تصدیق آن کر دیں۔"
+            }
+            "stealer-log" -> when (language) {
+                WarningLanguage.ENGLISH ->
+                    "NOTE: This is a stealer-log collection listed by " +
+                        "Have I Been Pwned — passwords stolen from many " +
+                        "infected phones and computers, not a breach of " +
+                        "one company. Change reused passwords and turn " +
+                        "on two-factor authentication."
+                WarningLanguage.ROMAN_URDU ->
+                    "NOTE: Ye Have I Been Pwned ki stealer-log " +
+                        "collection hai — bohat se mutasira " +
+                        "phone/computer se chori shuda passwords, kisi ek " +
+                        "company ka breach nahi. Dobara istemal shuda " +
+                        "passwords badal dein aur two-factor " +
+                        "authentication on kar dein."
+                WarningLanguage.URDU ->
+                    "نوٹ: یہ Have I Been Pwned کی اسٹیلر لاگ کلیکشن ہے — " +
+                        "بہت سے متاثرہ فون/کمپیوٹر سے چوری شدہ پاس ورڈز، کسی " +
+                        "ایک کمپنی کی بریچ نہیں۔ دوبارہ استعمال شدہ پاس ورڈز " +
+                        "بدل دیں اور ٹو فیکٹر تصدیق آن کر دیں۔"
+            }
+            else -> null
+        }
         val unverifiedNote = when (verificationLabel(alert)) {
             "Ransomware Claim" -> when (language) {
                 WarningLanguage.ENGLISH ->
@@ -650,11 +776,30 @@ object BreachMetadata {
                     "نوٹ: Have I Been Pwned نے یہ بریچ درج کیا ہے لیکن " +
                         "ابھی اس کی تصدیق نہیں کی۔ احتیاط کے طور پر ہوشیار رہیں۔"
             }
+            "Advisory" -> when (language) {
+                WarningLanguage.ENGLISH ->
+                    "NOTE: This is a news/advisory report, not an " +
+                        "official filing. Verify it at the public source " +
+                        "link before assuming your data was taken."
+                WarningLanguage.ROMAN_URDU ->
+                    "NOTE: Ye ek khabar/advisory report hai, koi sarkari " +
+                        "filing nahi. Ye samajhnay se pehle ke aap ka data " +
+                        "chori hua hai, public source link par tasdeeq " +
+                        "kar lein."
+                WarningLanguage.URDU ->
+                    "نوٹ: یہ ایک خبر/ایڈوائزری رپورٹ ہے، کوئی سرکاری " +
+                        "فائلنگ نہیں۔ یہ سمجھنے سے پہلے کہ آپ کا ڈیٹا چوری " +
+                        "ہوا ہے، عوامی ماخذ کے لنک پر تصدیق کر لیں۔"
+            }
             else -> null
         }
         val lines = when (language) {
             WarningLanguage.ENGLISH -> mutableListOf(
-                "WARNING: Data breach alert",
+                if (unconfirmed) {
+                    "WARNING: Possible data breach — not confirmed yet"
+                } else {
+                    "WARNING: Data breach alert"
+                },
                 "Company / source: ${alert.title} (${alert.source})",
                 "Country: $country",
                 "Date reported: $date",
@@ -665,7 +810,17 @@ object BreachMetadata {
                 "If you are a customer of this company, scammers may call, SMS or email you pretending to be the bank or the company. Never share your OTP, PIN, CVV or full card number with anyone — your bank will never ask for them.",
                 "",
                 "Call your bank yourself on the number printed on your card and say:",
-                "\"My data has been breached. Please block my card, issue a new one, and check my recent transactions for any unknown charge.\"",
+                if (unconfirmed) {
+                    "\"A possible data breach involving my details has " +
+                        "been reported but not confirmed yet. Please check " +
+                        "my recent transactions for any unknown charge, " +
+                        "and tell me if my card should be blocked and " +
+                        "reissued.\""
+                } else {
+                    "\"My data has been breached. Please block my card, " +
+                        "issue a new one, and check my recent transactions " +
+                        "for any unknown charge.\""
+                },
                 "",
                 "Also change reused passwords and turn on two-factor authentication."
             ).apply {
@@ -677,7 +832,11 @@ object BreachMetadata {
                 add("Shared via Breach Watch. This warning contains breach metadata only, no personal data.")
             }
             WarningLanguage.ROMAN_URDU -> mutableListOf(
-                "KHABARDAR: Data breach alert",
+                if (unconfirmed) {
+                    "KHABARDAR: Mumkina data breach — abhi tasdeeq nahi hui"
+                } else {
+                    "KHABARDAR: Data breach alert"
+                },
                 "Company / source: ${alert.title} (${alert.source})",
                 "Mulk: $country",
                 "Report ki tareekh: $date",
@@ -688,7 +847,19 @@ object BreachMetadata {
                 "Agar aap is company ke customer hain to thag (scammer) bank ya company ban kar call, SMS ya email kar sakte hain. Apna OTP, PIN, CVV ya poora card number kisi ko kabhi na dein — bank bhi ye kabhi nahi mangta.",
                 "",
                 "Apne card par chhape number par khud bank ko call karke ye kahen:",
-                "\"Mera data breach ho gaya hai. Mera card block karke naya card dein, aur recent transactions check karke batayein ke koi unknown charge to nahi.\"",
+                if (unconfirmed) {
+                    "\"Meri tafseel se mutaliq ek mumkina data breach ki " +
+                        "report aayi hai lekin abhi tasdeeq nahi hui. " +
+                        "Barah-e-karam meri recent transactions check karke " +
+                        "batayein ke koi unknown charge to nahi, aur " +
+                        "batayein ke kya mera card block karke naya dena " +
+                        "chahiye.\""
+                } else {
+                    "\"Mera data breach ho gaya hai. Mera card block " +
+                        "karke naya card dein, aur recent transactions " +
+                        "check karke batayein ke koi unknown charge to " +
+                        "nahi.\""
+                },
                 "",
                 "Jo password dobara istemal kiya hai wo badal dein aur two-factor authentication on kar dein."
             ).apply {
@@ -700,7 +871,11 @@ object BreachMetadata {
                 add("Breach Watch ke zariye bheja gaya. Is paighaam mein sirf breach ki maloomat (metadata) hain, kisi ka zaati data nahi.")
             }
             WarningLanguage.URDU -> mutableListOf(
-                "خبردار: ڈیٹا بریچ الرٹ",
+                if (unconfirmed) {
+                    "خبردار: ممکنہ ڈیٹا بریچ — ابھی تصدیق نہیں ہوئی"
+                } else {
+                    "خبردار: ڈیٹا بریچ الرٹ"
+                },
                 "کمپنی / ماخذ: ${alert.title} (${alert.source})",
                 "ملک: ${urduCountryLabel(countryCode(alert))}",
                 "رپورٹ کی تاریخ: $date",
@@ -711,7 +886,17 @@ object BreachMetadata {
                 "اگر آپ اس کمپنی کے گاہک ہیں تو دھوکے باز بینک یا کمپنی بن کر کال، ایس ایم ایس یا ای میل کر سکتے ہیں۔ اپنا OTP، PIN، CVV یا مکمل کارڈ نمبر کسی کو کبھی نہ دیں — بینک بھی یہ کبھی نہیں مانگتا۔",
                 "",
                 "اپنے کارڈ پر چھپے نمبر پر خود بینک کو کال کر کے یہ کہیں:",
-                "\"میرا ڈیٹا بریچ ہو گیا ہے۔ میرا کارڈ بلاک کر کے نیا کارڈ دیں، اور حالیہ لین دین چیک کر کے بتائیں کہ کوئی نامعلوم چارج تو نہیں۔\"",
+                if (unconfirmed) {
+                    "\"میری تفصیل سے متعلق ایک ممکنہ ڈیٹا بریچ کی رپورٹ " +
+                        "آئی ہے لیکن ابھی تصدیق نہیں ہوئی۔ براہ کرم میری " +
+                        "حالیہ لین دین چیک کر کے بتائیں کہ کوئی نامعلوم " +
+                        "چارج تو نہیں، اور بتائیں کہ کیا میرا کارڈ بلاک کر " +
+                        "کے نیا دینا چاہیے۔\""
+                } else {
+                    "\"میرا ڈیٹا بریچ ہو گیا ہے۔ میرا کارڈ بلاک کر کے نیا " +
+                        "کارڈ دیں، اور حالیہ لین دین چیک کر کے بتائیں کہ " +
+                        "کوئی نامعلوم چارج تو نہیں۔\""
+                },
                 "",
                 "جو پاس ورڈ دوبارہ استعمال کیا ہے وہ بدل دیں اور ٹو فیکٹر تصدیق (2FA) آن کر دیں۔"
             ).apply {
@@ -723,7 +908,10 @@ object BreachMetadata {
                 add("بریچ واچ کے ذریعے بھیجا گیا۔ اس پیغام میں صرف بریچ کی معلومات ہیں، کسی کا ذاتی ڈیٹا نہیں۔")
             }
         }
+        // Kind note first, then the unverified/advisory note; both
+        // travel when both apply, neither cancels the other.
         if (unverifiedNote != null) lines.add(1, unverifiedNote)
+        if (kindNote != null) lines.add(1, kindNote)
         return lines.joinToString("\n")
     }
 
@@ -853,16 +1041,48 @@ object BreachMetadata {
         val lines = mutableListOf(
             "SECURITY ADVISORY — Breach Watch",
             "Title: ${alert.title}",
-            "Severity: ${alert.severity}" + if (isCritical(alert)) " (CRITICAL)" else "",
-            "Status: ${verificationLabel(alert)}",
-            "Country: ${usStateLabel(alert)}",
-            "Exposed data: " +
-                if (labels.isEmpty()) "Not confirmed in source report"
-                else labels.joinToString(", "),
-            "Date: ${publishedDate(alert)}",
-            "Source: ${alert.source}"
+            "Severity: ${displaySeverity(alert)}",
+            "Status: ${verificationLabel(alert)}"
         )
-        safeSourceUrl(alert)?.let { lines += "Source link: $it" }
+        // v2.9: the copy advisory carried a Status line but no
+        // caution and labelled every link "Source link:", so a
+        // homepage/listing link and an unverified claim read like
+        // an exact confirmed report — the share-text truth the
+        // report pack got in v2.8, now in every share text.
+        cautionLine(alert)?.let { lines += it }
+        hibpKindLine(alert)?.let { lines += it }
+        lines += "Country: ${usStateLabel(alert)}"
+        lines += when (verificationLabel(alert)) {
+            "Ransomware Claim" ->
+                "Exposed data (claimed, not confirmed): " +
+                    if (labels.isEmpty()) "Not confirmed in source report"
+                    else labels.joinToString(", ")
+            "Advisory" ->
+                "Exposed data (as reported): " +
+                    if (labels.isEmpty()) "Not confirmed in source report"
+                    else labels.joinToString(", ")
+            else ->
+                "Exposed data: " +
+                    if (labels.isEmpty()) "Not confirmed in source report"
+                    else labels.joinToString(", ")
+        }
+        lines += "Date: ${publishedDate(alert)}"
+        lines += "Source: ${alert.source}"
+        val sourceUrl = safeSourceUrl(alert)
+        when {
+            sourceUrl != null && isExactSourceLink(alert) ->
+                lines += "Exact public source link (verbatim): $sourceUrl"
+            sourceUrl != null -> {
+                lines += "Public source link (verbatim): $sourceUrl"
+                lines += "Note: this opens the source homepage/listing " +
+                    "page; an exact per-report public page is not " +
+                    "available for this alert."
+            }
+            else ->
+                lines += "Exact public source link: not included (the " +
+                    "available link was not a verified public report). " +
+                    "Source: ${alert.source}."
+        }
         affectedLabel(alert)?.let { lines += "Affected: $it" }
         lines += ""
         lines += "Recommended Immediate Actions:"

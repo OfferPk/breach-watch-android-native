@@ -39,15 +39,36 @@ object AlertCardSharer {
             context, "${context.packageName}.fileprovider", file
         )
         val labels = BreachMetadata.dataTypeLabels(alert)
+        val displaySeverity = BreachMetadata.displaySeverity(alert)
         val caption = buildString {
-            append("⚠️ ${alert.severity} data breach: ${alert.title}")
+            // v2.9: an unconfirmed claim no longer headlines the
+            // share card as a confirmed "data breach".
+            append(
+                when (BreachMetadata.verificationLabel(alert)) {
+                    "Ransomware Claim" ->
+                        "⚠️ $displaySeverity unverified claim: ${alert.title}"
+                    else -> if (BreachMetadata.isUnconfirmed(alert)) {
+                        "⚠️ $displaySeverity possible breach " +
+                            "(not confirmed): ${alert.title}"
+                    } else {
+                        "⚠️ $displaySeverity data breach: ${alert.title}"
+                    }
+                }
+            )
             append("\n${BreachMetadata.usStateLabel(alert)}")
             BreachMetadata.affectedPill(alert)?.let { append(" · $it") }
-            if (BreachMetadata.isUs(alert)) {
-                append(" · ${BreachMetadata.verificationLabel(alert)}")
-            }
+            append(" · ${BreachMetadata.verificationLabel(alert)}")
+            BreachMetadata.hibpKindLine(alert)?.let { append("\n$it") }
             append(" · ${BreachMetadata.publishedDate(alert)}")
-            if (labels.isNotEmpty()) append("\nExposed: ${labels.joinToString(", ")}")
+            if (labels.isNotEmpty()) {
+                val exposedLabel = when {
+                    BreachMetadata.verificationLabel(alert) ==
+                        "Ransomware Claim" -> "Claimed exposed"
+                    BreachMetadata.isUnconfirmed(alert) -> "Reported exposed"
+                    else -> "Exposed"
+                }
+                append("\n$exposedLabel: ${labels.joinToString(", ")}")
+            }
             append("\nNever share your OTP, PIN, CVV or full card number.")
             BreachMetadata.safeSourceUrl(alert)?.let { append("\nSource: $it") }
             append("\nShared via Breach Watch")
@@ -56,7 +77,14 @@ object AlertCardSharer {
             type = "image/png"
             putExtra(Intent.EXTRA_STREAM, uri)
             putExtra(Intent.EXTRA_TEXT, caption)
-            putExtra(Intent.EXTRA_SUBJECT, "Data breach alert: ${alert.title}")
+            putExtra(
+                Intent.EXTRA_SUBJECT,
+                if (BreachMetadata.isUnconfirmed(alert)) {
+                    "Possible data breach (not confirmed): ${alert.title}"
+                } else {
+                    "Data breach alert: ${alert.title}"
+                }
+            )
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         context.startActivity(Intent.createChooser(share, "Share alert card"))
@@ -78,16 +106,13 @@ object AlertCardSharer {
         val maxWidth = WIDTH - margin * 2
         var y = 120f
 
-        // Severity badge
-        val badgeColor = when (alert.severity.uppercase()) {
-            "HIGH" -> "#EF4444"
+        // Severity badge: the one display severity (v2.9), never
+        // the old two-label "CRITICAL · HIGH".
+        val badgeText = BreachMetadata.displaySeverity(alert)
+        val badgeColor = when (badgeText) {
+            "CRITICAL", "HIGH" -> "#EF4444"
             "MEDIUM" -> "#F59E0B"
             else -> "#22C55E"
-        }
-        val badgeText = if (BreachMetadata.isCritical(alert)) {
-            "CRITICAL · ${alert.severity.uppercase()}"
-        } else {
-            alert.severity.uppercase()
         }
         paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         paint.textSize = 44f

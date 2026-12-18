@@ -49,9 +49,11 @@ object WatchlistStore {
     }
 
     /**
-     * Priority Country for VIP alerts. Default United States (US) since
-     * v1.6 USA-first mode. A country the user already saved is kept as
-     * their override; only users who never chose get the new default.
+     * Priority Country: the default filter country. Default United
+     * States (US) since v1.6 USA-first mode. A country the user
+     * already saved is kept as their override; only users who never
+     * chose get the new default. Since v2.9 it no longer makes an
+     * alert VIP on its own (see isVipMatch).
      */
     fun priorityCountry(context: Context): String =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -92,15 +94,19 @@ object WatchlistStore {
     }
 
     /**
-     * VIP match: a High or Critical alert that matches a watchlist keyword
-     * or the selected Priority Country.
+     * VIP match (v2.9): a High or Critical alert (the one display
+     * severity) matching a watchlist keyword in the entity/title or
+     * the title/summary/source. Until v2.8 the selected Priority
+     * Country alone also made an alert VIP, so every US HIGH
+     * ransomware claim — 147 of 250 live feed alerts — was eligible
+     * for a high-priority [WATCHLIST] notification that bypasses
+     * quiet hours. That is a flood, not a watchlist. Priority
+     * Country now only sets the default filter.
      */
     fun isVipMatch(context: Context, alert: BreachAlert): Boolean {
-        val severe = alert.severity.equals("HIGH", ignoreCase = true) ||
-            BreachMetadata.isCritical(alert)
-        if (!severe) return false
-        return matches(context, alert) ||
-            BreachMetadata.countryCode(alert) == priorityCountry(context)
+        val display = BreachMetadata.displaySeverity(alert)
+        if (display != "HIGH" && display != "CRITICAL") return false
+        return matches(context, alert)
     }
 
     fun matches(context: Context, alert: BreachAlert): Boolean =

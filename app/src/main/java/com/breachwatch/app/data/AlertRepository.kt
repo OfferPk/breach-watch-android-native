@@ -36,7 +36,13 @@ data class BreachAlert(
     // null for every other source / older feeds without the field.
     // Until v2.6 the app labelled every HIBP alert "Verified" whether
     // HIBP had verified it or not.
-    val hibpVerified: Boolean? = null
+    val hibpVerified: Boolean? = null,
+    // Have I Been Pwned only (v2.9): "breach", "malware" or
+    // "stealer-log" — HIBP's IsMalware / IsStealerLog flags, unread
+    // until v2.8, so malware-collected data and stealer-log
+    // collections read as a breach of the named company. Null for
+    // every other source / older feeds without the field.
+    val hibpKind: String? = null
 )
 
 /**
@@ -51,7 +57,13 @@ data class SourceHealth(
     val lastSuccessAt: String = "",
     val fetchedThisRun: Int = 0,
     val storedCount: Int = 0,
-    val error: String = ""
+    val error: String = "",
+    // v2.9: records parsed from the source before filters (the
+    // zero-yield guard's count) and the newest record date the
+    // source itself offered, so a green-but-stale source (HHS
+    // newest filing 30 days old) is visible. Empty/0 on older feeds.
+    val parsedThisRun: Int = 0,
+    val newestRecordAt: String = ""
 )
 
 data class AlertsFeed(
@@ -90,7 +102,7 @@ object AlertRepository {
                 requestMethod = "GET"
                 connectTimeout = 15000
                 readTimeout = 15000
-                setRequestProperty("User-Agent", "BreachWatchAndroid/2.8")
+                setRequestProperty("User-Agent", "BreachWatchAndroid/2.9")
                 prefs.getString(KEY_ETAG, null)?.let { setRequestProperty("If-None-Match", it) }
                 prefs.getString(KEY_LAST_MODIFIED, null)?.let {
                     setRequestProperty("If-Modified-Since", it)
@@ -168,7 +180,9 @@ object AlertRepository {
                         ) obj.optBoolean("ransomware_known") else null,
                         hibpVerified = if (
                             obj.has("hibp_verified") && !obj.isNull("hibp_verified")
-                        ) obj.optBoolean("hibp_verified") else null
+                        ) obj.optBoolean("hibp_verified") else null,
+                        hibpKind = obj.optString("hibp_kind")
+                            .takeIf { it.isNotBlank() }
                     )
                 )
             }
@@ -185,7 +199,9 @@ object AlertRepository {
                         lastSuccessAt = h.optString("last_success_at"),
                         fetchedThisRun = h.optInt("fetched_this_run", 0),
                         storedCount = h.optInt("stored_count", 0),
-                        error = h.optString("error")
+                        error = h.optString("error"),
+                        parsedThisRun = h.optInt("parsed_this_run", 0),
+                        newestRecordAt = h.optString("newest_record_at")
                     )
                 )
             }

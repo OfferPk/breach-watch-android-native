@@ -300,13 +300,14 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
 
     val filtered = remember(alerts, query, severityFilter, stateFilter, keywords) {
         alerts.filter { a ->
+            // One display severity (v2.9) for every chip, CRITICAL
+            // included — no second definition behind the filter.
             val sevOk = when (severityFilter) {
                 "ALL" -> true
-                "CRITICAL" -> BreachMetadata.isCritical(a)
                 "WATCHLIST" -> WatchlistStore.matchesText(
                     keywords, "${a.title} ${a.summary} ${a.source}"
                 )
-                else -> a.severity == severityFilter
+                else -> BreachMetadata.displaySeverity(a) == severityFilter
             }
             // Company, source, country, state and data-type labels (v1.8);
             // every word must match, combined with the severity chips.
@@ -466,9 +467,9 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
         }
         Text("Priority Country", style = MaterialTheme.typography.titleMedium, color = Color.White)
         Text(
-            "New High or Critical alerts from this country (or matching a " +
-                "watchlist keyword) get a high-priority [WATCHLIST] notification, " +
-                "even during quiet hours.",
+            "VIP alerts: High or Critical alerts matching your watchlist " +
+                "keywords get a high-priority notification, even in quiet " +
+                "hours. Priority Country only sets the default filter.",
             color = Color(0xFF94A3B8), fontSize = 13.sp
         )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -524,7 +525,7 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
         }
         Text(
             "During quiet hours notifications post silently, except " +
-                "watchlist / Priority Country matches, which still sound.",
+                "watchlist keyword matches, which still sound.",
             color = Color(0xFF94A3B8), fontSize = 13.sp
         )
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -645,7 +646,8 @@ fun AlertCard(alert: BreachAlert, isWatchlistMatch: Boolean) {
     // v1.9: tapping the card opens the detail sheet (all info + actions);
     // Open Source lives inside it. Reviewed/bookmark/share still work here.
     var showDetail by remember(alert.id) { mutableStateOf(false) }
-    val badgeColor = when (alert.severity) {
+    val displaySeverity = BreachMetadata.displaySeverity(alert)
+    val badgeColor = when (displaySeverity) {
         "CRITICAL", "HIGH" -> Color(0xFFEF4444)
         "MEDIUM" -> Color(0xFFF59E0B)
         else -> Color(0xFF22C55E)
@@ -664,7 +666,7 @@ fun AlertCard(alert: BreachAlert, isWatchlistMatch: Boolean) {
                         .background(badgeColor.copy(alpha = 0.2f), RoundedCornerShape(20.dp))
                         .padding(horizontal = 8.dp, vertical = 2.dp)
                 ) {
-                    Text(alert.severity, color = badgeColor, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text(displaySeverity, color = badgeColor, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 }
                 Spacer(Modifier.width(8.dp))
                 Text(alert.source, color = Color.Gray, fontSize = 12.sp)

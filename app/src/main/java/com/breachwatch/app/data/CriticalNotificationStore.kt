@@ -13,6 +13,14 @@ object CriticalNotificationStore {
     private const val KEY_ENABLED = "critical_notifications_enabled"
     private const val KEY_NOTIFIED_IDS = "notified_critical_ids"
     private const val KEY_BASELINE_DONE = "critical_baseline_done"
+    // v2.9: the critical definition changed to the one display
+    // severity (unconfirmed claims capped below CRITICAL, confirmed
+    // feed-CRITICAL included). The first sync after the change
+    // re-baselines with at most one summary instead of flooding
+    // individual notifications for alerts that only became
+    // "critical" because the definition moved.
+    private const val KEY_DEFINITION_VERSION = "critical_definition_version"
+    private const val DEFINITION_VERSION = 2
 
     fun enabled(context: Context): Boolean =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -44,7 +52,9 @@ object CriticalNotificationStore {
      */
     fun checkAndMark(context: Context, alerts: List<BreachAlert>, canNotify: Boolean): CriticalCheck {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val critical = alerts.filter { BreachMetadata.isCritical(it) }
+        val critical = alerts.filter {
+            BreachMetadata.displaySeverity(it) == "CRITICAL"
+        }
         val notified = prefs.getStringSet(KEY_NOTIFIED_IDS, emptySet())?.toMutableSet()
             ?: mutableSetOf()
         val baselineDone = prefs.getBoolean(KEY_BASELINE_DONE, false)
@@ -56,18 +66,28 @@ object CriticalNotificationStore {
             prefs.edit()
                 .putStringSet(KEY_NOTIFIED_IDS, notified)
                 .putBoolean(KEY_BASELINE_DONE, true)
+                .putInt(KEY_DEFINITION_VERSION, DEFINITION_VERSION)
                 .apply()
             return CriticalCheck(emptyList(), 0)
         }
 
-        if (!baselineDone) {
+        val definitionCurrent =
+            prefs.getInt(KEY_DEFINITION_VERSION, 0) >= DEFINITION_VERSION
+        if (!baselineDone || !definitionCurrent) {
             if (!canNotify) return CriticalCheck(emptyList(), 0)
+            val freshCount = critical.count { it.id !in notified }
             notified.addAll(critical.map { it.id })
             prefs.edit()
                 .putStringSet(KEY_NOTIFIED_IDS, notified)
                 .putBoolean(KEY_BASELINE_DONE, true)
+                .putInt(KEY_DEFINITION_VERSION, DEFINITION_VERSION)
                 .apply()
-            return CriticalCheck(emptyList(), critical.size)
+            // First run: summary of everything already critical.
+            // Definition change: summary only for the newly-critical
+            // ones the old definition had not notified.
+            return CriticalCheck(
+                emptyList(), if (baselineDone) freshCount else critical.size
+            )
         }
 
         val fresh = critical.filter { it.id !in notified }
