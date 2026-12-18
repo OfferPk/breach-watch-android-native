@@ -1,94 +1,114 @@
 {
-  "updated_at": "2026-12-18T06:58:13.624Z",
+  "updated_at": "2026-12-18T07:12:15.338Z",
   "total_alerts": 250,
   "source_health": [
     {
       "source": "CISA KEV",
       "status": "ok",
-      "last_attempt_at": "2026-12-18T06:58:12.312Z",
-      "last_success_at": "2026-12-18T06:58:12.312Z",
+      "last_attempt_at": "2026-12-18T07:12:14.098Z",
+      "last_success_at": "2026-12-18T07:12:14.098Z",
       "fetched_this_run": 40,
+      "parsed_this_run": 1853,
+      "newest_record_at": "2026-12-17T00:00:00.000Z",
       "stored_count": 27,
       "error": ""
     },
     {
       "source": "HHS OCR HIPAA Breach Portal",
       "status": "ok",
-      "last_attempt_at": "2026-12-18T06:58:13.616Z",
-      "last_success_at": "2026-12-18T06:58:13.616Z",
+      "last_attempt_at": "2026-12-18T07:12:15.324Z",
+      "last_success_at": "2026-12-18T07:12:15.324Z",
       "fetched_this_run": 40,
+      "parsed_this_run": 100,
+      "newest_record_at": "2026-11-18T00:00:00.000Z",
       "stored_count": 25,
       "error": ""
     },
     {
       "source": "Texas Attorney General",
       "status": "ok",
-      "last_attempt_at": "2026-12-18T06:58:12.677Z",
-      "last_success_at": "2026-12-18T06:58:12.677Z",
+      "last_attempt_at": "2026-12-18T07:12:14.698Z",
+      "last_success_at": "2026-12-18T07:12:14.698Z",
       "fetched_this_run": 40,
+      "parsed_this_run": 725,
+      "newest_record_at": "2026-12-15T00:00:00.000Z",
       "stored_count": 15,
       "error": ""
     },
     {
       "source": "California Attorney General",
       "status": "ok",
-      "last_attempt_at": "2026-12-18T06:58:12.401Z",
-      "last_success_at": "2026-12-18T06:58:12.401Z",
+      "last_attempt_at": "2026-12-18T07:12:14.258Z",
+      "last_success_at": "2026-12-18T07:12:14.258Z",
       "fetched_this_run": 40,
+      "parsed_this_run": 50,
+      "newest_record_at": "2026-12-17T00:00:00.000Z",
       "stored_count": 15,
       "error": ""
     },
     {
       "source": "Maine Attorney General",
       "status": "offline",
-      "last_attempt_at": "2026-12-18T06:58:12.226Z",
+      "last_attempt_at": "2026-12-18T07:12:14.304Z",
       "last_success_at": null,
       "fetched_this_run": 0,
+      "parsed_this_run": 0,
+      "newest_record_at": null,
       "stored_count": 0,
       "error": "Official public breach database is offline (Maine AG notice). Checked hourly; auto-resumes when it returns."
     },
     {
       "source": "Have I Been Pwned",
       "status": "ok",
-      "last_attempt_at": "2026-12-18T06:58:12.199Z",
-      "last_success_at": "2026-12-18T06:58:12.199Z",
+      "last_attempt_at": "2026-12-18T07:12:14.086Z",
+      "last_success_at": "2026-12-18T07:12:14.086Z",
       "fetched_this_run": 4,
+      "parsed_this_run": 1062,
+      "newest_record_at": "2026-12-12T15:59:56.000Z",
       "stored_count": 5,
       "error": ""
     },
     {
       "source": "Ransomware.live",
       "status": "ok",
-      "last_attempt_at": "2026-12-18T06:58:13.028Z",
-      "last_success_at": "2026-12-18T06:58:13.028Z",
+      "last_attempt_at": "2026-12-18T07:12:14.788Z",
+      "last_success_at": "2026-12-18T07:12:14.788Z",
       "fetched_this_run": 60,
+      "parsed_this_run": 100,
+      "newest_record_at": "2026-12-18T02:22:01.172Z",
       "stored_count": 147,
       "error": ""
     },
     {
       "source": "BleepingComputer",
       "status": "ok",
-      "last_attempt_at": "2026-12-18T06:58:12.138Z",
-      "last_success_at": "2026-12-18T06:58:12.138Z",
+      "last_attempt_at": "2026-12-18T07:12:13.995Z",
+      "last_success_at": "2026-12-18T07:12:13.995Z",
       "fetched_this_run": 6,
+      "parsed_this_run": 15,
+      "newest_record_at": "2026-12-17T20:19:23.000Z",
       "stored_count": 6,
       "error": ""
     },
     {
       "source": "crt.sh SSL Monitor",
       "status": "skipped",
-      "last_attempt_at": "2026-12-18T06:58:12.077Z",
+      "last_attempt_at": "2026-12-18T07:12:13.774Z",
       "last_success_at": null,
       "fetched_this_run": 0,
+      "parsed_this_run": 0,
+      "newest_record_at": null,
       "stored_count": 0,
       "error": "No authorized domains configured in watchlist.json"
     },
     {
       "source": "DataBreaches.net",
       "status": "ok",
-      "last_attempt_at": "2026-12-18T06:58:12.230Z",
-      "last_success_at": "2026-12-18T06:58:12.230Z",
+      "last_attempt_at": "2026-12-18T07:12:14.303Z",
+      "last_success_at": "2026-12-18T07:12:14.303Z",
       "fetched_this_run": 7,
+      "parsed_this_run": 10,
+      "newest_record_at": "2026-12-18T00:45:57.000Z",
       "stored_count": 10,
       "error": ""
     }
@@ -97,7 +117,7 @@
     {
       "id": "eb261a429647e149",
       "source": "Ransomware.live",
-      "severity": "MEDIUM",
+      "severity": "HIGH",
       "title": "AECID = Spanish Agency for International Development Cooperation (AECID) El Salvador Offic... — HYFLOCK",
       "summary": "Sector: Government & Defense | Country: ES.",
       "country": "ES",
@@ -113,7 +133,7 @@
     {
       "id": "365cef79931f2e40",
       "source": "Ransomware.live",
-      "severity": "MEDIUM",
+      "severity": "HIGH",
       "title": "Iti — medusalocker",
       "summary": "Sector: Government & Defense | Country: N/A.",
       "country": "Unknown",
@@ -165,7 +185,7 @@
     {
       "id": "522c30fbb0173ee9",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Blackstone — emperador",
       "summary": "Sector: Financial Services | Country: US.",
       "country": "US",
@@ -181,7 +201,7 @@
     {
       "id": "6b0dfa1ae10ba64f",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Bain Capital — emperador",
       "summary": "Sector: Financial Services | Country: US.",
       "country": "US",
@@ -197,7 +217,7 @@
     {
       "id": "25509df351b2d11f",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Paycheck Advance — qilin",
       "summary": "Sector: Financial Services | Country: US.",
       "country": "US",
@@ -213,7 +233,7 @@
     {
       "id": "da8448eef7487a71",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Hallcon — qilin",
       "summary": "Sector: Transportation | Country: US.",
       "country": "US",
@@ -229,7 +249,7 @@
     {
       "id": "09eb8f2b11eddc00",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "eGain — play",
       "summary": "Sector: Technology | Country: US.",
       "country": "US",
@@ -280,7 +300,7 @@
     {
       "id": "87aca0324b04e124",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Union Gap School District — Aoqin",
       "summary": "Sector: Education | Country: US.",
       "country": "US",
@@ -312,7 +332,7 @@
     {
       "id": "94ef217d2b3b2f55",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "PWX Solutions — morpheus",
       "summary": "Sector: Other | Country: US.",
       "country": "US",
@@ -328,7 +348,7 @@
     {
       "id": "4057d096f8167a9e",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Signal Craft Technologies — qilin",
       "summary": "Sector: Technology | Country: US.",
       "country": "US",
@@ -432,7 +452,7 @@
     {
       "id": "9269a7714f330308",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Marshall Municipal Utilities — qilin",
       "summary": "Sector: Energy & Utilities | Country: US.",
       "country": "US",
@@ -448,7 +468,7 @@
     {
       "id": "e4bdb8e9b61b0e22",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "parishmgt.com — m3rx",
       "summary": "Sector: Professional Services | Country: US.",
       "country": "US",
@@ -464,7 +484,7 @@
     {
       "id": "47ff091b441ccfb8",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Stanley Black & Decker — Redwire",
       "summary": "Sector: Manufacturing | Country: US.",
       "country": "US",
@@ -480,7 +500,7 @@
     {
       "id": "5cfa55544d9516c9",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Weinberg Wheeler Hudgins Gunn & Dial — SilentRansomGroup",
       "summary": "Sector: Professional Services | Country: US.",
       "country": "US",
@@ -496,7 +516,7 @@
     {
       "id": "3b8425c0de2df49f",
       "source": "Ransomware.live",
-      "severity": "MEDIUM",
+      "severity": "HIGH",
       "title": "Chesterfield Township — rhysida",
       "summary": "Sector: Government & Defense | Country: N/A.",
       "country": "Unknown",
@@ -512,7 +532,7 @@
     {
       "id": "d3f882cd751ac7e6",
       "source": "Ransomware.live",
-      "severity": "MEDIUM",
+      "severity": "HIGH",
       "title": "Catalyst MedTech — Vortex",
       "summary": "Sector: Healthcare | Country: N/A.",
       "country": "Unknown",
@@ -528,7 +548,7 @@
     {
       "id": "9cc48e77d0eb7fb6",
       "source": "Ransomware.live",
-      "severity": "MEDIUM",
+      "severity": "HIGH",
       "title": "Grifols — Vortex",
       "summary": "Sector: Healthcare | Country: ES.",
       "country": "ES",
@@ -594,7 +614,7 @@
     {
       "id": "0b3e4607012b3177",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Shock Tech — thegentlemen",
       "summary": "Sector: Technology | Country: US.",
       "country": "US",
@@ -747,7 +767,7 @@
     {
       "id": "8166a3c22b458b0e",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "kmkconsultinginc.com — 2027 Dataleaks",
       "summary": "Sector: Professional Services | Country: US.",
       "country": "US",
@@ -779,7 +799,7 @@
     {
       "id": "38a988064927a841",
       "source": "Ransomware.live",
-      "severity": "MEDIUM",
+      "severity": "HIGH",
       "title": "legalaid.nsw.gov.au — 2027 Dataleaks",
       "summary": "Sector: Government & Defense | Country: AU.",
       "country": "AU",
@@ -875,7 +895,7 @@
     {
       "id": "973cc4bc077bf390",
       "source": "Ransomware.live",
-      "severity": "MEDIUM",
+      "severity": "HIGH",
       "title": "miorthosurgeons.com — 2027 Dataleaks",
       "summary": "Sector: Healthcare | Country: N/A.",
       "country": "Unknown",
@@ -907,7 +927,7 @@
     {
       "id": "a0f795e41384171a",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "parkhill.com — 2027 Dataleaks",
       "summary": "Sector: Professional Services | Country: US.",
       "country": "US",
@@ -923,7 +943,7 @@
     {
       "id": "8f3702abebb51b12",
       "source": "Ransomware.live",
-      "severity": "MEDIUM",
+      "severity": "HIGH",
       "title": "patria.com — 2027 Dataleaks",
       "summary": "Sector: Government & Defense | Country: MX.",
       "country": "MX",
@@ -939,7 +959,7 @@
     {
       "id": "2acd43e1c908a304",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "rouse.com — 2027 Dataleaks",
       "summary": "Sector: Retail & E-Commerce | Country: US.",
       "country": "US",
@@ -955,7 +975,7 @@
     {
       "id": "5479c912b31f84d1",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "rwkgoodman.com — 2027 Dataleaks",
       "summary": "Sector: Not Found | Country: US.",
       "country": "US",
@@ -971,7 +991,7 @@
     {
       "id": "2f269bb897e25d72",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "schellman.com — 2027 Dataleaks",
       "summary": "Sector: Professional Services | Country: US.",
       "country": "US",
@@ -1003,7 +1023,7 @@
     {
       "id": "3157bdc4c4cf3354",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "tailoredmanagement.com — 2027 Dataleaks",
       "summary": "Sector: Professional Services | Country: US.",
       "country": "US",
@@ -1089,7 +1109,7 @@
     {
       "id": "4be83c598c039fe7",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Rhode Island Novelty — play",
       "summary": "Sector: Retail & E-Commerce | Country: US.",
       "country": "US",
@@ -1105,7 +1125,7 @@
     {
       "id": "5e817f450e9eb369",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "R. S. & Associates, CPA-PSC — anubis",
       "summary": "Sector: Professional Services | Country: US.",
       "country": "US",
@@ -1121,7 +1141,7 @@
     {
       "id": "aad63ef8def00fbe",
       "source": "Ransomware.live",
-      "severity": "MEDIUM",
+      "severity": "HIGH",
       "title": "IRCCS Ospedale San Raffaele — anubis",
       "summary": "Sector: Healthcare | Country: IT.",
       "country": "IT",
@@ -1137,7 +1157,7 @@
     {
       "id": "5fbfa4eccaf73fe0",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "transova.com — 2027 Dataleaks",
       "summary": "Sector: Technology | Country: US.",
       "country": "US",
@@ -1217,7 +1237,7 @@
     {
       "id": "e1ea6a83afc3435c",
       "source": "Ransomware.live",
-      "severity": "MEDIUM",
+      "severity": "HIGH",
       "title": "warrigal.com.au — 2027 Dataleaks",
       "summary": "Sector: Healthcare | Country: AU.",
       "country": "AU",
@@ -1233,7 +1253,7 @@
     {
       "id": "b37b38238886699f",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "wilhitelawfirm.com — 2027 Dataleaks",
       "summary": "Sector: Professional Services | Country: US.",
       "country": "US",
@@ -1249,7 +1269,7 @@
     {
       "id": "d664b8a8a5914db8",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "wrksolutions.com — 2027 Dataleaks",
       "summary": "Sector: Professional Services | Country: US.",
       "country": "US",
@@ -1297,7 +1317,7 @@
     {
       "id": "e597416d5fc0650b",
       "source": "Ransomware.live",
-      "severity": "MEDIUM",
+      "severity": "HIGH",
       "title": "hearing.com.au — 2027 Dataleaks",
       "summary": "Sector: Healthcare | Country: AU.",
       "country": "AU",
@@ -1313,7 +1333,7 @@
     {
       "id": "461655acd4030eeb",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "hglaw.com — 2027 Dataleaks",
       "summary": "Sector: Professional Services | Country: US.",
       "country": "US",
@@ -1329,7 +1349,7 @@
     {
       "id": "c906a65fc7eea99b",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "hilgerslaw.com — 2027 Dataleaks",
       "summary": "Sector: Professional Services | Country: US.",
       "country": "US",
@@ -1361,7 +1381,7 @@
     {
       "id": "01f3f76913a53643",
       "source": "Ransomware.live",
-      "severity": "MEDIUM",
+      "severity": "HIGH",
       "title": "infinityrehab.com — 2027 Dataleaks",
       "summary": "Sector: Healthcare | Country: AE.",
       "country": "AE",
@@ -1377,7 +1397,7 @@
     {
       "id": "02d0a9df58e0bbe0",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "inspyrsolutions.com — 2027 Dataleaks",
       "summary": "Sector: Technology | Country: US.",
       "country": "US",
@@ -1393,7 +1413,7 @@
     {
       "id": "ebd969d915d98642",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "intersolutions.com — 2027 Dataleaks",
       "summary": "Sector: Professional Services | Country: US.",
       "country": "US",
@@ -1409,7 +1429,7 @@
     {
       "id": "d3ba823fc7de9fcb",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Atlantis Management Group — Unknown",
       "summary": "Sector: Other | Country: US.",
       "country": "US",
@@ -1425,7 +1445,7 @@
     {
       "id": "5bcbd72da0abffc6",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "R&F Property Australia — Unknown",
       "summary": "Sector: Retail & E-Commerce | Country: US.",
       "country": "US",
@@ -1441,7 +1461,7 @@
     {
       "id": "9297d67611167b49",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Company #404 — N0n",
       "summary": "Sector: Not Found | Country: US.",
       "country": "US",
@@ -1457,7 +1477,7 @@
     {
       "id": "fd0c53428c5dfae6",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Company #402 — N0n",
       "summary": "Sector: Not Found | Country: US.",
       "country": "US",
@@ -1473,7 +1493,7 @@
     {
       "id": "0c6dc657178b7aad",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Company #400 — N0n",
       "summary": "Sector: Not Found | Country: US.",
       "country": "US",
@@ -1489,7 +1509,7 @@
     {
       "id": "79acec2a3a23a2e1",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Company #399 — N0n",
       "summary": "Sector: Not Found | Country: US.",
       "country": "US",
@@ -1505,7 +1525,7 @@
     {
       "id": "7ef6ebe05d697b96",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Company #398 — N0n",
       "summary": "Sector: Not Found | Country: US.",
       "country": "US",
@@ -1521,7 +1541,7 @@
     {
       "id": "035be9523edc43ed",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Company #395 — N0n",
       "summary": "Sector: Not Found | Country: US.",
       "country": "US",
@@ -1537,7 +1557,7 @@
     {
       "id": "667f71ace6c85558",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Company #394 — N0n",
       "summary": "Sector: Not Found | Country: US.",
       "country": "US",
@@ -1553,7 +1573,7 @@
     {
       "id": "8c5abff5938cfd96",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Company #393 — N0n",
       "summary": "Sector: Not Found | Country: US.",
       "country": "US",
@@ -1569,7 +1589,7 @@
     {
       "id": "904fca598a08af34",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Company #391 — N0n",
       "summary": "Sector: Not Found | Country: US.",
       "country": "US",
@@ -1585,7 +1605,7 @@
     {
       "id": "4e0c3b8b8f0c068d",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Company #390 — N0n",
       "summary": "Sector: Not Found | Country: US.",
       "country": "US",
@@ -1601,7 +1621,7 @@
     {
       "id": "25d23fc7710d343d",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Company #389 — N0n",
       "summary": "Sector: Not Found | Country: US.",
       "country": "US",
@@ -1617,7 +1637,7 @@
     {
       "id": "a89a6c70da8f31ca",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Company #388 — N0n",
       "summary": "Sector: Not Found | Country: US.",
       "country": "US",
@@ -1633,7 +1653,7 @@
     {
       "id": "e44bdbbae09156ae",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Company #387 — N0n",
       "summary": "Sector: Not Found | Country: US.",
       "country": "US",
@@ -1649,7 +1669,7 @@
     {
       "id": "e17b5c8b62303195",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Company #386 — N0n",
       "summary": "Sector: Not Found | Country: US.",
       "country": "US",
@@ -1665,7 +1685,7 @@
     {
       "id": "1b15c638462fd1f1",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Company #383 — N0n",
       "summary": "Sector: Not Found | Country: US.",
       "country": "US",
@@ -1681,7 +1701,7 @@
     {
       "id": "56972add1d5c7b41",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Company #382 — N0n",
       "summary": "Sector: Not Found | Country: US.",
       "country": "US",
@@ -1697,7 +1717,7 @@
     {
       "id": "0d1d93a81c4c1dfa",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Company #381 — N0n",
       "summary": "Sector: Not Found | Country: US.",
       "country": "US",
@@ -1729,7 +1749,7 @@
     {
       "id": "9662865015e00047",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "The Accounting & Business Coach LLC — Memory Hole",
       "summary": "Sector: Professional Services | Country: US.",
       "country": "US",
@@ -1745,7 +1765,7 @@
     {
       "id": "5227b66eb4247c74",
       "source": "Ransomware.live",
-      "severity": "MEDIUM",
+      "severity": "HIGH",
       "title": "Hospital Santa Teresinha — Memory Hole",
       "summary": "Sector: Healthcare | Country: BR.",
       "country": "BR",
@@ -1761,7 +1781,7 @@
     {
       "id": "bc7dc887a9ccbb11",
       "source": "Ransomware.live",
-      "severity": "MEDIUM",
+      "severity": "HIGH",
       "title": "Biodiff — Unknown",
       "summary": "Sector: Healthcare | Country: N/A.",
       "country": "Unknown",
@@ -1777,7 +1797,7 @@
     {
       "id": "57edc34923493164",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "balderip.com — Unknown",
       "summary": "Sector: Other | Country: US.",
       "country": "US",
@@ -1793,7 +1813,7 @@
     {
       "id": "2dd271a3c1502ad3",
       "source": "Ransomware.live",
-      "severity": "MEDIUM",
+      "severity": "HIGH",
       "title": "bach.health — Unknown",
       "summary": "Sector: Healthcare | Country: DE.",
       "country": "DE",
@@ -1825,7 +1845,7 @@
     {
       "id": "14dbb03bacb8fbb0",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "bondturner.com — Unknown",
       "summary": "Sector: Financial Services | Country: US.",
       "country": "US",
@@ -1841,7 +1861,7 @@
     {
       "id": "a6393c8de6c73ba8",
       "source": "Ransomware.live",
-      "severity": "MEDIUM",
+      "severity": "HIGH",
       "title": "careforth.com — Unknown",
       "summary": "Sector: Healthcare | Country: GB.",
       "country": "GB",
@@ -1857,7 +1877,7 @@
     {
       "id": "d37bd03b076fa44d",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "channelpartners.com — Unknown",
       "summary": "Sector: Technology | Country: US.",
       "country": "US",
@@ -1905,7 +1925,7 @@
     {
       "id": "defff9f2d2f06d30",
       "source": "Ransomware.live",
-      "severity": "MEDIUM",
+      "severity": "HIGH",
       "title": "CNY Fertility — Unknown",
       "summary": "Sector: Healthcare | Country: N/A.",
       "country": "Unknown",
@@ -1937,7 +1957,7 @@
     {
       "id": "ca23433bd1f50c28",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "cybercoders.com — Unknown",
       "summary": "Sector: Technology | Country: US.",
       "country": "US",
@@ -1953,7 +1973,7 @@
     {
       "id": "e132e79bc1889007",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "datainnovations.com — Unknown",
       "summary": "Sector: Technology | Country: US.",
       "country": "US",
@@ -1969,7 +1989,7 @@
     {
       "id": "3f000b6a7a970103",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "eip.com — Unknown",
       "summary": "Sector: Technology | Country: US.",
       "country": "US",
@@ -1985,7 +2005,7 @@
     {
       "id": "1150610e3c88ab7d",
       "source": "Ransomware.live",
-      "severity": "MEDIUM",
+      "severity": "HIGH",
       "title": "espiredental.com — Unknown",
       "summary": "Sector: Healthcare | Country: BR.",
       "country": "BR",
@@ -2017,7 +2037,7 @@
     {
       "id": "615bd8bb9c290a51",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "footanstey.com — Unknown",
       "summary": "Sector: Retail & E-Commerce | Country: US.",
       "country": "US",
@@ -2115,7 +2135,7 @@
     {
       "id": "8d97b169a4b5a6e1",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Uwharrie Capital — Unknown",
       "summary": "Sector: Financial Services | Country: US.",
       "country": "US",
@@ -2163,7 +2183,7 @@
     {
       "id": "76188ffbc9ca2127",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Hoglund & Mrozik, P.L.L.C. — Unknown",
       "summary": "Sector: Professional Services | Country: US.",
       "country": "US",
@@ -2195,7 +2215,7 @@
     {
       "id": "72a56411f51422ab",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "C.R. Laurence Co., Inc. — Unknown",
       "summary": "Sector: Manufacturing | Country: US.",
       "country": "US",
@@ -2211,7 +2231,7 @@
     {
       "id": "e1e828c390236b96",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Lincoln Gustafson & Cercos — Unknown",
       "summary": "Sector: Professional Services | Country: US.",
       "country": "US",
@@ -2757,7 +2777,7 @@
     {
       "id": "8d68919cca8faa0f",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Avionics Test & Analysis Corporation — Unknown",
       "summary": "Sector: Manufacturing | Country: US.",
       "country": "US",
@@ -2773,7 +2793,7 @@
     {
       "id": "ea5598d401d3d32e",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Assured Storm Protection — Unknown",
       "summary": "Sector: Other | Country: US.",
       "country": "US",
@@ -2789,7 +2809,7 @@
     {
       "id": "d90fe824202d0d47",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "A la mode — Unknown",
       "summary": "Sector: Retail & E-Commerce | Country: US.",
       "country": "US",
@@ -2805,7 +2825,7 @@
     {
       "id": "9c3da7d0f650cbb5",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "liveops.com — Unknown",
       "summary": "Sector: Professional Services | Country: US.",
       "country": "US",
@@ -2821,7 +2841,7 @@
     {
       "id": "09e97530dbf87bac",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "meadhunt.com — Unknown",
       "summary": "Sector: Agriculture and Food Production | Country: US.",
       "country": "US",
@@ -2837,7 +2857,7 @@
     {
       "id": "b97022edd0d191d5",
       "source": "Ransomware.live",
-      "severity": "MEDIUM",
+      "severity": "HIGH",
       "title": "nshealth.ca — Unknown",
       "summary": "Sector: Healthcare | Country: CA.",
       "country": "CA",
@@ -2853,7 +2873,7 @@
     {
       "id": "0268e580e8183200",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "railpros.com — Unknown",
       "summary": "Sector: Transportation | Country: US.",
       "country": "US",
@@ -2869,7 +2889,7 @@
     {
       "id": "61083b2af3774564",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "scentsy.com — Unknown",
       "summary": "Sector: Retail & E-Commerce | Country: US.",
       "country": "US",
@@ -2901,7 +2921,7 @@
     {
       "id": "4c5ade97b0a4252b",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "winona.edu — Unknown",
       "summary": "Sector: Education | Country: US.",
       "country": "US",
@@ -2917,7 +2937,7 @@
     {
       "id": "4d11544c41ca4899",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "montereyfinancial.com — Unknown",
       "summary": "Sector: Financial Services | Country: US.",
       "country": "US",
@@ -2949,7 +2969,7 @@
     {
       "id": "41aac9b15b9f6dfb",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "uslawshield.com — Unknown",
       "summary": "Sector: Professional Services | Country: US.",
       "country": "US",
@@ -2997,7 +3017,7 @@
     {
       "id": "f79e2cf2d04291ea",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "ceenta.com — Unknown",
       "summary": "Sector: Not Found | Country: US.",
       "country": "US",
@@ -3013,7 +3033,7 @@
     {
       "id": "e6ed1e96888d53c0",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "ecintl.com — Unknown",
       "summary": "Sector: Professional Services | Country: US.",
       "country": "US",
@@ -3029,7 +3049,7 @@
     {
       "id": "913c82235255dc78",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "flastergreenberg.com — Unknown",
       "summary": "Sector: Professional Services | Country: US.",
       "country": "US",
@@ -3045,7 +3065,7 @@
     {
       "id": "022d5b63bbaa491c",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "gocitywide.com — Unknown",
       "summary": "Sector: Transportation | Country: US.",
       "country": "US",
@@ -3061,7 +3081,7 @@
     {
       "id": "84c8f29e312a452d",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "harrisonllp.com — Unknown",
       "summary": "Sector: Professional Services | Country: US.",
       "country": "US",
@@ -3077,7 +3097,7 @@
     {
       "id": "3616f85024c25ed3",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "DefineX — Unknown",
       "summary": "Sector: Technology | Country: US.",
       "country": "US",
@@ -3093,7 +3113,7 @@
     {
       "id": "b595e10b59453538",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "aventon.com — Unknown",
       "summary": "Sector: Retail & E-Commerce | Country: US.",
       "country": "US",
@@ -3141,7 +3161,7 @@
     {
       "id": "58e228d94db09557",
       "source": "Ransomware.live",
-      "severity": "MEDIUM",
+      "severity": "HIGH",
       "title": "State of Alberta [UPDATE] — Unknown",
       "summary": "Sector: Government & Defense | Country: CA.",
       "country": "CA",
@@ -3157,7 +3177,7 @@
     {
       "id": "c34b58e01a725b84",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Brillio — Unknown",
       "summary": "Sector: Professional Services | Country: US.",
       "country": "US",
@@ -3173,7 +3193,7 @@
     {
       "id": "3e5286f71c86710f",
       "source": "Ransomware.live",
-      "severity": "MEDIUM",
+      "severity": "HIGH",
       "title": "Municipality of Salvador — Unknown",
       "summary": "Sector: Government & Defense | Country: BR.",
       "country": "BR",
@@ -3189,7 +3209,7 @@
     {
       "id": "e400870fff89d3e5",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "FusionConnect — Unknown",
       "summary": "Sector: Technology | Country: US.",
       "country": "US",
@@ -3205,7 +3225,7 @@
     {
       "id": "c53aff5aa0d27118",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "William Blair & Company — Unknown",
       "summary": "Sector: Financial Services | Country: US.",
       "country": "US",
@@ -3221,7 +3241,7 @@
     {
       "id": "5e4ecb2c2444218e",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Fannie Mae — Unknown",
       "summary": "Sector: Financial Services | Country: US.",
       "country": "US",
@@ -3592,7 +3612,7 @@
     {
       "id": "5af308cf545b1a30",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "schmieding.com — Unknown",
       "summary": "Sector: Manufacturing | Country: US.",
       "country": "US",
@@ -3608,7 +3628,7 @@
     {
       "id": "ab6c37454c25cfdb",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "mortenson — Unknown",
       "summary": "Sector: Not Found | Country: US.",
       "country": "US",
@@ -3624,7 +3644,7 @@
     {
       "id": "9bc57e4d180e147e",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "apollo — Unknown",
       "summary": "Sector: Technology | Country: US.",
       "country": "US",
@@ -3640,7 +3660,7 @@
     {
       "id": "ae98ea5425a62d60",
       "source": "Ransomware.live",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Nelson Mullins Riley & Scarborough — Unknown",
       "summary": "Sector: Professional Services | Country: US.",
       "country": "US",
@@ -3702,102 +3722,103 @@
       "exact_source_link": true
     },
     {
-      "id": "5a36689b39c2e7ca",
-      "source": "Texas Attorney General",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "HIGH",
-      "title": "Katy Internal Medicine Associates",
-      "summary": "Official Texas AG breach filing BR-0005604. 23,668 Texans affected. Information types: SSN / Identity.",
-      "country": "US",
-      "us_state": "TX",
-      "data_types": [
-        "SSN / Identity"
-      ],
-      "affected_count": 23668,
-      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005604",
-      "published_at": "2026-12-11T00:00:00.000Z",
-      "exact_source_link": true
-    },
-    {
-      "id": "8404172b0d27c270",
+      "id": "4326ae3eabc0e7a6",
       "source": "Texas Attorney General",
       "source_type": "Official US Filing",
       "verification_tier": "Official US Filing",
       "severity": "MEDIUM",
-      "title": "Hill Country Transit District",
-      "summary": "Official Texas AG breach filing BR-0005605. 497 Texans affected. Information types: Names, Addresses, SSN / Identity, Payment Card / Financial.",
+      "title": "Cleverbridge Inc. (Cleverbridge)",
+      "summary": "Official Texas AG breach filing BR-0005608. 4,007 Texans affected. Information types: Names, Payment Card / Financial.",
       "country": "US",
       "us_state": "TX",
       "data_types": [
         "Names",
-        "Addresses",
-        "SSN / Identity",
         "Payment Card / Financial"
       ],
-      "affected_count": 497,
-      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005605",
+      "affected_count": 4007,
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005608",
       "published_at": "2026-12-11T00:00:00.000Z",
       "exact_source_link": true
     },
     {
-      "id": "0df4b48ac519f363",
+      "id": "8087aebc81868693",
       "source": "Texas Attorney General",
       "source_type": "Official US Filing",
       "verification_tier": "Official US Filing",
       "severity": "MEDIUM",
-      "title": "Squire Patton Boggs (US) LLP",
-      "summary": "Official Texas AG breach filing BR-0005607. 335 Texans affected. Information types: Names, Addresses, SSN / Identity, Medical / HIPAA, Date of Birth.",
+      "title": "Onbe, Inc.",
+      "summary": "Official Texas AG breach filing BR-0005609. 2,167 Texans affected. Information types: Names, Addresses, SSN / Identity.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "SSN / Identity"
+      ],
+      "affected_count": 2167,
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005609",
+      "published_at": "2026-12-11T00:00:00.000Z",
+      "exact_source_link": true
+    },
+    {
+      "id": "f03993a77343c0fa",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Compunnel, Inc.",
+      "summary": "Official Texas AG breach filing BR-0005610. 3,872 Texans affected. Information types: Names, Addresses, SSN / Identity, Driver's License / Government ID, Payment Card / Financial, Date of Birth.",
       "country": "US",
       "us_state": "TX",
       "data_types": [
         "Names",
         "Addresses",
         "SSN / Identity",
-        "Medical / HIPAA",
+        "Driver's License / Government ID",
+        "Payment Card / Financial",
         "Date of Birth"
       ],
-      "affected_count": 335,
-      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005607",
+      "affected_count": 3872,
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005610",
       "published_at": "2026-12-11T00:00:00.000Z",
       "exact_source_link": true
     },
     {
-      "id": "13a59fc49f9bfe19",
+      "id": "61f70bf4880a90b2",
       "source": "California Attorney General",
       "source_type": "Official US Filing",
       "verification_tier": "Official US Filing",
       "severity": "MEDIUM",
-      "title": "Mercadien, P.C. CPAs",
-      "summary": "Official California AG breach filing. Breach date(s): Not listed. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
+      "title": "OPN Healthcare, Inc.",
+      "summary": "Official California AG breach filing. Breach date(s): 06/03/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
       "country": "US",
       "us_state": "CA",
       "data_types": [],
       "affected_count": 0,
-      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634289",
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634290",
       "published_at": "2026-12-11T00:00:00.000Z",
       "exact_source_link": true
     },
     {
-      "id": "f9ad66fcc12df6c6",
+      "id": "3f20bb031b0ce17e",
       "source": "California Attorney General",
       "source_type": "Official US Filing",
       "verification_tier": "Official US Filing",
       "severity": "MEDIUM",
-      "title": "Jiva Health",
-      "summary": "Official California AG breach filing. Breach date(s): 07/24/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
+      "title": "Deloitte LLP",
+      "summary": "Official California AG breach filing. Breach date(s): 09/21/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
       "country": "US",
       "us_state": "CA",
       "data_types": [],
       "affected_count": 0,
-      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634287",
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634281",
       "published_at": "2026-12-11T00:00:00.000Z",
       "exact_source_link": true
     },
     {
       "id": "0975722e5ae55e91",
       "source": "Have I Been Pwned",
-      "severity": "HIGH",
+      "severity": "CRITICAL",
       "title": "DoorDash (2026) (273,905,108 accounts)",
       "summary": "Exposed: Email addresses, Names, Phone numbers, Physical addresses. Breach date: 2026-10-22.",
       "country": "Unknown",
@@ -3814,7 +3835,8 @@
       "source_type": "Have I Been Pwned",
       "verification_tier": "Verified",
       "exact_source_link": true,
-      "hibp_verified": true
+      "hibp_verified": true,
+      "hibp_kind": "breach"
     },
     {
       "id": "3a7312cebf8efd55",
@@ -3841,12 +3863,13 @@
       "source_type": "Have I Been Pwned",
       "verification_tier": "Verified",
       "exact_source_link": true,
-      "hibp_verified": true
+      "hibp_verified": true,
+      "hibp_kind": "breach"
     },
     {
       "id": "509f873f6bff922a",
       "source": "Have I Been Pwned",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Decathlon (137,535 accounts)",
       "summary": "Exposed: Email addresses, Names, Phone numbers, Physical addresses, Purchases. Breach date: 2026-11-22.",
       "country": "Unknown",
@@ -3864,7 +3887,8 @@
       "source_type": "Have I Been Pwned",
       "verification_tier": "Verified",
       "exact_source_link": true,
-      "hibp_verified": true
+      "hibp_verified": true,
+      "hibp_kind": "breach"
     },
     {
       "id": "55c02373d9f1c53c",
@@ -3896,7 +3920,8 @@
       "source_type": "Have I Been Pwned",
       "verification_tier": "Verified",
       "exact_source_link": true,
-      "hibp_verified": true
+      "hibp_verified": true,
+      "hibp_kind": "breach"
     },
     {
       "id": "3481db3fdaece114",
@@ -3920,7 +3945,8 @@
       "source_type": "Have I Been Pwned",
       "verification_tier": "Verified",
       "exact_source_link": true,
-      "hibp_verified": true
+      "hibp_verified": true,
+      "hibp_kind": "breach"
     },
     {
       "id": "aec671d04c10bd57",
@@ -4265,6 +4291,60 @@
       "exact_source_link": false
     },
     {
+      "id": "9fd10cca58ca4059",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Enara Health, Inc",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Business Associate. 5,066 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server, Other. Business associate present: Yes. Breach submission date: 11/06/2026.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 5066,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-06T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "5cbfcd6cead4ae9d",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "HIGH",
+      "title": "Santa Barbara Endodontics",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 20,000 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server. Business associate present: No. Breach submission date: 11/06/2026.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 20000,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-06T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "152c18aa739583f9",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "HIGH",
+      "title": "Nephrology Associates P.C.",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 50,000 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Email, Network Server. Business associate present: No. Breach submission date: 11/06/2026.",
+      "country": "US",
+      "us_state": "CT",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 50000,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-06T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
       "id": "f9682fc220d467ab",
       "source": "HHS OCR HIPAA Breach Portal",
       "source_type": "Official US Filing",
@@ -4314,60 +4394,6 @@
         "Medical / HIPAA"
       ],
       "affected_count": 8227,
-      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
-      "published_at": "2026-11-06T00:00:00.000Z",
-      "exact_source_link": false
-    },
-    {
-      "id": "3190a5474bdac8c0",
-      "source": "HHS OCR HIPAA Breach Portal",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Keep Smiling Dental",
-      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 501 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server. Business associate present: No. Breach submission date: 11/06/2026.",
-      "country": "US",
-      "us_state": "OH",
-      "data_types": [
-        "Medical / HIPAA"
-      ],
-      "affected_count": 501,
-      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
-      "published_at": "2026-11-06T00:00:00.000Z",
-      "exact_source_link": false
-    },
-    {
-      "id": "6b5ac3b39b9cd947",
-      "source": "HHS OCR HIPAA Breach Portal",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "CRITICAL",
-      "title": "Premise Health Holding Corp.",
-      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Business Associate. 2,760,000 individuals affected. Type of breach: Unauthorized Access/Disclosure. Location of breached information: Network Server, Other. Business associate present: Yes. Breach submission date: 11/06/2026.",
-      "country": "US",
-      "us_state": "TN",
-      "data_types": [
-        "Medical / HIPAA"
-      ],
-      "affected_count": 2760000,
-      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
-      "published_at": "2026-11-06T00:00:00.000Z",
-      "exact_source_link": false
-    },
-    {
-      "id": "88e2b1f78b20bf02",
-      "source": "HHS OCR HIPAA Breach Portal",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "PUTNAM GI LLC",
-      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 555 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server. Business associate present: No. Breach submission date: 11/06/2026.",
-      "country": "US",
-      "us_state": "NY",
-      "data_types": [
-        "Medical / HIPAA"
-      ],
-      "affected_count": 555,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-06T00:00:00.000Z",
       "exact_source_link": false
