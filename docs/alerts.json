@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-18T06:02:52.780Z",
+  "updated_at": "2026-12-18T06:58:13.624Z",
   "total_alerts": 250,
   "source_health": [
     {
       "source": "CISA KEV",
       "status": "ok",
-      "last_attempt_at": "2026-12-18T06:02:50.421Z",
-      "last_success_at": "2026-12-18T06:02:50.421Z",
+      "last_attempt_at": "2026-12-18T06:58:12.312Z",
+      "last_success_at": "2026-12-18T06:58:12.312Z",
       "fetched_this_run": 40,
       "stored_count": 27,
       "error": ""
@@ -14,8 +14,8 @@
     {
       "source": "HHS OCR HIPAA Breach Portal",
       "status": "ok",
-      "last_attempt_at": "2026-12-18T06:02:52.770Z",
-      "last_success_at": "2026-12-18T06:02:52.770Z",
+      "last_attempt_at": "2026-12-18T06:58:13.616Z",
+      "last_success_at": "2026-12-18T06:58:13.616Z",
       "fetched_this_run": 40,
       "stored_count": 25,
       "error": ""
@@ -23,8 +23,8 @@
     {
       "source": "Texas Attorney General",
       "status": "ok",
-      "last_attempt_at": "2026-12-18T06:02:50.954Z",
-      "last_success_at": "2026-12-18T06:02:50.954Z",
+      "last_attempt_at": "2026-12-18T06:58:12.677Z",
+      "last_success_at": "2026-12-18T06:58:12.677Z",
       "fetched_this_run": 40,
       "stored_count": 15,
       "error": ""
@@ -32,8 +32,8 @@
     {
       "source": "California Attorney General",
       "status": "ok",
-      "last_attempt_at": "2026-12-18T06:02:50.549Z",
-      "last_success_at": "2026-12-18T06:02:50.549Z",
+      "last_attempt_at": "2026-12-18T06:58:12.401Z",
+      "last_success_at": "2026-12-18T06:58:12.401Z",
       "fetched_this_run": 40,
       "stored_count": 15,
       "error": ""
@@ -41,7 +41,7 @@
     {
       "source": "Maine Attorney General",
       "status": "offline",
-      "last_attempt_at": "2026-12-18T06:02:50.501Z",
+      "last_attempt_at": "2026-12-18T06:58:12.226Z",
       "last_success_at": null,
       "fetched_this_run": 0,
       "stored_count": 0,
@@ -50,26 +50,26 @@
     {
       "source": "Have I Been Pwned",
       "status": "ok",
-      "last_attempt_at": "2026-12-18T06:02:50.446Z",
-      "last_success_at": "2026-12-18T06:02:50.446Z",
-      "fetched_this_run": 5,
+      "last_attempt_at": "2026-12-18T06:58:12.199Z",
+      "last_success_at": "2026-12-18T06:58:12.199Z",
+      "fetched_this_run": 4,
       "stored_count": 5,
       "error": ""
     },
     {
       "source": "Ransomware.live",
       "status": "ok",
-      "last_attempt_at": "2026-12-18T06:02:51.179Z",
-      "last_success_at": "2026-12-18T06:02:51.179Z",
-      "fetched_this_run": 62,
+      "last_attempt_at": "2026-12-18T06:58:13.028Z",
+      "last_success_at": "2026-12-18T06:58:13.028Z",
+      "fetched_this_run": 60,
       "stored_count": 147,
       "error": ""
     },
     {
       "source": "BleepingComputer",
       "status": "ok",
-      "last_attempt_at": "2026-12-18T06:02:50.385Z",
-      "last_success_at": "2026-12-18T06:02:50.385Z",
+      "last_attempt_at": "2026-12-18T06:58:12.138Z",
+      "last_success_at": "2026-12-18T06:58:12.138Z",
       "fetched_this_run": 6,
       "stored_count": 6,
       "error": ""
@@ -77,7 +77,7 @@
     {
       "source": "crt.sh SSL Monitor",
       "status": "skipped",
-      "last_attempt_at": "2026-12-18T06:02:50.244Z",
+      "last_attempt_at": "2026-12-18T06:58:12.077Z",
       "last_success_at": null,
       "fetched_this_run": 0,
       "stored_count": 0,
@@ -86,14 +86,30 @@
     {
       "source": "DataBreaches.net",
       "status": "ok",
-      "last_attempt_at": "2026-12-18T06:02:50.510Z",
-      "last_success_at": "2026-12-18T06:02:50.510Z",
+      "last_attempt_at": "2026-12-18T06:58:12.230Z",
+      "last_success_at": "2026-12-18T06:58:12.230Z",
       "fetched_this_run": 7,
       "stored_count": 10,
       "error": ""
     }
   ],
   "alerts": [
+    {
+      "id": "eb261a429647e149",
+      "source": "Ransomware.live",
+      "severity": "MEDIUM",
+      "title": "AECID = Spanish Agency for International Development Cooperation (AECID) El Salvador Offic... — HYFLOCK",
+      "summary": "Sector: Government & Defense | Country: ES.",
+      "country": "ES",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://www.ransomware.live/",
+      "published_at": "2026-12-18T02:22:01.172692+00:00",
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim",
+      "exact_source_link": false
+    },
     {
       "id": "365cef79931f2e40",
       "source": "Ransomware.live",
@@ -113,7 +129,7 @@
     {
       "id": "cf658ea13ef1d901",
       "source": "DataBreaches.net",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "HHS Office for Civil Rights Settles Ransomware Investigation of Central Kentucky Radiology, PLLC",
       "summary": "Settlement Marks OCR’s 24th Ransomware Enforcement Action and 15th Enforcement Action in OCR’s Risk Analysis Initiative WASHINGTON, D.C.—DECEMBER 17, 2026—The United States Department of Health and Human Services (HHS) O",
       "country": "Unknown",
@@ -131,7 +147,7 @@
     {
       "id": "143a422c40792a53",
       "source": "DataBreaches.net",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "title": "Switzerland Indicted Two Russian Nationals in 8Base Ransomware Investigation; They Admitted to Crimes",
       "summary": "The 420 reports: An international cybercrime investigation spanning Switzerland, Thailand, the United States and several other countries has reached a significant legal milestone. Swiss federal prosecutors have formally",
       "country": "Unknown",
@@ -157,7 +173,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-17T22:24:00.154758+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -173,7 +189,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-17T22:22:09.952277+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -189,7 +205,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-17T20:50:41.596303+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -205,7 +221,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-17T20:50:04.297587+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -221,7 +237,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-17T20:48:18.248050+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -272,7 +288,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-17T17:20:39.235799+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -288,7 +304,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-17T16:50:46.770931+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -304,7 +320,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-17T16:18:09.701849+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -320,7 +336,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-17T15:15:50.034382+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -424,7 +440,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-17T12:53:04.849348+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -440,7 +456,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-17T12:09:06.242309+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -456,7 +472,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-17T11:56:47.289066+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -472,7 +488,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-17T09:40:21.142905+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -570,7 +586,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-17T00:40:52.774403+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -586,7 +602,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-17T00:40:32.047608+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -739,7 +755,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T23:29:45.527493+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -755,7 +771,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T23:29:00.678763+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -787,7 +803,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T23:27:51.050733+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -803,7 +819,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T23:27:28.288994+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -835,7 +851,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T23:26:29.543010+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -883,7 +899,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T23:24:35.526541+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -899,7 +915,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T23:23:49.152038+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -931,7 +947,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T23:22:38.768744+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -947,7 +963,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T23:22:15.637090+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -963,7 +979,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T23:21:52.807890+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -979,7 +995,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T23:20:54.679337+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -995,7 +1011,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T23:20:19.616456+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1081,7 +1097,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T21:08:40.797948+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1097,7 +1113,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T19:39:47.867453+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1129,7 +1145,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T19:28:43.367092+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1161,7 +1177,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T19:27:46.164147+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1177,7 +1193,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T19:27:12.559777+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1225,7 +1241,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T19:24:56.761781+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1241,7 +1257,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T19:24:22.488706+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1305,7 +1321,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T19:22:29.476212+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1321,7 +1337,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T19:22:06.861784+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1369,7 +1385,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T19:20:57.054348+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1385,7 +1401,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T19:20:34.520273+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1401,7 +1417,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T18:26:43.185351+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1417,7 +1433,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T18:23:23.312030+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1433,7 +1449,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T18:08:12.332163+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1449,7 +1465,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T18:06:59.586968+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1465,7 +1481,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T18:05:47.310465+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1481,7 +1497,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T18:05:10.813102+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1497,7 +1513,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T18:04:20.662696+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1513,7 +1529,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T18:02:20.277095+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1529,7 +1545,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T18:01:45.128230+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1545,7 +1561,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T18:01:09.788242+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1561,7 +1577,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T17:59:54.276937+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1577,7 +1593,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T17:59:18.818113+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1593,7 +1609,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T17:58:43.599241+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1609,7 +1625,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T17:58:08.137124+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1625,7 +1641,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T17:57:30.078993+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1641,7 +1657,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T17:56:54.539109+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1657,7 +1673,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T17:55:07.395260+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1673,7 +1689,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T17:54:27.852867+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1689,7 +1705,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T17:53:51.880461+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1705,7 +1721,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T17:37:52.606851+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1721,7 +1737,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T17:36:09.541902+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1769,7 +1785,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T17:03:07.720219+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1801,7 +1817,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T17:01:26.528454+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1817,7 +1833,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T16:59:42.122399+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1849,7 +1865,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T16:58:23.338135+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1913,7 +1929,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T16:56:40.370744+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1929,7 +1945,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T16:55:41.094461+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1945,7 +1961,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T16:55:07.771834+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -1961,7 +1977,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T16:53:57.308636+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2009,7 +2025,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T16:52:03.562906+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2091,7 +2107,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T14:26:02.952841+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2107,7 +2123,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T11:55:11.017639+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2155,7 +2171,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T09:37:01.520095+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2187,7 +2203,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T07:01:24.759967+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2203,7 +2219,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T03:01:35.684066+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2219,7 +2235,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T03:01:12.372541+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2235,7 +2251,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T03:00:37.718423+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2251,7 +2267,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T03:00:00.675009+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2267,7 +2283,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-16T02:59:25.439440+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2749,7 +2765,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T22:45:46.048032+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2765,7 +2781,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T20:54:09.027827+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2781,7 +2797,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T20:52:26.946141+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2797,7 +2813,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T19:27:43.245359+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2813,7 +2829,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T19:27:04.065246+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2845,7 +2861,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T19:25:16.032717+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2861,7 +2877,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T19:24:38.367132+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2877,7 +2893,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T19:24:03.549870+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2893,7 +2909,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T19:23:24.656296+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2909,7 +2925,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T19:22:13.335077+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2925,7 +2941,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T19:21:40.058482+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2941,7 +2957,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T19:21:04.982638+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2957,7 +2973,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T18:25:11.494445+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2973,7 +2989,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T18:24:28.084272+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -2989,7 +3005,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T18:23:54.661929+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -3005,7 +3021,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T18:23:19.415683+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -3021,7 +3037,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T18:22:43.224414+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -3037,7 +3053,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T18:22:08.377165+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -3053,7 +3069,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T18:21:35.018888+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -3069,7 +3085,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T17:13:10.561774+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -3085,7 +3101,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T17:11:12.016716+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -3101,7 +3117,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T17:09:42.697253+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -3149,7 +3165,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T09:45:11.238713+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -3181,7 +3197,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T05:56:16.346451+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -3197,7 +3213,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T05:55:40.467810+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -3213,7 +3229,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-15T05:51:43.946954+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -3568,7 +3584,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-14T23:36:50.461000+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -3584,7 +3600,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-14T22:59:42.438763+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -3600,7 +3616,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-14T21:46:46.098727+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -3616,7 +3632,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-14T20:48:55.437791+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -3632,23 +3648,7 @@
       "affected_count": 0,
       "url": "https://www.ransomware.live/",
       "published_at": "2026-12-14T18:35:32.728135+00:00",
-      "us_state": "Nationwide",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "fdb35a811af5fdd2",
-      "source": "Ransomware.live",
-      "severity": "HIGH",
-      "title": "Lexipol — Unknown",
-      "summary": "Sector: Professional Services | Country: US.",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-14T18:22:59.555340+00:00",
-      "us_state": "Nationwide",
+      "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false
@@ -3702,96 +3702,95 @@
       "exact_source_link": true
     },
     {
-      "id": "4326ae3eabc0e7a6",
+      "id": "5a36689b39c2e7ca",
       "source": "Texas Attorney General",
       "source_type": "Official US Filing",
       "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Cleverbridge Inc. (Cleverbridge)",
-      "summary": "Official Texas AG breach filing BR-0005608. 4,007 Texans affected. Information types: Names, Payment Card / Financial.",
+      "severity": "HIGH",
+      "title": "Katy Internal Medicine Associates",
+      "summary": "Official Texas AG breach filing BR-0005604. 23,668 Texans affected. Information types: SSN / Identity.",
       "country": "US",
       "us_state": "TX",
       "data_types": [
-        "Names",
-        "Payment Card / Financial"
-      ],
-      "affected_count": 4007,
-      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005608",
-      "published_at": "2026-12-11T00:00:00.000Z",
-      "exact_source_link": true
-    },
-    {
-      "id": "8087aebc81868693",
-      "source": "Texas Attorney General",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Onbe, Inc.",
-      "summary": "Official Texas AG breach filing BR-0005609. 2,167 Texans affected. Information types: Names, Addresses, SSN / Identity.",
-      "country": "US",
-      "us_state": "TX",
-      "data_types": [
-        "Names",
-        "Addresses",
         "SSN / Identity"
       ],
-      "affected_count": 2167,
-      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005609",
+      "affected_count": 23668,
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005604",
       "published_at": "2026-12-11T00:00:00.000Z",
       "exact_source_link": true
     },
     {
-      "id": "f03993a77343c0fa",
+      "id": "8404172b0d27c270",
       "source": "Texas Attorney General",
       "source_type": "Official US Filing",
       "verification_tier": "Official US Filing",
       "severity": "MEDIUM",
-      "title": "Compunnel, Inc.",
-      "summary": "Official Texas AG breach filing BR-0005610. 3,872 Texans affected. Information types: Names, Addresses, SSN / Identity, Driver's License / Government ID, Payment Card / Financial, Date of Birth.",
+      "title": "Hill Country Transit District",
+      "summary": "Official Texas AG breach filing BR-0005605. 497 Texans affected. Information types: Names, Addresses, SSN / Identity, Payment Card / Financial.",
       "country": "US",
       "us_state": "TX",
       "data_types": [
         "Names",
         "Addresses",
         "SSN / Identity",
-        "Driver's License / Government ID",
-        "Payment Card / Financial",
+        "Payment Card / Financial"
+      ],
+      "affected_count": 497,
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005605",
+      "published_at": "2026-12-11T00:00:00.000Z",
+      "exact_source_link": true
+    },
+    {
+      "id": "0df4b48ac519f363",
+      "source": "Texas Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Squire Patton Boggs (US) LLP",
+      "summary": "Official Texas AG breach filing BR-0005607. 335 Texans affected. Information types: Names, Addresses, SSN / Identity, Medical / HIPAA, Date of Birth.",
+      "country": "US",
+      "us_state": "TX",
+      "data_types": [
+        "Names",
+        "Addresses",
+        "SSN / Identity",
+        "Medical / HIPAA",
         "Date of Birth"
       ],
-      "affected_count": 3872,
-      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005610",
+      "affected_count": 335,
+      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005607",
       "published_at": "2026-12-11T00:00:00.000Z",
       "exact_source_link": true
     },
     {
-      "id": "61f70bf4880a90b2",
+      "id": "13a59fc49f9bfe19",
       "source": "California Attorney General",
       "source_type": "Official US Filing",
       "verification_tier": "Official US Filing",
       "severity": "MEDIUM",
-      "title": "OPN Healthcare, Inc.",
-      "summary": "Official California AG breach filing. Breach date(s): 06/03/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
+      "title": "Mercadien, P.C. CPAs",
+      "summary": "Official California AG breach filing. Breach date(s): Not listed. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
       "country": "US",
       "us_state": "CA",
       "data_types": [],
       "affected_count": 0,
-      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634290",
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634289",
       "published_at": "2026-12-11T00:00:00.000Z",
       "exact_source_link": true
     },
     {
-      "id": "3f20bb031b0ce17e",
+      "id": "f9ad66fcc12df6c6",
       "source": "California Attorney General",
       "source_type": "Official US Filing",
       "verification_tier": "Official US Filing",
       "severity": "MEDIUM",
-      "title": "Deloitte LLP",
-      "summary": "Official California AG breach filing. Breach date(s): 09/21/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
+      "title": "Jiva Health",
+      "summary": "Official California AG breach filing. Breach date(s): 07/24/2026. Reported: 12/11/2026. The public list does not state affected count or data categories; see the official notice.",
       "country": "US",
       "us_state": "CA",
       "data_types": [],
       "affected_count": 0,
-      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634281",
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634287",
       "published_at": "2026-12-11T00:00:00.000Z",
       "exact_source_link": true
     },
@@ -4266,6 +4265,60 @@
       "exact_source_link": false
     },
     {
+      "id": "f9682fc220d467ab",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "AltaMed Health Services Corporation",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 4,853 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Email. Business associate present: No. Breach submission date: 11/06/2026.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 4853,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-06T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "3fcaa21f42135c40",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Denise C. Wolken, MD, PLLC",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 3,574 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Email. Business associate present: No. Breach submission date: 11/06/2026.",
+      "country": "US",
+      "us_state": "NY",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 3574,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-06T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
+      "id": "2c1db9ab87f1b24a",
+      "source": "HHS OCR HIPAA Breach Portal",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Blue Nile Medical Center, P.C.",
+      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 8,227 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server, Other. Business associate present: No. Breach submission date: 11/06/2026.",
+      "country": "US",
+      "us_state": "VA",
+      "data_types": [
+        "Medical / HIPAA"
+      ],
+      "affected_count": 8227,
+      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+      "published_at": "2026-11-06T00:00:00.000Z",
+      "exact_source_link": false
+    },
+    {
       "id": "3190a5474bdac8c0",
       "source": "HHS OCR HIPAA Breach Portal",
       "source_type": "Official US Filing",
@@ -4315,60 +4368,6 @@
         "Medical / HIPAA"
       ],
       "affected_count": 555,
-      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
-      "published_at": "2026-11-06T00:00:00.000Z",
-      "exact_source_link": false
-    },
-    {
-      "id": "9fd10cca58ca4059",
-      "source": "HHS OCR HIPAA Breach Portal",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Enara Health, Inc",
-      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Business Associate. 5,066 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server, Other. Business associate present: Yes. Breach submission date: 11/06/2026.",
-      "country": "US",
-      "us_state": "CA",
-      "data_types": [
-        "Medical / HIPAA"
-      ],
-      "affected_count": 5066,
-      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
-      "published_at": "2026-11-06T00:00:00.000Z",
-      "exact_source_link": false
-    },
-    {
-      "id": "5cbfcd6cead4ae9d",
-      "source": "HHS OCR HIPAA Breach Portal",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "HIGH",
-      "title": "Santa Barbara Endodontics",
-      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 20,000 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Network Server. Business associate present: No. Breach submission date: 11/06/2026.",
-      "country": "US",
-      "us_state": "CA",
-      "data_types": [
-        "Medical / HIPAA"
-      ],
-      "affected_count": 20000,
-      "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
-      "published_at": "2026-11-06T00:00:00.000Z",
-      "exact_source_link": false
-    },
-    {
-      "id": "152c18aa739583f9",
-      "source": "HHS OCR HIPAA Breach Portal",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "HIGH",
-      "title": "Nephrology Associates P.C.",
-      "summary": "Official HHS OCR HIPAA breach filing. Entity type: Healthcare Provider. 50,000 individuals affected. Type of breach: Hacking/IT Incident. Location of breached information: Email, Network Server. Business associate present: No. Breach submission date: 11/06/2026.",
-      "country": "US",
-      "us_state": "CT",
-      "data_types": [
-        "Medical / HIPAA"
-      ],
-      "affected_count": 50000,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-06T00:00:00.000Z",
       "exact_source_link": false
