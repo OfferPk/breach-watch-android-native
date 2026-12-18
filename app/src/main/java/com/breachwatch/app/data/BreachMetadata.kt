@@ -137,13 +137,41 @@ object BreachMetadata {
             " " + affectedUnit(alert)
     }
 
+    // Strong card/financial/identity phrases for title/summary text
+    // (v2.8). Bare substrings over the whole text put 13 of 29 live
+    // "Card Breach" alerts there falsely: 11 ransomware claims whose
+    // only match was the sector line "Sector: Financial Services",
+    // a CISA Apple vulnerability matching "GPU Drivers", and an HHS
+    // filing for "Medfinancial, LLC" — none of them states that card,
+    // financial or identity data was exposed, yet the Card Breach
+    // tab and its KPI counted them as card breaches.
+    private val cardFinancialPhrases = listOf(
+        Regex("""\b(credit|debit|payment|bank|gift) cards?\b"""),
+        Regex("""\bcard (data|numbers?|details|information)\b"""),
+        Regex("""\bcvv\b"""),
+        Regex("""\bbank (account|details|information)\b"""),
+        Regex("""\bfinancial (data|information|records)\b"""),
+        Regex("""\bpayment (data|information|details|records)\b"""),
+        Regex("""\bssn\b"""),
+        Regex("""\bsocial security\b"""),
+        Regex("""\bpassport (numbers?|data|details)\b"""),
+        Regex("""\bdriver'?s licen[cs]e"""),
+        Regex("""\bgovernment[- ]issued id""")
+    )
+
     fun isCardOrFinancial(alert: BreachAlert): Boolean {
-        val haystack = (dataTypeLabels(alert).joinToString(" ") + " " +
-            alert.title + " " + alert.summary).lowercase()
-        return listOf(
-            "card", "credit", "debit", "bank", "payment", "financial",
-            "ssn", "social security", "government id", "passport", "driver"
-        ).any { it in haystack }
+        // Exposed data-type labels the source itself states decide
+        // first; title/summary text counts only on a strong phrase
+        // (e.g. a news headline stating "500,000 bank cards"), never
+        // on a bare sector, company-name or component substring.
+        val labels = dataTypeLabels(alert).joinToString(" ").lowercase()
+        if (listOf(
+                "card", "bank", "payment", "financial",
+                "ssn", "government id", "passport", "driver"
+            ).any { it in labels }
+        ) return true
+        val text = (alert.title + " " + alert.summary).lowercase()
+        return cardFinancialPhrases.any { it.containsMatchIn(text) }
     }
 
     fun isUs(alert: BreachAlert): Boolean = countryCode(alert) == "US"
@@ -196,7 +224,13 @@ object BreachMetadata {
         if (!isUs(alert)) return countryLabel(countryCode(alert))
         val state = alert.usState.trim()
         return when {
-            state.isEmpty() -> "US"
+            // v2.8: the backend no longer writes a false "Nationwide"
+            // us_state for US claims/news; an empty state on a US
+            // record means the source never stated one (the federal
+            // CISA catalog is the only nationwide scope).
+            state.isEmpty() ->
+                if (isCisaKev(alert)) "US · Nationwide"
+                else "US · State not stated"
             state.equals("Nationwide", ignoreCase = true) ->
                 if (isCisaKev(alert)) "US · Nationwide"
                 else "US · State not stated"
@@ -483,8 +517,30 @@ object BreachMetadata {
             "Country: ${countryLabel(countryCode(alert))}",
             "Breach date: ${breachDate(alert)}",
             "Reported date: ${publishedDate(alert)}",
-            "Source name: ${alert.source}"
+            "Source name: ${alert.source}",
+            // v2.8: the report pack never stated the verification
+            // status, so an unverified ransomware-group claim (147 of
+            // 250 live feed alerts) or an HIBP breach HIBP has not
+            // verified read in the pack exactly like a confirmed
+            // official filing — in the document meant for a bank or
+            // authority. The status and, where the source has not
+            // confirmed the breach, a plain caution now travel with
+            // the pack, like the copy advisory's Status line.
+            "Verification status: ${verificationLabel(alert)}"
         )
+        when (verificationLabel(alert)) {
+            "Ransomware Claim" -> lines +=
+                "Caution: this is an unverified ransomware-group claim " +
+                    "reported by Ransomware.live; the company has not " +
+                    "confirmed a breach in this report. Treat it as a " +
+                    "claim to verify, not a confirmed breach."
+            "Unverified (HIBP)" -> lines +=
+                "Caution: Have I Been Pwned lists this breach but has " +
+                    "not verified it; treat it with caution."
+            "Advisory" -> lines +=
+                "Caution: this is a news/advisory report, not an " +
+                    "official filing; verify it at the public source link."
+        }
         val sourceUrl = safeSourceUrl(alert)
         if (sourceUrl != null && isExactSourceLink(alert)) {
             lines += "Exact public source link (verbatim): $sourceUrl"
@@ -558,6 +614,44 @@ object BreachMetadata {
         val labels = dataTypeLabels(alert)
         val country = countryLabel(countryCode(alert))
         val date = publishedDate(alert)
+        // v2.8: the warning asserted a confirmed breach ("My data
+        // has been breached") even for an unverified ransomware-group
+        // claim or an HIBP breach HIBP has not verified. The safety
+        // advice stays, but the message now says plainly that the
+        // breach is not confirmed yet, in the chosen language.
+        val unverifiedNote = when (verificationLabel(alert)) {
+            "Ransomware Claim" -> when (language) {
+                WarningLanguage.ENGLISH ->
+                    "NOTE: This is an unverified ransomware-group claim; " +
+                        "the company has not confirmed a breach yet. Stay " +
+                        "alert as a precaution, but verify before assuming " +
+                        "your data was taken."
+                WarningLanguage.ROMAN_URDU ->
+                    "NOTE: Ye ek ghair-tasdeeq-shuda ransomware group ka " +
+                        "dawa hai; company ne abhi breach ki tasdeeq nahi " +
+                        "ki. Ehtiyat ke tor par hoshiyar rahen, lekin ye " +
+                        "na samjhen ke aap ka data chori ho gaya hai jab " +
+                        "tak tasdeeq na ho."
+                WarningLanguage.URDU ->
+                    "نوٹ: یہ ایک غیر تصدیق شدہ رینسم ویئر گروپ کا دعویٰ ہے؛ " +
+                        "کمپنی نے ابھی بریچ کی تصدیق نہیں کی۔ احتیاط کے طور پر " +
+                        "ہوشیار رہیں، لیکن تصدیق سے پہلے یہ نہ سمجھیں کہ آپ " +
+                        "کا ڈیٹا چوری ہو گیا ہے۔"
+            }
+            "Unverified (HIBP)" -> when (language) {
+                WarningLanguage.ENGLISH ->
+                    "NOTE: Have I Been Pwned lists this breach but has " +
+                        "not verified it yet. Stay alert as a precaution."
+                WarningLanguage.ROMAN_URDU ->
+                    "NOTE: Have I Been Pwned ne ye breach list kiya hai " +
+                        "lekin abhi is ki tasdeeq nahi ki. Ehtiyat ke tor " +
+                        "par hoshiyar rahen."
+                WarningLanguage.URDU ->
+                    "نوٹ: Have I Been Pwned نے یہ بریچ درج کیا ہے لیکن " +
+                        "ابھی اس کی تصدیق نہیں کی۔ احتیاط کے طور پر ہوشیار رہیں۔"
+            }
+            else -> null
+        }
         val lines = when (language) {
             WarningLanguage.ENGLISH -> mutableListOf(
                 "WARNING: Data breach alert",
@@ -629,6 +723,7 @@ object BreachMetadata {
                 add("بریچ واچ کے ذریعے بھیجا گیا۔ اس پیغام میں صرف بریچ کی معلومات ہیں، کسی کا ذاتی ڈیٹا نہیں۔")
             }
         }
+        if (unverifiedNote != null) lines.add(1, unverifiedNote)
         return lines.joinToString("\n")
     }
 

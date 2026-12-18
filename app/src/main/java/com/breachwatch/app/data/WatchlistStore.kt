@@ -106,6 +106,21 @@ object WatchlistStore {
     fun matches(context: Context, alert: BreachAlert): Boolean =
         matchesText(keywords(context), "${alert.title} ${alert.summary} ${alert.source}")
 
+    /**
+     * Keyword match on word boundaries (v2.8): plain substring
+     * matching made the starter keyword "Bank" match "bankruptcy",
+     * so a breach at a company in bankruptcy raised a [WATCHLIST]
+     * bank alert and a high-priority notification. A keyword now
+     * matches as a whole word, allowing a plural s/es ("banks",
+     * "telecoms") but never inside a longer word.
+     */
     fun matchesText(keywords: List<String>, text: String): Boolean =
-        keywords.any { it.isNotBlank() && text.contains(it, ignoreCase = true) }
+        keywords.any { keyword ->
+            val clean = keyword.trim()
+            clean.isNotEmpty() && Regex(
+                "(?<![A-Za-z0-9])" + Regex.escape(clean) +
+                    "(?:s|es)?(?![A-Za-z0-9])",
+                RegexOption.IGNORE_CASE
+            ).containsMatchIn(text)
+        }
 }

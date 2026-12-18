@@ -9,7 +9,7 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 const WATCHLIST_PATH = path.join(ROOT_DIR, "watchlist.json");
 const ALERTS_PATH = path.join(ROOT_DIR, "docs", "alerts.json");
 const USER_AGENT =
-  "BreachWatchMonitor/2.7 (Zero-Firebase Defensive Monitor; polite hourly poll)";
+  "BreachWatchMonitor/2.8 (Zero-Firebase Defensive Monitor; polite hourly poll)";
 
 // ---- Source health (v2.0) ----
 // Every checker records how its run went so the feed (and the app) can
@@ -100,10 +100,24 @@ function isExactSourceLink(url) {
   }
 }
 
+// Keyword match on word boundaries (v2.8): plain substring matching
+// made the watchlist keyword "bank" match "bankruptcy" (and
+// "government"/"healthcare" match inside longer words), raising RSS
+// severity and HIBP/ransomware watchlist inclusion on a word the
+// source never used. A keyword now matches as a whole word, allowing
+// a plural s/es ("banks", "telecoms") but never inside a longer word
+// — same rule as the app's WatchlistStore.matchesText.
+function keywordMatches(text, keyword) {
+  const clean = String(keyword || "").trim();
+  if (!clean) return false;
+  const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(
+    `(?<![A-Za-z0-9])${escaped}(?:s|es)?(?![A-Za-z0-9])`, "i"
+  ).test(text || "");
+}
 function matchesKeywords(text, keywords) {
   if (!keywords || keywords.length === 0) return true;
-  const hay = (text || "").toLowerCase();
-  return keywords.some((kw) => hay.includes(kw.toLowerCase()));
+  return keywords.some((kw) => keywordMatches(text, kw));
 }
 
 async function fetchJson(url) {
@@ -552,6 +566,21 @@ const RSS_EXCLUDE_TITLE =
 function rssStrongHits(text) {
   return RSS_STRONG_TERMS.filter((re) => re.test(text || "")).length;
 }
+// Legal/policy follow-up headlines (v2.8): a settlement, indictment,
+// sentencing or reporting-law proposal about an old breach is context,
+// not a new breach — but "HHS Settles Ransomware Investigation" and
+// "Switzerland Indicted Two Russian Nationals in 8Base Ransomware
+// Investigation" entered the live feed as HIGH alerts, and "Hong Kong
+// Proposes 48-Hour Mandatory Data Breach Reporting" as a breach alert
+// at all. Such headlines stay in the feed as advisory context but are
+// capped at MEDIUM; stored HIGH records are repaired in
+// normalizeRecord. A watchlist keyword in the headline still matches
+// for notifications — only the severity claim is corrected.
+const RSS_FOLLOWUP_TITLE =
+  /\b(settles?|settlement|indicted|indictment|sentenced|sentencing|arrested|pleads guilty|pleaded guilty|proposes?|proposal)\b/i;
+function rssFollowupTitle(title) {
+  return RSS_FOLLOWUP_TITLE.test(title || "");
+}
 function rssDataTypeLabels(text) {
   const labels = [];
   if (/ransomware|extortion/i.test(text)) labels.push("Ransomware");
@@ -582,8 +611,8 @@ async function checkRssFeeds(watchlist) {
         if (!relevant) continue;
         seenLinks.add(linkKey);
         if (isWatch) watchlistHits++;
-        const highSignal = isWatch ||
-          /ransomware|data breach|leak/i.test(entry.title);
+        const highSignal = !rssFollowupTitle(entry.title) && (isWatch ||
+          /ransomware|data breach|leak/i.test(entry.title));
         items.push({
           id: makeId(["rss", feed.name, entry.link || entry.title]),
           source: feed.name,
@@ -1163,7 +1192,7 @@ async function checkHhsOcr() {
           `Business associate present: ${r.baPresent || "Not listed"}. ` +
           `Breach submission date: ${r.submitted}.`,
         country: "US",
-        us_state: /^[A-Z]{2}$/.test(r.state) ? r.state : "Nationwide",
+        us_state: /^[A-Z]{2}$/.test(r.state) ? r.state : "",
         data_types: ["Medical / HIPAA"],
         affected_count: affected,
         url: portalUrl,
@@ -1343,12 +1372,24 @@ async function main() {
       }
     }
     const isUs = code === "US";
+    // Truthful us_state (v2.8): until v2.7 every US record without a
+    // stated state was stored as us_state "Nationwide" — 109 of 192
+    // US records in the live feed, all ransomware claims whose state
+    // the source never stated. The app relabelled them "State not
+    // stated" (v2.7), but the feed data itself still claimed a
+    // nationwide scope. Now an unstated state is stored empty; only
+    // the federal CISA KEV catalog and an explicit "US:"/"U.S.:"
+    // jurisdiction prefix in the source headline keep "Nationwide".
+    const statedState = a.us_state || a.usState || prefixState || "";
+    const usState = !isUs ? ""
+      : statedState === "Nationwide" && a.source !== "CISA KEV" && !prefixState
+        ? "" : statedState;
     const base = {
       ...a,
       title,
       summary,
       country: code || a.country || "Unknown",
-      us_state: isUs ? (a.us_state || a.usState || prefixState || "Nationwide") : "",
+      us_state: usState,
       source_type: a.source_type || a.sourceType ||
         (a.source === "Ransomware.live" ? "Ransomware Claim" : a.source),
       verification_tier: a.verification_tier || a.verificationTier ||
@@ -1356,6 +1397,14 @@ async function main() {
           : a.source === "Have I Been Pwned" ? "Verified" : "Advisory"),
       affected_count: Number(a.affected_count ?? a.affectedCount ?? 0),
     };
+    // v2.8: repair stored legal/policy follow-up headlines that
+    // entered as HIGH new-breach alerts (settlement/indictment/
+    // proposal about an old breach); see rssFollowupTitle.
+    if ((base.source === "BleepingComputer" ||
+         base.source === "DataBreaches.net") &&
+        base.severity === "HIGH" && rssFollowupTitle(base.title)) {
+      base.severity = "MEDIUM";
+    }
     // v2.5: repair stored CISA severity/summary from the live catalog
     // (false "Known ransomware campaign use" claims from the old
     // /known/i bug). ransomware_known is a CISA-only field.
@@ -1498,4 +1547,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
 }
 export { decodeHtml, titleJurisdiction, checkMaineAg, sourceHealth,
   cisaRansomwareKnown, repairCisaRecord, refreshStoredRecords,
-  usDataCategories, hibpTier, repairHibpRecord, hibpRecordRemoved };
+  usDataCategories, hibpTier, repairHibpRecord, hibpRecordRemoved,
+  keywordMatches, rssFollowupTitle };
