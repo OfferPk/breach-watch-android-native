@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-19T15:09:18.520Z",
+  "updated_at": "2026-12-19T20:12:23.968Z",
   "total_alerts": 250,
   "source_health": [
     {
       "source": "CISA KEV",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T15:09:17.678Z",
-      "last_success_at": "2026-12-19T15:09:17.678Z",
+      "last_attempt_at": "2026-12-19T20:12:22.099Z",
+      "last_success_at": "2026-12-19T20:12:22.099Z",
       "fetched_this_run": 40,
       "parsed_this_run": 1861,
       "newest_record_at": "2026-12-18T00:00:00.000Z",
@@ -16,8 +16,8 @@
     {
       "source": "HHS OCR HIPAA Breach Portal",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T15:09:18.503Z",
-      "last_success_at": "2026-12-19T15:09:18.503Z",
+      "last_attempt_at": "2026-12-19T20:12:23.946Z",
+      "last_success_at": "2026-12-19T20:12:23.946Z",
       "fetched_this_run": 40,
       "parsed_this_run": 100,
       "newest_record_at": "2026-11-18T00:00:00.000Z",
@@ -27,8 +27,8 @@
     {
       "source": "Texas Attorney General",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T15:09:18.032Z",
-      "last_success_at": "2026-12-19T15:09:18.032Z",
+      "last_attempt_at": "2026-12-19T20:12:22.690Z",
+      "last_success_at": "2026-12-19T20:12:22.690Z",
       "fetched_this_run": 40,
       "parsed_this_run": 738,
       "newest_record_at": "2026-12-18T00:00:00.000Z",
@@ -38,18 +38,18 @@
     {
       "source": "California Attorney General",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T15:09:18.066Z",
-      "last_success_at": "2026-12-19T15:09:18.066Z",
+      "last_attempt_at": "2026-12-19T20:12:22.189Z",
+      "last_success_at": "2026-12-19T20:12:22.189Z",
       "fetched_this_run": 40,
       "parsed_this_run": 50,
       "newest_record_at": "2026-12-18T00:00:00.000Z",
-      "stored_count": 18,
+      "stored_count": 16,
       "error": ""
     },
     {
       "source": "Maine Attorney General",
       "status": "offline",
-      "last_attempt_at": "2026-12-19T15:09:17.608Z",
+      "last_attempt_at": "2026-12-19T20:12:22.168Z",
       "last_success_at": null,
       "fetched_this_run": 0,
       "parsed_this_run": 0,
@@ -60,8 +60,8 @@
     {
       "source": "Have I Been Pwned",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T15:09:18.024Z",
-      "last_success_at": "2026-12-19T15:09:18.024Z",
+      "last_attempt_at": "2026-12-19T20:12:22.059Z",
+      "last_success_at": "2026-12-19T20:12:22.059Z",
       "fetched_this_run": 4,
       "parsed_this_run": 1062,
       "newest_record_at": "2026-12-12T15:59:56.000Z",
@@ -71,29 +71,29 @@
     {
       "source": "Ransomware.live",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T15:09:18.094Z",
-      "last_success_at": "2026-12-19T15:09:18.094Z",
-      "fetched_this_run": 51,
+      "last_attempt_at": "2026-12-19T20:12:22.783Z",
+      "last_success_at": "2026-12-19T20:12:22.783Z",
+      "fetched_this_run": 52,
       "parsed_this_run": 100,
-      "newest_record_at": "2026-12-19T09:24:47.005Z",
+      "newest_record_at": "2026-12-19T15:13:53.268Z",
       "stored_count": 129,
       "error": ""
     },
     {
       "source": "BleepingComputer",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T15:09:17.578Z",
-      "last_success_at": "2026-12-19T15:09:17.578Z",
-      "fetched_this_run": 6,
+      "last_attempt_at": "2026-12-19T20:12:22.025Z",
+      "last_success_at": "2026-12-19T20:12:22.025Z",
+      "fetched_this_run": 7,
       "parsed_this_run": 15,
-      "newest_record_at": "2026-12-18T22:41:27.000Z",
-      "stored_count": 9,
+      "newest_record_at": "2026-12-19T15:26:32.000Z",
+      "stored_count": 10,
       "error": ""
     },
     {
       "source": "crt.sh SSL Monitor",
       "status": "skipped",
-      "last_attempt_at": "2026-12-19T15:09:17.527Z",
+      "last_attempt_at": "2026-12-19T20:12:21.753Z",
       "last_success_at": null,
       "fetched_this_run": 0,
       "parsed_this_run": 0,
@@ -104,35 +104,35 @@
     {
       "source": "DataBreaches.net",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T15:09:17.627Z",
-      "last_success_at": "2026-12-19T15:09:17.627Z",
-      "fetched_this_run": 3,
+      "last_attempt_at": "2026-12-19T20:12:22.195Z",
+      "last_success_at": "2026-12-19T20:12:22.195Z",
+      "fetched_this_run": 4,
       "parsed_this_run": 10,
-      "newest_record_at": "2026-12-19T13:11:30.000Z",
-      "stored_count": 9,
+      "newest_record_at": "2026-12-19T16:15:43.000Z",
+      "stored_count": 10,
       "error": ""
     }
   ],
   "feed_quality": {
-    "counted_at": "2026-12-19T15:09:18.520Z",
+    "counted_at": "2026-12-19T20:12:23.968Z",
     "total": 250,
-    "us": 186,
-    "country_not_stated": 28,
+    "us": 184,
+    "country_not_stated": 30,
     "known_non_us": 36,
     "severity": {
-      "HIGH": 98,
-      "MEDIUM": 146,
+      "HIGH": 99,
+      "MEDIUM": 145,
       "CRITICAL": 6
     },
     "exact_links": 96,
     "listing_links": 154,
     "by_source": {
-      "DataBreaches.net": 9,
+      "DataBreaches.net": 10,
+      "BleepingComputer": 10,
       "Ransomware.live": 129,
-      "BleepingComputer": 9,
       "CISA KEV": 35,
       "Texas Attorney General": 20,
-      "California Attorney General": 18,
+      "California Attorney General": 16,
       "Have I Been Pwned": 5,
       "HHS OCR HIPAA Breach Portal": 25
     },
@@ -144,13 +144,83 @@
     "incident_group_records": 16,
     "count_not_stated_official": {
       "Texas Attorney General": 1,
-      "California Attorney General": 18
+      "California Attorney General": 16
     },
     "warnings": [
-      "18 California AG notice(s) do not state an affected count"
+      "16 California AG notice(s) do not state an affected count"
     ]
   },
   "alerts": [
+    {
+      "id": "fcef542800aec925",
+      "source": "DataBreaches.net",
+      "severity": "HIGH",
+      "title": "Oxnard Union confirms data breach two weeks after cyberattack",
+      "summary": "Here’s another recent breach where threat actors reached out directly to those affected when a district didn’t respond to their demands.",
+      "country": "Unknown",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://databreaches.net/2026/12/19/oxnard-union-confirms-data-breach-two-weeks-after-cyberattack/",
+      "published_at": "2026-12-19T16:15:43.000Z",
+      "us_state": "",
+      "source_type": "DataBreaches.net",
+      "verification_tier": "Advisory",
+      "incident_key": "",
+      "exact_source_link": true
+    },
+    {
+      "id": "40dabe3962be6306",
+      "source": "BleepingComputer",
+      "severity": "MEDIUM",
+      "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
+      "summary": "Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 2003 on its online store, Konami Style.",
+      "country": "Unknown",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+      "published_at": "2026-12-19T15:17:34.000Z",
+      "us_state": "",
+      "source_type": "BleepingComputer",
+      "verification_tier": "Advisory",
+      "incident_key": "",
+      "exact_source_link": true
+    },
+    {
+      "id": "d792480509b04f64",
+      "source": "Ransomware.live",
+      "severity": "MEDIUM",
+      "title": "Industrial Louvers, Inc. — Barracuda",
+      "summary": "Sector: Manufacturing | Country: US.",
+      "sector": "Manufacturing",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://www.ransomware.live/",
+      "published_at": "2026-12-19T13:20:46.434247+00:00",
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "industrial-louvers",
+      "exact_source_link": false
+    },
+    {
+      "id": "94fda3c57704a5a4",
+      "source": "Ransomware.live",
+      "severity": "MEDIUM",
+      "title": "ExteNet Systems — qilin",
+      "summary": "Sector: Technology | Country: US.",
+      "sector": "Technology",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://www.ransomware.live/",
+      "published_at": "2026-12-19T13:14:48.212016+00:00",
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "extenet-systems",
+      "exact_source_link": false
+    },
     {
       "id": "20431a824c3f5574",
       "source": "DataBreaches.net",
@@ -186,6 +256,24 @@
       "exact_source_link": true
     },
     {
+      "id": "a44ad8be7f5926c4",
+      "source": "Ransomware.live",
+      "severity": "MEDIUM",
+      "title": "MSU Billings Foundation — metaencryptor",
+      "summary": "Sector: Education | Country: US.",
+      "sector": "Education",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://www.ransomware.live/",
+      "published_at": "2026-12-19T12:10:25.474007+00:00",
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "msu-billings-foundation",
+      "exact_source_link": false
+    },
+    {
       "id": "19d6ad75200c5f33",
       "source": "Ransomware.live",
       "severity": "MEDIUM",
@@ -200,7 +288,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "incident_key": "hilcorp-energy",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "sector": "Energy & Utilities"
     },
     {
       "id": "21595d5b69f6c8ae",
@@ -217,7 +306,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "incident_key": "usps",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "sector": "Government & Defense"
     },
     {
       "id": "820ab978d379bdac",
@@ -253,7 +343,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "incident_key": "mercury-drug",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "sector": "Retail & E-Commerce"
     },
     {
       "id": "1dbe3c02882d5aa5",
@@ -270,7 +361,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "aidkit"
+      "incident_key": "aidkit",
+      "sector": "Healthcare"
     },
     {
       "id": "7b962bde9e155815",
@@ -307,7 +399,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "city-and-county-of-honolulu"
+      "incident_key": "city-and-county-of-honolulu",
+      "sector": "Government & Defense"
     },
     {
       "id": "20747d2a050bad2a",
@@ -324,7 +417,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "iqvia-com"
+      "incident_key": "iqvia-com",
+      "sector": "Healthcare"
     },
     {
       "id": "a1e562c5179827ba",
@@ -358,7 +452,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "wilshire-law-firm"
+      "incident_key": "wilshire-law-firm",
+      "sector": "Professional Services"
     },
     {
       "id": "444bbd427d577d4a",
@@ -392,7 +487,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "shelby-county-indiana"
+      "incident_key": "shelby-county-indiana",
+      "sector": "Government & Defense"
     },
     {
       "id": "1f6c98bc4bfd8eb2",
@@ -409,7 +505,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "nanc-contabilidade"
+      "incident_key": "nanc-contabilidade",
+      "sector": "Professional Services"
     },
     {
       "id": "b2191df1478a7ab7",
@@ -443,7 +540,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "issep-be"
+      "incident_key": "issep-be",
+      "sector": "Education"
     },
     {
       "id": "5e6e4281833ccac4",
@@ -460,7 +558,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "hawaii-real-estate-loan-document-archive"
+      "incident_key": "hawaii-real-estate-loan-document-archive",
+      "sector": "Financial Services"
     },
     {
       "id": "163a4ea70d910aa3",
@@ -477,7 +576,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "ibercaja-banco-s-a"
+      "incident_key": "ibercaja-banco-s-a",
+      "sector": "Financial Services"
     },
     {
       "id": "178cad27ab0e44e2",
@@ -494,7 +594,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "caliburn"
+      "incident_key": "caliburn",
+      "sector": "Government & Defense"
     },
     {
       "id": "eb261a429647e149",
@@ -511,7 +612,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "aecid-spanish-agency-for-international-development-cooperation-aecid-el-salvador-offic"
+      "incident_key": "aecid-spanish-agency-for-international-development-cooperation-aecid-el-salvador-offic",
+      "sector": "Government & Defense"
     },
     {
       "id": "365cef79931f2e40",
@@ -528,7 +630,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "iti"
+      "incident_key": "iti",
+      "sector": "Government & Defense"
     },
     {
       "id": "bcdeff4e8482fecb",
@@ -1415,7 +1518,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "blackstone"
+      "incident_key": "blackstone",
+      "sector": "Financial Services"
     },
     {
       "id": "6b0dfa1ae10ba64f",
@@ -1432,7 +1536,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "bain-capital"
+      "incident_key": "bain-capital",
+      "sector": "Financial Services"
     },
     {
       "id": "25509df351b2d11f",
@@ -1449,7 +1554,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "paycheck-advance"
+      "incident_key": "paycheck-advance",
+      "sector": "Financial Services"
     },
     {
       "id": "da8448eef7487a71",
@@ -1466,7 +1572,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "hallcon"
+      "incident_key": "hallcon",
+      "sector": "Transportation"
     },
     {
       "id": "09eb8f2b11eddc00",
@@ -1483,7 +1590,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "egain"
+      "incident_key": "egain",
+      "sector": "Technology"
     },
     {
       "id": "1c6a512323798331",
@@ -1534,7 +1642,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "union-gap-school-district"
+      "incident_key": "union-gap-school-district",
+      "sector": "Education"
     },
     {
       "id": "0697727266ab9b58",
@@ -1551,7 +1660,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "gateway-medical-associates"
+      "incident_key": "gateway-medical-associates",
+      "sector": "Healthcare"
     },
     {
       "id": "94ef217d2b3b2f55",
@@ -1568,7 +1678,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "pwx-solutions"
+      "incident_key": "pwx-solutions",
+      "sector": "Other"
     },
     {
       "id": "4057d096f8167a9e",
@@ -1585,7 +1696,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "signal-craft-technologies"
+      "incident_key": "signal-craft-technologies",
+      "sector": "Technology"
     },
     {
       "id": "c8f43018742bf33b",
@@ -1672,7 +1784,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "marshall-municipal-utilities"
+      "incident_key": "marshall-municipal-utilities",
+      "sector": "Energy & Utilities"
     },
     {
       "id": "e4bdb8e9b61b0e22",
@@ -1689,7 +1802,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "parishmgt-com"
+      "incident_key": "parishmgt-com",
+      "sector": "Professional Services"
     },
     {
       "id": "47ff091b441ccfb8",
@@ -1706,7 +1820,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "stanley-black-and-decker"
+      "incident_key": "stanley-black-and-decker",
+      "sector": "Manufacturing"
     },
     {
       "id": "5cfa55544d9516c9",
@@ -1723,7 +1838,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "weinberg-wheeler-hudgins-gunn-and-dial"
+      "incident_key": "weinberg-wheeler-hudgins-gunn-and-dial",
+      "sector": "Professional Services"
     },
     {
       "id": "3b8425c0de2df49f",
@@ -1740,7 +1856,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "chesterfield-township"
+      "incident_key": "chesterfield-township",
+      "sector": "Government & Defense"
     },
     {
       "id": "d3f882cd751ac7e6",
@@ -1757,7 +1874,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "catalyst-medtech"
+      "incident_key": "catalyst-medtech",
+      "sector": "Healthcare"
     },
     {
       "id": "9cc48e77d0eb7fb6",
@@ -1774,7 +1892,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "grifols"
+      "incident_key": "grifols",
+      "sector": "Healthcare"
     },
     {
       "id": "69a03315e91aed23",
@@ -1808,7 +1927,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "philippine-british-assurance"
+      "incident_key": "philippine-british-assurance",
+      "sector": "Financial Services"
     },
     {
       "id": "bebc2608ae9bd232",
@@ -1825,7 +1945,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "the-spine-and-orthopedic-center"
+      "incident_key": "the-spine-and-orthopedic-center",
+      "sector": "Healthcare"
     },
     {
       "id": "0b3e4607012b3177",
@@ -1842,7 +1963,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "shock-tech"
+      "incident_key": "shock-tech",
+      "sector": "Technology"
     },
     {
       "id": "30c245a7ce37cd0d",
@@ -2069,7 +2191,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "kmkconsultinginc-com"
+      "incident_key": "kmkconsultinginc-com",
+      "sector": "Professional Services"
     },
     {
       "id": "aa945fd0d0ad8703",
@@ -2086,7 +2209,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "legacyhealthllc-com"
+      "incident_key": "legacyhealthllc-com",
+      "sector": "Healthcare"
     },
     {
       "id": "38a988064927a841",
@@ -2103,7 +2227,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "legalaid-nsw-gov-au"
+      "incident_key": "legalaid-nsw-gov-au",
+      "sector": "Government & Defense"
     },
     {
       "id": "bf9e8906b7fc6a9d",
@@ -2120,7 +2245,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "lifespacecommunities-com"
+      "incident_key": "lifespacecommunities-com",
+      "sector": "Healthcare"
     },
     {
       "id": "f4fdf042e59ea338",
@@ -2137,7 +2263,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "majesticcare-com"
+      "incident_key": "majesticcare-com",
+      "sector": "Healthcare"
     },
     {
       "id": "b78c92fa66568eeb",
@@ -2154,7 +2281,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "manniksmithgroup-com"
+      "incident_key": "manniksmithgroup-com",
+      "sector": "Professional Services"
     },
     {
       "id": "d406fbe5f3f7b763",
@@ -2171,7 +2299,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "marylandattorneygeneral-gov"
+      "incident_key": "marylandattorneygeneral-gov",
+      "sector": "Government & Defense"
     },
     {
       "id": "5a4596e9b443a06f",
@@ -2188,7 +2317,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "metrofin-com-au"
+      "incident_key": "metrofin-com-au",
+      "sector": "Financial Services"
     },
     {
       "id": "973cc4bc077bf390",
@@ -2205,7 +2335,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "miorthosurgeons-com"
+      "incident_key": "miorthosurgeons-com",
+      "sector": "Healthcare"
     },
     {
       "id": "0743fa085c4e7255",
@@ -2222,7 +2353,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "nshorehc-com"
+      "incident_key": "nshorehc-com",
+      "sector": "Healthcare"
     },
     {
       "id": "a0f795e41384171a",
@@ -2239,7 +2371,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "parkhill-com"
+      "incident_key": "parkhill-com",
+      "sector": "Professional Services"
     },
     {
       "id": "8f3702abebb51b12",
@@ -2256,7 +2389,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "patria-com"
+      "incident_key": "patria-com",
+      "sector": "Government & Defense"
     },
     {
       "id": "2acd43e1c908a304",
@@ -2273,7 +2407,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "rouse-com"
+      "incident_key": "rouse-com",
+      "sector": "Retail & E-Commerce"
     },
     {
       "id": "5479c912b31f84d1",
@@ -2290,7 +2425,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "rwkgoodman-com"
+      "incident_key": "rwkgoodman-com",
+      "sector": ""
     },
     {
       "id": "2f269bb897e25d72",
@@ -2307,7 +2443,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "schellman-com"
+      "incident_key": "schellman-com",
+      "sector": "Professional Services"
     },
     {
       "id": "62aefb7dc11c237d",
@@ -2324,7 +2461,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "stmarysmaine-com"
+      "incident_key": "stmarysmaine-com",
+      "sector": "Healthcare"
     },
     {
       "id": "3157bdc4c4cf3354",
@@ -2341,7 +2479,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "tailoredmanagement-com"
+      "incident_key": "tailoredmanagement-com",
+      "sector": "Professional Services"
     },
     {
       "id": "a4d1256174cad29b",
@@ -2409,7 +2548,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "braip"
+      "incident_key": "braip",
+      "sector": "Technology"
     },
     {
       "id": "4be83c598c039fe7",
@@ -2426,7 +2566,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "rhode-island-novelty"
+      "incident_key": "rhode-island-novelty",
+      "sector": "Retail & E-Commerce"
     },
     {
       "id": "5e817f450e9eb369",
@@ -2443,7 +2584,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "r-s-and-associates-cpa-psc"
+      "incident_key": "r-s-and-associates-cpa-psc",
+      "sector": "Professional Services"
     },
     {
       "id": "aad63ef8def00fbe",
@@ -2460,7 +2602,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "irccs-ospedale-san-raffaele"
+      "incident_key": "irccs-ospedale-san-raffaele",
+      "sector": "Healthcare"
     },
     {
       "id": "5fbfa4eccaf73fe0",
@@ -2477,7 +2620,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "transova-com"
+      "incident_key": "transova-com",
+      "sector": "Technology"
     },
     {
       "id": "f97c7470045e7289",
@@ -2494,7 +2638,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "tutera-com"
+      "incident_key": "tutera-com",
+      "sector": "Education"
     },
     {
       "id": "7d966e9b0bdf6cdf",
@@ -2511,7 +2656,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "upwardhealth-com"
+      "incident_key": "upwardhealth-com",
+      "sector": "Healthcare"
     },
     {
       "id": "79a7f8f243e161a3",
@@ -2528,7 +2674,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "urologyaustin-com"
+      "incident_key": "urologyaustin-com",
+      "sector": "Healthcare"
     },
     {
       "id": "9a0e3c8268950351",
@@ -2545,7 +2692,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "vwv-co-uk"
+      "incident_key": "vwv-co-uk",
+      "sector": ""
     },
     {
       "id": "e1ea6a83afc3435c",
@@ -2562,7 +2710,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "warrigal-com-au"
+      "incident_key": "warrigal-com-au",
+      "sector": "Healthcare"
     },
     {
       "id": "b37b38238886699f",
@@ -2579,7 +2728,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "wilhitelawfirm-com"
+      "incident_key": "wilhitelawfirm-com",
+      "sector": "Professional Services"
     },
     {
       "id": "d664b8a8a5914db8",
@@ -2596,7 +2746,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "wrksolutions-com"
+      "incident_key": "wrksolutions-com",
+      "sector": "Professional Services"
     },
     {
       "id": "c84093d2c8bed74a",
@@ -2613,7 +2764,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "geldards-com"
+      "incident_key": "geldards-com",
+      "sector": "Professional Services"
     },
     {
       "id": "ebfcc4f8b3a5bba4",
@@ -2630,7 +2782,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "hcrlaw-com"
+      "incident_key": "hcrlaw-com",
+      "sector": "Professional Services"
     },
     {
       "id": "e597416d5fc0650b",
@@ -2647,7 +2800,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "hearing-com-au"
+      "incident_key": "hearing-com-au",
+      "sector": "Healthcare"
     },
     {
       "id": "461655acd4030eeb",
@@ -2664,7 +2818,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "hglaw-com"
+      "incident_key": "hglaw-com",
+      "sector": "Professional Services"
     },
     {
       "id": "c906a65fc7eea99b",
@@ -2681,7 +2836,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "hilgerslaw-com"
+      "incident_key": "hilgerslaw-com",
+      "sector": "Professional Services"
     },
     {
       "id": "b6bfafd5796bbc95",
@@ -2698,7 +2854,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "howardkennedy-com"
+      "incident_key": "howardkennedy-com",
+      "sector": "Professional Services"
     },
     {
       "id": "01f3f76913a53643",
@@ -2715,7 +2872,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "infinityrehab-com"
+      "incident_key": "infinityrehab-com",
+      "sector": "Healthcare"
     },
     {
       "id": "02d0a9df58e0bbe0",
@@ -2732,7 +2890,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "inspyrsolutions-com"
+      "incident_key": "inspyrsolutions-com",
+      "sector": "Technology"
     },
     {
       "id": "ebd969d915d98642",
@@ -2749,7 +2908,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "intersolutions-com"
+      "incident_key": "intersolutions-com",
+      "sector": "Professional Services"
     },
     {
       "id": "d3ba823fc7de9fcb",
@@ -2766,7 +2926,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "atlantis-management-group"
+      "incident_key": "atlantis-management-group",
+      "sector": "Other"
     },
     {
       "id": "5bcbd72da0abffc6",
@@ -2783,7 +2944,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "r-and-f-property-australia"
+      "incident_key": "r-and-f-property-australia",
+      "sector": "Retail & E-Commerce"
     },
     {
       "id": "9297d67611167b49",
@@ -2800,7 +2962,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "company-404"
+      "incident_key": "company-404",
+      "sector": ""
     },
     {
       "id": "fd0c53428c5dfae6",
@@ -2817,7 +2980,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "company-402"
+      "incident_key": "company-402",
+      "sector": ""
     },
     {
       "id": "0c6dc657178b7aad",
@@ -2834,7 +2998,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "company-400"
+      "incident_key": "company-400",
+      "sector": ""
     },
     {
       "id": "79acec2a3a23a2e1",
@@ -2851,7 +3016,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "company-399"
+      "incident_key": "company-399",
+      "sector": ""
     },
     {
       "id": "7ef6ebe05d697b96",
@@ -2868,7 +3034,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "company-398"
+      "incident_key": "company-398",
+      "sector": ""
     },
     {
       "id": "035be9523edc43ed",
@@ -2885,7 +3052,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "company-395"
+      "incident_key": "company-395",
+      "sector": ""
     },
     {
       "id": "667f71ace6c85558",
@@ -2902,7 +3070,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "company-394"
+      "incident_key": "company-394",
+      "sector": ""
     },
     {
       "id": "8c5abff5938cfd96",
@@ -2919,7 +3088,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "company-393"
+      "incident_key": "company-393",
+      "sector": ""
     },
     {
       "id": "904fca598a08af34",
@@ -2936,7 +3106,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "company-391"
+      "incident_key": "company-391",
+      "sector": ""
     },
     {
       "id": "4e0c3b8b8f0c068d",
@@ -2953,7 +3124,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "company-390"
+      "incident_key": "company-390",
+      "sector": ""
     },
     {
       "id": "25d23fc7710d343d",
@@ -2970,7 +3142,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "company-389"
+      "incident_key": "company-389",
+      "sector": ""
     },
     {
       "id": "a89a6c70da8f31ca",
@@ -2987,7 +3160,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "company-388"
+      "incident_key": "company-388",
+      "sector": ""
     },
     {
       "id": "e44bdbbae09156ae",
@@ -3004,7 +3178,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "company-387"
+      "incident_key": "company-387",
+      "sector": ""
     },
     {
       "id": "e17b5c8b62303195",
@@ -3021,7 +3196,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "company-386"
+      "incident_key": "company-386",
+      "sector": ""
     },
     {
       "id": "1b15c638462fd1f1",
@@ -3038,7 +3214,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "company-383"
+      "incident_key": "company-383",
+      "sector": ""
     },
     {
       "id": "56972add1d5c7b41",
@@ -3055,7 +3232,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "company-382"
+      "incident_key": "company-382",
+      "sector": ""
     },
     {
       "id": "0d1d93a81c4c1dfa",
@@ -3072,7 +3250,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "company-381"
+      "incident_key": "company-381",
+      "sector": ""
     },
     {
       "id": "becdbc35b0a9ca52",
@@ -3089,7 +3268,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "aerasmedical-com"
+      "incident_key": "aerasmedical-com",
+      "sector": "Healthcare"
     },
     {
       "id": "9662865015e00047",
@@ -3106,7 +3286,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "the-accounting-and-business-coach"
+      "incident_key": "the-accounting-and-business-coach",
+      "sector": "Professional Services"
     },
     {
       "id": "5227b66eb4247c74",
@@ -3123,7 +3304,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "hospital-santa-teresinha"
+      "incident_key": "hospital-santa-teresinha",
+      "sector": "Healthcare"
     },
     {
       "id": "bc7dc887a9ccbb11",
@@ -3140,7 +3322,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "biodiff"
+      "incident_key": "biodiff",
+      "sector": "Healthcare"
     },
     {
       "id": "57edc34923493164",
@@ -3157,7 +3340,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "balderip-com"
+      "incident_key": "balderip-com",
+      "sector": "Other"
     },
     {
       "id": "2dd271a3c1502ad3",
@@ -3174,7 +3358,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "bach-health"
+      "incident_key": "bach-health",
+      "sector": "Healthcare"
     },
     {
       "id": "ef3333a8d5bad874",
@@ -3191,7 +3376,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "abeonatherapeutics-com"
+      "incident_key": "abeonatherapeutics-com",
+      "sector": "Healthcare"
     },
     {
       "id": "14dbb03bacb8fbb0",
@@ -3208,7 +3394,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "bondturner-com"
+      "incident_key": "bondturner-com",
+      "sector": "Financial Services"
     },
     {
       "id": "a6393c8de6c73ba8",
@@ -3225,7 +3412,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "careforth-com"
+      "incident_key": "careforth-com",
+      "sector": "Healthcare"
     },
     {
       "id": "d37bd03b076fa44d",
@@ -3242,7 +3430,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "channelpartners-com"
+      "incident_key": "channelpartners-com",
+      "sector": "Technology"
     },
     {
       "id": "bb4fe8ff54e9d82c",
@@ -3259,7 +3448,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "cheservices-com"
+      "incident_key": "cheservices-com",
+      "sector": "Professional Services"
     },
     {
       "id": "7d4e144e59d12050",
@@ -3276,7 +3466,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "clarionsolicitors-com"
+      "incident_key": "clarionsolicitors-com",
+      "sector": "Professional Services"
     },
     {
       "id": "defff9f2d2f06d30",
@@ -3293,7 +3484,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "cny-fertility"
+      "incident_key": "cny-fertility",
+      "sector": "Healthcare"
     },
     {
       "id": "28717f0c21af0381",
@@ -3310,7 +3502,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "complete-care-com"
+      "incident_key": "complete-care-com",
+      "sector": "Healthcare"
     },
     {
       "id": "ca23433bd1f50c28",
@@ -3327,7 +3520,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "cybercoders-com"
+      "incident_key": "cybercoders-com",
+      "sector": "Technology"
     },
     {
       "id": "e132e79bc1889007",
@@ -3344,7 +3538,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "datainnovations-com"
+      "incident_key": "datainnovations-com",
+      "sector": "Technology"
     },
     {
       "id": "3f000b6a7a970103",
@@ -3361,7 +3556,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "eip-com"
+      "incident_key": "eip-com",
+      "sector": "Technology"
     },
     {
       "id": "1150610e3c88ab7d",
@@ -3378,7 +3574,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "espiredental-com"
+      "incident_key": "espiredental-com",
+      "sector": "Healthcare"
     },
     {
       "id": "bc52071d87f5579a",
@@ -3395,7 +3592,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "farrer-co-uk"
+      "incident_key": "farrer-co-uk",
+      "sector": "Professional Services"
     },
     {
       "id": "615bd8bb9c290a51",
@@ -3412,7 +3610,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "footanstey-com"
+      "incident_key": "footanstey-com",
+      "sector": "Retail & E-Commerce"
     },
     {
       "id": "989a23ff19c62c7e",
@@ -3429,7 +3628,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "taylor-rose-co-uk"
+      "incident_key": "taylor-rose-co-uk",
+      "sector": "Professional Services"
     },
     {
       "id": "89eb9e417381f4e3",
@@ -3446,7 +3646,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "thompsons-scotland-co-uk"
+      "incident_key": "thompsons-scotland-co-uk",
+      "sector": "Professional Services"
     },
     {
       "id": "c295182fb588593f",
@@ -3480,7 +3681,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "waverly-health-center"
+      "incident_key": "waverly-health-center",
+      "sector": "Healthcare"
     },
     {
       "id": "8d97b169a4b5a6e1",
@@ -3497,7 +3699,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "uwharrie-capital"
+      "incident_key": "uwharrie-capital",
+      "sector": "Financial Services"
     },
     {
       "id": "7f891175633d1482",
@@ -3514,7 +3717,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "mussap-m-tua-d-assegurances"
+      "incident_key": "mussap-m-tua-d-assegurances",
+      "sector": "Financial Services"
     },
     {
       "id": "3ec3a55d8674c628",
@@ -3531,7 +3735,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "inspiria"
+      "incident_key": "inspiria",
+      "sector": ""
     },
     {
       "id": "76188ffbc9ca2127",
@@ -3548,7 +3753,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "hoglund-and-mrozik-p-l-l-c"
+      "incident_key": "hoglund-and-mrozik-p-l-l-c",
+      "sector": "Professional Services"
     },
     {
       "id": "069e3239507ec511",
@@ -3565,7 +3771,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "aereo-leste"
+      "incident_key": "aereo-leste",
+      "sector": "Transportation"
     },
     {
       "id": "72a56411f51422ab",
@@ -3582,7 +3789,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "c-r-laurence-co"
+      "incident_key": "c-r-laurence-co",
+      "sector": "Manufacturing"
     },
     {
       "id": "e1e828c390236b96",
@@ -3599,7 +3807,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "lincoln-gustafson-and-cercos"
+      "incident_key": "lincoln-gustafson-and-cercos",
+      "sector": "Professional Services"
     },
     {
       "id": "2cf36cec502ec6fb",
@@ -3616,7 +3825,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "vanda-pharmaceuticals"
+      "incident_key": "vanda-pharmaceuticals",
+      "sector": "Healthcare"
     },
     {
       "id": "96d2f9615f7bd954",
@@ -3633,7 +3843,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "clinchoice"
+      "incident_key": "clinchoice",
+      "sector": "Healthcare"
     },
     {
       "id": "59e0385a81826652",
@@ -3650,7 +3861,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "veracyte"
+      "incident_key": "veracyte",
+      "sector": "Healthcare"
     },
     {
       "id": "f85e31380699650c",
@@ -3667,7 +3879,8 @@
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
       "exact_source_link": false,
-      "incident_key": "biomarin"
+      "incident_key": "biomarin",
+      "sector": "Healthcare"
     },
     {
       "id": "b608b38c77ef9486",
@@ -3684,7 +3897,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "incident_key": "grupo-prilux"
+      "incident_key": "grupo-prilux",
+      "sector": "Manufacturing"
     },
     {
       "id": "311065a6506cd12d",
@@ -4213,98 +4427,6 @@
       "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "cisa_vendor": "Microsoft",
       "cisa_product": "Windows"
-    },
-    {
-      "id": "fb03a33894ddfdaf",
-      "source": "California Attorney General",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Enara Health, Inc.",
-      "summary": "Official California AG breach filing. Breach date(s): 09/10/2026. Reported: 12/16/2026. The public list does not state affected count or data categories; see the official notice.",
-      "country": "US",
-      "us_state": "CA",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634586",
-      "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true,
-      "incident_key": "enara-health",
-      "ca_breach_dates": [
-        "2026-09-10"
-      ]
-    },
-    {
-      "id": "37ba6b7af33dae24",
-      "source": "California Attorney General",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Designmodo Inc.",
-      "summary": "Official California AG breach filing. Breach date(s): 11/01/2026, 11/30/2026. Reported: 12/16/2026. The public list does not state affected count or data categories; see the official notice.",
-      "country": "US",
-      "us_state": "CA",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634532",
-      "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true,
-      "incident_key": "designmodo",
-      "ca_breach_dates": [
-        "2026-11-01",
-        "2026-11-30"
-      ]
-    },
-    {
-      "id": "8d68919cca8faa0f",
-      "source": "Ransomware.live",
-      "severity": "MEDIUM",
-      "title": "Avionics Test & Analysis Corporation — Unknown",
-      "summary": "Sector: Manufacturing | Country: US.",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-15T22:45:46.048032+00:00",
-      "us_state": "",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false,
-      "incident_key": "avionics-test-and-analysis"
-    },
-    {
-      "id": "ea5598d401d3d32e",
-      "source": "Ransomware.live",
-      "severity": "MEDIUM",
-      "title": "Assured Storm Protection — Unknown",
-      "summary": "Sector: Other | Country: US.",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-15T20:54:09.027827+00:00",
-      "us_state": "",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false,
-      "incident_key": "assured-storm-protection"
-    },
-    {
-      "id": "d90fe824202d0d47",
-      "source": "Ransomware.live",
-      "severity": "MEDIUM",
-      "title": "A la mode — Unknown",
-      "summary": "Sector: Retail & E-Commerce | Country: US.",
-      "country": "US",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://www.ransomware.live/",
-      "published_at": "2026-12-15T20:52:26.946141+00:00",
-      "us_state": "",
-      "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim",
-      "exact_source_link": false,
-      "incident_key": "a-la-mode"
     },
     {
       "id": "0975722e5ae55e91",
