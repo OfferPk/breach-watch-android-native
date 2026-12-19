@@ -19,8 +19,13 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import com.breachwatch.app.ui.theme.BadgeStyle
 import com.breachwatch.app.ui.theme.BreachWatchTokens
+import com.breachwatch.app.ui.theme.LocalBreachColors
+import com.breachwatch.app.ui.theme.NewBadge
+import com.breachwatch.app.ui.theme.TokenBadge
+import com.breachwatch.app.ui.theme.severityStyle
+import com.breachwatch.app.ui.theme.verificationStyle
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -124,13 +129,8 @@ fun VictimWarningLanguagePicker(alert: BreachAlert, onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun DetailBadge(text: String, color: Color) {
-    Box(
-        Modifier.background(color.copy(alpha = 0.2f), RoundedCornerShape(20.dp))
-            .padding(horizontal = 8.dp, vertical = 2.dp)
-    ) {
-        Text(text, color = color, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-    }
+private fun DetailBadge(text: String, style: BadgeStyle) {
+    TokenBadge(text, style)
 }
 
 @Composable
@@ -140,7 +140,7 @@ private fun DetailRow(label: String, value: String) {
             label, color = BreachWatchTokens.Muted, fontSize = 13.sp,
             modifier = Modifier.width(130.dp)
         )
-        Text(value, color = Color.White, fontSize = 13.sp, modifier = Modifier.weight(1f))
+        Text(value, color = BreachWatchTokens.OnSurface, fontSize = 13.sp, modifier = Modifier.weight(1f))
     }
 }
 
@@ -160,18 +160,10 @@ fun AlertDetailSheet(
     val context = LocalContext.current
     var showLanguagePicker by remember(alert.id) { mutableStateOf(false) }
     val displaySeverity = BreachMetadata.displaySeverity(alert)
-    val badgeColor = when (displaySeverity) {
-        "CRITICAL", "HIGH" -> BreachWatchTokens.Critical
-        "MEDIUM" -> BreachWatchTokens.Warning
-        else -> BreachWatchTokens.Ok
-    }
+    val badgeStyle = severityStyle(displaySeverity, LocalBreachColors.current)
     val verification = BreachMetadata.verificationLabel(alert)
-    val verificationColor = when (verification) {
-        "Verified", "Official US Filing" -> BreachWatchTokens.Ok
-        "CISA KEV" -> BreachWatchTokens.InfoSoft
-        "Ransomware Claim", "Unverified (HIBP)" -> BreachWatchTokens.Warning
-        else -> BreachWatchTokens.Primary
-    }
+    val verificationBadgeStyle =
+        verificationStyle(verification, LocalBreachColors.current)
     val labels = BreachMetadata.dataTypeLabels(alert)
     val sourceUrl = BreachMetadata.safeSourceUrl(alert)
     val criticalReasons = BreachMetadata.criticalReasons(alert)
@@ -189,20 +181,12 @@ fun AlertDetailSheet(
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                DetailBadge(displaySeverity, badgeColor)
+                DetailBadge(displaySeverity, badgeStyle)
                 Spacer(Modifier.width(8.dp))
-                DetailBadge(verification, verificationColor)
+                DetailBadge(verification, verificationBadgeStyle)
                 if (BreachMetadata.isNew24h(alert)) {
                     Spacer(Modifier.width(8.dp))
-                    Box(
-                        Modifier.background(BreachWatchTokens.Critical, RoundedCornerShape(20.dp))
-                            .padding(horizontal = 8.dp, vertical = 2.dp)
-                    ) {
-                        Text(
-                            "NEW", color = Color.White,
-                            fontSize = 11.sp, fontWeight = FontWeight.Bold
-                        )
-                    }
+                    NewBadge()
                 }
                 Spacer(Modifier.weight(1f))
                 IconButton(onClick = onDismiss) {
@@ -213,7 +197,7 @@ fun AlertDetailSheet(
                 }
             }
             Text(
-                alert.title, color = Color.White,
+                alert.title, color = BreachWatchTokens.OnSurface,
                 fontWeight = FontWeight.Bold, fontSize = 19.sp
             )
             if (alert.summary.isNotBlank()) {
@@ -227,7 +211,7 @@ fun AlertDetailSheet(
                     color = BreachWatchTokens.CriticalSoft, fontSize = 13.sp
                 )
             }
-            HorizontalDivider(color = BreachWatchTokens.SurfaceVariant)
+            HorizontalDivider(color = BreachWatchTokens.Divider)
             DetailRow(
                 "Country / state",
                 if (BreachMetadata.isUs(alert)) {
@@ -348,7 +332,7 @@ fun AlertDetailSheet(
             }
             Text(
                 "Exposed data types (labels only)",
-                color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 14.sp
+                color = BreachWatchTokens.OnSurface, fontWeight = FontWeight.SemiBold, fontSize = 14.sp
             )
             if (labels.isEmpty()) {
                 Text(
@@ -376,10 +360,10 @@ fun AlertDetailSheet(
                 }
             }
             Text(BreachMetadata.safetyAdvice(alert), color = BreachWatchTokens.OnSurfaceVariant, fontSize = 13.sp)
-            HorizontalDivider(color = BreachWatchTokens.SurfaceVariant)
+            HorizontalDivider(color = BreachWatchTokens.Divider)
             Text(
                 "Immediate Actions",
-                color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 15.sp
+                color = BreachWatchTokens.OnSurface, fontWeight = FontWeight.SemiBold, fontSize = 15.sp
             )
             BreachMetadata.immediateActions(alert).forEach { action ->
                 Text(
@@ -388,10 +372,10 @@ fun AlertDetailSheet(
                 )
             }
             if (related.isNotEmpty()) {
-                HorizontalDivider(color = BreachWatchTokens.SurfaceVariant)
+                HorizontalDivider(color = BreachWatchTokens.Divider)
                 Text(
                     "Related official notices",
-                    color = Color.White, fontWeight = FontWeight.SemiBold,
+                    color = BreachWatchTokens.OnSurface, fontWeight = FontWeight.SemiBold,
                     fontSize = 15.sp
                 )
                 Text(
@@ -419,7 +403,7 @@ fun AlertDetailSheet(
                 }
             }
             if (possibleReports.isNotEmpty() || possibleFilings.isNotEmpty()) {
-                HorizontalDivider(color = BreachWatchTokens.SurfaceVariant)
+                HorizontalDivider(color = BreachWatchTokens.Divider)
                 possibleReports.forEach { other ->
                     Text(
                         "Possible related report (not confirmed same " +
@@ -442,9 +426,9 @@ fun AlertDetailSheet(
                     }
                 }
             }
-            HorizontalDivider(color = BreachWatchTokens.SurfaceVariant)
+            HorizontalDivider(color = BreachWatchTokens.Divider)
             Text(
-                "Actions", color = Color.White,
+                "Actions", color = BreachWatchTokens.OnSurface,
                 fontWeight = FontWeight.SemiBold, fontSize = 15.sp
             )
             FlowRow(
@@ -489,7 +473,7 @@ fun AlertDetailSheet(
                 Checkbox(checked = reviewed, onCheckedChange = onReviewedChange)
                 Text(
                     if (reviewed) "Reviewed ✓" else "Mark reviewed",
-                    color = if (reviewed) BreachWatchTokens.Muted else Color.White,
+                    color = if (reviewed) BreachWatchTokens.Muted else BreachWatchTokens.OnSurface,
                     fontSize = 14.sp
                 )
             }
@@ -500,7 +484,7 @@ fun AlertDetailSheet(
                     "bank/company; sharing it adds a record in Watchlist > " +
                     "Report History. Neither contains personal data values — " +
                     "labels and counts only.",
-                color = Color.Gray, fontSize = 12.sp
+                color = BreachWatchTokens.Muted, fontSize = 12.sp
             )
         }
     }
@@ -555,11 +539,7 @@ fun GroupDetailSheet(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 DetailBadge(
                     group.severity,
-                    when (group.severity) {
-                        "CRITICAL", "HIGH" -> BreachWatchTokens.Critical
-                        "MEDIUM" -> BreachWatchTokens.Warning
-                        else -> BreachWatchTokens.Ok
-                    }
+                    severityStyle(group.severity, LocalBreachColors.current)
                 )
                 Spacer(Modifier.width(8.dp))
                 Text(
@@ -576,7 +556,7 @@ fun GroupDetailSheet(
                 }
             }
             Text(
-                group.displayName, color = Color.White,
+                group.displayName, color = BreachWatchTokens.OnSurface,
                 fontWeight = FontWeight.Bold, fontSize = 19.sp
             )
             if (group.disagrees) {
@@ -590,10 +570,10 @@ fun GroupDetailSheet(
                 color = BreachWatchTokens.Muted, fontSize = 12.sp
             )
             group.notices.forEach { notice ->
-                HorizontalDivider(color = BreachWatchTokens.SurfaceVariant)
+                HorizontalDivider(color = BreachWatchTokens.Divider)
                 Text(
                     IncidentGrouping.noticeLine(notice),
-                    color = Color.White, fontWeight = FontWeight.SemiBold,
+                    color = BreachWatchTokens.OnSurface, fontWeight = FontWeight.SemiBold,
                     fontSize = 14.sp
                 )
                 BreachMetadata.cautionLine(notice)?.let {
@@ -620,7 +600,7 @@ fun GroupDetailSheet(
                 }
             }
             if (possibleReports.isNotEmpty()) {
-                HorizontalDivider(color = BreachWatchTokens.SurfaceVariant)
+                HorizontalDivider(color = BreachWatchTokens.Divider)
                 possibleReports.forEach { other ->
                     Text(
                         "Possible related report (not confirmed same incident): ${other.title} — ${other.source}, " +
@@ -630,10 +610,10 @@ fun GroupDetailSheet(
                 }
             }
             val top = group.notices.first()
-            HorizontalDivider(color = BreachWatchTokens.SurfaceVariant)
+            HorizontalDivider(color = BreachWatchTokens.Divider)
             Text(
                 "Immediate Actions (from the ${IncidentGrouping.shortSource(top)} notice)",
-                color = Color.White, fontWeight = FontWeight.SemiBold,
+                color = BreachWatchTokens.OnSurface, fontWeight = FontWeight.SemiBold,
                 fontSize = 15.sp
             )
             BreachMetadata.immediateActions(top).forEach { action ->
@@ -683,7 +663,7 @@ fun CisaClusterSheet(
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Text(
-                cluster.name, color = Color.White,
+                cluster.name, color = BreachWatchTokens.OnSurface,
                 fontWeight = FontWeight.Bold, fontSize = 19.sp
             )
             Text(
@@ -693,9 +673,9 @@ fun CisaClusterSheet(
                 color = BreachWatchTokens.Muted, fontSize = 13.sp
             )
             cluster.entries.forEach { entry ->
-                HorizontalDivider(color = BreachWatchTokens.SurfaceVariant)
+                HorizontalDivider(color = BreachWatchTokens.Divider)
                 Text(
-                    entry.title, color = Color.White,
+                    entry.title, color = BreachWatchTokens.OnSurface,
                     fontWeight = FontWeight.SemiBold, fontSize = 14.sp
                 )
                 Text(

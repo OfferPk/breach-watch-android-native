@@ -6,7 +6,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -18,6 +17,8 @@ import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 import java.time.Instant
+import com.breachwatch.app.ui.theme.BreachWatchTokens
+import com.breachwatch.app.ui.theme.LocalBreachColors
 
 /**
  * Link Scanner screen + RDAP age lookup (v3.2 safety batch).
@@ -118,7 +119,7 @@ fun LinkScannerScreen(sharedUrl: String?, onSharedConsumed: () -> Unit) {
                 "WhatsApp/SMS/Chrome to Breach Watch. The link " +
                 "itself is never opened; only the domain name " +
                 "is sent to RDAP to check its age.",
-            color = Color(0xFF94A3B8)
+            color = BreachWatchTokens.Muted
         )
         OutlinedTextField(
             value = input,
@@ -145,10 +146,11 @@ fun LinkScannerScreen(sharedUrl: String?, onSharedConsumed: () -> Unit) {
         result?.let { r ->
             val color = when {
                 r.verdict == LinkScanLogic.VERDICT_HIGH ->
-                    Color(0xFFEF4444)
+                    LocalBreachColors.current.linkRiskText
                 r.verdict == LinkScanLogic.VERDICT_CAUTION ||
-                    r.incomplete -> Color(0xFFF59E0B)
-                else -> Color(0xFF94A3B8)
+                    r.incomplete ->
+                    LocalBreachColors.current.linkCautionText
+                else -> BreachWatchTokens.Muted
             }
             val urduLine = when {
                 r.verdict == LinkScanLogic.VERDICT_HIGH ->
@@ -163,7 +165,7 @@ fun LinkScannerScreen(sharedUrl: String?, onSharedConsumed: () -> Unit) {
                         "ضمانت نہیں ہے۔"
             }
             Surface(
-                color = Color(0xFF111827),
+                color = BreachWatchTokens.Surface,
                 shape = MaterialTheme.shapes.medium,
                 modifier = Modifier.semantics {
                     liveRegion = LiveRegionMode.Polite
@@ -177,19 +179,19 @@ fun LinkScannerScreen(sharedUrl: String?, onSharedConsumed: () -> Unit) {
                         r.verdict, color = color,
                         style = MaterialTheme.typography.titleMedium
                     )
-                    Text(urduLine, color = Color.White)
+                    Text(urduLine, color = BreachWatchTokens.OnSurface)
                     if (r.incomplete) {
                         Text(
                             "CHECK INCOMPLETE · جانچ ادھوری ہے۔ " +
                                 "Some part could not be verified, " +
                                 "so this is not a clean pass.",
-                            color = Color(0xFFF59E0B)
+                            color = BreachWatchTokens.Warning
                         )
                     }
                     if (r.registrableDomain.isNotEmpty()) {
                         Text(
                             "Real domain: ${r.registrableDomain}",
-                            color = Color.White,
+                            color = BreachWatchTokens.OnSurface,
                             style = MaterialTheme.typography.titleSmall
                         )
                     }
@@ -198,31 +200,31 @@ fun LinkScannerScreen(sharedUrl: String?, onSharedConsumed: () -> Unit) {
                     ) {
                         Text(
                             "Full host: ${r.domain}",
-                            color = Color(0xFFCBD5E1)
+                            color = BreachWatchTokens.OnSurfaceVariant
                         )
                     }
                     if (r.decodedDomain.isNotEmpty()) {
                         Text(
                             "Decoded domain: ${r.decodedDomain}",
-                            color = Color(0xFFCBD5E1)
+                            color = BreachWatchTokens.OnSurfaceVariant
                         )
                     }
                     Text(
                         "Protocol: ${r.protocol}",
-                        color = Color(0xFFCBD5E1)
+                        color = BreachWatchTokens.OnSurfaceVariant
                     )
                     Text(
                         "Domain age: " + (r.domainAgeDays?.let {
                             "about $it days"
                         } ?: "could not be verified"),
-                        color = Color(0xFFCBD5E1)
+                        color = BreachWatchTokens.OnSurfaceVariant
                     )
                 }
             }
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(r.checks) { check ->
                     Surface(
-                        color = Color(0xFF111827),
+                        color = BreachWatchTokens.Surface,
                         shape = MaterialTheme.shapes.medium
                     ) {
                         Column(Modifier.padding(12.dp)) {
@@ -238,12 +240,12 @@ fun LinkScannerScreen(sharedUrl: String?, onSharedConsumed: () -> Unit) {
                                 color = if (check.flagged ||
                                     check.unknown
                                 ) {
-                                    Color(0xFFF59E0B)
+                                    BreachWatchTokens.Warning
                                 } else {
-                                    Color(0xFF94A3B8)
+                                    BreachWatchTokens.Muted
                                 }
                             )
-                            Text(check.detail, color = Color(0xFFCBD5E1))
+                            Text(check.detail, color = BreachWatchTokens.OnSurfaceVariant)
                         }
                     }
                 }
@@ -257,7 +259,7 @@ fun LinkScannerScreen(sharedUrl: String?, onSharedConsumed: () -> Unit) {
                             "شناختی کارڈ نمبر یا کارڈ کی تفصیل " +
                             "کبھی نہ دیں۔ اصل ایپ خود کھولیں یا " +
                             "اصل ویب سائٹ خود لکھیں۔",
-                        color = Color(0xFFF59E0B)
+                        color = BreachWatchTokens.Warning
                     )
                 }
             }

@@ -9,8 +9,9 @@
         android:allowBackup="true"
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
-        android:label="Breach Watch"
-        android:theme="@android:style/Theme.Material.NoActionBar">
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.BreachWatch">
 
         <activity
             android:name=".MainActivity"

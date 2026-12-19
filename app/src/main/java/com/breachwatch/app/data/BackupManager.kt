@@ -167,6 +167,12 @@ object BackupManager {
                 put("quietHoursWindow", "23:00-07:00")
                 put("usaOnly", WatchlistStore.usaOnly(context))
             })
+            // v3.2.1 C-Token: additive appearance field, schema
+            // stays 2 so older apps ignore it and older backups
+            // without it keep the current theme on restore.
+            put("appearancePreferences", JSONObject().apply {
+                put("themeMode", AppearanceStore.themeMode(context).wireValue)
+            })
             put("reviewedAlertIds", JSONArray(ReviewedStore.reviewedIds(context).toList()))
             val saved = JSONArray()
             savedAlerts(context).forEach { saved.put(alertToJson(it)) }
@@ -302,6 +308,18 @@ object BackupManager {
                 WatchlistStore.setUsaOnly(context, prefs.optBoolean("usaOnly", true))
             }
         }
+        // Appearance: a stated valid theme wins in both modes;
+        // absent (older backup) or damaged value keeps current.
+        val backupThemeRaw = root.optJSONObject("appearancePreferences")
+            ?.let { prefs ->
+                if (prefs.has("themeMode") && !prefs.isNull("themeMode")) {
+                    prefs.opt("themeMode") as? String
+                } else null
+            }
+        val restoredTheme = AppearanceStore.themeAfterRestore(
+            backupThemeRaw, AppearanceStore.themeMode(context)
+        )
+        AppearanceStore.setThemeMode(context, restoredTheme)
         // Report history
         val finalHistory = when {
             backupHistory == null -> ReportHistoryStore.entries(context)
@@ -372,6 +390,10 @@ object BackupManager {
         if (root.has("reportHistory") && !root.isNull("reportHistory") &&
             root.optJSONArray("reportHistory") == null
         ) bad("reportHistory")
+        if (root.has("appearancePreferences") &&
+            !root.isNull("appearancePreferences") &&
+            root.optJSONObject("appearancePreferences") == null
+        ) bad("appearancePreferences")
     }
 
     /** Last auto-backup write failure, for an honest UI line. */

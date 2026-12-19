@@ -15,6 +15,23 @@
    - Run **Breach Watch Feed Updater** to populate `docs/alerts.json`.
    - Run **Build Native Android APK** to auto-compile `app-debug.apk` in the cloud and download it from Artifacts.
 
+## v3.2.1 — C-Token: light mode, theme tokens, strings foundation
+
+The app now follows the phone theme by default (System), with
+Light and Dark pins in Watchlist > Appearance that apply at
+once without restart. Every screen colour comes from one
+measured dark/light token table (`BreachWatchTheme` +
+`BreachColors`): no hard-coded colours on screens, no
+alpha-tint badges, CRITICAL filled vs HIGH outlined, NEW as a
+yellow badge in both themes, reviewed cards on a readable
+reviewed surface instead of whole-card fading, and the share
+card (always dark branded) using the same measured badge
+pairs. Backups carry `appearancePreferences.themeMode`
+(schema stays 2; an older backup without the field keeps the
+current theme). `values/strings.xml` foundation started with
+English unchanged for the coming Urdu UI batch. Contrast for
+every text/border token pair is pinned by JVM tests.
+
 ## v3.2 — Tools safety, Batch A tests, retention guard
 
 Link Scan never says "SAFE" any more: a link that cannot be

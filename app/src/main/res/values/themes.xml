@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash/window colours match the light palette; the night
+     variant matches the dark palette. Compose takes over as
+     soon as the first frame draws. -->
+<resources>
+    <style name="Theme.BreachWatch" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#F8FAFC</item>
+        <item name="android:statusBarColor">#F8FAFC</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>
