@@ -1,55 +1,55 @@
 {
-  "updated_at": "2026-12-19T07:22:04.661Z",
+  "updated_at": "2026-12-19T08:32:54.395Z",
   "total_alerts": 250,
   "source_health": [
     {
       "source": "CISA KEV",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T07:21:20.731Z",
-      "last_success_at": "2026-12-19T07:21:20.731Z",
+      "last_attempt_at": "2026-12-19T08:32:52.560Z",
+      "last_success_at": "2026-12-19T08:32:52.560Z",
       "fetched_this_run": 40,
       "parsed_this_run": 1861,
       "newest_record_at": "2026-12-18T00:00:00.000Z",
-      "stored_count": 35,
+      "stored_count": 37,
       "error": ""
     },
     {
       "source": "HHS OCR HIPAA Breach Portal",
-      "status": "error",
-      "last_attempt_at": "2026-12-19T07:22:04.645Z",
-      "last_success_at": "2026-12-19T01:48:49.144Z",
-      "fetched_this_run": 0,
+      "status": "ok",
+      "last_attempt_at": "2026-12-19T08:32:54.380Z",
+      "last_success_at": "2026-12-19T08:32:54.380Z",
+      "fetched_this_run": 40,
       "parsed_this_run": 100,
       "newest_record_at": "2026-11-18T00:00:00.000Z",
       "stored_count": 25,
-      "error": "HHS OCR failed after 4 attempts: attempt 1 direct: HTTP 503 for https://ocrportal.hhs.gov/ocr/breach/breach_report_hip.jsf; attempt 1: HTTP 503 for https://ocrportal.hhs.gov/ocr/breach/breach_report.j"
+      "error": ""
     },
     {
       "source": "Texas Attorney General",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T07:21:21.693Z",
-      "last_success_at": "2026-12-19T07:21:21.693Z",
+      "last_attempt_at": "2026-12-19T08:32:53.144Z",
+      "last_success_at": "2026-12-19T08:32:53.144Z",
       "fetched_this_run": 40,
       "parsed_this_run": 738,
-      "newest_record_at": "2026-12-18T00:00:00.000Z",
-      "stored_count": 22,
-      "error": ""
-    },
-    {
-      "source": "California Attorney General",
-      "status": "ok",
-      "last_attempt_at": "2026-12-19T07:21:21.132Z",
-      "last_success_at": "2026-12-19T07:21:21.132Z",
-      "fetched_this_run": 40,
-      "parsed_this_run": 50,
       "newest_record_at": "2026-12-18T00:00:00.000Z",
       "stored_count": 20,
       "error": ""
     },
     {
+      "source": "California Attorney General",
+      "status": "ok",
+      "last_attempt_at": "2026-12-19T08:32:52.639Z",
+      "last_success_at": "2026-12-19T08:32:52.639Z",
+      "fetched_this_run": 40,
+      "parsed_this_run": 50,
+      "newest_record_at": "2026-12-18T00:00:00.000Z",
+      "stored_count": 19,
+      "error": ""
+    },
+    {
       "source": "Maine Attorney General",
       "status": "offline",
-      "last_attempt_at": "2026-12-19T07:21:20.793Z",
+      "last_attempt_at": "2026-12-19T08:32:52.503Z",
       "last_success_at": null,
       "fetched_this_run": 0,
       "parsed_this_run": 0,
@@ -60,8 +60,8 @@
     {
       "source": "Have I Been Pwned",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T07:21:21.036Z",
-      "last_success_at": "2026-12-19T07:21:21.036Z",
+      "last_attempt_at": "2026-12-19T08:32:52.536Z",
+      "last_success_at": "2026-12-19T08:32:52.536Z",
       "fetched_this_run": 4,
       "parsed_this_run": 1062,
       "newest_record_at": "2026-12-12T15:59:56.000Z",
@@ -71,19 +71,19 @@
     {
       "source": "Ransomware.live",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T07:21:21.167Z",
-      "last_success_at": "2026-12-19T07:21:21.167Z",
+      "last_attempt_at": "2026-12-19T08:32:53.331Z",
+      "last_success_at": "2026-12-19T08:32:53.331Z",
       "fetched_this_run": 52,
       "parsed_this_run": 100,
-      "newest_record_at": "2026-12-19T02:52:18.566Z",
-      "stored_count": 127,
+      "newest_record_at": "2026-12-19T04:02:11.375Z",
+      "stored_count": 128,
       "error": ""
     },
     {
       "source": "BleepingComputer",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T07:21:20.530Z",
-      "last_success_at": "2026-12-19T07:21:20.530Z",
+      "last_attempt_at": "2026-12-19T08:32:52.461Z",
+      "last_success_at": "2026-12-19T08:32:52.461Z",
       "fetched_this_run": 6,
       "parsed_this_run": 15,
       "newest_record_at": "2026-12-18T22:41:27.000Z",
@@ -93,7 +93,7 @@
     {
       "source": "crt.sh SSL Monitor",
       "status": "skipped",
-      "last_attempt_at": "2026-12-19T07:21:20.404Z",
+      "last_attempt_at": "2026-12-19T08:32:52.394Z",
       "last_success_at": null,
       "fetched_this_run": 0,
       "parsed_this_run": 0,
@@ -104,8 +104,8 @@
     {
       "source": "DataBreaches.net",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T07:21:20.824Z",
-      "last_success_at": "2026-12-19T07:21:20.824Z",
+      "last_attempt_at": "2026-12-19T08:32:52.539Z",
+      "last_success_at": "2026-12-19T08:32:52.539Z",
       "fetched_this_run": 5,
       "parsed_this_run": 10,
       "newest_record_at": "2026-12-18T14:07:54.000Z",
@@ -113,7 +113,61 @@
       "error": ""
     }
   ],
+  "feed_quality": {
+    "counted_at": "2026-12-19T08:32:54.395Z",
+    "total": 250,
+    "us": 188,
+    "country_not_stated": 26,
+    "known_non_us": 36,
+    "severity": {
+      "HIGH": 98,
+      "MEDIUM": 146,
+      "CRITICAL": 6
+    },
+    "exact_links": 97,
+    "listing_links": 153,
+    "by_source": {
+      "Ransomware.live": 128,
+      "BleepingComputer": 9,
+      "DataBreaches.net": 7,
+      "CISA KEV": 37,
+      "Texas Attorney General": 20,
+      "California Attorney General": 19,
+      "Have I Been Pwned": 5,
+      "HHS OCR HIPAA Breach Portal": 25
+    },
+    "duplicate_id_extra": 0,
+    "duplicate_notice_key_extra": 0,
+    "invented_label_records": 0,
+    "invented_label_occurrences": 0,
+    "incident_groups": 8,
+    "incident_group_records": 16,
+    "count_not_stated_official": {
+      "Texas Attorney General": 1,
+      "California Attorney General": 19
+    },
+    "warnings": [
+      "19 California AG notice(s) do not state an affected count"
+    ]
+  },
   "alerts": [
+    {
+      "id": "21595d5b69f6c8ae",
+      "source": "Ransomware.live",
+      "severity": "HIGH",
+      "title": "USPS — Sample Pack (10 datasets) — TheCabal",
+      "summary": "Sector: Government & Defense | Country: US.",
+      "country": "US",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://www.ransomware.live/",
+      "published_at": "2026-12-19T04:02:11.375310+00:00",
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "usps",
+      "exact_source_link": false
+    },
     {
       "id": "820ab978d379bdac",
       "source": "BleepingComputer",
@@ -443,7 +497,11 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152070",
       "published_at": "2026-12-18T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2027-01-01",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Acronis",
+      "cisa_product": "Acronis Backup"
     },
     {
       "id": "d17594393c9b6f1e",
@@ -463,7 +521,11 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152079",
       "published_at": "2026-12-18T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2027-01-01",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Acronis",
+      "cisa_product": "Acronis Backup"
     },
     {
       "id": "ede37f3a4c781458",
@@ -483,7 +545,11 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146888",
       "published_at": "2026-12-18T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-21",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Mitel",
+      "cisa_product": "MiCollab"
     },
     {
       "id": "e5e9b5913faecd76",
@@ -503,7 +569,11 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146879",
       "published_at": "2026-12-18T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-21",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Mitel",
+      "cisa_product": "MiCollab"
     },
     {
       "id": "598cba3f0278990d",
@@ -523,7 +593,11 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146868",
       "published_at": "2026-12-18T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-21",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Mitel",
+      "cisa_product": "MiCollab and MiVoice"
     },
     {
       "id": "3401bf9092f58d8d",
@@ -543,7 +617,11 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146859",
       "published_at": "2026-12-18T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-21",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Mitel",
+      "cisa_product": "MiCollab"
     },
     {
       "id": "eb3329d30e4c662e",
@@ -563,7 +641,11 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146857",
       "published_at": "2026-12-18T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-21",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Mitel",
+      "cisa_product": "MiCollab"
     },
     {
       "id": "b794bc4ddf40699d",
@@ -583,7 +665,11 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155117",
       "published_at": "2026-12-18T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-21",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Mitel",
+      "cisa_product": "MiCollab"
     },
     {
       "id": "96ca9b617122567c",
@@ -603,7 +689,11 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155111",
       "published_at": "2026-12-18T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-21",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Mitel",
+      "cisa_product": "MiCollab"
     },
     {
       "id": "03766bbcdf9d8893",
@@ -623,7 +713,11 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155112",
       "published_at": "2026-12-18T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-21",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Mitel",
+      "cisa_product": "MiCollab"
     },
     {
       "id": "a3e8db6185496d35",
@@ -976,7 +1070,10 @@
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634757",
       "published_at": "2026-12-18T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": "star-and-crescent-boat"
+      "incident_key": "star-and-crescent-boat",
+      "ca_breach_dates": [
+        "2026-10-27"
+      ]
     },
     {
       "id": "0cd97490fb596183",
@@ -993,7 +1090,10 @@
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634745",
       "published_at": "2026-12-18T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": "wild-health"
+      "incident_key": "wild-health",
+      "ca_breach_dates": [
+        "2026-10-03"
+      ]
     },
     {
       "id": "885948f5f15f3548",
@@ -1010,7 +1110,10 @@
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634744",
       "published_at": "2026-12-18T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": "too-lost"
+      "incident_key": "too-lost",
+      "ca_breach_dates": [
+        "2026-11-02"
+      ]
     },
     {
       "id": "4405e519d15acbdd",
@@ -1027,7 +1130,10 @@
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634743",
       "published_at": "2026-12-18T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": "orange-county-head-start"
+      "incident_key": "orange-county-head-start",
+      "ca_breach_dates": [
+        "2025-05-06"
+      ]
     },
     {
       "id": "48d6aa25a26a965c",
@@ -1044,7 +1150,11 @@
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634735",
       "published_at": "2026-12-18T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": "papa"
+      "incident_key": "papa",
+      "ca_breach_dates": [
+        "2026-10-02",
+        "2026-10-03"
+      ]
     },
     {
       "id": "91f535bbfde91998",
@@ -1061,7 +1171,10 @@
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634730",
       "published_at": "2026-12-18T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": "the-whiting-turner-contracting"
+      "incident_key": "the-whiting-turner-contracting",
+      "ca_breach_dates": [
+        "2026-11-12"
+      ]
     },
     {
       "id": "b9883d05dcadec77",
@@ -1078,7 +1191,11 @@
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634701",
       "published_at": "2026-12-18T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": "coinbase"
+      "incident_key": "coinbase",
+      "ca_breach_dates": [
+        "2026-10-19",
+        "2026-11-25"
+      ]
     },
     {
       "id": "7e24b2e366e6f120",
@@ -1095,7 +1212,10 @@
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634693",
       "published_at": "2026-12-18T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": "quest-diagnostics"
+      "incident_key": "quest-diagnostics",
+      "ca_breach_dates": [
+        "2026-10-12"
+      ]
     },
     {
       "id": "748bf6fbc5704d2b",
@@ -1112,7 +1232,10 @@
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634667",
       "published_at": "2026-12-18T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": "paradigm-press"
+      "incident_key": "paradigm-press",
+      "ca_breach_dates": [
+        "2026-08-15"
+      ]
     },
     {
       "id": "c1ab45d150902979",
@@ -1688,7 +1811,11 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-133146",
       "published_at": "2026-12-17T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-20",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Ping Identity",
+      "cisa_product": "PingAM"
     },
     {
       "id": "333fcff3485d3e70",
@@ -1708,7 +1835,11 @@
       "published_at": "2026-12-17T00:00:00.000Z",
       "exact_source_link": true,
       "ransomware_known": false,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-20",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Barracuda Networks",
+      "cisa_product": "Email Security Gateway (ESG)"
     },
     {
       "id": "94d0bcb5a62f3df2",
@@ -1728,7 +1859,11 @@
       "published_at": "2026-12-17T00:00:00.000Z",
       "exact_source_link": true,
       "ransomware_known": false,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-20",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Drupal",
+      "cisa_product": "Core"
     },
     {
       "id": "d944da8a4100f153",
@@ -1745,7 +1880,10 @@
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634659",
       "published_at": "2026-12-17T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": "leafwell"
+      "incident_key": "leafwell",
+      "ca_breach_dates": [
+        "2026-08-10"
+      ]
     },
     {
       "id": "9f36478ea19d3f8c",
@@ -1762,7 +1900,11 @@
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634657",
       "published_at": "2026-12-17T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": "scripps-health"
+      "incident_key": "scripps-health",
+      "ca_breach_dates": [
+        "2026-08-13",
+        "2026-08-14"
+      ]
     },
     {
       "id": "e8c6ea7e19e1e423",
@@ -1779,7 +1921,11 @@
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634656",
       "published_at": "2026-12-17T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": "yazio"
+      "incident_key": "yazio",
+      "ca_breach_dates": [
+        "2026-11-15",
+        "2026-11-16"
+      ]
     },
     {
       "id": "476dc28db14706d6",
@@ -1796,7 +1942,11 @@
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634653",
       "published_at": "2026-12-17T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": "iso-claims-services"
+      "incident_key": "iso-claims-services",
+      "ca_breach_dates": [
+        "2026-07-30",
+        "2026-11-04"
+      ]
     },
     {
       "id": "939e9603b674f0b8",
@@ -1830,7 +1980,11 @@
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634648",
       "published_at": "2026-12-17T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": "managed-care-inc-and-senior-care-options"
+      "incident_key": "managed-care-inc-and-senior-care-options",
+      "ca_breach_dates": [
+        "2026-05-13",
+        "2026-09-24"
+      ]
     },
     {
       "id": "251cd8bb805d4bc0",
@@ -3499,7 +3653,11 @@
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
       "ransomware_known": false,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-19",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Apple",
+      "cisa_product": "Multiple Products"
     },
     {
       "id": "4d12bb8df2fc2feb",
@@ -3519,7 +3677,11 @@
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
       "ransomware_known": false,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-19",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Apple",
+      "cisa_product": "Multiple Products"
     },
     {
       "id": "dbffd99d1a838c4d",
@@ -3539,7 +3701,11 @@
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
       "ransomware_known": false,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-30",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Google",
+      "cisa_product": "Chromium"
     },
     {
       "id": "cd81d5354f8681fd",
@@ -3559,7 +3725,11 @@
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
       "ransomware_known": false,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-19",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "SAP",
+      "cisa_product": "NetWeaver AS ABAP and ABAP Platform"
     },
     {
       "id": "46f49260ae766d6b",
@@ -3579,7 +3749,11 @@
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
       "ransomware_known": false,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-19",
+      "cisa_required_action": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+      "cisa_vendor": "Vercel",
+      "cisa_product": "Next.js"
     },
     {
       "id": "6b354f002a729420",
@@ -3599,7 +3773,11 @@
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
       "ransomware_known": false,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-19",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Claris",
+      "cisa_product": "FileMaker Server"
     },
     {
       "id": "19c056ab6d69efa7",
@@ -3619,7 +3797,11 @@
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
       "ransomware_known": false,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-19",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Veeam",
+      "cisa_product": "Service Provider Console"
     },
     {
       "id": "351d8d1d6d73917b",
@@ -3639,7 +3821,11 @@
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
       "ransomware_known": false,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-19",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Veeam",
+      "cisa_product": "Service Provider Console"
     },
     {
       "id": "c22711a79ffccc70",
@@ -3659,7 +3845,11 @@
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
       "ransomware_known": false,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-19",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "F5",
+      "cisa_product": "BIG-IP"
     },
     {
       "id": "e1977dcf7208979a",
@@ -3679,7 +3869,11 @@
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
       "ransomware_known": false,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-30",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Adobe",
+      "cisa_product": "Experience Manager"
     },
     {
       "id": "595ac151342c3dd2",
@@ -3699,7 +3893,11 @@
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
       "ransomware_known": false,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-19",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Liferay",
+      "cisa_product": "Portal and DXP"
     },
     {
       "id": "402f442f114f9ced",
@@ -3719,7 +3917,11 @@
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
       "ransomware_known": false,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-30",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Grafana",
+      "cisa_product": "Grafana"
     },
     {
       "id": "4489f96336440663",
@@ -3739,7 +3941,11 @@
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
       "ransomware_known": false,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-19",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Liferay",
+      "cisa_product": "Portal and DXP"
     },
     {
       "id": "f86d44f1dfd2bd61",
@@ -3759,7 +3965,11 @@
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
       "ransomware_known": false,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-19",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "ADOdb",
+      "cisa_product": "ADOdb"
     },
     {
       "id": "fc35eb666e876706",
@@ -3779,7 +3989,11 @@
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
       "ransomware_known": false,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-19",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Apache",
+      "cisa_product": "HTTP Server"
     },
     {
       "id": "aefe1766fc570859",
@@ -3799,7 +4013,11 @@
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
       "ransomware_known": false,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-30",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Liferay",
+      "cisa_product": "Portal and DXP"
     },
     {
       "id": "ee95a6edd3b2623e",
@@ -3819,7 +4037,11 @@
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
       "ransomware_known": false,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-19",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Argo Project",
+      "cisa_product": "Argo CD"
     },
     {
       "id": "a3c1152cd490b67d",
@@ -3839,7 +4061,11 @@
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
       "ransomware_known": false,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-19",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Apache",
+      "cisa_product": "Tomcat"
     },
     {
       "id": "80a2a9a77ff752ac",
@@ -3859,7 +4085,11 @@
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
       "ransomware_known": false,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-19",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Zyxel",
+      "cisa_product": "Multiple Firewalls"
     },
     {
       "id": "d376635580dc145a",
@@ -3879,7 +4109,11 @@
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
       "ransomware_known": false,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-19",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Fortinet",
+      "cisa_product": "FortiWeb"
     },
     {
       "id": "aefe16a1eb972550",
@@ -3899,7 +4133,11 @@
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
       "ransomware_known": false,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-19",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Cisco",
+      "cisa_product": "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software"
     },
     {
       "id": "5ddd6e19aeb3cd91",
@@ -3919,7 +4157,11 @@
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
       "ransomware_known": false,
-      "incident_key": ""
+      "incident_key": "",
+      "cisa_due_date": "2026-12-19",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Microsoft",
+      "cisa_product": "Windows"
     },
     {
       "id": "fb03a33894ddfdaf",
@@ -3936,7 +4178,10 @@
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634586",
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": "enara-health"
+      "incident_key": "enara-health",
+      "ca_breach_dates": [
+        "2026-09-10"
+      ]
     },
     {
       "id": "37ba6b7af33dae24",
@@ -3953,7 +4198,11 @@
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634532",
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
-      "incident_key": "designmodo"
+      "incident_key": "designmodo",
+      "ca_breach_dates": [
+        "2026-11-01",
+        "2026-11-30"
+      ]
     },
     {
       "id": "8d68919cca8faa0f",
@@ -4007,80 +4256,68 @@
       "incident_key": "a-la-mode"
     },
     {
-      "id": "83248e157971c194",
+      "id": "65c414ecec98c608",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "HIGH",
+      "ransomware_known": false,
+      "cisa_due_date": "2026-12-18",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "ONLYOFFICE",
+      "cisa_product": "Workspace",
+      "title": "ONLYOFFICE Workspace — CVE-2026-142119",
+      "summary": "ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability. ONLYOFFICE Workspace contains an insufficient verification of data authenticity vulnerability in Linux deployments running on Mono. The affected authentication page does not validate the integrity of ViewState data, allowing an unauthenticated remote attacker CISA due date: 2026-12-18.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142119",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "incident_key": "",
+      "exact_source_link": true
+    },
+    {
+      "id": "443d581b29789ed0",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "HIGH",
+      "ransomware_known": false,
+      "cisa_due_date": "2026-12-18",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Broadcom",
+      "cisa_product": "VMware vCenter Server",
+      "title": "Broadcom VMware vCenter Server — CVE-2026-123903",
+      "summary": "Broadcom VMware vCenter Server Improper Authentication Vulnerability. Broadcom VMware vCenter Server contains an improper authentication vulnerability in VMware Directory Service (vmdir). An unauthenticated remote attacker with network access to the affected service can bypass authentication and perform unauthorized privileged d CISA due date: 2026-12-18.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-123903",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "incident_key": "",
+      "exact_source_link": true
+    },
+    {
+      "id": "0d5a13d999bd4326",
       "source": "California Attorney General",
       "source_type": "Official US Filing",
       "verification_tier": "Official US Filing",
       "severity": "MEDIUM",
-      "title": "Morrison & Forester LLP",
+      "title": "Voya Financial Advisors, Inc.",
       "summary": "Official California AG breach filing. Breach date(s): Not listed. Reported: 12/15/2026. The public list does not state affected count or data categories; see the official notice.",
       "country": "US",
       "us_state": "CA",
       "data_types": [],
       "affected_count": 0,
-      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634405",
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634423",
       "published_at": "2026-12-15T00:00:00.000Z",
-      "incident_key": "morrison-and-forester-llp",
-      "exact_source_link": true
-    },
-    {
-      "id": "173a46c920ef0e2e",
-      "source": "California Attorney General",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Swatch Group",
-      "summary": "Official California AG breach filing. Breach date(s): 11/27/2026. Reported: 12/15/2026. The public list does not state affected count or data categories; see the official notice.",
-      "country": "US",
-      "us_state": "CA",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634380",
-      "published_at": "2026-12-15T00:00:00.000Z",
-      "incident_key": "swatch-group",
-      "exact_source_link": true
-    },
-    {
-      "id": "bc3df8deaebe3e35",
-      "source": "Texas Attorney General",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Wild Health, LLC",
-      "summary": "Official Texas AG breach filing BR-0005612. 615 Texans affected. Information types: Names, Medical / HIPAA, Other, Date of Birth.",
-      "country": "US",
-      "us_state": "TX",
-      "data_types": [
-        "Names",
-        "Medical / HIPAA",
-        "Other personal information",
-        "Date of Birth"
-      ],
-      "affected_count": 615,
-      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005612",
-      "published_at": "2026-12-15T00:00:00.000Z",
-      "incident_key": "wild-health",
-      "exact_source_link": true
-    },
-    {
-      "id": "a8f04eb9258a047c",
-      "source": "Texas Attorney General",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "State Bar of Texas",
-      "summary": "Official Texas AG breach filing BR-0005613. 3,431 Texans affected. Information types: Names, Addresses, Payment Card / Financial.",
-      "country": "US",
-      "us_state": "TX",
-      "data_types": [
-        "Names",
-        "Addresses",
-        "Payment Card / Financial"
-      ],
-      "affected_count": 3431,
-      "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005613",
-      "published_at": "2026-12-15T00:00:00.000Z",
-      "incident_key": "state-bar-of-texas",
+      "incident_key": "voya-financial-advisors",
       "exact_source_link": true
     },
     {
