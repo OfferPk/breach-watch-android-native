@@ -22,7 +22,13 @@ fun fakeAlert(
     publishedAt: String = "2026-12-19T00:00:00Z",
     url: String = "https://www.texasattorneygeneral.gov/consumer-protection",
     exactSourceLink: Boolean = false,
-    verificationTier: String = ""
+    verificationTier: String = "",
+    sourceType: String = "",
+    hibpVerified: Boolean? = null,
+    hibpKind: String? = null,
+    headlineCount: Long = 0,
+    headlineCountScope: String = "",
+    headlineCountApprox: Boolean = false
 ): BreachAlert = BreachAlert(
     id = id,
     source = source,
@@ -44,5 +50,11 @@ fun fakeAlert(
     cisaProduct = cisaProduct,
     caBreachDates = caBreachDates,
     caDetailStatus = caDetailStatus,
-    caNoticeCount = caNoticeCount
+    caNoticeCount = caNoticeCount,
+    sourceType = sourceType,
+    hibpVerified = hibpVerified,
+    hibpKind = hibpKind,
+    headlineCount = headlineCount,
+    headlineCountScope = headlineCountScope,
+    headlineCountApprox = headlineCountApprox
 )

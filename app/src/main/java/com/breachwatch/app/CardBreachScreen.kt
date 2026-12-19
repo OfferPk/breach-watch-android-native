@@ -217,28 +217,7 @@ fun CardBreachScreen(
                 a, filterState, reviewedIds, watchlistKeywords
             )
         }
-        when (sortMode) {
-            "IMPACT" -> grouped.sortedWith(
-                compareByDescending<IncidentGrouping.Group> { it.maxAffected }
-                    .thenByDescending { it.newestPublishedAt }
-            )
-            "UNREVIEWED" -> grouped.sortedWith(
-                compareBy<IncidentGrouping.Group> { g ->
-                    g.notices.all { it.id in reviewedIds }
-                }.thenByDescending { it.newestPublishedAt }
-            )
-            "DUE" -> grouped.sortedWith(
-                compareBy<IncidentGrouping.Group> { g ->
-                    g.notices.map { it.cisaDueDate }
-                        .filter { it.isNotBlank() }.minOrNull()
-                        ?: "9999-12-31"
-                }.thenByDescending { it.newestPublishedAt }
-            )
-            else -> grouped.sortedWith(
-                compareByDescending<IncidentGrouping.Group> { it.hasCritical }
-                    .thenByDescending { it.newestPublishedAt }
-            )
-        }
+        CardBreachFilter.sortGroups(grouped, sortMode, reviewedIds)
     }
     val filteredNoticeCount = groups.sumOf { it.matchingCount }
     // CISA cluster collapse over the filtered single CISA cards.
@@ -537,7 +516,7 @@ fun CardBreachScreen(
             text = if (modeFilter == "SAVED") {
                 "${groups.size} incidents · $filteredNoticeCount saved notices"
             } else {
-                "${groups.size} incidents · $filteredNoticeCount notices · Last sync: $updatedAt"
+                "${groups.size} incidents · $filteredNoticeCount notices · Feed updated: $updatedAt"
             },
             color = Color.Gray, fontSize = 12.sp,
             modifier = Modifier.padding(vertical = 6.dp)
@@ -956,6 +935,13 @@ fun CardBreachCard(
                 ) {
                     Text(dueBadge, color = dueColor, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                 }
+            }
+            BreachMetadata.hhsSubmissionAgeLabel(alert)?.let { hhsLine ->
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    hhsLine, color = BreachWatchTokens.Muted,
+                    style = MaterialTheme.typography.bodySmall
+                )
             }
             val criticalReasons = BreachMetadata.criticalReasons(alert)
             if (criticalReasons.isNotEmpty()) {

@@ -97,6 +97,12 @@ object BackupManager {
             put("ca_detail_status", a.caDetailStatus)
         }
         a.caNoticeCount?.let { put("ca_notice_count", it) }
+        // v3.2 additive headline fields (schema stays 2).
+        if (a.headlineCount > 0) {
+            put("headline_count", a.headlineCount)
+            put("headline_count_scope", a.headlineCountScope)
+            put("headline_count_approx", a.headlineCountApprox)
+        }
     }
 
     private fun alertFromJson(obj: JSONObject): BreachAlert = BreachAlert(
@@ -138,7 +144,10 @@ object BackupManager {
         caDetailStatus = obj.optString("ca_detail_status"),
         caNoticeCount = if (
             obj.has("ca_notice_count") && !obj.isNull("ca_notice_count")
-        ) obj.optLong("ca_notice_count") else null
+        ) obj.optLong("ca_notice_count") else null,
+        headlineCount = obj.optLong("headline_count", 0),
+        headlineCountScope = obj.optString("headline_count_scope"),
+        headlineCountApprox = obj.optBoolean("headline_count_approx", false)
     )
 
     // ---------- Backup schema ----------

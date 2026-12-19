@@ -172,4 +172,60 @@ object CardBreachFilter {
 
     fun highlightNeedsRelax(state: State, alert: BreachAlert): Boolean =
         relaxForHighlight(state, alert) != state
+
+    // ---- Feed filter + group sort (v3.2 Batch A extraction) ----
+    // Moved 1:1 out of the screens' remember {} blocks so the
+    // one pure filter place (this file, chosen in v3.1) also
+    // owns Feed severity/state/search and Card group sorting.
+    // No filter rule changed in the move.
+
+    /** Feed tab predicate: severity chip + search + state chip. */
+    fun feedMatches(
+        alert: BreachAlert,
+        severityFilter: String,
+        stateFilter: String,
+        query: String,
+        keywords: List<String>,
+        includeState: Boolean = true
+    ): Boolean {
+        val sevOk = when (severityFilter) {
+            "ALL" -> true
+            "WATCHLIST" -> WatchlistStore.matchesText(
+                keywords, "${alert.title} ${alert.summary} ${alert.source}"
+            )
+            else -> BreachMetadata.displaySeverity(alert) == severityFilter
+        }
+        val qOk = BreachMetadata.matchesSearch(alert, query)
+        val stateOk = !includeState || stateFilter == "ALL" ||
+            BreachMetadata.usStateKey(alert) == stateFilter
+        return sevOk && qOk && stateOk
+    }
+
+    /** Card Breach group sort modes, exactly as the screen had. */
+    fun sortGroups(
+        groups: List<IncidentGrouping.Group>,
+        sortMode: String,
+        reviewedIds: Set<String>
+    ): List<IncidentGrouping.Group> = when (sortMode) {
+        "IMPACT" -> groups.sortedWith(
+            compareByDescending<IncidentGrouping.Group> { it.maxAffected }
+                .thenByDescending { it.newestPublishedAt }
+        )
+        "UNREVIEWED" -> groups.sortedWith(
+            compareBy<IncidentGrouping.Group> { g ->
+                g.notices.all { it.id in reviewedIds }
+            }.thenByDescending { it.newestPublishedAt }
+        )
+        "DUE" -> groups.sortedWith(
+            compareBy<IncidentGrouping.Group> { g ->
+                g.notices.map { it.cisaDueDate }
+                    .filter { it.isNotBlank() }.minOrNull()
+                    ?: "9999-12-31"
+            }.thenByDescending { it.newestPublishedAt }
+        )
+        else -> groups.sortedWith(
+            compareByDescending<IncidentGrouping.Group> { it.hasCritical }
+                .thenByDescending { it.newestPublishedAt }
+        )
+    }
 }

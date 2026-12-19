@@ -50,6 +50,23 @@ object CriticalNotificationStore {
      * nothing is marked, so the alert is still notified on a later run
      * once permission is granted, instead of being silently dropped.
      */
+    /**
+     * Retention guard (v3.2): mark quiet-baselined critical ids
+     * as notified so the guard summary is the only notification
+     * they ever produce. Non-critical ids are not stored here.
+     */
+    fun markQuiet(context: Context, alerts: List<BreachAlert>) {
+        val criticalIds = alerts.filter {
+            BreachMetadata.displaySeverity(it) == "CRITICAL"
+        }.map { it.id }
+        if (criticalIds.isEmpty()) return
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val notified = prefs.getStringSet(KEY_NOTIFIED_IDS, emptySet())
+            ?.toMutableSet() ?: mutableSetOf()
+        notified.addAll(criticalIds)
+        prefs.edit().putStringSet(KEY_NOTIFIED_IDS, notified).apply()
+    }
+
     fun checkAndMark(context: Context, alerts: List<BreachAlert>, canNotify: Boolean): CriticalCheck {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val critical = alerts.filter {
