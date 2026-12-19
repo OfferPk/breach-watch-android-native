@@ -28,7 +28,8 @@ fun fakeAlert(
     hibpKind: String? = null,
     headlineCount: Long = 0,
     headlineCountScope: String = "",
-    headlineCountApprox: Boolean = false
+    headlineCountApprox: Boolean = false,
+    sector: String = ""
 ): BreachAlert = BreachAlert(
     id = id,
     source = source,
@@ -56,5 +57,6 @@ fun fakeAlert(
     hibpKind = hibpKind,
     headlineCount = headlineCount,
     headlineCountScope = headlineCountScope,
-    headlineCountApprox = headlineCountApprox
+    headlineCountApprox = headlineCountApprox,
+    sector = sector
 )

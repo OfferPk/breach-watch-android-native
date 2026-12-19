@@ -15,6 +15,28 @@
    - Run **Breach Watch Feed Updater** to populate `docs/alerts.json`.
    - Run **Build Native Android APK** to auto-compile `app-debug.apk` in the cloud and download it from Artifacts.
 
+## v3.2.3 — Sector (Batch B)
+
+Ransomware.live records carry an additive `sector` field in the
+source's own activity wording only — never guessed, and never
+on official filings (an HHS filing never gains "Healthcare").
+`Not Found`/`N/A`/blank become "Sector not stated"; stored
+records backfill from the strict summary pattern on the next
+feed run, idempotently, and `validate-feed` gates the field
+(ransomware-only, trimmed, ≤80 chars, never a placeholder or
+link). In the app: sector chips inside the Ransomware
+sub-filter with faceted counts summing to the ransomware base
+("Sector not stated" pinned last; Saved mode counts saved
+alerts), a Sector detail row with the unverified-claim
+caution, sector search (including "sector not stated"), sector
+lines in the report pack / copy advisory / share caption
+(stated only in the caption), and backup round-trip with
+schema still 2. Watchlist M18: sector is part of keyword
+matching through one shared match text, pinning the match the
+summary already gave. Summary wording, severity, KPI and sort
+are unchanged. Metadata labels and exact public source links
+only; no stolen data, no leak links, zero Firebase.
+
 ## v3.2.2 — ARTEX Urdu research-paper article
 
 The Feed shows an awareness-article card (آگاہی مضمون · Article),

@@ -92,6 +92,8 @@ fun CardBreachScreen(
     var stateFilter by remember { mutableStateOf("ALL") }
     var query by remember { mutableStateOf("") }
     var dueSoonOnly by remember { mutableStateOf(false) }
+    // Sector chip (v3.2.3): only inside Ransomware sub-filter.
+    var sectorFilter by remember { mutableStateOf("ALL") }
     var highlightRelaxed by remember { mutableStateOf(false) }
     var savedAlerts by remember { mutableStateOf(BackupManager.savedAlerts(context)) }
     val savedIds = remember(savedAlerts) { savedAlerts.map { it.id }.toSet() }
@@ -122,7 +124,8 @@ fun CardBreachScreen(
     val filterState = CardBreachFilter.State(
         usaScope = usaOnly, country = countryFilter, mode = modeFilter,
         kpi = kpiFilter, sub = subFilter, state = stateFilter,
-        query = query, dueSoonOnly = dueSoonOnly
+        query = query, dueSoonOnly = dueSoonOnly,
+        sector = sectorFilter
     )
     val savedMode = modeFilter == "SAVED"
     val sourceAlerts = if (savedMode) savedAlerts else alerts
@@ -211,6 +214,19 @@ fun CardBreachScreen(
     val kevOverdueCount = kevDueBase.count {
         (BreachMetadata.cisaDueDays(it) ?: 0L) < 0
     }
+    // Sector chips (v3.2.3): faceted counts on the list this
+    // screen shows — saved alerts in Saved mode, live feed
+    // otherwise — never the other list's numbers.
+    val sectorChips = remember(
+        sourceAlerts, filterState, reviewedIds, watchlistKeywords
+    ) {
+        if (subFilter == "RANSOMWARE") {
+            CardBreachFilter.sectorChips(
+                sourceAlerts, filterState, reviewedIds,
+                watchlistKeywords
+            )
+        } else emptyList()
+    }
 
     // Group first, joint per-notice predicate, then sort groups.
     val groups = remember(
@@ -271,7 +287,7 @@ fun CardBreachScreen(
         OutlinedTextField(
             value = query,
             onValueChange = { query = it },
-            placeholder = { Text("Search company, source, country, state, data type...") },
+            placeholder = { Text("Search company, source, country, state, sector, data type...") },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search") },
             trailingIcon = {
                 if (query.isNotEmpty()) {
@@ -357,9 +373,44 @@ fun CardBreachScreen(
             ).forEach { (key, label) ->
                 FilterChip(
                     selected = subFilter == key,
-                    onClick = { subFilter = if (subFilter == key) "ALL" else key },
+                    onClick = {
+                        val next = CardBreachFilter.onSubPicked(
+                            filterState,
+                            if (subFilter == key) "ALL" else key
+                        )
+                        subFilter = next.sub
+                        sectorFilter = next.sector
+                    },
                     label = { Text(label) }
                 )
+            }
+        }
+        // Sector chips (v3.2.3): Ransomware sub-filter only,
+        // primary area. Counts are faceted and sum to the
+        // ransomware base; "Sector not stated" pinned last.
+        // Old feed with no stated sector: row hides itself.
+        if (sectorChips.isNotEmpty()) {
+            Row(
+                modifier = Modifier.fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .padding(top = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                sectorChips.forEach { chip ->
+                    FilterChip(
+                        selected = sectorFilter == chip.value,
+                        onClick = {
+                            sectorFilter =
+                                if (sectorFilter == chip.value) {
+                                    "ALL"
+                                } else chip.value
+                        },
+                        label = {
+                            Text("${chip.label} · ${chip.count}")
+                        }
+                    )
+                }
             }
         }
         if (usaOnly && !savedMode) {
@@ -416,7 +467,13 @@ fun CardBreachScreen(
             ).forEach { (key, label) ->
                 FilterChip(
                     selected = subFilter == key,
-                    onClick = { subFilter = key },
+                    onClick = {
+                        val next = CardBreachFilter.onSubPicked(
+                            filterState, key
+                        )
+                        subFilter = next.sub
+                        sectorFilter = next.sector
+                    },
                     label = { Text(label) }
                 )
             }

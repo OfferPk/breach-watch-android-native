@@ -9,7 +9,7 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 const WATCHLIST_PATH = path.join(ROOT_DIR, "watchlist.json");
 const ALERTS_PATH = path.join(ROOT_DIR, "docs", "alerts.json");
 const USER_AGENT =
-  "BreachWatchMonitor/3.1 (Zero-Firebase Defensive Monitor; polite hourly poll)";
+  "BreachWatchMonitor/3.2.3 (Zero-Firebase Defensive Monitor; polite hourly poll)";
 
 // ---- Source health (v2.0) ----
 // Every checker records how its run went so the feed (and the app) can
@@ -832,6 +832,33 @@ async function fetchRansomwareVictims() {
   throw lastErr;
 }
 
+// Sector (v3.2.3, Batch B): only Ransomware.live states a sector
+// (its `activity` field), and only in the source's own wording.
+// Never guessed from a company name, data types or source: an HHS
+// filing never gains "Healthcare" here. Not-stated values
+// ("Not Found", "N/A", ...) clean to "" — the app label is
+// "Sector not stated". A sector is a metadata label, never a
+// link: URL-like values clean to "" (hard line).
+const SECTOR_NOT_STATED = new Set([
+  "", "not found", "n/a", "na", "unknown", "null", "none", "-",
+]);
+function cleanSectorValue(raw) {
+  const clean = String(raw ?? "")
+    .replace(/[\u0000-\u001f\u007f]/g, " ")
+    .replace(/\s+/g, " ").trim();
+  if (SECTOR_NOT_STATED.has(clean.toLowerCase())) return "";
+  if (clean.length > 80) return ""; // label, not a sentence
+  if (/https?:|www\.|\.onion|\//i.test(clean)) return "";
+  return clean;
+}
+// Stored backfill: the strict summary pattern only. Any other
+// summary text is never read as a sector.
+function sectorFromSummary(summary) {
+  const m = String(summary || "")
+    .match(/^Sector:\s*(.+?)\s*\|\s*Country:/);
+  return m ? cleanSectorValue(m[1]) : "";
+}
+
 async function checkRansomwareLive(watchlist) {
   const items = [];
   const countries = (watchlist.countries || []).map((c) => c.toUpperCase());
@@ -859,6 +886,10 @@ async function checkRansomwareLive(watchlist) {
         // original fields so already-stored alerts keep their identity.
         title: `${v.victim || "Unnamed Org"} — ${v.group_name || v.group || "Unknown"}`,
         summary: `Sector: ${v.activity || "N/A"} | Country: ${country || "N/A"}.`,
+        // Additive sector field (v3.2.3): source wording only,
+        // "" when the source did not state one. Summary unchanged
+        // so older apps/search/watchlist keep working.
+        sector: cleanSectorValue(v.activity),
         country: country || "Unknown",
         data_types: [],
         affected_count: 0,
@@ -1850,7 +1881,7 @@ function refreshStoredRecords(existingAlerts, fetched) {
     }
     if (!f.us_state && a.us_state) merged.us_state = a.us_state;
     const changed = ["title", "summary", "severity", "url", "published_at",
-      "country"].some((k) => String(merged[k] || "") !== String(a[k] || "")) ||
+      "country", "sector"].some((k) => String(merged[k] || "") !== String(a[k] || "")) ||
       fetchedAffected !== storedAffected ||
       JSON.stringify(merged.data_types || []) !==
         JSON.stringify(a.data_types || []);
@@ -1931,10 +1962,23 @@ function normalizeRecord(a) {
   // also made each one VIP-eligible in the app. Repair is
   // idempotent: the same title/summary/keywords give the same
   // severity every run.
+  // Sector (v3.2.3): ransomware-only. A stated field wins over
+  // the summary (fresh refresh may carry newer source wording);
+  // a missing/blank field backfills from the strict summary
+  // pattern, idempotently. Every other source: field stripped,
+  // so a hand-edited or stale sector cannot survive.
   if (base.source === "Ransomware.live") {
+    base.sector = cleanSectorValue(a.sector) ||
+      sectorFromSummary(summary);
+    // M18: keyword text includes the sector field, pinning the
+    // match the summary line already gave, so a future summary
+    // wording change cannot silently end sector keyword matches.
     base.severity = keywordHit(
-      `${base.title} ${base.summary}`, watchlistKeywords)
+      `${base.title} ${base.summary} ${base.sector}`,
+      watchlistKeywords)
       ? "HIGH" : "MEDIUM";
+  } else {
+    delete base.sector;
   }
   if (["Ransomware Claim", "Unverified (HIBP)", "Advisory"]
         .includes(base.verification_tier) &&
@@ -2261,4 +2305,5 @@ export { decodeHtml, titleJurisdiction, checkMaineAg, sourceHealth,
   isExactSourceLink, SAFE_SOURCE_HOSTS,
   healthRecord, zeroYieldError, newestIso,
   validIsoDate, trimCatalogText, cisaFieldsFromCatalog,
-  cisaSummaryWithDue, feedQuality };
+  cisaSummaryWithDue, feedQuality,
+  cleanSectorValue, sectorFromSummary };

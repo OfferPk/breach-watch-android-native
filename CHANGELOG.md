@@ -4,6 +4,38 @@ Short confirmed history. Entries before v3.0 are summarised from the
 project ledger and README only; where a detail was not recorded it is
 not invented here.
 
+## v3.2.3 / versionCode 26 — 2026-12-19
+
+- Batch B sector: additive `sector` field on Ransomware.live
+  records only, source activity wording verbatim, never
+  guessed (HHS never gains "Healthcare"); `Not Found`/`N/A`/
+  blank/URL-like/over-80 clean to empty = "Sector not stated".
+  Stored backfill from the strict `Sector: X | Country:`
+  summary pattern in `normalizeRecord`, idempotent, stated
+  field wins over summary; non-ransomware sector stripped.
+  Summary unchanged. `validate-feed` sector gate; refresh
+  changed-count includes sector; backend UA 3.2.3.
+- App: model + parse clean guard, `cleanSector`/`sectorLabel`
+  helpers, sector chips only inside the Ransomware sub-filter
+  (faceted counts sum to the ransomware base, "Sector not
+  stated" pinned last, Saved counts saved alerts, old feed
+  hides the row, leaving Ransomware resets the chip), Sector
+  detail row with unverified-claim caution, sector search +
+  "sector not stated" token, placeholders name sector, report
+  pack / copy advisory sector line, caption stated-only,
+  backup additive sector round-trip (schema stays 2, damaged
+  type rejected, hand-edited values cleaned).
+- Watchlist M18 decision: sector IS in keyword matching, via
+  one shared `WatchlistStore.matchText` at all four call sites
+  (notification/VIP, KPI, feed filter, card badge) and backend
+  severity text — pinning today's summary-based match, no new
+  flood, whole-word rule unchanged.
+- Tests: backend 94 -> 102 (8 sector), app 322 -> 371
+  (9 sector + 40 second-wave net after duplicate recount of
+  the planned 46; 6 already covered). Stale/newest rules
+  extracted pure to `BreachMetadata`, screen delegates,
+  behaviour unchanged. Signing key unchanged.
+
 ## v3.2.2 / versionCode 25 — 2026-12-19
 
 - ARTEX Urdu research-paper article version (babar order

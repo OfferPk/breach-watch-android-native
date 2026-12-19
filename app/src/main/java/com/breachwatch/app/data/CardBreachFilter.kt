@@ -15,7 +15,12 @@ package com.breachwatch.app.data
  */
 object CardBreachFilter {
 
-    enum class Dimension { SCOPE, COUNTRY, MODE, KPI, SUB, STATE, SEARCH, DUE }
+    enum class Dimension {
+        SCOPE, COUNTRY, MODE, KPI, SUB, STATE, SEARCH, DUE, SECTOR
+    }
+
+    /** Sector chip value for records whose sector is not stated. */
+    const val SECTOR_NOT_STATED = "__SECTOR_NOT_STATED__"
 
     data class State(
         val usaScope: Boolean = true,
@@ -27,7 +32,12 @@ object CardBreachFilter {
         val query: String = "",
         // CISA KEV due-soon/overdue sub-filter (v3.1): only ever
         // set from the KEV line, counts faceted like the rest.
-        val dueSoonOnly: Boolean = false
+        val dueSoonOnly: Boolean = false,
+        // Sector sub-filter (v3.2.3): "ALL", a stated sector
+        // wording, or SECTOR_NOT_STATED. Only ever set while the
+        // Ransomware sub-filter is active; changing sub resets it
+        // (onSubPicked) so a hidden filter can never linger.
+        val sector: String = "ALL"
     ) {
         val savedMode: Boolean get() = mode == "SAVED"
     }
@@ -66,9 +76,8 @@ object CardBreachFilter {
             val kpiOk = when (state.kpi) {
                 "NEW24" -> BreachMetadata.isNew24h(alert)
                 "UNREVIEWED" -> alert.id !in reviewedIds
-                "WATCHLIST_PK" -> WatchlistStore.matchesText(
-                    watchlistKeywords,
-                    "${alert.title} ${alert.summary} ${alert.source}"
+                "WATCHLIST_PK" -> WatchlistStore.matchesKeywords(
+                    watchlistKeywords, alert
                 )
                 "CARD" -> BreachMetadata.isCardOrFinancial(alert)
                 else -> true
@@ -94,6 +103,15 @@ object CardBreachFilter {
         if (except != Dimension.DUE && state.dueSoonOnly &&
             !BreachMetadata.isCisaDueSoonOrOverdue(alert, today)
         ) return false
+        if (except != Dimension.SECTOR && state.sector != "ALL") {
+            val sectorOk = BreachMetadata.isRansomware(alert) &&
+                if (state.sector == SECTOR_NOT_STATED) {
+                    BreachMetadata.sectorValue(alert).isEmpty()
+                } else {
+                    BreachMetadata.sectorValue(alert) == state.sector
+                }
+            if (!sectorOk) return false
+        }
         if (except != Dimension.SEARCH &&
             !BreachMetadata.matchesSearch(alert, state.query)
         ) return false
@@ -150,6 +168,69 @@ object CardBreachFilter {
         ) state.copy(usaScope = true, country = "ALL")
         else state.copy(usaScope = on)
 
+    /**
+     * Sub-filter transition (v3.2.3): leaving Ransomware resets
+     * the sector chip — sector only exists inside that
+     * sub-filter, and a hidden filter must never narrow a list
+     * the user cannot see the reason for.
+     */
+    fun onSubPicked(state: State, sub: String): State =
+        state.copy(
+            sub = sub,
+            sector = if (sub == "RANSOMWARE") state.sector else "ALL"
+        )
+
+    /** One sector chip: value, label, faceted count. */
+    data class SectorChip(
+        val value: String, val label: String, val count: Int
+    )
+
+    /**
+     * Sector chips on the faceted base (v3.2.3): every other
+     * filter applied, sector dimension skipped, ransomware
+     * records only — so the stated + not-stated chip counts sum
+     * exactly to the "All sectors" count, which is the
+     * ransomware base. Caller passes the list the screen shows
+     * (saved alerts in Saved mode, live feed otherwise) so the
+     * counts never describe a different list. Stated sectors by
+     * count desc then name; "Sector not stated" pinned last so
+     * Not Found records never vanish. Empty when no stated
+     * sector exists (old feed: chips row hides, all else same).
+     */
+    fun sectorChips(
+        alerts: List<BreachAlert>,
+        state: State,
+        reviewedIds: Set<String>,
+        watchlistKeywords: List<String>
+    ): List<SectorChip> {
+        val base = base(
+            alerts, state, reviewedIds, watchlistKeywords,
+            Dimension.SECTOR
+        ).filter { BreachMetadata.isRansomware(it) }
+        val stated = base.map { BreachMetadata.sectorValue(it) }
+            .filter { it.isNotEmpty() }
+            .groupingBy { it }.eachCount()
+        if (stated.isEmpty()) return emptyList()
+        val chips = mutableListOf(
+            SectorChip("ALL", "All sectors", base.size)
+        )
+        stated.entries
+            .sortedWith(
+                compareByDescending<Map.Entry<String, Int>> { it.value }
+                    .thenBy { it.key }
+            )
+            .forEach { (sector, count) ->
+                chips += SectorChip(sector, sector, count)
+            }
+        val notStated = base.size - stated.values.sum()
+        if (notStated > 0) {
+            chips += SectorChip(
+                SECTOR_NOT_STATED, "Sector not stated", notStated
+            )
+        }
+        return chips
+    }
+
     /** Picking a US state resets the country chip, scope stays. */
     fun onStatePicked(state: State, picked: String): State =
         if (picked != "ALL") state.copy(state = picked, country = "ALL")
@@ -190,8 +271,8 @@ object CardBreachFilter {
     ): Boolean {
         val sevOk = when (severityFilter) {
             "ALL" -> true
-            "WATCHLIST" -> WatchlistStore.matchesText(
-                keywords, "${alert.title} ${alert.summary} ${alert.source}"
+            "WATCHLIST" -> WatchlistStore.matchesKeywords(
+                keywords, alert
             )
             else -> BreachMetadata.displaySeverity(alert) == severityFilter
         }

@@ -148,6 +148,26 @@ export function validateFeed(feed, cap = 250) {
         if (a[f] !== undefined) fail(`${where}: ${f} on non-CA record`);
       }
     }
+    // Sector gate (v3.2.3): ransomware-only metadata label.
+    // Absent is allowed (pre-backfill feed); present must be a
+    // trimmed string <=80, never a not-stated placeholder, and
+    // non-empty only on Ransomware.live. Sector is never a link.
+    if (a.sector !== undefined) {
+      if (typeof a.sector !== "string") {
+        fail(`${where}: sector not a string`);
+      } else if (a.sector !== a.sector.trim() ||
+          a.sector.length > 80) {
+        fail(`${where}: sector untrimmed or over 80 chars`);
+      } else if (["not found", "n/a", "na", "unknown", "null"]
+          .includes(a.sector.toLowerCase())) {
+        fail(`${where}: sector placeholder ${JSON.stringify(a.sector)} stored`);
+      } else if (a.sector !== "" &&
+          a.source !== "Ransomware.live") {
+        fail(`${where}: sector on non-ransomware record`);
+      } else if (/https?:|www\.|\.onion|\//i.test(a.sector)) {
+        fail(`${where}: sector looks like a link`);
+      }
+    }
     if (isRssNonBreach(a)) {
       fail(`${where}: stored RSS non-breach headline`);
     }
