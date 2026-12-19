@@ -15,6 +15,29 @@
    - Run **Breach Watch Feed Updater** to populate `docs/alerts.json`.
    - Run **Build Native Android APK** to auto-compile `app-debug.apk` in the cloud and download it from Artifacts.
 
+## v3.1 — USA + country-not-stated scope, incident grouping, CISA due dates
+
+Card Breach's default scope is now **USA + country not stated** (chip
+shows its count): breaches whose country the source never stated —
+including every Have I Been Pwned alert — are no longer hidden, known
+non-US stays hidden, country is never guessed, and every KPI/chip
+count matches the list it opens. The same breach filed with two
+official sources shows as one **incident card** with each notice
+separate (own severity, own count with its scope, own exact link,
+counts never added), a possible-related-report hint that never merges
+anything, same-product **CISA KEV clusters**, and an
+`[UPDATED incident]` notification when a new filing joins a known
+incident. CISA entries carry structured **due date / required action /
+vendor / product** with overdue and due-soon badges and due-date sort;
+the due date never changes severity. California AG notice pages were
+checked at the source: they hold organisation, breach dates and a
+sample-notice PDF only, so no CA count/categories are fetched or
+invented — breach dates are structured and related filings are shown.
+Also: feed-age line (amber past 3 hours, red past 12), feed-quality
+counts, share-card caution and exact-link truth, safer backup restore
+(schema stays v2), app unit tests in CI, and the hourly feed cron
+moved to minute 17.
+
 ## v3.0 — Feed truth: non-breach headlines out, canonical labels, [UPDATED] alerts
 
 **RSS non-breach headlines excluded:** settlement, indictment, sentencing,

@@ -20,12 +20,14 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import com.breachwatch.app.ui.theme.BreachWatchTokens
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.breachwatch.app.data.BreachAlert
 import com.breachwatch.app.data.BreachMetadata
+import com.breachwatch.app.data.IncidentGrouping
 import com.breachwatch.app.data.ReportHistoryStore
 import com.breachwatch.app.share.AlertCardSharer
 
@@ -62,23 +64,31 @@ fun shareVictimWarning(
     context.startActivity(Intent.createChooser(share, "Share victim warning"))
 }
 
-fun shareReportPack(context: Context, alert: BreachAlert) {
+fun shareReportPack(
+    context: Context,
+    alert: BreachAlert,
+    related: List<BreachAlert> = emptyList()
+) {
     // Keep an on-device record of this report-pack share; add who it was
     // sent to later in Watchlist > Report History, or delete it there.
     ReportHistoryStore.recordReportPack(context, alert)
     val share = Intent(Intent.ACTION_SEND).apply {
         type = "text/plain"
         putExtra(Intent.EXTRA_SUBJECT, "Breach Watch report pack: ${alert.title}")
-        putExtra(Intent.EXTRA_TEXT, BreachMetadata.shareReportText(alert))
+        putExtra(Intent.EXTRA_TEXT, BreachMetadata.shareReportText(alert, related))
     }
     context.startActivity(Intent.createChooser(share, "Share report pack"))
 }
 
-fun copyAdvisory(context: Context, alert: BreachAlert) {
+fun copyAdvisory(
+    context: Context,
+    alert: BreachAlert,
+    related: List<BreachAlert> = emptyList()
+) {
     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE)
         as ClipboardManager
     clipboard.setPrimaryClip(
-        ClipData.newPlainText("Breach Watch advisory", BreachMetadata.copyAdvisoryText(alert))
+        ClipData.newPlainText("Breach Watch advisory", BreachMetadata.copyAdvisoryText(alert, related))
     )
     Toast.makeText(context, "Advisory copied", Toast.LENGTH_SHORT).show()
 }
@@ -94,7 +104,7 @@ fun VictimWarningLanguagePicker(alert: BreachAlert, onDismiss: () -> Unit) {
             Column {
                 Text(
                     "Choose the language for the warning message:",
-                    color = Color(0xFF94A3B8), fontSize = 13.sp
+                    color = BreachWatchTokens.Muted, fontSize = 13.sp
                 )
                 BreachMetadata.WarningLanguage.values().forEach { language ->
                     TextButton(onClick = {
@@ -127,7 +137,7 @@ private fun DetailBadge(text: String, color: Color) {
 private fun DetailRow(label: String, value: String) {
     Row(Modifier.fillMaxWidth()) {
         Text(
-            label, color = Color(0xFF94A3B8), fontSize = 13.sp,
+            label, color = BreachWatchTokens.Muted, fontSize = 13.sp,
             modifier = Modifier.width(130.dp)
         )
         Text(value, color = Color.White, fontSize = 13.sp, modifier = Modifier.weight(1f))
@@ -142,22 +152,25 @@ fun AlertDetailSheet(
     onReviewedChange: (Boolean) -> Unit,
     saved: Boolean,
     onSavedChange: (Boolean) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    related: List<BreachAlert> = emptyList(),
+    possibleReports: List<BreachAlert> = emptyList(),
+    possibleFilings: List<BreachAlert> = emptyList()
 ) {
     val context = LocalContext.current
     var showLanguagePicker by remember(alert.id) { mutableStateOf(false) }
     val displaySeverity = BreachMetadata.displaySeverity(alert)
     val badgeColor = when (displaySeverity) {
-        "CRITICAL", "HIGH" -> Color(0xFFEF4444)
-        "MEDIUM" -> Color(0xFFF59E0B)
-        else -> Color(0xFF22C55E)
+        "CRITICAL", "HIGH" -> BreachWatchTokens.Critical
+        "MEDIUM" -> BreachWatchTokens.Warning
+        else -> BreachWatchTokens.Ok
     }
     val verification = BreachMetadata.verificationLabel(alert)
     val verificationColor = when (verification) {
-        "Verified", "Official US Filing" -> Color(0xFF22C55E)
-        "CISA KEV" -> Color(0xFF7DD3FC)
-        "Ransomware Claim", "Unverified (HIBP)" -> Color(0xFFF59E0B)
-        else -> Color(0xFF38BDF8)
+        "Verified", "Official US Filing" -> BreachWatchTokens.Ok
+        "CISA KEV" -> BreachWatchTokens.InfoSoft
+        "Ransomware Claim", "Unverified (HIBP)" -> BreachWatchTokens.Warning
+        else -> BreachWatchTokens.Primary
     }
     val labels = BreachMetadata.dataTypeLabels(alert)
     val sourceUrl = BreachMetadata.safeSourceUrl(alert)
@@ -166,7 +179,7 @@ fun AlertDetailSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = Color(0xFF111827)
+        containerColor = BreachWatchTokens.Surface
     ) {
         Column(
             Modifier.fillMaxWidth()
@@ -182,7 +195,7 @@ fun AlertDetailSheet(
                 if (BreachMetadata.isNew24h(alert)) {
                     Spacer(Modifier.width(8.dp))
                     Box(
-                        Modifier.background(Color(0xFFEF4444), RoundedCornerShape(20.dp))
+                        Modifier.background(BreachWatchTokens.Critical, RoundedCornerShape(20.dp))
                             .padding(horizontal = 8.dp, vertical = 2.dp)
                     ) {
                         Text(
@@ -195,7 +208,7 @@ fun AlertDetailSheet(
                 IconButton(onClick = onDismiss) {
                     Icon(
                         Icons.Default.Close, contentDescription = "Close details",
-                        tint = Color(0xFF94A3B8)
+                        tint = BreachWatchTokens.Muted
                     )
                 }
             }
@@ -204,17 +217,17 @@ fun AlertDetailSheet(
                 fontWeight = FontWeight.Bold, fontSize = 19.sp
             )
             if (alert.summary.isNotBlank()) {
-                Text(alert.summary, color = Color(0xFFCBD5E1), fontSize = 14.sp)
+                Text(alert.summary, color = BreachWatchTokens.OnSurfaceVariant, fontSize = 14.sp)
             }
             if (criticalReasons.isNotEmpty()) {
                 Text(
                     (if (displaySeverity == "CRITICAL") "Why critical: "
                     else "Why this is high risk: ") +
                         criticalReasons.joinToString("; "),
-                    color = Color(0xFFFCA5A5), fontSize = 13.sp
+                    color = BreachWatchTokens.CriticalSoft, fontSize = 13.sp
                 )
             }
-            HorizontalDivider(color = Color(0xFF1E293B))
+            HorizontalDivider(color = BreachWatchTokens.SurfaceVariant)
             DetailRow(
                 "Country / state",
                 if (BreachMetadata.isUs(alert)) {
@@ -265,6 +278,45 @@ fun AlertDetailSheet(
                     "Stealer-log collection (not one company's breach)"
                 )
             }
+            if (alert.cisaDueDate.isNotBlank()) {
+                DetailRow(
+                    "CISA due date",
+                    alert.cisaDueDate +
+                        (BreachMetadata.cisaDueLabel(alert)
+                            ?.let { " ($it)" } ?: "")
+                )
+            }
+            BreachMetadata.cisaDueBadge(alert)?.let { badge ->
+                DetailRow("Due badge", badge)
+            }
+            if (alert.cisaRequiredAction.isNotBlank()) {
+                DetailRow(
+                    "Required action",
+                    alert.cisaRequiredAction +
+                        if (alert.cisaRequiredAction.endsWith("…")) {
+                            " (full text at the exact source link)"
+                        } else ""
+                )
+            }
+            if (alert.cisaVendor.isNotBlank() ||
+                alert.cisaProduct.isNotBlank()
+            ) {
+                DetailRow(
+                    "Vendor / product",
+                    listOf(alert.cisaVendor, alert.cisaProduct)
+                        .filter { it.isNotBlank() }.joinToString(" · ")
+                )
+            }
+            if (alert.caDetailStatus == "checked") {
+                DetailRow(
+                    "CA notice detail",
+                    if (alert.caNoticeCount != null) {
+                        "Checked — count/types as stated in the sample notice"
+                    } else {
+                        "Checked — sample notice does not state count/categories"
+                    }
+                )
+            }
             if (sourceUrl != null) {
                 DetailRow(
                     "Source link",
@@ -274,7 +326,7 @@ fun AlertDetailSheet(
                         "Source homepage / listing (exact report page not available)"
                     }
                 )
-                Text(sourceUrl, color = Color(0xFF7DD3FC), fontSize = 12.sp)
+                Text(sourceUrl, color = BreachWatchTokens.InfoSoft, fontSize = 12.sp)
             } else {
                 DetailRow(
                     "Source link",
@@ -293,7 +345,7 @@ fun AlertDetailSheet(
                     } else {
                         "Data types not confirmed in the source report."
                     },
-                    color = Color(0xFF94A3B8), fontSize = 13.sp
+                    color = BreachWatchTokens.Muted, fontSize = 13.sp
                 )
             } else {
                 FlowRow(
@@ -302,27 +354,82 @@ fun AlertDetailSheet(
                 ) {
                     labels.forEach { label ->
                         Box(
-                            Modifier.background(Color(0xFF1E293B), RoundedCornerShape(20.dp))
+                            Modifier.background(BreachWatchTokens.SurfaceVariant, RoundedCornerShape(20.dp))
                                 .padding(horizontal = 8.dp, vertical = 3.dp)
                         ) {
-                            Text(label, color = Color(0xFFE2E8F0), fontSize = 12.sp)
+                            Text(label, color = BreachWatchTokens.Heading, fontSize = 12.sp)
                         }
                     }
                 }
             }
-            Text(BreachMetadata.safetyAdvice(alert), color = Color(0xFFCBD5E1), fontSize = 13.sp)
-            HorizontalDivider(color = Color(0xFF1E293B))
+            Text(BreachMetadata.safetyAdvice(alert), color = BreachWatchTokens.OnSurfaceVariant, fontSize = 13.sp)
+            HorizontalDivider(color = BreachWatchTokens.SurfaceVariant)
             Text(
                 "Immediate Actions",
                 color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 15.sp
             )
             BreachMetadata.immediateActions(alert).forEach { action ->
                 Text(
-                    "• $action", color = Color(0xFFCBD5E1), fontSize = 13.sp,
+                    "• $action", color = BreachWatchTokens.OnSurfaceVariant, fontSize = 13.sp,
                     modifier = Modifier.padding(start = 8.dp)
                 )
             }
-            HorizontalDivider(color = Color(0xFF1E293B))
+            if (related.isNotEmpty()) {
+                HorizontalDivider(color = BreachWatchTokens.SurfaceVariant)
+                Text(
+                    "Related official notices",
+                    color = Color.White, fontWeight = FontWeight.SemiBold,
+                    fontSize = 15.sp
+                )
+                Text(
+                    "Grouped by entity name from the official notices; " +
+                        "the sources do not state a shared incident ID. " +
+                        "Each notice stands on its own — counts use " +
+                        "different scopes and are not added together.",
+                    color = BreachWatchTokens.Muted, fontSize = 12.sp
+                )
+                related.forEach { other ->
+                    Text(
+                        IncidentGrouping.noticeLine(other),
+                        color = BreachWatchTokens.Heading, fontSize = 13.sp
+                    )
+                    BreachMetadata.safeSourceUrl(other)?.let { url ->
+                        Text(
+                            (if (BreachMetadata.isExactSourceLink(other)) {
+                                "Exact public source link: "
+                            } else {
+                                "Public source link (listing): "
+                            }) + url,
+                            color = BreachWatchTokens.InfoSoft, fontSize = 12.sp
+                        )
+                    }
+                }
+            }
+            if (possibleReports.isNotEmpty() || possibleFilings.isNotEmpty()) {
+                HorizontalDivider(color = BreachWatchTokens.SurfaceVariant)
+                possibleReports.forEach { other ->
+                    Text(
+                        "Possible related report (not confirmed same " +
+                            "incident): ${other.title} — ${other.source}, " +
+                            BreachMetadata.publishedDate(other),
+                        color = BreachWatchTokens.WarningSoft, fontSize = 13.sp
+                    )
+                    BreachMetadata.safeSourceUrl(other)?.let { url ->
+                        Text(url, color = BreachWatchTokens.InfoSoft, fontSize = 12.sp)
+                    }
+                }
+                possibleFilings.forEach { other ->
+                    Text(
+                        "Possible related official filing: ${other.title} " +
+                            "— ${other.source}",
+                        color = BreachWatchTokens.WarningSoft, fontSize = 13.sp
+                    )
+                    BreachMetadata.safeSourceUrl(other)?.let { url ->
+                        Text(url, color = BreachWatchTokens.InfoSoft, fontSize = 12.sp)
+                    }
+                }
+            }
+            HorizontalDivider(color = BreachWatchTokens.SurfaceVariant)
             Text(
                 "Actions", color = Color.White,
                 fontWeight = FontWeight.SemiBold, fontSize = 15.sp
@@ -345,20 +452,20 @@ fun AlertDetailSheet(
                 Button(onClick = { showLanguagePicker = true }) {
                     Text("Victim Warning")
                 }
-                OutlinedButton(onClick = { shareReportPack(context, alert) }) {
+                OutlinedButton(onClick = { shareReportPack(context, alert, related) }) {
                     Text("Report Pack")
                 }
-                OutlinedButton(onClick = { AlertCardSharer.shareAlertCard(context, alert) }) {
+                OutlinedButton(onClick = { AlertCardSharer.shareAlertCard(context, alert, related.size) }) {
                     Text("Share Card")
                 }
-                OutlinedButton(onClick = { copyAdvisory(context, alert) }) {
+                OutlinedButton(onClick = { copyAdvisory(context, alert, related) }) {
                     Text("Copy Advisory")
                 }
                 OutlinedButton(onClick = { onSavedChange(!saved) }) {
                     Icon(
                         if (saved) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
                         contentDescription = null,
-                        tint = Color(0xFFFBBF24),
+                        tint = BreachWatchTokens.WarningSoft,
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(Modifier.width(6.dp))
@@ -369,7 +476,7 @@ fun AlertDetailSheet(
                 Checkbox(checked = reviewed, onCheckedChange = onReviewedChange)
                 Text(
                     if (reviewed) "Reviewed ✓" else "Mark reviewed",
-                    color = if (reviewed) Color(0xFF94A3B8) else Color.White,
+                    color = if (reviewed) BreachWatchTokens.Muted else Color.White,
                     fontSize = 14.sp
                 )
             }
@@ -386,5 +493,222 @@ fun AlertDetailSheet(
     }
     if (showLanguagePicker) {
         VictimWarningLanguagePicker(alert) { showLanguagePicker = false }
+    }
+}
+
+/**
+ * Group detail sheet (v3.1): every notice of one incident in its
+ * own section; tapping a notice opens that notice's full detail
+ * (per-notice actions). No merged group share/report pack.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun GroupDetailSheet(
+    group: IncidentGrouping.Group,
+    reviewedIds: Set<String>,
+    onReviewedChange: (BreachAlert, Boolean) -> Unit,
+    savedIds: Set<String>,
+    onSavedChange: (BreachAlert, Boolean) -> Unit,
+    onDismiss: () -> Unit,
+    possibleReports: List<BreachAlert> = emptyList()
+) {
+    var selected by remember(group.key) { mutableStateOf<BreachAlert?>(null) }
+    val current = selected
+    if (current != null) {
+        AlertDetailSheet(
+            alert = current,
+            reviewed = current.id in reviewedIds,
+            onReviewedChange = { onReviewedChange(current, it) },
+            saved = current.id in savedIds,
+            onSavedChange = { onSavedChange(current, it) },
+            onDismiss = { selected = null },
+            related = group.notices.filter { it.id != current.id },
+            possibleReports = possibleReports
+        )
+        return
+    }
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = BreachWatchTokens.Surface
+    ) {
+        Column(
+            Modifier.fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 18.dp)
+                .padding(bottom = 28.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                DetailBadge(
+                    group.severity,
+                    when (group.severity) {
+                        "CRITICAL", "HIGH" -> BreachWatchTokens.Critical
+                        "MEDIUM" -> BreachWatchTokens.Warning
+                        else -> BreachWatchTokens.Ok
+                    }
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    "Highest notice severity · ${group.notices.size} official notices",
+                    color = BreachWatchTokens.Muted, fontSize = 12.sp
+                )
+                Spacer(Modifier.weight(1f))
+                IconButton(onClick = onDismiss) {
+                    Icon(
+                        Icons.Default.Close,
+                        contentDescription = "Close details",
+                        tint = BreachWatchTokens.Muted
+                    )
+                }
+            }
+            Text(
+                group.displayName, color = Color.White,
+                fontWeight = FontWeight.Bold, fontSize = 19.sp
+            )
+            if (group.disagrees) {
+                Text(
+                    "Notices differ in severity/count — each official notice below stands on its own.",
+                    color = BreachWatchTokens.WarningSoft, fontSize = 13.sp
+                )
+            }
+            Text(
+                "Grouped by entity name from the official notices; the sources do not state a shared incident ID. Counts use different scopes and are not added together.",
+                color = BreachWatchTokens.Muted, fontSize = 12.sp
+            )
+            group.notices.forEach { notice ->
+                HorizontalDivider(color = BreachWatchTokens.SurfaceVariant)
+                Text(
+                    IncidentGrouping.noticeLine(notice),
+                    color = Color.White, fontWeight = FontWeight.SemiBold,
+                    fontSize = 14.sp
+                )
+                BreachMetadata.cautionLine(notice)?.let {
+                    Text(it, color = BreachWatchTokens.WarningSoft, fontSize = 12.sp)
+                }
+                Text(
+                    "Data types: " + BreachMetadata.dataTypeLabels(notice)
+                        .ifEmpty { listOf("not confirmed") }
+                        .joinToString(", "),
+                    color = BreachWatchTokens.OnSurfaceVariant, fontSize = 13.sp
+                )
+                BreachMetadata.safeSourceUrl(notice)?.let { url ->
+                    Text(
+                        (if (BreachMetadata.isExactSourceLink(notice)) {
+                            "Exact public source link: "
+                        } else {
+                            "Public source link (listing): "
+                        }) + url,
+                        color = BreachWatchTokens.InfoSoft, fontSize = 12.sp
+                    )
+                }
+                OutlinedButton(onClick = { selected = notice }) {
+                    Text("Open this notice and actions")
+                }
+            }
+            if (possibleReports.isNotEmpty()) {
+                HorizontalDivider(color = BreachWatchTokens.SurfaceVariant)
+                possibleReports.forEach { other ->
+                    Text(
+                        "Possible related report (not confirmed same incident): ${other.title} — ${other.source}, " +
+                            BreachMetadata.publishedDate(other),
+                        color = BreachWatchTokens.WarningSoft, fontSize = 13.sp
+                    )
+                }
+            }
+            val top = group.notices.first()
+            HorizontalDivider(color = BreachWatchTokens.SurfaceVariant)
+            Text(
+                "Immediate Actions (from the ${IncidentGrouping.shortSource(top)} notice)",
+                color = Color.White, fontWeight = FontWeight.SemiBold,
+                fontSize = 15.sp
+            )
+            BreachMetadata.immediateActions(top).forEach { action ->
+                Text(
+                    "• $action", color = BreachWatchTokens.OnSurfaceVariant, fontSize = 13.sp,
+                    modifier = Modifier.padding(start = 8.dp)
+                )
+            }
+        }
+    }
+}
+
+/** CISA same-product cluster sheet (v3.1): each CVE separate. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CisaClusterSheet(
+    cluster: IncidentGrouping.CisaCluster,
+    reviewedIds: Set<String>,
+    onReviewedChange: (BreachAlert, Boolean) -> Unit,
+    savedIds: Set<String>,
+    onSavedChange: (BreachAlert, Boolean) -> Unit,
+    onDismiss: () -> Unit
+) {
+    var selected by remember(cluster.name) { mutableStateOf<BreachAlert?>(null) }
+    val current = selected
+    if (current != null) {
+        AlertDetailSheet(
+            alert = current,
+            reviewed = current.id in reviewedIds,
+            onReviewedChange = { onReviewedChange(current, it) },
+            saved = current.id in savedIds,
+            onSavedChange = { onSavedChange(current, it) },
+            onDismiss = { selected = null }
+        )
+        return
+    }
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = BreachWatchTokens.Surface
+    ) {
+        Column(
+            Modifier.fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 18.dp)
+                .padding(bottom = 28.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Text(
+                cluster.name, color = Color.White,
+                fontWeight = FontWeight.Bold, fontSize = 19.sp
+            )
+            Text(
+                "${cluster.entries.size} KEV entries" +
+                    (cluster.earliestDue?.let { " · earliest due $it" } ?: "") +
+                    " · ${cluster.overdueCount(java.time.LocalDate.now())} overdue",
+                color = BreachWatchTokens.Muted, fontSize = 13.sp
+            )
+            cluster.entries.forEach { entry ->
+                HorizontalDivider(color = BreachWatchTokens.SurfaceVariant)
+                Text(
+                    entry.title, color = Color.White,
+                    fontWeight = FontWeight.SemiBold, fontSize = 14.sp
+                )
+                Text(
+                    "Added ${BreachMetadata.publishedDate(entry)}" +
+                        (if (entry.cisaDueDate.isNotBlank()) {
+                            " · Due ${entry.cisaDueDate}"
+                        } else "") +
+                        (BreachMetadata.cisaDueBadge(entry)?.let { " · $it" } ?: "") +
+                        " · Ransomware use: " +
+                        if (entry.ransomwareKnown == true) {
+                            "Known (stated by CISA)"
+                        } else {
+                            "Not stated as known by CISA"
+                        },
+                    color = BreachWatchTokens.OnSurfaceVariant, fontSize = 13.sp
+                )
+                BreachMetadata.safeSourceUrl(entry)?.let { url ->
+                    Text(
+                        "Exact public source link: $url",
+                        color = BreachWatchTokens.InfoSoft, fontSize = 12.sp
+                    )
+                }
+                OutlinedButton(onClick = { selected = entry }) {
+                    Text("Open this CVE and actions")
+                }
+            }
+        }
     }
 }

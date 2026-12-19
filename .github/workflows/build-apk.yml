@@ -45,6 +45,8 @@ jobs:
           node-version: "20"
       - name: Run backend tests
         run: node --test backend/monitor.test.mjs
+      - name: Run app unit tests
+        run: gradle testDebugUnitTest
       - name: Build Debug APK
         run: gradle assembleDebug
       - name: Upload APK Artifact

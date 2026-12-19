@@ -26,8 +26,12 @@ object AlertCardSharer {
     private const val WIDTH = 1080
     private const val HEIGHT = 1350
 
-    fun shareAlertCard(context: Context, alert: BreachAlert) {
-        val bitmap = renderCard(alert)
+    fun shareAlertCard(
+        context: Context,
+        alert: BreachAlert,
+        relatedCount: Int = 0
+    ) {
+        val bitmap = renderCard(alert, relatedCount)
         val dir = File(context.cacheDir, "shared_cards").apply { mkdirs() }
         val safeId = alert.id.replace(Regex("[^A-Za-z0-9_-]"), "_").take(60)
         val file = File(dir, "breach-watch-$safeId.png")
@@ -38,41 +42,9 @@ object AlertCardSharer {
         val uri = FileProvider.getUriForFile(
             context, "${context.packageName}.fileprovider", file
         )
-        val labels = BreachMetadata.dataTypeLabels(alert)
-        val displaySeverity = BreachMetadata.displaySeverity(alert)
-        val caption = buildString {
-            // v2.9: an unconfirmed claim no longer headlines the
-            // share card as a confirmed "data breach".
-            append(
-                when (BreachMetadata.verificationLabel(alert)) {
-                    "Ransomware Claim" ->
-                        "⚠️ $displaySeverity unverified claim: ${alert.title}"
-                    else -> if (BreachMetadata.isUnconfirmed(alert)) {
-                        "⚠️ $displaySeverity possible breach " +
-                            "(not confirmed): ${alert.title}"
-                    } else {
-                        "⚠️ $displaySeverity data breach: ${alert.title}"
-                    }
-                }
-            )
-            append("\n${BreachMetadata.usStateLabel(alert)}")
-            BreachMetadata.affectedPill(alert)?.let { append(" · $it") }
-            append(" · ${BreachMetadata.verificationLabel(alert)}")
-            BreachMetadata.hibpKindLine(alert)?.let { append("\n$it") }
-            append(" · ${BreachMetadata.publishedDate(alert)}")
-            if (labels.isNotEmpty()) {
-                val exposedLabel = when {
-                    BreachMetadata.verificationLabel(alert) ==
-                        "Ransomware Claim" -> "Claimed exposed"
-                    BreachMetadata.isUnconfirmed(alert) -> "Reported exposed"
-                    else -> "Exposed"
-                }
-                append("\n$exposedLabel: ${labels.joinToString(", ")}")
-            }
-            append("\nNever share your OTP, PIN, CVV or full card number.")
-            BreachMetadata.safeSourceUrl(alert)?.let { append("\nSource: $it") }
-            append("\nShared via Breach Watch")
-        }
+        // v3.1 share-truth: caption carries the full caution
+        // line, scoped pill and exact-vs-listing link truth.
+        val caption = BreachMetadata.shareCaption(alert, relatedCount)
         val share = Intent(Intent.ACTION_SEND).apply {
             type = "image/png"
             putExtra(Intent.EXTRA_STREAM, uri)
@@ -90,7 +62,7 @@ object AlertCardSharer {
         context.startActivity(Intent.createChooser(share, "Share alert card"))
     }
 
-    private fun renderCard(alert: BreachAlert): Bitmap {
+    private fun renderCard(alert: BreachAlert, relatedCount: Int = 0): Bitmap {
         val bitmap = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -137,25 +109,63 @@ object AlertCardSharer {
         val countryLine = BreachMetadata.usStateLabel(alert) +
             "  ·  " + BreachMetadata.publishedDate(alert)
         y = drawWrapped(canvas, paint, countryLine, margin, y, maxWidth, 58f, maxLines = 2)
-        if (BreachMetadata.isUs(alert)) {
-            // Official US Filing / CISA KEV badge on the share card.
+        // v3.1: verification badge on EVERY record, not only US —
+        // the image forwards without its caption, so the image
+        // itself must say claim/unverified/advisory.
+        run {
             paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
             paint.textSize = 40f
             val tierText = BreachMetadata.verificationLabel(alert)
             val tierWidth = paint.measureText(tierText) + 48f
-            paint.color = Color.parseColor("#14532D")
+            val unconfirmed = BreachMetadata.isUnconfirmed(alert)
+            paint.color = Color.parseColor(
+                if (unconfirmed) "#451A03" else "#14532D"
+            )
             canvas.drawRoundRect(
                 RectF(margin, y - 44f, margin + tierWidth, y + 18f), 31f, 31f, paint
             )
-            paint.color = Color.parseColor("#86EFAC")
+            paint.color = Color.parseColor(
+                if (unconfirmed) "#FBBF24" else "#86EFAC"
+            )
             canvas.drawText(tierText, margin + 24f, y, paint)
             y += 76f
             paint.typeface = Typeface.DEFAULT
             paint.textSize = 46f
         }
+        BreachMetadata.cautionStrip(alert)?.let { strip ->
+            paint.color = Color.parseColor("#FBBF24")
+            paint.textSize = 42f
+            y = drawWrapped(canvas, paint, strip, margin, y, maxWidth, 54f, maxLines = 2)
+            paint.textSize = 46f
+        }
         BreachMetadata.affectedPill(alert)?.let {
             paint.color = Color.parseColor("#FBBF24")
             y = drawWrapped(canvas, paint, it, margin, y + 10f, maxWidth, 58f, maxLines = 1)
+        }
+        if (alert.cisaDueDate.isNotBlank()) {
+            paint.color = Color.parseColor("#7DD3FC")
+            val dueLine = "CISA due date: ${alert.cisaDueDate}" +
+                (BreachMetadata.cisaDueBadge(alert)?.let { " · $it" } ?: "")
+            y = drawWrapped(canvas, paint, dueLine, margin, y + 10f, maxWidth, 58f, maxLines = 1)
+        }
+        if (alert.source.contains("California", true) &&
+            BreachMetadata.affectedCount(alert) == null
+        ) {
+            paint.color = Color.parseColor("#94A3B8")
+            val caLine = if (alert.caDetailStatus == "checked") {
+                "Count not stated in notice"
+            } else {
+                "Count not stated in public list"
+            }
+            y = drawWrapped(canvas, paint, caLine, margin, y + 10f, maxWidth, 58f, maxLines = 1)
+        }
+        if (relatedCount > 0) {
+            paint.color = Color.parseColor("#94A3B8")
+            y = drawWrapped(
+                canvas, paint,
+                "+$relatedCount related official notice in app — counts not added",
+                margin, y + 10f, maxWidth, 54f, maxLines = 2
+            )
         }
         y += 44f
 
@@ -198,7 +208,13 @@ object AlertCardSharer {
         paint.typeface = Typeface.DEFAULT
         paint.textSize = 36f
         paint.color = Color.parseColor("#94A3B8")
-        val sourceText = "Source: ${alert.source}"
+        val sourceText = "Source: ${alert.source}" +
+            when {
+                BreachMetadata.safeSourceUrl(alert) == null -> ""
+                BreachMetadata.isExactSourceLink(alert) ->
+                    " · exact link in caption"
+                else -> " · listing link in caption"
+            }
         canvas.drawText(
             sourceText,
             WIDTH - margin - 32f - paint.measureText(sourceText),

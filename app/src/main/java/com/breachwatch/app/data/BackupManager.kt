@@ -25,10 +25,13 @@ object BackupManager {
     private const val KEY_AUTO_FOLDER_URI = "auto_backup_folder_uri"
     private const val KEY_LAST_AUTO_AT = "last_auto_backup_at"
     private const val KEY_SAVED_ALERTS = "saved_alerts_json"
+    private const val KEY_PRE_RESTORE_BACKUP = "pre_restore_backup_json"
+    private const val KEY_LAST_AUTO_ERROR = "last_auto_backup_error"
     // v2 (app v1.7) adds reportHistory. Schema v1 backups still restore:
     // they simply have no reportHistory field, so existing history is kept.
-    const val SCHEMA_VERSION = 2
+    const val SCHEMA_VERSION = BackupValidation.SCHEMA_VERSION
     const val AUTO_BACKUP_FILENAME = "breach-watch-autobackup.json"
+    const val AUTO_BACKUP_PREV_FILENAME = "breach-watch-autobackup.prev.json"
 
     // ---------- Saved / bookmarked alerts ----------
 
@@ -77,6 +80,23 @@ object BackupManager {
         a.ransomwareKnown?.let { put("ransomware_known", it) }
         a.hibpVerified?.let { put("hibp_verified", it) }
         a.hibpKind?.let { put("hibp_kind", it) }
+        // v3.1 additive fields (schema stays 2): a saved notice
+        // must keep its incident group and CISA/CA truth after
+        // restore; older apps ignore unknown fields.
+        if (a.incidentKey.isNotBlank()) put("incident_key", a.incidentKey)
+        if (a.cisaDueDate.isNotBlank()) put("cisa_due_date", a.cisaDueDate)
+        if (a.cisaRequiredAction.isNotBlank()) {
+            put("cisa_required_action", a.cisaRequiredAction)
+        }
+        if (a.cisaVendor.isNotBlank()) put("cisa_vendor", a.cisaVendor)
+        if (a.cisaProduct.isNotBlank()) put("cisa_product", a.cisaProduct)
+        if (a.caBreachDates.isNotEmpty()) {
+            put("ca_breach_dates", JSONArray(a.caBreachDates))
+        }
+        if (a.caDetailStatus.isNotBlank()) {
+            put("ca_detail_status", a.caDetailStatus)
+        }
+        a.caNoticeCount?.let { put("ca_notice_count", it) }
     }
 
     private fun alertFromJson(obj: JSONObject): BreachAlert = BreachAlert(
@@ -102,7 +122,23 @@ object BackupManager {
         hibpVerified = if (
             obj.has("hibp_verified") && !obj.isNull("hibp_verified")
         ) obj.optBoolean("hibp_verified") else null,
-        hibpKind = obj.optString("hibp_kind").takeIf { it.isNotBlank() }
+        hibpKind = obj.optString("hibp_kind").takeIf { it.isNotBlank() },
+        incidentKey = obj.optString("incident_key"),
+        cisaDueDate = obj.optString("cisa_due_date"),
+        cisaRequiredAction = obj.optString("cisa_required_action"),
+        cisaVendor = obj.optString("cisa_vendor"),
+        cisaProduct = obj.optString("cisa_product"),
+        caBreachDates = obj.optJSONArray("ca_breach_dates")?.let { arr ->
+            buildList {
+                for (j in 0 until arr.length()) {
+                    arr.optString(j).takeIf { it.isNotBlank() }?.let { add(it) }
+                }
+            }
+        } ?: emptyList(),
+        caDetailStatus = obj.optString("ca_detail_status"),
+        caNoticeCount = if (
+            obj.has("ca_notice_count") && !obj.isNull("ca_notice_count")
+        ) obj.optLong("ca_notice_count") else null
     )
 
     // ---------- Backup schema ----------
@@ -154,11 +190,16 @@ object BackupManager {
             throw IllegalArgumentException("That file is not a valid Breach Watch backup.")
         }
         val schema = root.optInt("schemaVersion", -1)
-        if (schema < 1 || schema > SCHEMA_VERSION) {
+        if (!BackupValidation.schemaSupported(schema)) {
             throw IllegalArgumentException(
                 "Unsupported backup version. Please export a fresh backup from the app."
             )
         }
+        // v3.1 kharab-file qaida: strict type validation of every
+        // known field BEFORE any state is touched. A wrong-type
+        // field is a damaged file, not a value to silently ignore
+        // halfway through a restore.
+        validateBackupShape(root)
         val backupKeywords = root.optJSONArray("watchlist")?.let { arr ->
             buildList { for (i in 0 until arr.length()) add(arr.optString(i)) }
                 .filter { it.isNotBlank() }
@@ -188,6 +229,22 @@ object BackupManager {
                     }
                 }.filter { it.id.isNotBlank() }
             }
+
+        // Keep a pre-restore snapshot on-device so even a valid
+        // but wrong restore can be undone from the previous state.
+        try {
+            val version = try {
+                context.packageManager
+                    .getPackageInfo(context.packageName, 0).versionName ?: ""
+            } catch (_: Exception) { "" }
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .edit()
+                .putString(KEY_PRE_RESTORE_BACKUP,
+                    buildBackupJson(context, version))
+                .apply()
+        } catch (_: Exception) {
+            // Snapshot is a safety net, never a restore blocker.
+        }
 
         // Watchlist
         val currentKeywords = WatchlistStore.keywords(context)
@@ -255,6 +312,63 @@ object BackupManager {
             finalHistory.size
         )
     }
+
+    private fun validateBackupShape(root: JSONObject) {
+        fun bad(field: String): Nothing = throw IllegalArgumentException(
+            "That backup file is damaged ($field). Nothing was changed."
+        )
+        fun stringArray(field: String) {
+            if (!root.has(field) || root.isNull(field)) return
+            val arr = root.optJSONArray(field) ?: bad(field)
+            for (i in 0 until arr.length()) {
+                if (arr.opt(i) !is String) bad(field)
+            }
+        }
+        stringArray("watchlist")
+        stringArray("reviewedAlertIds")
+        if (root.has("priorityCountry") && !root.isNull("priorityCountry") &&
+            root.opt("priorityCountry") !is String
+        ) bad("priorityCountry")
+        root.optJSONObject("notificationPreferences")?.let { prefs ->
+            for (field in listOf(
+                "criticalAlerts", "notifyOnlyMatches", "quietHours",
+                "staleSourceAlerts", "usaOnly"
+            )) {
+                if (prefs.has(field) && prefs.opt(field) !is Boolean) {
+                    bad("notificationPreferences.$field")
+                }
+            }
+        } ?: run {
+            if (root.has("notificationPreferences") &&
+                !root.isNull("notificationPreferences")
+            ) bad("notificationPreferences")
+        }
+        if (root.has("savedAlerts") && !root.isNull("savedAlerts")) {
+            val arr = root.optJSONArray("savedAlerts") ?: bad("savedAlerts")
+            for (i in 0 until arr.length()) {
+                val obj = arr.optJSONObject(i) ?: bad("savedAlerts")
+                if (!BackupValidation.savedAlertValid(
+                        obj.optString("id"), obj.optString("title"),
+                        obj.optString("source")
+                    )
+                ) bad("savedAlerts")
+                if (obj.has("data_types") &&
+                    obj.optJSONArray("data_types") == null
+                ) bad("savedAlerts.data_types")
+                if (obj.has("ca_breach_dates") &&
+                    obj.optJSONArray("ca_breach_dates") == null
+                ) bad("savedAlerts.ca_breach_dates")
+            }
+        }
+        if (root.has("reportHistory") && !root.isNull("reportHistory") &&
+            root.optJSONArray("reportHistory") == null
+        ) bad("reportHistory")
+    }
+
+    /** Last auto-backup write failure, for an honest UI line. */
+    fun lastAutoBackupError(context: Context): String? =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getString(KEY_LAST_AUTO_ERROR, null)
 
     // ---------- Export / restore bookkeeping ----------
 
@@ -340,6 +454,32 @@ object BackupManager {
         try {
             val folder = DocumentFile.fromTreeUri(context, treeUri) ?: return
             val existing = folder.findFile(AUTO_BACKUP_FILENAME)
+            // .prev generation (v3.1): keep the previous auto-backup
+            // before overwriting, so one bad write cannot destroy
+            // the only copy.
+            if (existing != null) {
+                try {
+                    val previous = context.contentResolver
+                        .openInputStream(existing.uri)?.use {
+                            it.readBytes()
+                        }
+                    if (previous != null && previous.isNotEmpty()) {
+                        val prevFile = folder.findFile(
+                            AUTO_BACKUP_PREV_FILENAME
+                        ) ?: folder.createFile(
+                            "application/json", AUTO_BACKUP_PREV_FILENAME
+                        )
+                        if (prevFile != null) {
+                            context.contentResolver
+                                .openOutputStream(prevFile.uri, "wt")?.use {
+                                    it.write(previous)
+                                }
+                        }
+                    }
+                } catch (_: Exception) {
+                    // .prev is a safety net; the main write proceeds.
+                }
+            }
             val file = existing ?: folder.createFile("application/json", AUTO_BACKUP_FILENAME)
                 ?: return
             val version = try {
@@ -351,9 +491,20 @@ object BackupManager {
                 out.write(buildBackupJson(context, version).toByteArray(Charsets.UTF_8))
             }
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                .edit().putString(KEY_LAST_AUTO_AT, Instant.now().toString()).apply()
-        } catch (_: Exception) {
-            // Folder may have been moved/revoked; manual export still works.
+                .edit()
+                .putString(KEY_LAST_AUTO_AT, Instant.now().toString())
+                .remove(KEY_LAST_AUTO_ERROR)
+                .apply()
+        } catch (e: Exception) {
+            // Folder may have been moved/revoked; manual export
+            // still works, and the failure is shown, not hidden.
+            try {
+                context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                    .edit()
+                    .putString(KEY_LAST_AUTO_ERROR,
+                        "Auto-backup failed: ${e.message ?: "write error"}")
+                    .apply()
+            } catch (_: Exception) { }
         }
     }
 }

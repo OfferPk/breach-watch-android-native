@@ -9,7 +9,7 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 const WATCHLIST_PATH = path.join(ROOT_DIR, "watchlist.json");
 const ALERTS_PATH = path.join(ROOT_DIR, "docs", "alerts.json");
 const USER_AGENT =
-  "BreachWatchMonitor/3.0 (Zero-Firebase Defensive Monitor; polite hourly poll)";
+  "BreachWatchMonitor/3.1 (Zero-Firebase Defensive Monitor; polite hourly poll)";
 
 // ---- Source health (v2.0) ----
 // Every checker records how its run went so the feed (and the app) can
@@ -1130,20 +1130,85 @@ let cisaRansomwareByCve = null; // null = catalog not loaded this run
 function cisaRansomwareKnown(value) {
   return String(value || "").trim().toLowerCase() === "known";
 }
+// v3.1: structured CISA fields. Until v3.0 the due date lived only
+// in summary text and requiredAction/vendor/product were thrown
+// away, so the app could not badge overdue entries, sort by due
+// date or collapse same-product CVE clusters. Fields are additive
+// and CISA-only; a malformed/blank catalog value leaves the field
+// absent (never guessed), and the summary due sentence is rewritten
+// from the same structured value so the two can never disagree
+// (validate-feed fails the feed if they do). Due date never changes
+// severity: overdue stays HIGH unless CISA itself states known
+// ransomware campaign use (v2.5 rule).
+function validIsoDate(value) {
+  const text = String(value || "").trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return "";
+  const d = new Date(`${text}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) &&
+    d.toISOString().slice(0, 10) === text ? text : "";
+}
+function trimCatalogText(value, max = 1000) {
+  const text = String(value || "").replace(/\s+/g, " ").trim();
+  if (!text) return "";
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const space = cut.lastIndexOf(" ");
+  return (space > max / 2 ? cut.slice(0, space) : cut) + "…";
+}
+function cisaFieldsFromCatalog(v) {
+  const fields = {};
+  const due = validIsoDate(v && v.dueDate);
+  if (due) fields.cisa_due_date = due;
+  const action = trimCatalogText(v && v.requiredAction);
+  if (action) fields.cisa_required_action = action;
+  const vendor = trimCatalogText(v && v.vendorProject, 200);
+  if (vendor) fields.cisa_vendor = vendor;
+  const product = trimCatalogText(v && v.product, 200);
+  if (product) fields.cisa_product = product;
+  return fields;
+}
+function cisaSummaryWithDue(summary, dueDate) {
+  const clean = String(summary || "")
+    .replace(/\s*CISA due date:\s*[^.]*\./gi, "")
+    .replace(/\s*Known ransomware campaign use\./g, "")
+    .trim();
+  return `${clean} CISA due date: ${dueDate || "Unknown"}.`;
+}
 function repairCisaRecord(a, byCve) {
   if (!a || a.source !== "CISA KEV" || !byCve) return a;
   const cve = ((String(a.title || "").match(/CVE-\d{4}-\d+/i) ||
     String(a.url || "").match(/CVE-\d{4}-\d+/i) || [])[0] || "").toUpperCase();
-  const known = cve ? byCve.get(cve) === true : false;
-  let summary = String(a.summary || "")
-    .replace(/\s*Known ransomware campaign use\./g, "").trim();
-  if (known) summary += CISA_KNOWN_SENTENCE;
-  return {
-    ...a,
-    summary,
-    severity: known ? "CRITICAL" : "HIGH",
-    ransomware_known: known,
-  };
+  const entry = cve ? byCve.get(cve) : undefined;
+  // Map values are catalog entries (v3.1); tolerate the old boolean
+  // shape so a stale caller cannot crash the repair.
+  const known = entry === true ||
+    (entry && typeof entry === "object" &&
+      cisaRansomwareKnown(entry.knownRansomwareCampaignUse));
+  const out = { ...a };
+  if (!out.cisa_due_date) {
+    // Backfill from the summary sentence the catalog itself
+    // supplied in an earlier run (same stated value, structured
+    // shape) so a catalog outage cannot strand the feed.
+    const fromSummary = validIsoDate(
+      (String(a.summary || "").match(/CISA due date:\s*(\d{4}-\d{2}-\d{2})/) || [])[1]);
+    if (fromSummary) out.cisa_due_date = fromSummary;
+  }
+  if (entry && typeof entry === "object") {
+    // Backfill/refresh structured fields from the full catalog.
+    // A field the catalog no longer states keeps its stored value
+    // rather than being erased on a partial catalog row.
+    Object.assign(out, cisaFieldsFromCatalog(entry));
+  }
+  // No catalog entry this run (fetch failed / CVE absent): keep
+  // the stored ransomware statement instead of guessing false.
+  const effectiveKnown = entry !== undefined ? known
+    : (byCve.size === 0 ? a.ransomware_known === true : false);
+  let summary = cisaSummaryWithDue(a.summary, out.cisa_due_date);
+  if (effectiveKnown) summary += CISA_KNOWN_SENTENCE;
+  out.summary = summary;
+  out.severity = effectiveKnown ? "CRITICAL" : "HIGH";
+  out.ransomware_known = effectiveKnown;
+  return out;
 }
 
 async function checkCisaKev() {
@@ -1160,8 +1225,7 @@ async function checkCisaKev() {
     cisaRansomwareByCve = new Map(
       feed.vulnerabilities
         .filter((v) => v && v.cveID)
-        .map((v) => [String(v.cveID).toUpperCase(),
-          cisaRansomwareKnown(v.knownRansomwareCampaignUse)])
+        .map((v) => [String(v.cveID).toUpperCase(), v])
     );
     const cutoff = Date.now() - 45 * 24 * 60 * 60 * 1000;
     const recent = feed.vulnerabilities
@@ -1177,9 +1241,11 @@ async function checkCisaKev() {
         verification_tier: "CISA KEV",
         severity: ransomware ? "CRITICAL" : "HIGH",
         ransomware_known: ransomware,
+        ...cisaFieldsFromCatalog(v),
         title: `${v.vendorProject || ""} ${v.product || ""} — ${v.cveID || ""}`.trim(),
-        summary: `${v.vulnerabilityName || ""}. ${(v.shortDescription || "").slice(0, 260)} ` +
-          `CISA due date: ${v.dueDate || "Unknown"}.` +
+        summary: cisaSummaryWithDue(
+          `${v.vulnerabilityName || ""}. ${(v.shortDescription || "").slice(0, 260)}`,
+          validIsoDate(v.dueDate)) +
           (ransomware ? " Known ransomware campaign use." : ""),
         country: "US",
         us_state: "Nationwide",
@@ -1226,6 +1292,9 @@ async function checkCaliforniaAg() {
       if (!reported || Date.parse(reported) < cutoff) continue;
       if (items.length >= 40) continue;
       const breachDates = dates.slice(0, -1).join(", ");
+      const caBreachDates = dates.slice(0, -1)
+        .map((d) => (usDateToIso(d) || "").slice(0, 10))
+        .filter(Boolean);
       const name = decodeHtml(org[1]);
       items.push({
         id: makeId(["ca-ag", link[1]]),
@@ -1241,6 +1310,7 @@ async function checkCaliforniaAg() {
         us_state: "CA",
         data_types: [],
         affected_count: 0,
+        ...(caBreachDates.length ? { ca_breach_dates: caBreachDates } : {}),
         url: link[1],
         published_at: reported,
       });
@@ -1877,9 +1947,52 @@ function normalizeRecord(a) {
   if (base.source === "CISA KEV") {
     delete base.hibp_verified;
     delete base.hibp_kind;
+    delete base.ca_breach_dates;
+    delete base.ca_detail_status;
+    delete base.ca_notice_count;
+    // Catalog fetch failed this run: stored structured fields stay
+    // exactly as they were; only the summary due sentence is kept
+    // in step with the stored structured date.
+    if (!cisaRansomwareByCve) {
+      const kept = repairCisaRecord(base, new Map());
+      let summary = cisaSummaryWithDue(kept.summary, kept.cisa_due_date);
+      if (kept.ransomware_known === true) summary += CISA_KNOWN_SENTENCE;
+      kept.summary = summary;
+      return finish(kept);
+    }
     return finish(repairCisaRecord(base, cisaRansomwareByCve));
   }
   delete base.ransomware_known;
+  delete base.cisa_due_date;
+  delete base.cisa_required_action;
+  delete base.cisa_vendor;
+  delete base.cisa_product;
+  if (base.source === "California Attorney General") {
+    // Structured breach dates from the list row / summary the
+    // source itself stated (v3.1). The notice detail itself is
+    // PDF-only (structure gate 2026-12-19), so no count/types are
+    // fetched or invented; ca_* detail fields stay absent.
+    // Strip any stale detail field a stored record may carry:
+    // the gate is PDF-only, so these can never be truthful here.
+    delete base.ca_detail_status;
+    delete base.ca_notice_count;
+    if (!Array.isArray(base.ca_breach_dates) ||
+        base.ca_breach_dates.length === 0) {
+      const listed = (summary.match(/Breach date\(s\):\s*([^.]+)\./) || [])[1] || "";
+      const dates = [...listed.matchAll(/(\d{1,2}\/\d{1,2}\/\d{4})/g)]
+        .map((m) => (usDateToIso(m[1]) || "").slice(0, 10)).filter(Boolean);
+      if (dates.length) base.ca_breach_dates = dates;
+      else delete base.ca_breach_dates;
+    } else {
+      base.ca_breach_dates = base.ca_breach_dates
+        .map((d) => validIsoDate(d)).filter(Boolean);
+      if (base.ca_breach_dates.length === 0) delete base.ca_breach_dates;
+    }
+  } else {
+    delete base.ca_breach_dates;
+    delete base.ca_detail_status;
+    delete base.ca_notice_count;
+  }
   // v2.7/v2.9: repair stored HIBP verification, kind, count,
   // classes and severity from the live catalog (every HIBP alert
   // used to be labelled Verified whether HIBP had verified it or
@@ -1897,6 +2010,87 @@ function normalizeRecord(a) {
   delete base.hibp_verified;
   delete base.hibp_kind;
   return finish(base);
+}
+
+// Feed-quality counts (v3.1, Q37-Q52 app satar): exact counts over
+// the final capped feed, computed by the backend so the app never
+// has to claim a backend check it cannot run. Count-not-stated is
+// per official source and never summed across scopes; CISA is not
+// a people-count source and is excluded from that list. Warnings
+// are plain sentences with counts, never a green tick: these are
+// feed-file counts, not verification of the news itself.
+function feedQuality(alerts, updatedAt) {
+  const list = alerts || [];
+  const by = (fn) => {
+    const out = {};
+    for (const a of list) { const k = fn(a); if (k) out[k] = (out[k] || 0) + 1; }
+    return out;
+  };
+  const ids = new Set(); let duplicateIds = 0;
+  const noticeKeys = new Set(); let duplicateNoticeKeys = 0;
+  let inventedRecords = 0, inventedOccurrences = 0;
+  const groupCounts = {};
+  const countNotStated = {};
+  const official = new Set([
+    "Texas Attorney General", "California Attorney General",
+    "HHS OCR HIPAA Breach Portal", "Maine Attorney General",
+  ]);
+  const duplicateRecords = new Set();
+  list.forEach((a, index) => {
+    if (ids.has(a.id)) { duplicateIds++; duplicateRecords.add(index); }
+    else ids.add(a.id);
+    const nk = noticeKey(a);
+    if (nk) {
+      if (noticeKeys.has(nk)) {
+        duplicateNoticeKeys++; duplicateRecords.add(index);
+      } else noticeKeys.add(nk);
+    }
+    const invented = (a.data_types || [])
+      .filter((t) => INVENTED_LABELS.has(String(t).toLowerCase())).length;
+    if (invented) { inventedRecords++; inventedOccurrences += invented; }
+    if (a.incident_key) {
+      groupCounts[a.incident_key] = (groupCounts[a.incident_key] || 0) + 1;
+    }
+    if (official.has(a.source) && !(Number(a.affected_count) > 0)) {
+      countNotStated[a.source] = (countNotStated[a.source] || 0) + 1;
+    }
+  });
+  const groups = Object.values(groupCounts).filter((n) => n >= 2);
+  const exact = list.filter((a) => a.exact_source_link).length;
+  const quality = {
+    counted_at: updatedAt || null,
+    total: list.length,
+    us: list.filter((a) => a.country === "US").length,
+    country_not_stated: list.filter((a) => a.country === "Unknown").length,
+    known_non_us: list.filter(
+      (a) => a.country && a.country !== "US" && a.country !== "Unknown").length,
+    severity: by((a) => a.severity),
+    exact_links: exact,
+    listing_links: list.length - exact,
+    by_source: by((a) => a.source),
+    duplicate_id_extra: duplicateIds,
+    duplicate_notice_key_extra: duplicateNoticeKeys,
+    invented_label_records: inventedRecords,
+    invented_label_occurrences: inventedOccurrences,
+    incident_groups: groups.length,
+    incident_group_records: groups.reduce((x, y) => x + y, 0),
+    count_not_stated_official: countNotStated,
+    warnings: [],
+  };
+  if (duplicateIds || duplicateNoticeKeys) {
+    quality.warnings.push(
+      `${duplicateRecords.size} duplicate record(s) in feed`);
+  }
+  if (inventedRecords) {
+    quality.warnings.push(
+      `${inventedRecords} record(s) with invented data-type labels`);
+  }
+  const caMissing = countNotStated["California Attorney General"] || 0;
+  if (caMissing) {
+    quality.warnings.push(
+      `${caMissing} California AG notice(s) do not state an affected count`);
+  }
+  return quality;
 }
 
 async function main() {
@@ -2038,10 +2232,12 @@ async function main() {
       `stored ${h.stored_count}${h.error ? `, error: ${h.error}` : ""}`);
   }
   fs.mkdirSync(path.dirname(ALERTS_PATH), { recursive: true });
+  const updatedAt = new Date().toISOString();
   fs.writeFileSync(ALERTS_PATH, JSON.stringify({
-    updated_at: new Date().toISOString(),
+    updated_at: updatedAt,
     total_alerts: merged.length,
     source_health: sourceHealthList,
+    feed_quality: feedQuality(merged, updatedAt),
     alerts: merged,
   }, null, 2) + "\n", "utf8");
   const usCount = merged.filter((a) => a.country === "US").length;
@@ -2063,4 +2259,6 @@ export { decodeHtml, titleJurisdiction, checkMaineAg, sourceHealth,
   rssExcludeTitle, isRssNonBreach, rssDataTypeLabels, rssSummary, noticeKey,
   incidentKey, dedupRecords, canonicalDataTypes, normalizeRecord,
   isExactSourceLink, SAFE_SOURCE_HOSTS,
-  healthRecord, zeroYieldError, newestIso };
+  healthRecord, zeroYieldError, newestIso,
+  validIsoDate, trimCatalogText, cisaFieldsFromCatalog,
+  cisaSummaryWithDue, feedQuality };

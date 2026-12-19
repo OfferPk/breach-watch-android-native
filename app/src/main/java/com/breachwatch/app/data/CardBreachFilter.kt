@@ -1,0 +1,175 @@
+package com.breachwatch.app.data
+
+/**
+ * Card Breach filter predicate + faceted counts (v3.1, P1-1).
+ *
+ * Until v3.0 the default-ON "USA Only" filter hid every
+ * country-Unknown record — all 5 HIBP alerts including the
+ * CRITICAL DoorDash breach — while the KPI/chip counts were
+ * computed on the whole unfiltered feed, so the Critical chip
+ * said 6 and the list showed 5. The fix is the filter's meaning,
+ * never the data: the scope is "US + country not stated", known
+ * non-US stays hidden, and every count is faceted — the number on
+ * a chip/tile is exactly the list size after tapping it, with all
+ * other active filters applied. Country is never guessed.
+ */
+object CardBreachFilter {
+
+    enum class Dimension { SCOPE, COUNTRY, MODE, KPI, SUB, STATE, SEARCH, DUE }
+
+    data class State(
+        val usaScope: Boolean = true,
+        val country: String = "ALL",
+        val mode: String = "ALL", // ALL | CRITICAL | CARD | SAVED
+        val kpi: String? = null, // NEW24 | UNREVIEWED | WATCHLIST_PK | CARD
+        val sub: String = "ALL",
+        val state: String = "ALL",
+        val query: String = "",
+        // CISA KEV due-soon/overdue sub-filter (v3.1): only ever
+        // set from the KEV line, counts faceted like the rest.
+        val dueSoonOnly: Boolean = false
+    ) {
+        val savedMode: Boolean get() = mode == "SAVED"
+    }
+
+    /**
+     * One notice against the filter state. [except] skips one
+     * dimension — that is how a faceted count for that dimension
+     * is computed. Saved mode bypasses the feed-triage dimensions
+     * (scope/country/KPI/state) so a bookmarked alert never
+     * vanishes from Saved (v1.8 rule); search/category/mode apply.
+     */
+    fun matches(
+        alert: BreachAlert,
+        state: State,
+        reviewedIds: Set<String>,
+        watchlistKeywords: List<String>,
+        except: Dimension? = null,
+        today: java.time.LocalDate = java.time.LocalDate.now()
+    ): Boolean {
+        val saved = state.savedMode
+        if (except != Dimension.SCOPE && !saved && state.usaScope &&
+            !BreachMetadata.isUsOrCountryNotStated(alert)
+        ) return false
+        if (except != Dimension.COUNTRY && !saved && state.country != "ALL" &&
+            BreachMetadata.countryCode(alert) != state.country
+        ) return false
+        if (except != Dimension.MODE) {
+            val modeOk = when (state.mode) {
+                "CRITICAL" -> BreachMetadata.displaySeverity(alert) == "CRITICAL"
+                "CARD" -> BreachMetadata.isCardOrFinancial(alert)
+                else -> true
+            }
+            if (!modeOk) return false
+        }
+        if (except != Dimension.KPI && !saved) {
+            val kpiOk = when (state.kpi) {
+                "NEW24" -> BreachMetadata.isNew24h(alert)
+                "UNREVIEWED" -> alert.id !in reviewedIds
+                "WATCHLIST_PK" -> WatchlistStore.matchesText(
+                    watchlistKeywords,
+                    "${alert.title} ${alert.summary} ${alert.source}"
+                )
+                "CARD" -> BreachMetadata.isCardOrFinancial(alert)
+                else -> true
+            }
+            if (!kpiOk) return false
+        }
+        if (except != Dimension.SUB) {
+            val subOk = when (state.sub) {
+                "CARD" -> BreachMetadata.isPaymentCard(alert)
+                "SSN" -> BreachMetadata.isSsnIdentity(alert)
+                "HIPAA" -> BreachMetadata.isHipaaMedical(alert)
+                "KEV" -> BreachMetadata.isCisaKev(alert)
+                "CREDENTIALS" -> BreachMetadata.isCredentialsOrPii(alert)
+                "RANSOMWARE" -> BreachMetadata.isRansomware(alert)
+                "UNREVIEWED" -> alert.id !in reviewedIds
+                else -> true
+            }
+            if (!subOk) return false
+        }
+        if (except != Dimension.STATE && !saved && state.state != "ALL" &&
+            BreachMetadata.usStateKey(alert) != state.state
+        ) return false
+        if (except != Dimension.DUE && state.dueSoonOnly &&
+            !BreachMetadata.isCisaDueSoonOrOverdue(alert, today)
+        ) return false
+        if (except != Dimension.SEARCH &&
+            !BreachMetadata.matchesSearch(alert, state.query)
+        ) return false
+        return true
+    }
+
+    fun filter(
+        alerts: List<BreachAlert>,
+        state: State,
+        reviewedIds: Set<String>,
+        watchlistKeywords: List<String>
+    ): List<BreachAlert> =
+        alerts.filter { matches(it, state, reviewedIds, watchlistKeywords) }
+
+    /** Faceted base: everything except one dimension applied. */
+    fun base(
+        alerts: List<BreachAlert>,
+        state: State,
+        reviewedIds: Set<String>,
+        watchlistKeywords: List<String>,
+        except: Dimension
+    ): List<BreachAlert> = alerts.filter {
+        matches(it, state, reviewedIds, watchlistKeywords, except)
+    }
+
+    /**
+     * Count for tapping [candidate] in [dimension]: the exact list
+     * size that tap produces, including the scope/country
+     * auto-relax transitions, so a chip can never promise a
+     * different number than the list delivers.
+     */
+    fun countAfterTap(
+        alerts: List<BreachAlert>,
+        state: State,
+        reviewedIds: Set<String>,
+        watchlistKeywords: List<String>,
+        candidate: State
+    ): Int = filter(alerts, candidate, reviewedIds, watchlistKeywords).size
+
+    // ---- Chip transitions (takrao/reset rules, P1 blueprint §3) ----
+
+    /** Picking a known non-US country turns the scope off. */
+    fun onCountryPicked(state: State, code: String): State = when {
+        code == "ALL" -> state.copy(country = "ALL")
+        code == "US" || code == "Unknown" ->
+            state.copy(country = code, state = "ALL")
+        else -> state.copy(country = code, state = "ALL", usaScope = false)
+    }
+
+    /** Turning the scope on resets a conflicting country chip. */
+    fun onScopeToggled(state: State, on: Boolean): State =
+        if (on && state.country != "ALL" && state.country != "US" &&
+            state.country != "Unknown"
+        ) state.copy(usaScope = true, country = "ALL")
+        else state.copy(usaScope = on)
+
+    /** Picking a US state resets the country chip, scope stays. */
+    fun onStatePicked(state: State, picked: String): State =
+        if (picked != "ALL") state.copy(state = picked, country = "ALL")
+        else state.copy(state = "ALL")
+
+    /**
+     * Deep-link session relax (P1 blueprint §2.5): a notification
+     * tap must land on its alert even when the alert is known
+     * non-US and the scope would hide it. Session-only — the
+     * stored preference is never overwritten by this.
+     */
+    fun relaxForHighlight(state: State, alert: BreachAlert): State =
+        if (BreachMetadata.isUsOrCountryNotStated(alert) &&
+            (state.country == "ALL" ||
+                BreachMetadata.countryCode(alert) == state.country) &&
+            (state.state == "ALL" ||
+                BreachMetadata.usStateKey(alert) == state.state)
+        ) state
+        else state.copy(usaScope = false, country = "ALL", state = "ALL")
+
+    fun highlightNeedsRelax(state: State, alert: BreachAlert): Boolean =
+        relaxForHighlight(state, alert) != state
+}

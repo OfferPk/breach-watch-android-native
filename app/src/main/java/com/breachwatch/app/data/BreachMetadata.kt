@@ -61,7 +61,10 @@ object BreachMetadata {
     }
 
     fun countryLabel(code: String): String =
-        if (code == "Unknown") "Unknown country"
+        // v3.1: the source never stated a country (HIBP catalog,
+        // some RSS/claims) — "not stated" is the truth, "unknown"
+        // implied we looked and failed.
+        if (code == "Unknown") "Country not stated"
         else "${countryNames[code] ?: code} ($code)"
 
     fun dataTypeLabels(alert: BreachAlert): List<String> {
@@ -137,6 +140,8 @@ object BreachMetadata {
         alert.source.contains("HHS", ignoreCase = true) -> "individuals affected"
         alert.source.contains("Have I Been Pwned", ignoreCase = true) ->
             "accounts affected"
+        alert.source.contains("California", ignoreCase = true) ->
+            "Californians affected"
         else -> "affected"
     }
 
@@ -184,6 +189,19 @@ object BreachMetadata {
     }
 
     fun isUs(alert: BreachAlert): Boolean = countryCode(alert) == "US"
+
+    /** Country the source never stated (v3.1). Never relabelled US. */
+    fun isCountryNotStated(alert: BreachAlert): Boolean =
+        countryCode(alert) == "Unknown"
+
+    /**
+     * Card Breach default scope (v3.1, P1-1): US records plus
+     * country-not-stated records. Known non-US stays hidden.
+     * isUs keeps its exact meaning everywhere else (US advice,
+     * Official US Filing badge), so no false US claim is made.
+     */
+    fun isUsOrCountryNotStated(alert: BreachAlert): Boolean =
+        isUs(alert) || isCountryNotStated(alert)
 
     /**
      * State filter key for a US alert (v2.0): the 2-letter state code
@@ -247,7 +265,12 @@ object BreachMetadata {
         }
     }
 
-    /** Compact affected pill, e.g. "85K affected" or "1.2M affected". */
+    /**
+     * Compact affected pill with its scope (v3.1): "34K Texans
+     * affected", never a bare "34K affected" that hides whose
+     * count it is. A ransomware claim count is "affected
+     * (claimed)" with no invented scope; no count, no pill.
+     */
     fun affectedPill(alert: BreachAlert): String? {
         val count = affectedCount(alert) ?: return null
         val compact = when {
@@ -256,7 +279,8 @@ object BreachMetadata {
             count >= 1_000 -> "${count / 1_000}K"
             else -> "$count"
         }
-        return "$compact affected"
+        return if (isRansomware(alert)) "$compact affected (claimed)"
+        else "$compact ${affectedUnit(alert)}"
     }
 
     // US state names so search matches "texas" as well as the "TX" code
@@ -306,7 +330,16 @@ object BreachMetadata {
             append(usStateLabel(alert)).append(' ')
             append(dataTypeLabels(alert).joinToString(" ")).append(' ')
             append(alert.dataTypes.joinToString(" ")).append(' ')
-            append(verificationLabel(alert))
+            append(verificationLabel(alert)).append(' ')
+            // v3.1: old habit ("unknown") and new wording
+            // ("country not stated") both find the same records;
+            // incident-key tokens make slug names searchable.
+            if (isCountryNotStated(alert)) {
+                append("unknown country not stated ")
+            }
+            append(alert.incidentKey.replace('-', ' ')).append(' ')
+            append(alert.cisaVendor).append(' ')
+            append(alert.cisaProduct)
         }.lowercase()
         return terms.all { it in haystack }
     }
@@ -598,6 +631,11 @@ object BreachMetadata {
      * feed, and now says so plainly instead of guessing.
      */
     fun breachDate(alert: BreachAlert): String {
+        // v3.1: structured CA list dates first; the summary-regex
+        // path stays for older feeds/saved records.
+        if (alert.caBreachDates.isNotEmpty()) {
+            return alert.caBreachDates.joinToString(", ")
+        }
         val iso = Regex("""Breach date:\s*([0-9]{4}-[0-9]{2}-[0-9]{2})""")
             .find(alert.summary)?.groupValues?.get(1)
         if (iso != null) return iso
@@ -627,7 +665,10 @@ object BreachMetadata {
      * addresses are never included; then only the source name and the reason
      * are stated. No personal data values are included.
      */
-    fun shareReportText(alert: BreachAlert): String {
+    fun shareReportText(
+        alert: BreachAlert,
+        related: List<BreachAlert> = emptyList()
+    ): String {
         val labels = dataTypeLabels(alert)
         val retrievedAt = ZonedDateTime.now()
             .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss XXX"))
@@ -685,6 +726,48 @@ object BreachMetadata {
                     else labels.joinToString(", ")
         }
         whyRiskLine(alert)?.let { lines += it }
+        // v3.1: CISA due/action and CA checked truth travel with
+        // the pack; related notices are an appendix of separate
+        // lines, counts never added together.
+        if (alert.cisaDueDate.isNotBlank()) {
+            lines += "CISA due date: ${alert.cisaDueDate}" +
+                (cisaDueLabel(alert)?.let { " ($it)" } ?: "")
+        }
+        if (alert.cisaRequiredAction.isNotBlank()) {
+            lines += "CISA required action: ${alert.cisaRequiredAction}" +
+                if (alert.cisaRequiredAction.endsWith("…")) {
+                    " (full text at the exact source link)"
+                } else ""
+        }
+        if (alert.caDetailStatus == "checked") {
+            lines += if (alert.caNoticeCount != null) {
+                "CA notice detail: checked — count/categories as " +
+                    "stated in the sample notice."
+            } else {
+                "CA notice detail: checked — the sample notice " +
+                    "does not state an affected count or categories."
+            }
+        }
+        if (related.isNotEmpty()) {
+            lines += ""
+            lines += "Related official notices (same entity; each " +
+                "notice stands on its own, counts use different " +
+                "scopes and are not added together):"
+            related.forEach { other ->
+                lines += "- ${other.source} · " +
+                    "${displaySeverity(other)} · " +
+                    (affectedLabel(other) ?: "count not stated") +
+                    " · ${publishedDate(other)}"
+                safeSourceUrl(other)?.let { url ->
+                    lines += "  " + if (isExactSourceLink(other)) {
+                        "Exact public source link (verbatim): $url"
+                    } else {
+                        "Public source link (verbatim): $url " +
+                            "(homepage/listing)"
+                    }
+                }
+            }
+        }
         lines += "Safety advice: ${safetyAdvice(alert)}"
         lines += "Information retrieved: $retrievedAt"
         lines += "Note: This report pack contains breach metadata only. No personal data values are included. " +
@@ -710,7 +793,7 @@ object BreachMetadata {
         "AE" -> "متحدہ عرب امارات (AE)"
         "SA" -> "سعودی عرب (SA)"
         "BD" -> "بنگلہ دیش (BD)"
-        "Unknown" -> "ملک معلوم نہیں"
+        "Unknown" -> "ملک درج نہیں"
         else -> countryLabel(code)
     }
 
@@ -882,7 +965,8 @@ object BreachMetadata {
                     "KHABARDAR: Data breach alert"
                 },
                 "Company / source: ${alert.title} (${alert.source})",
-                "Mulk: $country",
+                if (isCountryNotStated(alert)) "Mulk: darj nahi"
+                else "Mulk: $country",
                 "Report ki tareekh: $date",
                 "Jo data leak ho sakta hai: " +
                     if (labels.isEmpty()) "Source report mein tasdeeq nahi"
@@ -990,6 +1074,11 @@ object BreachMetadata {
         val source = alert.source.lowercase()
         val host = try { URI(alert.url).host?.lowercase() ?: "" } catch (_: Exception) { "" }
         return when {
+            // v3.1 share-truth: a future SEC company disclosure
+            // must never become "Verified" via the .gov host rule —
+            // it is the company's own filing, not regulator proof.
+            alert.verificationTier.equals("SEC Company Disclosure", true) ->
+                "SEC Company Disclosure"
             alert.verificationTier.equals("CISA KEV", true) -> "CISA KEV"
             alert.verificationTier.equals("Official US Filing", true) ->
                 "Official US Filing"
@@ -1080,7 +1169,10 @@ object BreachMetadata {
      * labels only; the only link included is the exact public reporting
      * source link, never a leak-file or dark-web link.
      */
-    fun copyAdvisoryText(alert: BreachAlert): String {
+    fun copyAdvisoryText(
+        alert: BreachAlert,
+        related: List<BreachAlert> = emptyList()
+    ): String {
         val labels = dataTypeLabels(alert)
         val lines = mutableListOf(
             "SECURITY ADVISORY — Breach Watch",
@@ -1134,7 +1226,195 @@ object BreachMetadata {
             lines += "${i + 1}. $action"
         }
         lines += ""
+        if (related.isNotEmpty()) {
+            lines += ""
+            lines += "Related official notices: ${related.size} " +
+                "(counts use different scopes and are not added together)"
+            related.forEach { other ->
+                lines += "- ${other.source} · " +
+                    "${displaySeverity(other)} · " +
+                    (affectedLabel(other) ?: "count not stated")
+            }
+        }
         lines += "Shared via Breach Watch. Metadata only, no personal data values."
         return lines.joinToString("\n")
+    }
+
+    // ---- v3.1 CISA due date / feed age / share caption ----
+
+    /** Days until CISA due date (negative = overdue), or null. */
+    fun cisaDueDays(
+        alert: BreachAlert,
+        today: LocalDate = LocalDate.now()
+    ): Long? {
+        if (alert.cisaDueDate.isBlank()) return null
+        return try {
+            ChronoUnit.DAYS.between(today, LocalDate.parse(alert.cisaDueDate))
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    /**
+     * Card badge (v3.1): overdue red, due today, amber 1-3 days,
+     * nothing beyond — most KEV entries are due within a week and
+     * a badge on every card would mean nothing. Severity never
+     * changes with the due date.
+     */
+    fun cisaDueBadge(
+        alert: BreachAlert,
+        today: LocalDate = LocalDate.now()
+    ): String? {
+        val days = cisaDueDays(alert, today) ?: return null
+        return when {
+            days < 0 -> "OVERDUE ${-days}d"
+            days == 0L -> "Due today"
+            days <= 3 -> "Due in ${days}d"
+            else -> null
+        }
+    }
+
+    fun cisaDueLabel(
+        alert: BreachAlert,
+        today: LocalDate = LocalDate.now()
+    ): String? {
+        val days = cisaDueDays(alert, today) ?: return null
+        return when {
+            days < 0 -> "overdue by ${-days} day${if (days == -1L) "" else "s"}"
+            days == 0L -> "due today"
+            days == 1L -> "in 1 day"
+            else -> "in $days days"
+        }
+    }
+
+    fun isCisaDueSoonOrOverdue(
+        alert: BreachAlert,
+        today: LocalDate = LocalDate.now()
+    ): Boolean = cisaDueDays(alert, today)?.let { it <= 3 } == true
+
+    enum class FeedAgeLevel { FRESH, AMBER, RED, UNKNOWN }
+
+    /**
+     * Feed-age line (v3.1): amber past 3h, red past 12h. The
+     * hourly GitHub schedule can run late; the line says so
+     * plainly instead of letting old data look fresh.
+     */
+    fun feedAge(
+        updatedAt: String,
+        nowMs: Long = System.currentTimeMillis()
+    ): Pair<FeedAgeLevel, String?> {
+        val published = parseInstant(updatedAt)
+            ?: return FeedAgeLevel.UNKNOWN to null
+        val ageMs = nowMs - published.toEpochMilli()
+        if (ageMs < 0) return FeedAgeLevel.FRESH to null
+        val hours = ageMs / (60L * 60L * 1000L)
+        val ageText = when {
+            hours < 1 -> "under 1h ago"
+            hours < 48 -> "${hours}h ago"
+            else -> "${hours / 24}d ${hours % 24}h ago"
+        }
+        return when {
+            ageMs > 12L * 60 * 60 * 1000 -> FeedAgeLevel.RED to
+                "Feed updated $ageText — this data may be stale. " +
+                "GitHub schedule kabhi late hota hai."
+            ageMs > 3L * 60 * 60 * 1000 -> FeedAgeLevel.AMBER to
+                "Feed updated $ageText — GitHub schedule kabhi " +
+                "late hota hai."
+            else -> FeedAgeLevel.FRESH to "Feed updated $ageText."
+        }
+    }
+
+    /** Short caution strip for the share-card image (v3.1). */
+    fun cautionStrip(alert: BreachAlert): String? = when {
+        alert.hibpKind == "malware" || alert.hibpKind == "stealer-log" ->
+            "Not a breach of one company"
+        verificationLabel(alert) == "Ransomware Claim" ->
+            "Unverified claim — not confirmed by the company"
+        verificationLabel(alert) == "Unverified (HIBP)" ->
+            "Listed by HIBP — not verified yet"
+        verificationLabel(alert) == "Advisory" ->
+            "News/advisory report — not an official filing"
+        verificationLabel(alert) == "SEC Company Disclosure" ->
+            "Company-disclosed incident — not regulator-verified"
+        else -> null
+    }
+
+    /**
+     * Share-card caption (v3.1 share-truth batch): full caution
+     * line, scoped affected pill, exact-vs-listing link truth —
+     * the caption used to say only "Source: <url>" so a homepage
+     * link read exactly like an exact report link.
+     */
+    fun shareCaption(
+        alert: BreachAlert,
+        relatedCount: Int = 0
+    ): String {
+        val labels = dataTypeLabels(alert)
+        val displaySeverity = displaySeverity(alert)
+        return buildString {
+            append(
+                when (verificationLabel(alert)) {
+                    "Ransomware Claim" ->
+                        "⚠️ $displaySeverity unverified claim: ${alert.title}"
+                    "SEC Company Disclosure" ->
+                        "⚠️ $displaySeverity company-disclosed " +
+                            "incident (SEC 8-K): ${alert.title}"
+                    else -> if (isUnconfirmed(alert)) {
+                        "⚠️ $displaySeverity possible breach " +
+                            "(not confirmed): ${alert.title}"
+                    } else {
+                        "⚠️ $displaySeverity data breach: ${alert.title}"
+                    }
+                }
+            )
+            append("\n${usStateLabel(alert)}")
+            affectedPill(alert)?.let { append(" · $it") }
+            append(" · ${verificationLabel(alert)}")
+            append(" · ${publishedDate(alert)}")
+            cautionLine(alert)?.let { append("\n$it") }
+            hibpKindLine(alert)?.let { append("\n$it") }
+            if (labels.isNotEmpty()) {
+                val exposedLabel = when {
+                    verificationLabel(alert) == "Ransomware Claim" ->
+                        "Claimed exposed"
+                    isUnconfirmed(alert) -> "Reported exposed"
+                    else -> "Exposed"
+                }
+                append("\n$exposedLabel: ${labels.joinToString(", ")}")
+            }
+            if (alert.cisaDueDate.isNotBlank()) {
+                append("\nCISA due date: ${alert.cisaDueDate} — " +
+                    "required action at the exact source link.")
+            }
+            if (alert.source.contains("California", true) &&
+                affectedCount(alert) == null
+            ) {
+                append(
+                    if (alert.caDetailStatus == "checked") {
+                        "\nCount not stated in notice " +
+                            "(sample notice checked)."
+                    } else {
+                        "\nCount not stated in public list."
+                    }
+                )
+            }
+            if (relatedCount > 0) {
+                append("\nRelated official notices: $relatedCount " +
+                    "(counts use different scopes and are not " +
+                    "added together)")
+            }
+            append("\nNever share your OTP, PIN, CVV or full card number.")
+            safeSourceUrl(alert)?.let { url ->
+                if (isExactSourceLink(alert)) {
+                    append("\nExact public source link (verbatim): $url")
+                } else {
+                    append("\nPublic source link (verbatim): $url")
+                    append("\nNote: this opens the source " +
+                        "homepage/listing page; an exact per-report " +
+                        "public page is not available for this alert.")
+                }
+            }
+            append("\nShared via Breach Watch")
+        }
     }
 }
