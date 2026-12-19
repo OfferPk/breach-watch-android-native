@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-19T20:12:23.968Z",
+  "updated_at": "2026-12-19T23:15:55.853Z",
   "total_alerts": 250,
   "source_health": [
     {
       "source": "CISA KEV",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T20:12:22.099Z",
-      "last_success_at": "2026-12-19T20:12:22.099Z",
+      "last_attempt_at": "2026-12-19T23:15:54.958Z",
+      "last_success_at": "2026-12-19T23:15:54.958Z",
       "fetched_this_run": 40,
       "parsed_this_run": 1861,
       "newest_record_at": "2026-12-18T00:00:00.000Z",
-      "stored_count": 35,
+      "stored_count": 32,
       "error": ""
     },
     {
       "source": "HHS OCR HIPAA Breach Portal",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T20:12:23.946Z",
-      "last_success_at": "2026-12-19T20:12:23.946Z",
+      "last_attempt_at": "2026-12-19T23:15:55.830Z",
+      "last_success_at": "2026-12-19T23:15:55.830Z",
       "fetched_this_run": 40,
       "parsed_this_run": 100,
       "newest_record_at": "2026-11-18T00:00:00.000Z",
@@ -27,8 +27,8 @@
     {
       "source": "Texas Attorney General",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T20:12:22.690Z",
-      "last_success_at": "2026-12-19T20:12:22.690Z",
+      "last_attempt_at": "2026-12-19T23:15:55.290Z",
+      "last_success_at": "2026-12-19T23:15:55.290Z",
       "fetched_this_run": 40,
       "parsed_this_run": 738,
       "newest_record_at": "2026-12-18T00:00:00.000Z",
@@ -38,18 +38,18 @@
     {
       "source": "California Attorney General",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T20:12:22.189Z",
-      "last_success_at": "2026-12-19T20:12:22.189Z",
+      "last_attempt_at": "2026-12-19T23:15:55.362Z",
+      "last_success_at": "2026-12-19T23:15:55.362Z",
       "fetched_this_run": 40,
       "parsed_this_run": 50,
       "newest_record_at": "2026-12-18T00:00:00.000Z",
-      "stored_count": 16,
+      "stored_count": 18,
       "error": ""
     },
     {
       "source": "Maine Attorney General",
       "status": "offline",
-      "last_attempt_at": "2026-12-19T20:12:22.168Z",
+      "last_attempt_at": "2026-12-19T23:15:55.095Z",
       "last_success_at": null,
       "fetched_this_run": 0,
       "parsed_this_run": 0,
@@ -60,8 +60,8 @@
     {
       "source": "Have I Been Pwned",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T20:12:22.059Z",
-      "last_success_at": "2026-12-19T20:12:22.059Z",
+      "last_attempt_at": "2026-12-19T23:15:55.048Z",
+      "last_success_at": "2026-12-19T23:15:55.048Z",
       "fetched_this_run": 4,
       "parsed_this_run": 1062,
       "newest_record_at": "2026-12-12T15:59:56.000Z",
@@ -71,8 +71,8 @@
     {
       "source": "Ransomware.live",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T20:12:22.783Z",
-      "last_success_at": "2026-12-19T20:12:22.783Z",
+      "last_attempt_at": "2026-12-19T23:15:55.415Z",
+      "last_success_at": "2026-12-19T23:15:55.415Z",
       "fetched_this_run": 52,
       "parsed_this_run": 100,
       "newest_record_at": "2026-12-19T15:13:53.268Z",
@@ -82,8 +82,8 @@
     {
       "source": "BleepingComputer",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T20:12:22.025Z",
-      "last_success_at": "2026-12-19T20:12:22.025Z",
+      "last_attempt_at": "2026-12-19T23:15:54.880Z",
+      "last_success_at": "2026-12-19T23:15:54.880Z",
       "fetched_this_run": 7,
       "parsed_this_run": 15,
       "newest_record_at": "2026-12-19T15:26:32.000Z",
@@ -93,7 +93,7 @@
     {
       "source": "crt.sh SSL Monitor",
       "status": "skipped",
-      "last_attempt_at": "2026-12-19T20:12:21.753Z",
+      "last_attempt_at": "2026-12-19T23:15:54.782Z",
       "last_success_at": null,
       "fetched_this_run": 0,
       "parsed_this_run": 0,
@@ -104,35 +104,35 @@
     {
       "source": "DataBreaches.net",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T20:12:22.195Z",
-      "last_success_at": "2026-12-19T20:12:22.195Z",
-      "fetched_this_run": 4,
+      "last_attempt_at": "2026-12-19T23:15:55.007Z",
+      "last_success_at": "2026-12-19T23:15:55.007Z",
+      "fetched_this_run": 5,
       "parsed_this_run": 10,
-      "newest_record_at": "2026-12-19T16:15:43.000Z",
-      "stored_count": 10,
+      "newest_record_at": "2026-12-19T20:38:37.000Z",
+      "stored_count": 11,
       "error": ""
     }
   ],
   "feed_quality": {
-    "counted_at": "2026-12-19T20:12:23.968Z",
+    "counted_at": "2026-12-19T23:15:55.853Z",
     "total": 250,
-    "us": 184,
-    "country_not_stated": 30,
+    "us": 183,
+    "country_not_stated": 31,
     "known_non_us": 36,
     "severity": {
-      "HIGH": 99,
-      "MEDIUM": 145,
+      "HIGH": 97,
+      "MEDIUM": 147,
       "CRITICAL": 6
     },
     "exact_links": 96,
     "listing_links": 154,
     "by_source": {
-      "DataBreaches.net": 10,
+      "DataBreaches.net": 11,
       "BleepingComputer": 10,
       "Ransomware.live": 129,
-      "CISA KEV": 35,
+      "CISA KEV": 32,
       "Texas Attorney General": 20,
-      "California Attorney General": 16,
+      "California Attorney General": 18,
       "Have I Been Pwned": 5,
       "HHS OCR HIPAA Breach Portal": 25
     },
@@ -144,13 +144,30 @@
     "incident_group_records": 16,
     "count_not_stated_official": {
       "Texas Attorney General": 1,
-      "California Attorney General": 16
+      "California Attorney General": 18
     },
     "warnings": [
-      "16 California AG notice(s) do not state an affected count"
+      "18 California AG notice(s) do not state an affected count"
     ]
   },
   "alerts": [
+    {
+      "id": "7b799049bdafa3dd",
+      "source": "DataBreaches.net",
+      "severity": "HIGH",
+      "title": "About 350,000 Albertans may be affected by cyberattack, province says",
+      "summary": "Jennifer Keiller reports: The province estimates about 350,000 people may be affected by the recent cyberattack on Alberta government systems.",
+      "country": "Unknown",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://databreaches.net/2026/12/19/about-350000-albertans-may-be-affected-by-cyberattack-province-says/",
+      "published_at": "2026-12-19T20:38:37.000Z",
+      "us_state": "",
+      "source_type": "DataBreaches.net",
+      "verification_tier": "Advisory",
+      "incident_key": "",
+      "exact_source_link": true
+    },
     {
       "id": "fcef542800aec925",
       "source": "DataBreaches.net",
@@ -4189,6 +4206,47 @@
       "cisa_product": "Grafana"
     },
     {
+      "id": "fb03a33894ddfdaf",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Enara Health, Inc.",
+      "summary": "Official California AG breach filing. Breach date(s): 09/10/2026. Reported: 12/16/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "ca_breach_dates": [
+        "2026-09-10"
+      ],
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634586",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "incident_key": "enara-health",
+      "exact_source_link": true
+    },
+    {
+      "id": "37ba6b7af33dae24",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Designmodo Inc.",
+      "summary": "Official California AG breach filing. Breach date(s): 11/01/2026, 11/30/2026. Reported: 12/16/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "ca_breach_dates": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634532",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "incident_key": "designmodo",
+      "exact_source_link": true
+    },
+    {
       "id": "4489f96336440663",
       "source": "CISA KEV",
       "source_type": "CISA KEV",
@@ -4355,78 +4413,6 @@
       "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "cisa_vendor": "Zyxel",
       "cisa_product": "Multiple Firewalls"
-    },
-    {
-      "id": "d376635580dc145a",
-      "source": "CISA KEV",
-      "source_type": "CISA KEV",
-      "verification_tier": "CISA KEV",
-      "severity": "HIGH",
-      "title": "Fortinet FortiWeb — CVE-2026-142383",
-      "summary": "Fortinet FortiWeb Path Traversal Vulnerability. Fortinet FortiWeb contains a path traversal vulnerability in the GUI that may allow an unauthenticated remote attacker to bypass authentication and execute requests as an administrator. CISA due date: 2026-12-19.",
-      "country": "US",
-      "us_state": "Nationwide",
-      "data_types": [
-        "Vulnerability (CISA KEV)"
-      ],
-      "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142383",
-      "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true,
-      "ransomware_known": false,
-      "incident_key": "",
-      "cisa_due_date": "2026-12-19",
-      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "cisa_vendor": "Fortinet",
-      "cisa_product": "FortiWeb"
-    },
-    {
-      "id": "aefe16a1eb972550",
-      "source": "CISA KEV",
-      "source_type": "CISA KEV",
-      "verification_tier": "CISA KEV",
-      "severity": "HIGH",
-      "title": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software — CVE-2026-131524",
-      "summary": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability. Cisco Secure Firewall ASA Software and Secure Firewall FTD Software contain a heap-based buffer overflow vulnerability that could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device. CISA due date: 2026-12-19.",
-      "country": "US",
-      "us_state": "Nationwide",
-      "data_types": [
-        "Vulnerability (CISA KEV)"
-      ],
-      "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-131524",
-      "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true,
-      "ransomware_known": false,
-      "incident_key": "",
-      "cisa_due_date": "2026-12-19",
-      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "cisa_vendor": "Cisco",
-      "cisa_product": "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software"
-    },
-    {
-      "id": "5ddd6e19aeb3cd91",
-      "source": "CISA KEV",
-      "source_type": "CISA KEV",
-      "verification_tier": "CISA KEV",
-      "severity": "HIGH",
-      "title": "Microsoft Windows — CVE-2026-145705",
-      "summary": "Microsoft Windows Out-of-bounds Read Vulnerability. Microsoft Windows contains an out-of-bounds read vulnerability in HTTP.sys that allows an unauthenticated remote attacker to disclose sensitive memory by sending crafted HTTP requests. CISA due date: 2026-12-19.",
-      "country": "US",
-      "us_state": "Nationwide",
-      "data_types": [
-        "Vulnerability (CISA KEV)"
-      ],
-      "affected_count": 0,
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145705",
-      "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true,
-      "ransomware_known": false,
-      "incident_key": "",
-      "cisa_due_date": "2026-12-19",
-      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "cisa_vendor": "Microsoft",
-      "cisa_product": "Windows"
     },
     {
       "id": "0975722e5ae55e91",
