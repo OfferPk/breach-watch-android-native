@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-19T10:02:10.672Z",
+  "updated_at": "2026-12-19T10:53:13.947Z",
   "total_alerts": 250,
   "source_health": [
     {
       "source": "CISA KEV",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T10:02:09.113Z",
-      "last_success_at": "2026-12-19T10:02:09.113Z",
+      "last_attempt_at": "2026-12-19T10:53:12.774Z",
+      "last_success_at": "2026-12-19T10:53:12.774Z",
       "fetched_this_run": 40,
       "parsed_this_run": 1861,
       "newest_record_at": "2026-12-18T00:00:00.000Z",
-      "stored_count": 35,
+      "stored_count": 37,
       "error": ""
     },
     {
       "source": "HHS OCR HIPAA Breach Portal",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T10:02:10.653Z",
-      "last_success_at": "2026-12-19T10:02:10.653Z",
+      "last_attempt_at": "2026-12-19T10:53:13.923Z",
+      "last_success_at": "2026-12-19T10:53:13.923Z",
       "fetched_this_run": 40,
       "parsed_this_run": 100,
       "newest_record_at": "2026-11-18T00:00:00.000Z",
@@ -27,8 +27,8 @@
     {
       "source": "Texas Attorney General",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T10:02:09.548Z",
-      "last_success_at": "2026-12-19T10:02:09.548Z",
+      "last_attempt_at": "2026-12-19T10:53:13.236Z",
+      "last_success_at": "2026-12-19T10:53:13.236Z",
       "fetched_this_run": 40,
       "parsed_this_run": 738,
       "newest_record_at": "2026-12-18T00:00:00.000Z",
@@ -38,18 +38,18 @@
     {
       "source": "California Attorney General",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T10:02:09.239Z",
-      "last_success_at": "2026-12-19T10:02:09.239Z",
+      "last_attempt_at": "2026-12-19T10:53:13.269Z",
+      "last_success_at": "2026-12-19T10:53:13.269Z",
       "fetched_this_run": 40,
       "parsed_this_run": 50,
       "newest_record_at": "2026-12-18T00:00:00.000Z",
-      "stored_count": 21,
+      "stored_count": 19,
       "error": ""
     },
     {
       "source": "Maine Attorney General",
       "status": "offline",
-      "last_attempt_at": "2026-12-19T10:02:09.695Z",
+      "last_attempt_at": "2026-12-19T10:53:12.867Z",
       "last_success_at": null,
       "fetched_this_run": 0,
       "parsed_this_run": 0,
@@ -60,8 +60,8 @@
     {
       "source": "Have I Been Pwned",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T10:02:09.090Z",
-      "last_success_at": "2026-12-19T10:02:09.090Z",
+      "last_attempt_at": "2026-12-19T10:53:13.139Z",
+      "last_success_at": "2026-12-19T10:53:13.139Z",
       "fetched_this_run": 4,
       "parsed_this_run": 1062,
       "newest_record_at": "2026-12-12T15:59:56.000Z",
@@ -71,8 +71,8 @@
     {
       "source": "Ransomware.live",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T10:02:09.754Z",
-      "last_success_at": "2026-12-19T10:02:09.754Z",
+      "last_attempt_at": "2026-12-19T10:53:13.228Z",
+      "last_success_at": "2026-12-19T10:53:13.228Z",
       "fetched_this_run": 52,
       "parsed_this_run": 100,
       "newest_record_at": "2026-12-19T04:02:11.375Z",
@@ -82,8 +82,8 @@
     {
       "source": "BleepingComputer",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T10:02:09.033Z",
-      "last_success_at": "2026-12-19T10:02:09.033Z",
+      "last_attempt_at": "2026-12-19T10:53:12.678Z",
+      "last_success_at": "2026-12-19T10:53:12.678Z",
       "fetched_this_run": 6,
       "parsed_this_run": 15,
       "newest_record_at": "2026-12-18T22:41:27.000Z",
@@ -93,7 +93,7 @@
     {
       "source": "crt.sh SSL Monitor",
       "status": "skipped",
-      "last_attempt_at": "2026-12-19T10:02:08.849Z",
+      "last_attempt_at": "2026-12-19T10:53:12.555Z",
       "last_success_at": null,
       "fetched_this_run": 0,
       "parsed_this_run": 0,
@@ -104,8 +104,8 @@
     {
       "source": "DataBreaches.net",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T10:02:09.177Z",
-      "last_success_at": "2026-12-19T10:02:09.177Z",
+      "last_attempt_at": "2026-12-19T10:53:12.876Z",
+      "last_success_at": "2026-12-19T10:53:12.876Z",
       "fetched_this_run": 5,
       "parsed_this_run": 10,
       "newest_record_at": "2026-12-18T14:07:54.000Z",
@@ -114,14 +114,14 @@
     }
   ],
   "feed_quality": {
-    "counted_at": "2026-12-19T10:02:10.672Z",
+    "counted_at": "2026-12-19T10:53:13.947Z",
     "total": 250,
     "us": 188,
     "country_not_stated": 26,
     "known_non_us": 36,
     "severity": {
-      "HIGH": 96,
-      "MEDIUM": 148,
+      "HIGH": 98,
+      "MEDIUM": 146,
       "CRITICAL": 6
     },
     "exact_links": 97,
@@ -130,9 +130,9 @@
       "Ransomware.live": 128,
       "BleepingComputer": 9,
       "DataBreaches.net": 7,
-      "CISA KEV": 35,
+      "CISA KEV": 37,
       "Texas Attorney General": 20,
-      "California Attorney General": 21,
+      "California Attorney General": 19,
       "Have I Been Pwned": 5,
       "HHS OCR HIPAA Breach Portal": 25
     },
@@ -140,14 +140,14 @@
     "duplicate_notice_key_extra": 0,
     "invented_label_records": 0,
     "invented_label_occurrences": 0,
-    "incident_groups": 10,
-    "incident_group_records": 20,
+    "incident_groups": 8,
+    "incident_group_records": 16,
     "count_not_stated_official": {
       "Texas Attorney General": 1,
-      "California Attorney General": 21
+      "California Attorney General": 19
     },
     "warnings": [
-      "21 California AG notice(s) do not state an affected count"
+      "19 California AG notice(s) do not state an affected count"
     ]
   },
   "alerts": [
@@ -4256,60 +4256,68 @@
       "incident_key": "a-la-mode"
     },
     {
-      "id": "dbe3cf26efa725cb",
-      "source": "California Attorney General",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Sound Inpatient Physicians, Inc.",
-      "summary": "Official California AG breach filing. Breach date(s): 06/15/2026. Reported: 12/15/2026. The public list does not state affected count or data categories; see the official notice.",
+      "id": "65c414ecec98c608",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "HIGH",
+      "ransomware_known": false,
+      "cisa_due_date": "2026-12-18",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "ONLYOFFICE",
+      "cisa_product": "Workspace",
+      "title": "ONLYOFFICE Workspace — CVE-2026-142119",
+      "summary": "ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability. ONLYOFFICE Workspace contains an insufficient verification of data authenticity vulnerability in Linux deployments running on Mono. The affected authentication page does not validate the integrity of ViewState data, allowing an unauthenticated remote attacker CISA due date: 2026-12-18.",
       "country": "US",
-      "us_state": "CA",
-      "data_types": [],
-      "affected_count": 0,
-      "ca_breach_dates": [
-        "2026-06-15"
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
       ],
-      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634419",
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142119",
       "published_at": "2026-12-15T00:00:00.000Z",
-      "incident_key": "sound-inpatient-physicians",
+      "incident_key": "",
       "exact_source_link": true
     },
     {
-      "id": "83248e157971c194",
+      "id": "443d581b29789ed0",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "HIGH",
+      "ransomware_known": false,
+      "cisa_due_date": "2026-12-18",
+      "cisa_required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "cisa_vendor": "Broadcom",
+      "cisa_product": "VMware vCenter Server",
+      "title": "Broadcom VMware vCenter Server — CVE-2026-123903",
+      "summary": "Broadcom VMware vCenter Server Improper Authentication Vulnerability. Broadcom VMware vCenter Server contains an improper authentication vulnerability in VMware Directory Service (vmdir). An unauthenticated remote attacker with network access to the affected service can bypass authentication and perform unauthorized privileged d CISA due date: 2026-12-18.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-123903",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "incident_key": "",
+      "exact_source_link": true
+    },
+    {
+      "id": "0d5a13d999bd4326",
       "source": "California Attorney General",
       "source_type": "Official US Filing",
       "verification_tier": "Official US Filing",
       "severity": "MEDIUM",
-      "title": "Morrison & Forester LLP",
+      "title": "Voya Financial Advisors, Inc.",
       "summary": "Official California AG breach filing. Breach date(s): Not listed. Reported: 12/15/2026. The public list does not state affected count or data categories; see the official notice.",
       "country": "US",
       "us_state": "CA",
       "data_types": [],
       "affected_count": 0,
-      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634405",
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634423",
       "published_at": "2026-12-15T00:00:00.000Z",
-      "incident_key": "morrison-and-forester-llp",
-      "exact_source_link": true
-    },
-    {
-      "id": "173a46c920ef0e2e",
-      "source": "California Attorney General",
-      "source_type": "Official US Filing",
-      "verification_tier": "Official US Filing",
-      "severity": "MEDIUM",
-      "title": "Swatch Group",
-      "summary": "Official California AG breach filing. Breach date(s): 11/27/2026. Reported: 12/15/2026. The public list does not state affected count or data categories; see the official notice.",
-      "country": "US",
-      "us_state": "CA",
-      "data_types": [],
-      "affected_count": 0,
-      "ca_breach_dates": [
-        "2026-11-27"
-      ],
-      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634380",
-      "published_at": "2026-12-15T00:00:00.000Z",
-      "incident_key": "swatch-group",
+      "incident_key": "voya-financial-advisors",
       "exact_source_link": true
     },
     {
