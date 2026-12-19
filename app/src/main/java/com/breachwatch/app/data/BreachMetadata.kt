@@ -86,6 +86,15 @@ object BreachMetadata {
             // "Exposed Data Report exposed" as exposed data types,
             // and Texas AG's "Other" (other personal information
             // types) read as "Other exposed".
+            // v3.0: exact labels first — substring order turned
+            // "Partial credit card data" into "Card numbers exposed"
+            // (the partial truth dropped) and "Health insurance
+            // information" into "Medical / HIPAA data exposed"
+            // (insurance data is not a medical record).
+            lower == "partial credit card data" ->
+                "Partial credit card data exposed"
+            lower == "health insurance information" ->
+                "Health insurance information exposed"
             lower == "ransomware" -> "Ransomware"
             lower == "data breach report" -> "Data Breach Report"
             lower == "exposed data report" -> "Exposed Data Report"
@@ -160,16 +169,16 @@ object BreachMetadata {
     )
 
     fun isCardOrFinancial(alert: BreachAlert): Boolean {
-        // Exposed data-type labels the source itself states decide
-        // first; title/summary text counts only on a strong phrase
-        // (e.g. a news headline stating "500,000 bank cards"), never
-        // on a bare sector, company-name or component substring.
-        val labels = dataTypeLabels(alert).joinToString(" ").lowercase()
-        if (listOf(
-                "card", "bank", "payment", "financial",
-                "ssn", "government id", "passport", "driver"
-            ).any { it in labels }
-        ) return true
+        // v3.0: the canonical labels the source itself states
+        // decide (exact set, see isPaymentCard/isSsnIdentity).
+        // Title/summary strong-phrase fallback runs ONLY when the
+        // record states no data types at all (e.g. an RSS headline
+        // "500,000 bank cards leaked" with empty labels) — until
+        // v2.9 it also ran when labels existed, so a record whose
+        // stated types were only Names could enter Card Breach on
+        // a summary phrase. Never a bare sector/company substring.
+        if (isPaymentCard(alert) || isSsnIdentity(alert)) return true
+        if (alert.dataTypes.isNotEmpty()) return false
         val text = (alert.title + " " + alert.summary).lowercase()
         return cardFinancialPhrases.any { it.containsMatchIn(text) }
     }
@@ -302,20 +311,53 @@ object BreachMetadata {
         return terms.all { it in haystack }
     }
 
-    fun isPaymentCard(alert: BreachAlert): Boolean {
-        val labels = dataTypeLabels(alert).joinToString(" ").lowercase()
-        return listOf("card", "payment", "bank", "financial").any { it in labels }
+    // Canonical data-type labels (v3.0): the feed now stores one
+    // taxonomy (backend canonicalDataTypes), so KPIs check exact
+    // set membership on the raw labels instead of friendly-label
+    // substrings — "Partial credit card data" is a payment-card
+    // record, "Health insurance information" is NOT a HIPAA
+    // medical record. The alias map keeps older cached/saved
+    // alerts (raw HIBP classes) in the same KPIs until refresh.
+    private val canonicalAlias = mapOf(
+        "email addresses" to "Email Addresses",
+        "phone numbers" to "Phone Numbers",
+        "physical addresses" to "Addresses",
+        "addresses" to "Addresses",
+        "dates of birth" to "Date of Birth",
+        "date of birth" to "Date of Birth",
+        "passwords" to "Credentials",
+        "usernames" to "Credentials",
+        "credit cards" to "Payment Card / Financial",
+        "debit cards" to "Payment Card / Financial",
+        "social security numbers" to "SSN / Identity",
+        "driver's licenses" to "Driver's License / Government ID",
+        "government issued ids" to "Driver's License / Government ID",
+        "passport numbers" to "Driver's License / Government ID",
+        "medical records" to "Medical / HIPAA",
+        "health records" to "Medical / HIPAA",
+        "names" to "Names",
+        "other" to "Other personal information"
+    )
+
+    private fun canonicalTypes(alert: BreachAlert): Set<String> {
+        val raw = alert.dataTypes.ifEmpty { parseExposedTypes(alert.summary) }
+        return raw.map { label ->
+            canonicalAlias[label.trim().lowercase()] ?: label.trim()
+        }.toSet()
     }
 
-    fun isSsnIdentity(alert: BreachAlert): Boolean {
-        val labels = dataTypeLabels(alert).joinToString(" ").lowercase()
-        return listOf("ssn", "government id", "passport", "driver").any { it in labels }
-    }
+    fun isPaymentCard(alert: BreachAlert): Boolean =
+        canonicalTypes(alert).any {
+            it in setOf("Payment Card / Financial", "Partial credit card data")
+        }
 
-    fun isHipaaMedical(alert: BreachAlert): Boolean {
-        val labels = dataTypeLabels(alert).joinToString(" ").lowercase()
-        return listOf("medical", "hipaa", "health").any { it in labels }
-    }
+    fun isSsnIdentity(alert: BreachAlert): Boolean =
+        canonicalTypes(alert).any {
+            it in setOf("SSN / Identity", "Driver's License / Government ID")
+        }
+
+    fun isHipaaMedical(alert: BreachAlert): Boolean =
+        "Medical / HIPAA" in canonicalTypes(alert)
 
     fun isCisaKev(alert: BreachAlert): Boolean =
         alert.sourceType.equals("CISA KEV", true) ||
@@ -378,7 +420,7 @@ object BreachMetadata {
         if ("ssn" in labels || "government id" in labels || "passport" in labels || "driver" in labels) {
             advice += "Identity documents may be misused. Stay alert for accounts opened in your name and report misuse to your bank and the relevant authority (in Pakistan, NCCIA)."
         }
-        if ("password" in labels) {
+        if ("password" in labels || "credentials" in labels) {
             advice += "Change this password everywhere you reused it and turn on two-factor authentication."
         }
         if ("email" in labels || "phone" in labels || "address" in labels || "name" in labels) {
@@ -413,7 +455,9 @@ object BreachMetadata {
         if (listOf("ssn", "government id", "passport", "driver").any { it in labels }) {
             score += 3; reasons += "Government ID / SSN exposed"
         }
-        if ("password" in labels) {
+        // v3.0: canonical label is "Credentials exposed"; the
+        // password score must not vanish with the rename.
+        if ("password" in labels || "credentials" in labels) {
             score += 2; reasons += "Passwords exposed"
         }
         // v2.6: "Email Addresses exposed" is one kind, not email +
@@ -967,7 +1011,7 @@ object BreachMetadata {
     fun isCredentialsOrPii(alert: BreachAlert): Boolean {
         val labels = dataTypeLabels(alert).joinToString(" ").lowercase()
         return listOf(
-            "password", "email", "phone", "address", "name", "ssn",
+            "password", "credentials", "email", "phone", "address", "name", "ssn",
             // v2.7: friendly label is "Dates of birth exposed"
             // (plural); "date of birth" never matched it.
             "government id", "passport", "driver", "birth"
@@ -1006,7 +1050,7 @@ object BreachMetadata {
             actions += "Check recent transactions and dispute any unknown charge immediately."
             actions += "Turn on transaction alerts and lower online/card-not-present limits."
         }
-        if ("password" in labels) {
+        if ("password" in labels || "credentials" in labels) {
             actions += "Change this password everywhere it was reused, starting with email and banking."
             actions += "Turn on two-factor authentication / passkeys on important accounts."
             actions += "Sign out other sessions and review account recovery settings."

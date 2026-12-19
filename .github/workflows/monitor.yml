@@ -8,6 +8,12 @@ on:
 permissions:
   contents: write
 
+# v3.0: hourly + manual runs queue instead of racing the feed
+# commit; a queued run is never cancelled mid-write.
+concurrency:
+  group: breach-feed
+  cancel-in-progress: false
+
 jobs:
   update-feed:
     runs-on: ubuntu-latest
@@ -16,8 +22,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      # v3.0 gate order: tests first, then the monitor, then
+      # independent feed validation. If tests or validation fail
+      # the commit step never runs and the previous good feed
+      # stays live.
+      - name: Run backend tests
+        run: node --test backend/monitor.test.mjs
       - name: Run zero-dependency monitor
         run: node backend/monitor.js
+      - name: Validate feed before commit
+        run: node backend/validate-feed.mjs
       - name: Commit updated docs/alerts.json
         run: |
           git config user.name "Breach Watch Bot"
