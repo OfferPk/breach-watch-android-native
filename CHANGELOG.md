@@ -4,6 +4,41 @@ Short confirmed history. Entries before v3.0 are summarised from the
 project ledger and README only; where a detail was not recorded it is
 not invented here.
 
+## v3.2.2 / versionCode 25 — 2026-12-19
+
+- ARTEX Urdu research-paper article version (babar order
+  2026-12-19): Feed article card (آگاہی مضمون · Article, book
+  icon, primary accent) below search/filters and before the
+  first alert, default view + article search only, hidden
+  under severity/state triage filters and after dismiss.
+  No severity/affected/breach-date/verification claim and no
+  notification — it is not an alert and never enters feed
+  counts, KPI, dedup or retention.
+- Full paper offline in the APK asset
+  `assets/articles/artex_urdu_v1.md`, hu-ba-hu (31,428 bytes,
+  SHA-256 231b04d2db098f28a8641268425643e6302eddb56147ed96b
+  19920e55fe8292f), pure Kotlin parser (H1/H2/H3, joined
+  sentence lines, 10 source rows), full-screen RTL screen,
+  17sp/29sp body, 360px padding 16dp, 768px max width 680dp,
+  C-Token colours only (no new hard-coded colour), heading
+  semantics, SelectionContainer copy.
+- Contents sheet (H2/H3), citation chips scroll to the
+  source row, source rows open the exact public URL in the
+  system browser (source 6 stays labelled as the published
+  FBI-alert summary, never FBI-official), resume scroll
+  index local only, share/copy = title + summary +
+  "کوئی الرٹ نہیں" + 10 exact links, never the whole paper.
+- Read/dismissed local state; Watchlist > Articles permanent
+  entry with show-in-Feed toggle; backup additive
+  `articlePreferences {artexUrduV1Read, artexUrduV1Dismissed}`,
+  schema stays 2, absent/damaged values keep current state,
+  wrong-type object rejected before apply. Paper text and
+  scroll position never in the backup.
+- Defence/awareness only: no ARTEX download/setup/use/prompt
+  instructions anywhere (hard-line scan pinned in tests), no
+  stolen data or leak links. Backend/feed/cap unchanged.
+  Signing key unchanged.
+
 ## v3.2.1 / versionCode 24 — 2026-12-19
 
 - C-Token batch (light blueprint C1 + Urdu blueprint C1
