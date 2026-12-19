@@ -15,6 +15,25 @@
    - Run **Breach Watch Feed Updater** to populate `docs/alerts.json`.
    - Run **Build Native Android APK** to auto-compile `app-debug.apk` in the cloud and download it from Artifacts.
 
+## v3.2 — Tools safety, Batch A tests, retention guard
+
+Link Scan never says "SAFE" any more: a link that cannot be
+read, a domain whose age could not be verified, or a
+shortener hiding its destination is shown as an incomplete
+check with the real registrable domain stated plainly, in
+English and salees Urdu. Pass Check validates the HIBP range
+answer's shape before trusting it — an empty, truncated or
+malformed answer is a failed check, never "not found" — and
+keeps the k-anonymity rule (only the first 5 SHA-1 characters
+leave the phone; the password is never saved). Batch A JVM
+tests pin severity, filter, KPI, taxonomy and escalation
+logic in CI. The retention re-baseline guard ships ahead of
+the backend cap widening so old official filings returning to
+a wider feed baseline silently with at most one summary
+instead of flooding notifications; the backend cap is still
+250 in this release. HHS filings state their portal
+submission age everywhere the alarm travels.
+
 ## v3.1 — USA + country-not-stated scope, incident grouping, CISA due dates
 
 Card Breach's default scope is now **USA + country not stated** (chip

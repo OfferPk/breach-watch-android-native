@@ -237,12 +237,25 @@ fun AlertDetailSheet(
                     BreachMetadata.countryLabel(BreachMetadata.countryCode(alert))
                 }
             )
-            DetailRow("Reported", BreachMetadata.publishedDate(alert))
+            // v3.2: HHS date is the portal submission date, with
+            // its age; breach date stays "not stated" for HHS.
+            if (BreachMetadata.isHhs(alert)) {
+                DetailRow(
+                    "Submission date (HHS portal)",
+                    BreachMetadata.hhsSubmissionLine(alert)
+                        ?: BreachMetadata.publishedDate(alert)
+                )
+            } else {
+                DetailRow("Reported", BreachMetadata.publishedDate(alert))
+            }
             DetailRow("Breach date", BreachMetadata.breachDate(alert))
             DetailRow(
                 "Affected",
                 BreachMetadata.affectedLabel(alert) ?: "Not listed in the source report"
             )
+            BreachMetadata.headlineCountLabel(alert)?.let { headline ->
+                DetailRow("Headline count", headline)
+            }
             DetailRow("Source", alert.source)
             if (alert.sourceType.isNotBlank()) {
                 DetailRow("Source type", alert.sourceType)

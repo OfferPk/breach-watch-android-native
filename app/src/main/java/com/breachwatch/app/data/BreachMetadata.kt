@@ -478,7 +478,10 @@ object BreachMetadata {
      * 1M+ affected +2 (100k+ +1), reported within 7 days +2 (30 days +1).
      * Critical when score >= 4.
      */
-    fun criticalReasons(alert: BreachAlert): List<String> {
+    fun criticalReasons(
+        alert: BreachAlert,
+        today: LocalDate = LocalDate.now()
+    ): List<String> {
         val labels = dataTypeLabels(alert).joinToString(" ").lowercase()
         val reasons = mutableListOf<String>()
         var score = 0
@@ -516,7 +519,7 @@ object BreachMetadata {
                 score += 1; reasons += "100k+ " + affectedUnit(alert)
             }
         }
-        val days = daysSincePublished(alert)
+        val days = daysSincePublished(alert, today)
         when {
             days != null && days <= 7 -> { score += 2; reasons += "Reported in the last 7 days" }
             days != null && days <= 30 -> { score += 1; reasons += "Reported in the last 30 days" }
@@ -524,7 +527,10 @@ object BreachMetadata {
         return if (score >= 4) reasons else emptyList()
     }
 
-    fun isCritical(alert: BreachAlert): Boolean = criticalReasons(alert).isNotEmpty()
+    fun isCritical(
+        alert: BreachAlert,
+        today: LocalDate = LocalDate.now()
+    ): Boolean = criticalReasons(alert, today).isNotEmpty()
 
     /**
      * True when the source has not confirmed a breach of the named
@@ -554,10 +560,15 @@ object BreachMetadata {
      * so or the personal-data score does; otherwise the feed
      * severity stands.
      */
-    fun displaySeverity(alert: BreachAlert): String {
+    fun displaySeverity(
+        alert: BreachAlert,
+        today: LocalDate = LocalDate.now()
+    ): String {
         val feed = alert.severity.trim().uppercase().ifBlank { "INFO" }
         if (isUnconfirmed(alert)) return if (feed == "CRITICAL") "HIGH" else feed
-        return if (feed == "CRITICAL" || isCritical(alert)) "CRITICAL" else feed
+        return if (feed == "CRITICAL" || isCritical(alert, today)) {
+            "CRITICAL"
+        } else feed
     }
 
     /** Plain caution for an unconfirmed alert, shared by share texts. */
@@ -603,13 +614,76 @@ object BreachMetadata {
         return "$label: " + reasons.joinToString("; ")
     }
 
-    private fun daysSincePublished(alert: BreachAlert): Long? {
+    private fun daysSincePublished(
+        alert: BreachAlert,
+        today: LocalDate = LocalDate.now()
+    ): Long? {
         return try {
             val date = LocalDate.parse(alert.publishedAt.take(10))
-            maxOf(0, ChronoUnit.DAYS.between(date, LocalDate.now()))
+            maxOf(0, ChronoUnit.DAYS.between(date, today))
         } catch (_: Exception) {
             null
         }
+    }
+
+    /** True for HHS OCR filings (published_at = submission date). */
+    fun isHhs(alert: BreachAlert): Boolean =
+        alert.source.contains("HHS", ignoreCase = true)
+
+    /**
+     * HHS submission-age truth (v3.2): the portal posts filings
+     * weeks after submission, so a CRITICAL badge alone reads as
+     * a fresh event. The label states the submission age; it
+     * never calls the submission date the breach date, and
+     * severity/count/eligibility are untouched. Null for every
+     * other source (no portal-lag claim without evidence).
+     */
+    fun hhsSubmissionAgeLabel(
+        alert: BreachAlert,
+        today: LocalDate = LocalDate.now()
+    ): String? {
+        if (!isHhs(alert)) return null
+        val days = daysSincePublished(alert, today) ?: return null
+        val age = when (days) {
+            0L -> "submitted today"
+            1L -> "submitted 1d ago"
+            else -> "submitted ${days}d ago"
+        }
+        return "HHS filing · $age (portal lag)"
+    }
+
+    /** Detail/report submission line for HHS, else null. */
+    fun hhsSubmissionLine(
+        alert: BreachAlert,
+        today: LocalDate = LocalDate.now()
+    ): String? {
+        if (!isHhs(alert)) return null
+        val days = daysSincePublished(alert, today) ?: return null
+        val age = when (days) {
+            0L -> "today"
+            1L -> "1 day ago"
+            else -> "$days days ago"
+        }
+        return "${publishedDate(alert)} · $age"
+    }
+
+    /**
+     * RSS headline count line (v3.2 display/parse; backend parse
+     * lands with retention). Shown only when the feed carries
+     * the additive fields, always labelled unverified, never
+     * merged into the affected count/severity/KPI.
+     */
+    fun headlineCountLabel(alert: BreachAlert): String? {
+        if (alert.headlineCount <= 0 ||
+            alert.headlineCountScope.isBlank()
+        ) return null
+        val count = NumberFormat.getNumberInstance(Locale.US)
+            .format(alert.headlineCount)
+        val approx = if (alert.headlineCountApprox) "~" else ""
+        return "Headline reports $approx$count " +
+            "${alert.headlineCountScope} affected " +
+            "(reported in headline, unverified — not an " +
+            "official filing count)"
     }
 
     /** Threat actor name only when the public report itself names it. */
@@ -678,7 +752,15 @@ object BreachMetadata {
             "Severity: ${displaySeverity(alert)}",
             "Country: ${countryLabel(countryCode(alert))}",
             "Breach date: ${breachDate(alert)}",
-            "Reported date: ${publishedDate(alert)}",
+            // v3.2: HHS published_at is the portal submission
+            // date; calling it "Reported date" beside a breach
+            // date overstated what the source stated.
+            if (isHhs(alert)) {
+                "Submission date (HHS portal): " +
+                    (hhsSubmissionLine(alert) ?: publishedDate(alert))
+            } else {
+                "Reported date: ${publishedDate(alert)}"
+            },
             "Source name: ${alert.source}",
             // v2.8: the report pack never stated the verification
             // status, so an unverified ransomware-group claim (147 of
@@ -710,6 +792,7 @@ object BreachMetadata {
         lines += "Threat actor (as named in public report): " +
             (threatActor(alert) ?: "Not named in the public report")
         affectedLabel(alert)?.let { lines += "Affected: $it" }
+        headlineCountLabel(alert)?.let { lines += it }
         lines += when (verificationLabel(alert)) {
             "Ransomware Claim" ->
                 "Exposed data types (claimed by the ransomware group, " +
@@ -1044,9 +1127,12 @@ object BreachMetadata {
     }
 
     /** True when the alert was published/detected within the last 24 hours. */
-    fun isNew24h(alert: BreachAlert): Boolean {
+    fun isNew24h(
+        alert: BreachAlert,
+        nowMs: Long = System.currentTimeMillis()
+    ): Boolean {
         val published = parseInstant(alert.publishedAt) ?: return false
-        val ageMs = System.currentTimeMillis() - published.toEpochMilli()
+        val ageMs = nowMs - published.toEpochMilli()
         return ageMs in 0..(24L * 60L * 60L * 1000L)
     }
 
@@ -1202,7 +1288,13 @@ object BreachMetadata {
                     if (labels.isEmpty()) "Not confirmed in source report"
                     else labels.joinToString(", ")
         }
-        lines += "Date: ${publishedDate(alert)}"
+        lines += if (isHhs(alert)) {
+            "Submission date (HHS portal): " +
+                (hhsSubmissionLine(alert) ?: publishedDate(alert))
+        } else {
+            "Date: ${publishedDate(alert)}"
+        }
+        headlineCountLabel(alert)?.let { lines += it }
         lines += "Source: ${alert.source}"
         val sourceUrl = safeSourceUrl(alert)
         when {

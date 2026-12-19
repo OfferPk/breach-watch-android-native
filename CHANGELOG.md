@@ -4,6 +4,40 @@ Short confirmed history. Entries before v3.0 are summarised from the
 project ledger and README only; where a detail was not recorded it is
 not invented here.
 
+## v3.2 / versionCode 23 — 2026-12-19
+
+- Tools safety batch (deferred from v3.1, now shipped): Link
+  Scan "SAFE" verdict removed — parse failure, RDAP age
+  failure and hidden shortener destinations are an explicit
+  incomplete check, never a clean pass; registrable domain
+  (public-suffix aware), decoded punycode, expanded shortener
+  list, whole-token bait words, IP shapes, dangerous schemes,
+  multi-link counting, race guard, salees Urdu warnings.
+- Pass Check false-zero removed: empty/truncated/malformed
+  HIBP range answers are a failed check, never "not found";
+  "Good news" wording removed; 429/offline/server/invalid
+  stated separately; race guard, password keyboard options,
+  background/auto hide. K-anonymity unchanged (5-char prefix
+  only, password never stored/logged/cached).
+- Batch A test foundation: clock injection, Feed predicate +
+  group sort extracted to the one pure filter place
+  (CardBreachFilter), first-wave JVM tests for severity,
+  filters, KPI counts, taxonomy labels and escalation
+  thresholds in CI.
+- Retention re-baseline guard (app side, before the backend
+  cap 300 / floor / fetch-slice batch): one-time silent
+  baseline of unseen reports older than 7 days (HHS/HIBP
+  exempt) across seen/critical/escalation state, at most one
+  summary, permission-pending deferral. Backend feed cap is
+  still 250 in this release.
+- HHS submission-age truth on card/detail/report pack/copy
+  advisory/critical notification; RSS headline-count fields
+  parse + display labelled unverified (backend parse lands
+  with the retention batch; absent fields show nothing);
+  "Last sync" label corrected to "Feed updated"; damaged
+  feed cache self-heals instead of crashing.
+- Signing key unchanged (committed app/debug.keystore).
+
 ## v3.1 / versionCode 22 — 2026-12-19
 
 - P1-1: Card Breach default scope is "USA + country not stated"

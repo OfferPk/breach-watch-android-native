@@ -80,6 +80,29 @@ object EscalationStore {
      * HIGH -> CRITICAL alert the critical store just announced);
      * they are not reported again as [UPDATED].
      */
+    /**
+     * Retention guard (v3.2): merge quiet-baselined alerts into
+     * the snapshot at their current rank/count, preserving every
+     * existing entry, so a later genuine amendment still
+     * escalates from this base instead of notifying as new.
+     * If no snapshot exists yet the first-sync baseline in
+     * checkAndMark still owns it, so nothing is written.
+     */
+    fun markQuiet(context: Context, alerts: List<BreachAlert>) {
+        if (alerts.isEmpty()) return
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val stored = prefs.getStringSet(KEY_SNAPSHOT, null) ?: return
+        val entries = stored.toMutableSet()
+        val quietIds = alerts.map { it.id }.toSet()
+        entries.removeAll { it.substringBefore("|") in quietIds }
+        alerts.forEach { alert ->
+            val rank = rank(BreachMetadata.displaySeverity(alert))
+            val count = BreachMetadata.affectedCount(alert) ?: 0L
+            entries.add("${alert.id}|$rank|$count")
+        }
+        prefs.edit().putStringSet(KEY_SNAPSHOT, entries).apply()
+    }
+
     fun checkAndMark(
         context: Context,
         alerts: List<BreachAlert>,

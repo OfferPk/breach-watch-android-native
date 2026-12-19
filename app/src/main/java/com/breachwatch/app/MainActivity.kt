@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.breachwatch.app.data.AlertRepository
+import com.breachwatch.app.data.CardBreachFilter
 import com.breachwatch.app.data.BackupManager
 import com.breachwatch.app.data.BreachAlert
 import com.breachwatch.app.data.BreachMetadata
@@ -322,37 +323,23 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
             }
         )
     }
+    // v3.2 Batch A: predicate lives in CardBreachFilter (the one
+    // pure filter place); behavior is the v2.9/v1.8 rule 1:1.
     val groups = remember(alerts, query, severityFilter, stateFilter, keywords) {
         IncidentGrouping.groupFiltered(alerts) { a ->
-            // One display severity (v2.9) for every chip, CRITICAL
-            // included — no second definition behind the filter.
-            val sevOk = when (severityFilter) {
-                "ALL" -> true
-                "WATCHLIST" -> WatchlistStore.matchesText(
-                    keywords, "${a.title} ${a.summary} ${a.source}"
-                )
-                else -> BreachMetadata.displaySeverity(a) == severityFilter
-            }
-            // Company, source, country, state and data-type labels (v1.8);
-            // every word must match, combined with the severity chips.
-            val qOk = BreachMetadata.matchesSearch(a, query)
-            val stateOk = stateFilter == "ALL" ||
-                BreachMetadata.usStateKey(a) == stateFilter
-            sevOk && qOk && stateOk
+            CardBreachFilter.feedMatches(
+                a, severityFilter, stateFilter, query, keywords
+            )
         }
     }
     val filtered = groups.flatMap { it.notices }
     val filteredNoticeCount = groups.sumOf { it.matchingCount }
     val stateBase = remember(alerts, query, severityFilter, keywords) {
         alerts.filter { a ->
-            val sevOk = when (severityFilter) {
-                "ALL" -> true
-                "WATCHLIST" -> WatchlistStore.matchesText(
-                    keywords, "${a.title} ${a.summary} ${a.source}"
-                )
-                else -> BreachMetadata.displaySeverity(a) == severityFilter
-            }
-            sevOk && BreachMetadata.matchesSearch(a, query)
+            CardBreachFilter.feedMatches(
+                a, severityFilter, "ALL", query, keywords,
+                includeState = false
+            )
         }
     }
 
@@ -392,7 +379,7 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
         Spacer(Modifier.height(8.dp))
         FeedQualitySection(feedQuality, updatedAt, appCountedQuality)
         Text(
-            text = "${groups.size} incidents · $filteredNoticeCount notices · Last sync: $updatedAt",
+            text = "${groups.size} incidents · $filteredNoticeCount notices · Feed updated: $updatedAt",
             color = Color.Gray,
             fontSize = 12.sp,
             modifier = Modifier.padding(vertical = 6.dp)

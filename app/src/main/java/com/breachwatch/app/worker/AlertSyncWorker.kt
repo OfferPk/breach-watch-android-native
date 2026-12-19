@@ -25,6 +25,7 @@ import com.breachwatch.app.data.BreachMetadata
 import com.breachwatch.app.data.CriticalNotificationStore
 import com.breachwatch.app.data.EscalationStore
 import com.breachwatch.app.data.IncidentGrouping
+import com.breachwatch.app.data.RetentionRebaselineStore
 import com.breachwatch.app.data.SourceHealth
 import com.breachwatch.app.data.StaleSourceStore
 import com.breachwatch.app.data.WatchlistStore
@@ -54,6 +55,32 @@ class AlertSyncWorker(
         }
         val feed = result.feed ?: return Result.retry()
         checkStaleSources(feed.sourceHealth, canNotify, quiet)
+
+        // Retention re-baseline guard (v3.2, ships before the
+        // backend cap/floor/slice batch): unseen alerts older
+        // than 7 days (HHS/HIBP exempt) are baselined silently
+        // in seen + critical + escalation state, with at most
+        // one summary, so the coming retention widening cannot
+        // flood old official filings as new. Without
+        // notification permission nothing is marked and the
+        // quiet ids are deferred/suppressed this sync only.
+        val guard = RetentionRebaselineStore.prepare(
+            applicationContext, feed.alerts, canNotify
+        )
+        if (guard.summaryCount > 0) {
+            showLocalNotification(
+                title = "Breach Watch retention updated",
+                body = "Retention barha: ${guard.summaryCount} " +
+                    "purani reports feed mein wapas " +
+                    "aayen. Ye purani reports hain, naya alarm " +
+                    "nahi — Card Breach mein dekh sakte hain.",
+                priority = false,
+                silent = quiet,
+                notificationId = "retention-rebaseline-v32".hashCode()
+            )
+        }
+        val guardDeferIds =
+            if (guard.pendingPermission) guard.quietIds else emptySet()
 
         // Critical alerts first: a new critical breach gets its own
         // high-importance notification as soon as this check sees it.
@@ -104,8 +131,9 @@ class AlertSyncWorker(
         }
 
         val escalationHandledIds = escalations.map { it.alert.id }.toSet()
-        val rawNewAlerts =
-            AlertRepository.findNewAlertsAndMarkSeen(applicationContext, feed.alerts)
+        val rawNewAlerts = AlertRepository.findNewAlertsAndMarkSeen(
+            applicationContext, feed.alerts, deferIds = guardDeferIds
+        )
         // [UPDATED incident] (v3.1): a new notice joining a known
         // incident, or 2+ notices of one incident in one sync, is
         // one notification instead of generic new-alert noise.
@@ -347,6 +375,11 @@ class AlertSyncWorker(
                     append("\nExposed: ").append(labels.joinToString(", "))
                 }
                 BreachMetadata.affectedLabel(alert)?.let { append("\n").append(it) }
+                // v3.2: HHS age travels with the alarm so an old
+                // submission is never forwarded as a fresh event.
+                BreachMetadata.hhsSubmissionAgeLabel(alert)?.let {
+                    append("\n").append(it)
+                }
                 append("\nTap to open Card Breach and share the warning/report pack.")
             }
             val vip = WatchlistStore.isVipMatch(context, alert)

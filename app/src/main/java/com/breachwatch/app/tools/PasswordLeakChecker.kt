@@ -1,6 +1,7 @@
 package com.breachwatch.app.tools
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
@@ -8,44 +9,58 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.LifecycleOwner
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
 import java.net.URL
-import java.security.MessageDigest
 
+/**
+ * Pass Check screen + HIBP range transport (v3.2 safety batch).
+ * Pure parsing/wording lives in [PasswordCheckLogic].
+ * K-anonymity: only the first 5 SHA-1 hex characters leave the
+ * phone. The password is never stored, logged, cached, backed
+ * up or shared, and the field clears when the screen leaves.
+ */
 object PasswordLeakChecker {
-    /** Returns exposure count, or null on network/parse error. Only the 5-char SHA-1 prefix leaves the device. */
-    fun checkExposureCount(password: String): Int? {
+
+    fun check(password: String): PasswordCheckLogic.Outcome {
+        val (prefix, suffix) = PasswordCheckLogic.sha1Parts(password)
         return try {
-            val digest = MessageDigest.getInstance("SHA-1")
-                .digest(password.toByteArray(Charsets.UTF_8))
-            val sha1 = digest.joinToString("") { "%02X".format(it) }
-            val prefix = sha1.substring(0, 5)
-            val suffix = sha1.substring(5)
-            val conn = (URL("https://api.pwnedpasswords.com/range/$prefix")
-                .openConnection() as HttpURLConnection).apply {
+            val conn = (URL(
+                "https://api.pwnedpasswords.com/range/$prefix"
+            ).openConnection() as HttpURLConnection).apply {
                 requestMethod = "GET"
                 connectTimeout = 10000
                 readTimeout = 10000
                 setRequestProperty("Add-Padding", "true")
-                setRequestProperty("User-Agent", "BreachWatchAndroid/1.3")
+                setRequestProperty("User-Agent", "BreachWatchAndroid/3.2")
             }
-            if (conn.responseCode != 200) return null
-            val body = conn.inputStream.bufferedReader().use { it.readText() }
-            for (line in body.lineSequence()) {
-                val parts = line.trim().split(":")
-                if (parts.size == 2 && parts[0].equals(suffix, ignoreCase = true)) {
-                    return parts[1].trim().toIntOrNull() ?: 0
-                }
+            val code = conn.responseCode
+            val body = if (code == 200) {
+                conn.inputStream.bufferedReader().use { it.readText() }
+            } else {
+                null
             }
-            0
+            PasswordCheckLogic.outcomeFor(code, body, suffix)
         } catch (_: Exception) {
-            null
+            // Offline/timeout/TLS: a failed check, never "not found".
+            PasswordCheckLogic.Outcome.Failed(
+                PasswordCheckLogic.Failure.OFFLINE_OR_NETWORK
+            )
         }
     }
 }
@@ -55,34 +70,95 @@ fun PasswordCheckScreen() {
     var password by remember { mutableStateOf("") }
     var visible by remember { mutableStateOf(false) }
     var checking by remember { mutableStateOf(false) }
-    var resultCount by remember { mutableStateOf<Int?>(null) }
-    var error by remember { mutableStateOf<String?>(null) }
+    var outcome by remember {
+        mutableStateOf<PasswordCheckLogic.Outcome?>(null)
+    }
+    // Race guard (v3.2): editing or clearing bumps the
+    // generation, so a late answer can never land on a
+    // different password than the one that was checked.
+    var generation by remember { mutableStateOf(0) }
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
 
     DisposableEffect(Unit) {
-        onDispose { password = "" }
+        onDispose {
+            password = ""
+            visible = false
+            outcome = null
+        }
+    }
+    // Hide a shown password when the app goes to background so
+    // it does not sit in recents/screenshots.
+    DisposableEffect(context) {
+        val owner = context as? LifecycleOwner
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP) visible = false
+        }
+        owner?.lifecycle?.addObserver(observer)
+        onDispose { owner?.lifecycle?.removeObserver(observer) }
+    }
+    // A shown password hides itself again after a few seconds.
+    LaunchedEffect(visible) {
+        if (visible) {
+            delay(10_000)
+            visible = false
+        }
     }
 
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text("Password Leak Check", style = MaterialTheme.typography.titleLarge)
         Text(
-            "Your password never leaves this phone. Only the first 5 characters of its SHA-1 hash are sent (k-anonymity).",
+            "Password Leak Check · پاس ورڈ جانچ",
+            style = MaterialTheme.typography.titleLarge
+        )
+        Text(
+            "Your password never leaves this phone. Only the " +
+                "first 5 characters of its SHA-1 hash are sent " +
+                "(k-anonymity), and the app does not save the " +
+                "password — leaving this screen clears the field.\n" +
+                "اصل پاس ورڈ اس فون سے باہر نہیں جاتا۔ صرف اس " +
+                "کے خفیہ کوڈ کے پہلے پانچ حروف بھیجے جاتے ہیں، " +
+                "جن سے اصل پاس ورڈ معلوم نہیں ہوتا۔",
             color = Color(0xFF94A3B8)
         )
         OutlinedTextField(
             value = password,
-            onValueChange = { password = it; resultCount = null; error = null },
+            onValueChange = {
+                password = it
+                generation++
+                checking = false
+                outcome = null
+            },
             label = { Text("Password") },
             singleLine = true,
-            visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
+            visualTransformation = if (visible) {
+                VisualTransformation.None
+            } else {
+                PasswordVisualTransformation()
+            },
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Password,
+                autoCorrect = false,
+                capitalization = KeyboardCapitalization.None
+            ),
             trailingIcon = {
-                IconButton(onClick = { visible = !visible }) {
+                IconButton(
+                    onClick = { visible = !visible },
+                    modifier = Modifier.size(48.dp)
+                ) {
                     Icon(
-                        if (visible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                        contentDescription = if (visible) "Hide password" else "Show password"
+                        if (visible) {
+                            Icons.Default.VisibilityOff
+                        } else {
+                            Icons.Default.Visibility
+                        },
+                        contentDescription = if (visible) {
+                            "Hide password"
+                        } else {
+                            "Show password"
+                        }
                     )
                 }
             },
@@ -91,49 +167,69 @@ fun PasswordCheckScreen() {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(
                 enabled = password.isNotEmpty() && !checking,
+                modifier = Modifier.heightIn(min = 48.dp),
                 onClick = {
-                    checking = true; error = null; resultCount = null
+                    val mine = ++generation
+                    checking = true
+                    outcome = null
                     val toCheck = password
                     scope.launch {
-                        val count = withContext(Dispatchers.IO) {
-                            PasswordLeakChecker.checkExposureCount(toCheck)
+                        val result = withContext(Dispatchers.IO) {
+                            PasswordLeakChecker.check(toCheck)
                         }
-                        checking = false
-                        if (count == null) {
-                            error = "Could not check. You may be offline. Please retry."
-                        } else {
-                            resultCount = count
+                        if (mine == generation) {
+                            outcome = result
+                            checking = false
                         }
                     }
                 }
             ) { Text(if (checking) "Checking..." else "Check") }
-            OutlinedButton(onClick = { password = ""; resultCount = null; error = null }) {
+            OutlinedButton(
+                modifier = Modifier.heightIn(min = 48.dp),
+                onClick = {
+                    generation++
+                    password = ""
+                    visible = false
+                    checking = false
+                    outcome = null
+                }
+            ) {
                 Text("Clear")
             }
         }
-        if (checking) LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-        error?.let {
-            Surface(color = Color(0xFF7F1D1D), shape = MaterialTheme.shapes.medium) {
-                Text(it, color = Color.White, modifier = Modifier.padding(12.dp))
+        if (checking) {
+            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+        }
+        outcome?.let { result ->
+            val (text, bg) = when (result) {
+                is PasswordCheckLogic.Outcome.Exposed ->
+                    PasswordCheckLogic.exposedText(result.count) to
+                        Color(0xFF7F1D1D)
+                PasswordCheckLogic.Outcome.NotFound ->
+                    PasswordCheckLogic.NOT_FOUND_TEXT to
+                        Color(0xFF1E3A5F)
+                is PasswordCheckLogic.Outcome.Failed ->
+                    PasswordCheckLogic.failureText(result.failure) to
+                        Color(0xFF713F12)
+            }
+            Surface(
+                color = bg,
+                shape = MaterialTheme.shapes.medium,
+                modifier = Modifier.semantics {
+                    liveRegion = LiveRegionMode.Polite
+                }
+            ) {
+                Text(
+                    text, color = Color.White,
+                    modifier = Modifier.padding(12.dp)
+                )
             }
         }
-        resultCount?.let { count ->
-            if (count == 0) {
-                Surface(color = Color(0xFF14532D), shape = MaterialTheme.shapes.medium) {
-                    Text(
-                        "Good news: this password was not found in known breach data.",
-                        color = Color.White, modifier = Modifier.padding(12.dp)
-                    )
-                }
-            } else {
-                Surface(color = Color(0xFF7F1D1D), shape = MaterialTheme.shapes.medium) {
-                    Text(
-                        "Exposed: this password has appeared $count times in breach data. " +
-                            "Change it everywhere you use it, use a unique password, and turn on passkey / 2FA.",
-                        color = Color.White, modifier = Modifier.padding(12.dp)
-                    )
-                }
-            }
-        }
+        Text(
+            "Note: if you pasted the password, it may stay in " +
+                "the clipboard history. The app itself never " +
+                "saves it.",
+            color = Color(0xFF94A3B8)
+        )
     }
 }

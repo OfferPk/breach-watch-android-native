@@ -52,7 +52,15 @@ data class BreachAlert(
     val cisaProduct: String = "",
     val caBreachDates: List<String> = emptyList(),
     val caDetailStatus: String = "",
-    val caNoticeCount: Long? = null
+    val caNoticeCount: Long? = null,
+    // v3.2 additive RSS headline count (backend parse lands in
+    // the retention-backend batch; until then these parse to
+    // 0/empty/false on the current feed and nothing is shown).
+    // Never merged into affectedCount: a headline number is
+    // unverified and carries its own scope noun.
+    val headlineCount: Long = 0,
+    val headlineCountScope: String = "",
+    val headlineCountApprox: Boolean = false
 )
 
 /**
@@ -137,7 +145,7 @@ object AlertRepository {
                 requestMethod = "GET"
                 connectTimeout = 15000
                 readTimeout = 15000
-                setRequestProperty("User-Agent", "BreachWatchAndroid/3.1")
+                setRequestProperty("User-Agent", "BreachWatchAndroid/3.2")
                 prefs.getString(KEY_ETAG, null)?.let { setRequestProperty("If-None-Match", it) }
                 prefs.getString(KEY_LAST_MODIFIED, null)?.let {
                     setRequestProperty("If-Modified-Since", it)
@@ -166,15 +174,51 @@ object AlertRepository {
     fun loadCachedFeed(context: Context): AlertsFeed {
         val raw = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .getString(KEY_CACHE, null) ?: return AlertsFeed("Not synced yet", emptyList())
-        return parseFeed(raw)
+        // v3.2 cache self-heal: a damaged cache must not crash
+        // every screen/worker run forever; clear it and report
+        // the honest not-synced state so the next fetch refills.
+        return try {
+            parseFeed(raw)
+        } catch (_: Exception) {
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .edit().remove(KEY_CACHE).remove(KEY_ETAG)
+                .remove(KEY_LAST_MODIFIED).apply()
+            AlertsFeed("Not synced yet", emptyList())
+        }
     }
 
-    fun findNewAlertsAndMarkSeen(context: Context, alerts: List<BreachAlert>): List<BreachAlert> {
+    /** Seen ids without marking anything (retention guard). */
+    fun seenIds(context: Context): Set<String> =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getStringSet(KEY_SEEN_IDS, emptySet())?.toSet() ?: emptySet()
+
+    /** Adds ids to the seen set (retention re-baseline guard). */
+    fun markSeenIds(context: Context, ids: Set<String>) {
+        if (ids.isEmpty()) return
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val seen = prefs.getStringSet(KEY_SEEN_IDS, emptySet())
+            ?.toMutableSet() ?: mutableSetOf()
+        seen.addAll(ids)
+        prefs.edit().putStringSet(KEY_SEEN_IDS, seen).apply()
+    }
+
+    /**
+     * New alerts since the last sync, marking the feed seen.
+     * [deferIds] (retention guard pending notification
+     * permission) are neither returned nor marked, so the guard
+     * can still baseline them silently once permission arrives
+     * instead of this call consuming them first.
+     */
+    fun findNewAlertsAndMarkSeen(
+        context: Context,
+        alerts: List<BreachAlert>,
+        deferIds: Set<String> = emptySet()
+    ): List<BreachAlert> {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val seen = prefs.getStringSet(KEY_SEEN_IDS, emptySet())?.toMutableSet() ?: mutableSetOf()
         val isFirstRun = seen.isEmpty()
-        val fresh = alerts.filter { it.id !in seen }
-        seen.addAll(alerts.map { it.id })
+        val fresh = alerts.filter { it.id !in seen && it.id !in deferIds }
+        seen.addAll(alerts.map { it.id }.filter { it !in deferIds })
         prefs.edit().putStringSet(KEY_SEEN_IDS, seen).apply()
         return if (isFirstRun) emptyList() else fresh
     }
@@ -238,7 +282,12 @@ object AlertRepository {
                         caNoticeCount = if (
                             obj.has("ca_notice_count") &&
                             !obj.isNull("ca_notice_count")
-                        ) obj.optLong("ca_notice_count") else null
+                        ) obj.optLong("ca_notice_count") else null,
+                        headlineCount = obj.optLong("headline_count", 0),
+                        headlineCountScope =
+                            obj.optString("headline_count_scope"),
+                        headlineCountApprox =
+                            obj.optBoolean("headline_count_approx", false)
                     )
                 )
             }
