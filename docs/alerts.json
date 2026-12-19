@@ -1,34 +1,34 @@
 {
-  "updated_at": "2026-12-19T01:48:49.159Z",
+  "updated_at": "2026-12-19T06:09:10.092Z",
   "total_alerts": 250,
   "source_health": [
     {
       "source": "CISA KEV",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T01:48:47.973Z",
-      "last_success_at": "2026-12-19T01:48:47.973Z",
+      "last_attempt_at": "2026-12-19T06:08:21.820Z",
+      "last_success_at": "2026-12-19T06:08:21.820Z",
       "fetched_this_run": 40,
       "parsed_this_run": 1861,
       "newest_record_at": "2026-12-18T00:00:00.000Z",
-      "stored_count": 35,
+      "stored_count": 37,
       "error": ""
     },
     {
       "source": "HHS OCR HIPAA Breach Portal",
-      "status": "ok",
-      "last_attempt_at": "2026-12-19T01:48:49.144Z",
+      "status": "error",
+      "last_attempt_at": "2026-12-19T06:09:10.068Z",
       "last_success_at": "2026-12-19T01:48:49.144Z",
-      "fetched_this_run": 40,
+      "fetched_this_run": 0,
       "parsed_this_run": 100,
       "newest_record_at": "2026-11-18T00:00:00.000Z",
       "stored_count": 25,
-      "error": ""
+      "error": "HHS OCR failed after 4 attempts: attempt 1 direct: HTTP 503 for https://ocrportal.hhs.gov/ocr/breach/breach_report_hip.jsf; attempt 1: HTTP 503 for https://ocrportal.hhs.gov/ocr/breach/breach_report.j"
     },
     {
       "source": "Texas Attorney General",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T01:48:48.587Z",
-      "last_success_at": "2026-12-19T01:48:48.587Z",
+      "last_attempt_at": "2026-12-19T06:08:22.383Z",
+      "last_success_at": "2026-12-19T06:08:22.383Z",
       "fetched_this_run": 40,
       "parsed_this_run": 742,
       "newest_record_at": "2026-12-18T00:00:00.000Z",
@@ -38,18 +38,18 @@
     {
       "source": "California Attorney General",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T01:48:48.335Z",
-      "last_success_at": "2026-12-19T01:48:48.335Z",
+      "last_attempt_at": "2026-12-19T06:08:22.308Z",
+      "last_success_at": "2026-12-19T06:08:22.308Z",
       "fetched_this_run": 40,
       "parsed_this_run": 50,
       "newest_record_at": "2026-12-18T00:00:00.000Z",
-      "stored_count": 18,
+      "stored_count": 20,
       "error": ""
     },
     {
       "source": "Maine Attorney General",
       "status": "offline",
-      "last_attempt_at": "2026-12-19T01:48:48.140Z",
+      "last_attempt_at": "2026-12-19T06:08:21.942Z",
       "last_success_at": null,
       "fetched_this_run": 0,
       "parsed_this_run": 0,
@@ -60,8 +60,8 @@
     {
       "source": "Have I Been Pwned",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T01:48:48.215Z",
-      "last_success_at": "2026-12-19T01:48:48.215Z",
+      "last_attempt_at": "2026-12-19T06:08:22.236Z",
+      "last_success_at": "2026-12-19T06:08:22.236Z",
       "fetched_this_run": 4,
       "parsed_this_run": 1062,
       "newest_record_at": "2026-12-12T15:59:56.000Z",
@@ -71,29 +71,29 @@
     {
       "source": "Ransomware.live",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T01:48:48.607Z",
-      "last_success_at": "2026-12-19T01:48:48.607Z",
-      "fetched_this_run": 54,
+      "last_attempt_at": "2026-12-19T06:08:22.361Z",
+      "last_success_at": "2026-12-19T06:08:22.361Z",
+      "fetched_this_run": 53,
       "parsed_this_run": 100,
-      "newest_record_at": "2026-12-18T21:17:30.423Z",
-      "stored_count": 126,
+      "newest_record_at": "2026-12-19T00:24:18.189Z",
+      "stored_count": 127,
       "error": ""
     },
     {
       "source": "BleepingComputer",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T01:48:47.932Z",
-      "last_success_at": "2026-12-19T01:48:47.932Z",
-      "fetched_this_run": 7,
+      "last_attempt_at": "2026-12-19T06:08:21.773Z",
+      "last_success_at": "2026-12-19T06:08:21.773Z",
+      "fetched_this_run": 6,
       "parsed_this_run": 15,
       "newest_record_at": "2026-12-18T22:41:27.000Z",
-      "stored_count": 10,
+      "stored_count": 9,
       "error": ""
     },
     {
       "source": "crt.sh SSL Monitor",
       "status": "skipped",
-      "last_attempt_at": "2026-12-19T01:48:47.789Z",
+      "last_attempt_at": "2026-12-19T06:08:21.638Z",
       "last_success_at": null,
       "fetched_this_run": 0,
       "parsed_this_run": 0,
@@ -104,12 +104,12 @@
     {
       "source": "DataBreaches.net",
       "status": "ok",
-      "last_attempt_at": "2026-12-19T01:48:48.099Z",
-      "last_success_at": "2026-12-19T01:48:48.099Z",
-      "fetched_this_run": 8,
+      "last_attempt_at": "2026-12-19T06:08:22.003Z",
+      "last_success_at": "2026-12-19T06:08:22.003Z",
+      "fetched_this_run": 5,
       "parsed_this_run": 10,
       "newest_record_at": "2026-12-18T14:07:54.000Z",
-      "stored_count": 11,
+      "stored_count": 7,
       "error": ""
     }
   ],
@@ -119,11 +119,10 @@
       "source": "BleepingComputer",
       "severity": "HIGH",
       "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
-      "summary": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals. [...]",
+      "summary": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals.",
       "country": "Unknown",
       "data_types": [
-        "Data Breach Report",
-        "Exposed Data Report"
+        "Medical / HIPAA"
       ],
       "affected_count": 0,
       "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
@@ -131,7 +130,25 @@
       "us_state": "",
       "source_type": "BleepingComputer",
       "verification_tier": "Advisory",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
+    },
+    {
+      "id": "fbb32b85a79487d6",
+      "source": "Ransomware.live",
+      "severity": "MEDIUM",
+      "title": "MERCURY DRUG CORPORATION — Tempest",
+      "summary": "Sector: Retail & E-Commerce | Country: PH.",
+      "country": "PH",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://www.ransomware.live/",
+      "published_at": "2026-12-18T22:04:28.164690+00:00",
+      "us_state": "",
+      "source_type": "Ransomware Claim",
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "mercury-drug",
+      "exact_source_link": false
     },
     {
       "id": "1dbe3c02882d5aa5",
@@ -147,17 +164,19 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "aidkit"
     },
     {
       "id": "7b962bde9e155815",
       "source": "BleepingComputer",
       "severity": "HIGH",
       "title": "Side-channel attack could leak 1Password vault data to any site",
-      "summary": "A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data to any website users visit with their password vault is unlocked. [...]",
+      "summary": "A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data to any website users visit with their password vault is unlocked.",
       "country": "Unknown",
       "data_types": [
-        "Data Breach Report"
+        "Payment Card / Financial",
+        "Credentials"
       ],
       "affected_count": 0,
       "url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
@@ -165,7 +184,8 @@
       "us_state": "",
       "source_type": "BleepingComputer",
       "verification_tier": "Advisory",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "61f3dd603f96bdb5",
@@ -181,7 +201,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "city-and-county-of-honolulu"
     },
     {
       "id": "20747d2a050bad2a",
@@ -197,33 +218,15 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "5a18b7574982532e",
-      "source": "DataBreaches.net",
-      "severity": "MEDIUM",
-      "title": "AT&T pays $59M to settle lawsuits over data breaches after hackers took 39M Social Security numbers and call logs",
-      "summary": "Reuters and David Shepardson report: AT&T on Thursday agreed to a $59 million settlement with 43 state attorneys general to resolve allegations the telecom firm failed to protect its customers’ personal information from",
-      "country": "Unknown",
-      "data_types": [
-        "Data Breach Report",
-        "Exposed Data Report"
-      ],
-      "affected_count": 0,
-      "url": "https://databreaches.net/2026/12/18/att-pays-59m-to-settle-lawsuits-over-data-breaches-after-hackers-took-39m-social-security-numbers-and-call-logs/",
-      "published_at": "2026-12-18T14:00:05.000Z",
-      "us_state": "",
-      "source_type": "DataBreaches.net",
-      "verification_tier": "Advisory",
-      "exact_source_link": true
+      "exact_source_link": false,
+      "incident_key": "iqvia-com"
     },
     {
       "id": "a1e562c5179827ba",
       "source": "DataBreaches.net",
       "severity": "MEDIUM",
       "title": "Woolworths cyberattack: online shopping shut until 2027 after A$180 million sales hit",
-      "summary": "mltzm reports: Woolworths customers in Australia and New Zealand will do their Christmas shopping in physical stores this year. The supermarket group has confirmed its online shopping services will not be restored until",
+      "summary": "mltzm reports: Woolworths customers in Australia and New Zealand will do their Christmas shopping in physical stores this year.",
       "country": "Unknown",
       "data_types": [],
       "affected_count": 0,
@@ -232,7 +235,8 @@
       "us_state": "",
       "source_type": "DataBreaches.net",
       "verification_tier": "Advisory",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "37e0cc9be0f74828",
@@ -248,26 +252,25 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "wilshire-law-firm"
     },
     {
       "id": "444bbd427d577d4a",
       "source": "BleepingComputer",
       "severity": "HIGH",
       "title": "Deloitte data breach exposed info of nearly 390,000 employees",
-      "summary": "Deloitte, one of the world's largest accounting firms, revealed earlier this week that attackers stole the payroll data of nearly 390,000 employees in a September hack. [...]",
+      "summary": "Deloitte, one of the world's largest accounting firms, revealed earlier this week that attackers stole the payroll data of nearly 390,000 employees in a September hack.",
       "country": "Unknown",
-      "data_types": [
-        "Data Breach Report",
-        "Exposed Data Report"
-      ],
+      "data_types": [],
       "affected_count": 0,
       "url": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
       "published_at": "2026-12-18T10:20:40.000Z",
       "us_state": "",
       "source_type": "BleepingComputer",
       "verification_tier": "Advisory",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "7474e52deff38e0f",
@@ -283,7 +286,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "shelby-county-indiana"
     },
     {
       "id": "1f6c98bc4bfd8eb2",
@@ -299,14 +303,15 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "nanc-contabilidade"
     },
     {
       "id": "b2191df1478a7ab7",
       "source": "BleepingComputer",
       "severity": "MEDIUM",
       "title": "1Password links November security breach to fake job interview",
-      "summary": "1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job interview. [...]",
+      "summary": "1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job interview.",
       "country": "Unknown",
       "data_types": [],
       "affected_count": 0,
@@ -315,7 +320,8 @@
       "us_state": "",
       "source_type": "BleepingComputer",
       "verification_tier": "Advisory",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "6d7ce93555042314",
@@ -331,7 +337,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "issep-be"
     },
     {
       "id": "5e6e4281833ccac4",
@@ -347,7 +354,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "hawaii-real-estate-loan-document-archive"
     },
     {
       "id": "163a4ea70d910aa3",
@@ -363,7 +371,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "ibercaja-banco-s-a"
     },
     {
       "id": "178cad27ab0e44e2",
@@ -379,7 +388,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "caliburn"
     },
     {
       "id": "eb261a429647e149",
@@ -395,7 +405,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "aecid-spanish-agency-for-international-development-cooperation-aecid-el-salvador-offic"
     },
     {
       "id": "365cef79931f2e40",
@@ -411,25 +422,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "cf658ea13ef1d901",
-      "source": "DataBreaches.net",
-      "severity": "MEDIUM",
-      "title": "HHS Office for Civil Rights Settles Ransomware Investigation of Central Kentucky Radiology, PLLC",
-      "summary": "Settlement Marks OCR’s 24th Ransomware Enforcement Action and 15th Enforcement Action in OCR’s Risk Analysis Initiative WASHINGTON, D.C.—DECEMBER 17, 2026—The United States Department of Health and Human Services (HHS) O",
-      "country": "Unknown",
-      "data_types": [
-        "Ransomware"
-      ],
-      "affected_count": 0,
-      "url": "https://databreaches.net/2026/12/17/hhs-office-for-civil-rights-settles-ransomware-investigation-of-central-kentucky-radiology-pllc/",
-      "published_at": "2026-12-18T00:45:57.000Z",
-      "us_state": "",
-      "source_type": "DataBreaches.net",
-      "verification_tier": "Advisory",
-      "exact_source_link": true
+      "exact_source_link": false,
+      "incident_key": "iti"
     },
     {
       "id": "bcdeff4e8482fecb",
@@ -448,7 +442,8 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152070",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "d17594393c9b6f1e",
@@ -467,7 +462,8 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152079",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "ede37f3a4c781458",
@@ -486,7 +482,8 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146888",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "e5e9b5913faecd76",
@@ -505,7 +502,8 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146879",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "598cba3f0278990d",
@@ -524,7 +522,8 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146868",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "3401bf9092f58d8d",
@@ -543,7 +542,8 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146859",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "eb3329d30e4c662e",
@@ -562,7 +562,8 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146857",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "b794bc4ddf40699d",
@@ -581,7 +582,8 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155117",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "96ca9b617122567c",
@@ -600,7 +602,8 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155111",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "03766bbcdf9d8893",
@@ -619,7 +622,8 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155112",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "a3e8db6185496d35",
@@ -634,12 +638,13 @@
       "data_types": [
         "Names",
         "Addresses",
-        "Other"
+        "Other personal information"
       ],
       "affected_count": 1160,
       "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005624",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "swatch-group"
     },
     {
       "id": "85417e88437d6eda",
@@ -661,7 +666,8 @@
       "affected_count": 23605,
       "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005625",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "north-dallas-shared-ministries-dba-now-forward"
     },
     {
       "id": "c592f42781734683",
@@ -684,7 +690,8 @@
       "affected_count": 6759,
       "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005626",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "sound-inpatient-physicians"
     },
     {
       "id": "157769e7b82e95bf",
@@ -703,7 +710,8 @@
       "affected_count": 6356,
       "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005627",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "voya"
     },
     {
       "id": "6f15979cea04190c",
@@ -723,7 +731,8 @@
       "affected_count": 1212,
       "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005628",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "foretravel-inc-dba-foretravel-of-texas"
     },
     {
       "id": "c18c749b6e572eae",
@@ -743,7 +752,8 @@
       "affected_count": 1341,
       "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005629",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "trimera-health"
     },
     {
       "id": "5afe7236e6f95cf1",
@@ -763,7 +773,8 @@
       "affected_count": 6107,
       "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005630",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "houston-isd"
     },
     {
       "id": "efebcc167253311d",
@@ -779,13 +790,14 @@
         "Names",
         "Driver's License / Government ID",
         "Payment Card / Financial",
-        "Other",
+        "Other personal information",
         "Date of Birth"
       ],
       "affected_count": 0,
       "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005631",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "flight-centre-travel-group-usa"
     },
     {
       "id": "5d7ee5d04abcba63",
@@ -803,13 +815,14 @@
         "SSN / Identity",
         "Driver's License / Government ID",
         "Payment Card / Financial",
-        "Other",
+        "Other personal information",
         "Date of Birth"
       ],
       "affected_count": 1058,
       "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005632",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "international-paper"
     },
     {
       "id": "2ec2e49373e45f97",
@@ -831,7 +844,8 @@
       "affected_count": 743,
       "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005633",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "logan-university"
     },
     {
       "id": "180fb4a37da8a5f1",
@@ -852,7 +866,8 @@
       "affected_count": 34062,
       "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005634",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "centro-san-vicente"
     },
     {
       "id": "d4f9071b8fbb9b3c",
@@ -872,7 +887,8 @@
       "affected_count": 40747,
       "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005635",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "iso-claims-services"
     },
     {
       "id": "4db7251ed050c541",
@@ -889,13 +905,14 @@
         "Addresses",
         "SSN / Identity",
         "Payment Card / Financial",
-        "Other",
+        "Other personal information",
         "Date of Birth"
       ],
       "affected_count": 767,
       "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005636",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "agents-only-technologies"
     },
     {
       "id": "06c9b9def6087a1f",
@@ -919,7 +936,8 @@
       "affected_count": 9200,
       "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005637",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "leafwell"
     },
     {
       "id": "86ec29a9838caa1e",
@@ -940,7 +958,8 @@
       "affected_count": 17382,
       "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005638",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "coinbase"
     },
     {
       "id": "e5690859eb4dfbbd",
@@ -956,7 +975,8 @@
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634757",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "star-and-crescent-boat"
     },
     {
       "id": "0cd97490fb596183",
@@ -972,7 +992,8 @@
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634745",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "wild-health"
     },
     {
       "id": "885948f5f15f3548",
@@ -988,7 +1009,8 @@
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634744",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "too-lost"
     },
     {
       "id": "4405e519d15acbdd",
@@ -1004,7 +1026,8 @@
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634743",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "orange-county-head-start"
     },
     {
       "id": "48d6aa25a26a965c",
@@ -1020,7 +1043,8 @@
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634735",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "papa"
     },
     {
       "id": "91f535bbfde91998",
@@ -1036,7 +1060,8 @@
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634730",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "the-whiting-turner-contracting"
     },
     {
       "id": "b9883d05dcadec77",
@@ -1052,7 +1077,8 @@
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634701",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "coinbase"
     },
     {
       "id": "7e24b2e366e6f120",
@@ -1068,7 +1094,8 @@
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634693",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "quest-diagnostics"
     },
     {
       "id": "748bf6fbc5704d2b",
@@ -1084,7 +1111,8 @@
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634667",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "paradigm-press"
     },
     {
       "id": "c1ab45d150902979",
@@ -1099,13 +1127,14 @@
       "data_types": [
         "Names",
         "Addresses",
-        "Other",
+        "Other personal information",
         "Date of Birth"
       ],
       "affected_count": 256,
       "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005639",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "el-paso-independent-school-district"
     },
     {
       "id": "bf19bf5872d42f84",
@@ -1127,7 +1156,8 @@
       "affected_count": 2316,
       "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005640",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "delek-us-energy"
     },
     {
       "id": "319192c587f10cfb",
@@ -1142,13 +1172,14 @@
       "data_types": [
         "Names",
         "Medical / HIPAA",
-        "Other",
+        "Other personal information",
         "Date of Birth"
       ],
       "affected_count": 4266,
       "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005641",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "yazio"
     },
     {
       "id": "6d82c75a8410dd2d",
@@ -1172,7 +1203,8 @@
       "affected_count": 483,
       "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005642",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "occidental-petroleum"
     },
     {
       "id": "1b671375ed2e87e5",
@@ -1191,25 +1223,8 @@
       "affected_count": 750,
       "url": "https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage#BR-0005643",
       "published_at": "2026-12-18T00:00:00.000Z",
-      "exact_source_link": true
-    },
-    {
-      "id": "143a422c40792a53",
-      "source": "DataBreaches.net",
-      "severity": "MEDIUM",
-      "title": "Switzerland Indicted Two Russian Nationals in 8Base Ransomware Investigation; They Admitted to Crimes",
-      "summary": "The 420 reports: An international cybercrime investigation spanning Switzerland, Thailand, the United States and several other countries has reached a significant legal milestone. Swiss federal prosecutors have formally",
-      "country": "Unknown",
-      "data_types": [
-        "Ransomware"
-      ],
-      "affected_count": 0,
-      "url": "https://databreaches.net/2026/12/17/switzerland-indicted-two-russian-nationals-in-8base-ransomware-investigation-they-admitted-to-crimes/",
-      "published_at": "2026-12-17T23:02:46.000Z",
-      "us_state": "",
-      "source_type": "DataBreaches.net",
-      "verification_tier": "Advisory",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "the-whiting-turner-contracting"
     },
     {
       "id": "522c30fbb0173ee9",
@@ -1225,7 +1240,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "blackstone"
     },
     {
       "id": "6b0dfa1ae10ba64f",
@@ -1241,7 +1257,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "bain-capital"
     },
     {
       "id": "25509df351b2d11f",
@@ -1257,7 +1274,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "paycheck-advance"
     },
     {
       "id": "da8448eef7487a71",
@@ -1273,7 +1291,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "hallcon"
     },
     {
       "id": "09eb8f2b11eddc00",
@@ -1289,33 +1308,32 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "egain"
     },
     {
       "id": "1c6a512323798331",
       "source": "BleepingComputer",
       "severity": "MEDIUM",
       "title": "Booking.com warns of third-party breach exposing ID verification data",
-      "summary": "Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data. [...]",
+      "summary": "Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data.",
       "country": "Unknown",
-      "data_types": [
-        "Data Breach Report",
-        "Exposed Data Report"
-      ],
+      "data_types": [],
       "affected_count": 0,
       "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
       "published_at": "2026-12-17T20:19:23.000Z",
       "us_state": "",
       "source_type": "BleepingComputer",
       "verification_tier": "Advisory",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "aa6fdc6cd249ac2a",
       "source": "BleepingComputer",
       "severity": "MEDIUM",
       "title": "Redis suffers security breach exposing customer database backups",
-      "summary": "Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure. [...]",
+      "summary": "Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure.",
       "country": "Unknown",
       "data_types": [],
       "affected_count": 0,
@@ -1324,7 +1342,8 @@
       "us_state": "",
       "source_type": "BleepingComputer",
       "verification_tier": "Advisory",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "87aca0324b04e124",
@@ -1340,7 +1359,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "union-gap-school-district"
     },
     {
       "id": "0697727266ab9b58",
@@ -1356,7 +1376,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "gateway-medical-associates"
     },
     {
       "id": "94ef217d2b3b2f55",
@@ -1372,7 +1393,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "pwx-solutions"
     },
     {
       "id": "4057d096f8167a9e",
@@ -1388,52 +1410,33 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
-    },
-    {
-      "id": "4f41500ee36ca67d",
-      "source": "BleepingComputer",
-      "severity": "HIGH",
-      "title": "NemesIIS exploitation: From reconnaissance to ransomware",
-      "summary": "NemesIIS attacks have escalated from reconnaissance to ransomware deployment, highlighting the risks of returning compromised IIS servers to service. ThreatLocker examines how organizations can investigate potential comp",
-      "country": "Unknown",
-      "data_types": [
-        "Ransomware"
-      ],
-      "affected_count": 0,
-      "url": "https://www.bleepingcomputer.com/news/security/nemesiis-exploitation-from-reconnaissance-to-ransomware/",
-      "published_at": "2026-12-17T15:01:11.000Z",
-      "us_state": "",
-      "source_type": "BleepingComputer",
-      "verification_tier": "Advisory",
-      "exact_source_link": true
+      "exact_source_link": false,
+      "incident_key": "signal-craft-technologies"
     },
     {
       "id": "c8f43018742bf33b",
       "source": "DataBreaches.net",
       "severity": "HIGH",
       "title": "KR: Wonju disability center hit by ransomware",
-      "summary": "Jeong Dong-jin reports: The Wonju Comprehensive Welfare Center for People with Disabilities has begun restoring its computer systems and assessing the damage after its server was infected with ransomware. Although no act",
+      "summary": "Jeong Dong-jin reports: The Wonju Comprehensive Welfare Center for People with Disabilities has begun restoring its computer systems and assessing the damage after its server was infected with ransomware.",
       "country": "KR",
-      "data_types": [
-        "Ransomware",
-        "Data Breach Report"
-      ],
+      "data_types": [],
       "affected_count": 0,
       "url": "https://databreaches.net/2026/12/17/kr-wonju-disability-center-hit-by-ransomware/",
       "published_at": "2026-12-17T13:51:32.000Z",
       "us_state": "",
       "source_type": "DataBreaches.net",
       "verification_tier": "Advisory",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "d79acdf708089b6c",
       "source": "DataBreaches.net",
       "severity": "HIGH",
       "title": "Alberta government hit by cyberattack, personal data accessed: minister",
-      "summary": "Jennifer Keiller reports: The Alberta government is investigating after a cyberattack hit its information technology systems, Technology and Innovation Minister Nate Glubish posted on X Wednesday. “We are working to asse",
-      "country": "Unknown",
+      "summary": "Jennifer Keiller reports: The Alberta government is investigating after a cyberattack hit its information technology systems, Technology and Innovation Minister Nate Glubish posted on X Wednesday.",
+      "country": "CA",
       "data_types": [],
       "affected_count": 0,
       "url": "https://databreaches.net/2026/12/17/alberta-government-hit-by-cyberattack-personal-data-accessed-minister/",
@@ -1441,14 +1444,15 @@
       "us_state": "",
       "source_type": "DataBreaches.net",
       "verification_tier": "Advisory",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "1c5fc9000f876c1a",
       "source": "DataBreaches.net",
       "severity": "HIGH",
       "title": "OH: City of Moraine investigating claimed cyberattack",
-      "summary": "Dayton 24/7 reports in Ohio: The City of Moraine says it is investigating a cybersecurity incident and has not yet determined whether sensitive or personal information was accessed. In a statement released Dec. 16, the c",
+      "summary": "Dayton 24/7 reports in Ohio: The City of Moraine says it is investigating a cybersecurity incident and has not yet determined whether sensitive or personal information was accessed. In a statement released Dec.",
       "country": "US",
       "data_types": [],
       "affected_count": 0,
@@ -1457,18 +1461,18 @@
       "us_state": "OH",
       "source_type": "DataBreaches.net",
       "verification_tier": "Advisory",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "45b3a58bbd989f0c",
       "source": "DataBreaches.net",
       "severity": "HIGH",
       "title": "UK: Alconbury and Brampton Surgeries statement after data breach",
-      "summary": "An incorrect attachment to a message on an app has the same impact as when a wrong attachment was sent out in a mass email. Oliver Murphy reports: A doctor’s surgery in Cambridgeshire has responded after thousands of pat",
+      "summary": "An incorrect attachment to a message on an app has the same impact as when a wrong attachment was sent out in a mass email.",
       "country": "GB",
       "data_types": [
-        "Data Breach Report",
-        "Exposed Data Report"
+        "Medical / HIPAA"
       ],
       "affected_count": 0,
       "url": "https://databreaches.net/2026/12/17/uk-alconbury-and-brampton-surgeries-statement-after-data-breach/",
@@ -1476,7 +1480,8 @@
       "us_state": "",
       "source_type": "DataBreaches.net",
       "verification_tier": "Advisory",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "9269a7714f330308",
@@ -1492,7 +1497,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "marshall-municipal-utilities"
     },
     {
       "id": "e4bdb8e9b61b0e22",
@@ -1508,7 +1514,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "parishmgt-com"
     },
     {
       "id": "47ff091b441ccfb8",
@@ -1524,7 +1531,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "stanley-black-and-decker"
     },
     {
       "id": "5cfa55544d9516c9",
@@ -1540,7 +1548,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "weinberg-wheeler-hudgins-gunn-and-dial"
     },
     {
       "id": "3b8425c0de2df49f",
@@ -1556,7 +1565,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "chesterfield-township"
     },
     {
       "id": "d3f882cd751ac7e6",
@@ -1572,7 +1582,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "catalyst-medtech"
     },
     {
       "id": "9cc48e77d0eb7fb6",
@@ -1588,7 +1599,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "grifols"
     },
     {
       "id": "69a03315e91aed23",
@@ -1597,16 +1609,15 @@
       "title": "US Justice Department confirms cyberattack amid AI hacking wave",
       "summary": "The U.S. Department of Justice (DOJ) is investigating a data breach after hackers compromised its emergency communications system in an AI-powered cyberattack exploiting the critical NemesIIS vulnerability. [...]",
       "country": "Unknown",
-      "data_types": [
-        "Data Breach Report"
-      ],
+      "data_types": [],
       "affected_count": 0,
       "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
       "published_at": "2026-12-17T01:34:34.000Z",
       "us_state": "",
       "source_type": "BleepingComputer",
       "verification_tier": "Advisory",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "999e14c9ce71965f",
@@ -1622,7 +1633,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "philippine-british-assurance"
     },
     {
       "id": "bebc2608ae9bd232",
@@ -1638,7 +1650,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "the-spine-and-orthopedic-center"
     },
     {
       "id": "0b3e4607012b3177",
@@ -1654,7 +1667,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "shock-tech"
     },
     {
       "id": "30c245a7ce37cd0d",
@@ -1673,7 +1687,8 @@
       "affected_count": 0,
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-133146",
       "published_at": "2026-12-17T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "333fcff3485d3e70",
@@ -1692,7 +1707,8 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-151754",
       "published_at": "2026-12-17T00:00:00.000Z",
       "exact_source_link": true,
-      "ransomware_known": false
+      "ransomware_known": false,
+      "incident_key": ""
     },
     {
       "id": "94d0bcb5a62f3df2",
@@ -1711,7 +1727,8 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-154269",
       "published_at": "2026-12-17T00:00:00.000Z",
       "exact_source_link": true,
-      "ransomware_known": false
+      "ransomware_known": false,
+      "incident_key": ""
     },
     {
       "id": "d944da8a4100f153",
@@ -1727,7 +1744,8 @@
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634659",
       "published_at": "2026-12-17T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "leafwell"
     },
     {
       "id": "9f36478ea19d3f8c",
@@ -1743,7 +1761,8 @@
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634657",
       "published_at": "2026-12-17T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "scripps-health"
     },
     {
       "id": "e8c6ea7e19e1e423",
@@ -1759,7 +1778,8 @@
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634656",
       "published_at": "2026-12-17T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "yazio"
     },
     {
       "id": "476dc28db14706d6",
@@ -1775,7 +1795,8 @@
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634653",
       "published_at": "2026-12-17T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "iso-claims-services"
     },
     {
       "id": "939e9603b674f0b8",
@@ -1791,7 +1812,8 @@
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634651",
       "published_at": "2026-12-17T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "logan-university"
     },
     {
       "id": "d2e89e3e50dbea13",
@@ -1807,7 +1829,8 @@
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634648",
       "published_at": "2026-12-17T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "managed-care-inc-and-senior-care-options"
     },
     {
       "id": "251cd8bb805d4bc0",
@@ -1823,7 +1846,8 @@
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634645",
       "published_at": "2026-12-17T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "melaleuca"
     },
     {
       "id": "8166a3c22b458b0e",
@@ -1839,7 +1863,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "kmkconsultinginc-com"
     },
     {
       "id": "aa945fd0d0ad8703",
@@ -1855,7 +1880,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "legacyhealthllc-com"
     },
     {
       "id": "38a988064927a841",
@@ -1871,7 +1897,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "legalaid-nsw-gov-au"
     },
     {
       "id": "bf9e8906b7fc6a9d",
@@ -1887,7 +1914,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "lifespacecommunities-com"
     },
     {
       "id": "f4fdf042e59ea338",
@@ -1903,7 +1931,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "majesticcare-com"
     },
     {
       "id": "b78c92fa66568eeb",
@@ -1919,7 +1948,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "manniksmithgroup-com"
     },
     {
       "id": "d406fbe5f3f7b763",
@@ -1935,7 +1965,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "marylandattorneygeneral-gov"
     },
     {
       "id": "5a4596e9b443a06f",
@@ -1951,7 +1982,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "metrofin-com-au"
     },
     {
       "id": "973cc4bc077bf390",
@@ -1967,7 +1999,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "miorthosurgeons-com"
     },
     {
       "id": "0743fa085c4e7255",
@@ -1983,7 +2016,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "nshorehc-com"
     },
     {
       "id": "a0f795e41384171a",
@@ -1999,7 +2033,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "parkhill-com"
     },
     {
       "id": "8f3702abebb51b12",
@@ -2015,7 +2050,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "patria-com"
     },
     {
       "id": "2acd43e1c908a304",
@@ -2031,7 +2067,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "rouse-com"
     },
     {
       "id": "5479c912b31f84d1",
@@ -2047,7 +2084,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "rwkgoodman-com"
     },
     {
       "id": "2f269bb897e25d72",
@@ -2063,7 +2101,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "schellman-com"
     },
     {
       "id": "62aefb7dc11c237d",
@@ -2079,7 +2118,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "stmarysmaine-com"
     },
     {
       "id": "3157bdc4c4cf3354",
@@ -2095,7 +2135,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "tailoredmanagement-com"
     },
     {
       "id": "a4d1256174cad29b",
@@ -2104,16 +2145,15 @@
       "title": "Exclusive: Two small school districts hacked and leaked; access allegedly linked to credentials found on infostealer logs",
       "summary": "On December 11, a new forum user on a clearnet hacking forum leaked data purportedly from Wellsville USD 289 in Kansas. The user claimed: this breach was done by me on 2026/12/2 and contains the full SIS databases for we",
       "country": "Unknown",
-      "data_types": [
-        "Data Breach Report"
-      ],
+      "data_types": [],
       "affected_count": 0,
       "url": "https://databreaches.net/2026/12/16/exclusive-two-small-school-districts-hacked-and-leaked-access-allegedly-linked-to-credentials-found-on-infostealer-logs/",
       "published_at": "2026-12-16T22:54:34.000Z",
       "us_state": "",
       "source_type": "DataBreaches.net",
       "verification_tier": "Advisory",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "7376280571671b6f",
@@ -2122,16 +2162,15 @@
       "title": "Luxury watchmaker OMEGA discloses data breach impacting customers",
       "summary": "Luxury Swiss watchmaker OMEGA disclosed that hackers exploited a vulnerability in a third-party component to access customers' personal data. [...]",
       "country": "Unknown",
-      "data_types": [
-        "Data Breach Report"
-      ],
+      "data_types": [],
       "affected_count": 0,
       "url": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/",
       "published_at": "2026-12-16T22:32:21.000Z",
       "us_state": "",
       "source_type": "BleepingComputer",
       "verification_tier": "Advisory",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "a7c52aa4d00c93b5",
@@ -2140,16 +2179,15 @@
       "title": "Hostelworld data breach exposes guest bookings, contact details",
       "summary": "Online booking platform Hostelworld is notifying customers about a data breach in which attackers exploited a vulnerability in its IT systems to access guest booking information. [...]",
       "country": "Unknown",
-      "data_types": [
-        "Data Breach Report"
-      ],
+      "data_types": [],
       "affected_count": 0,
       "url": "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/",
       "published_at": "2026-12-16T21:37:40.000Z",
       "us_state": "",
       "source_type": "BleepingComputer",
       "verification_tier": "Advisory",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": ""
     },
     {
       "id": "9472958c054e4e70",
@@ -2165,7 +2203,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "braip"
     },
     {
       "id": "4be83c598c039fe7",
@@ -2181,7 +2220,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "rhode-island-novelty"
     },
     {
       "id": "5e817f450e9eb369",
@@ -2197,7 +2237,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "r-s-and-associates-cpa-psc"
     },
     {
       "id": "aad63ef8def00fbe",
@@ -2213,7 +2254,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "irccs-ospedale-san-raffaele"
     },
     {
       "id": "5fbfa4eccaf73fe0",
@@ -2229,7 +2271,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "transova-com"
     },
     {
       "id": "f97c7470045e7289",
@@ -2245,7 +2288,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "tutera-com"
     },
     {
       "id": "7d966e9b0bdf6cdf",
@@ -2261,7 +2305,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "upwardhealth-com"
     },
     {
       "id": "79a7f8f243e161a3",
@@ -2277,7 +2322,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "urologyaustin-com"
     },
     {
       "id": "9a0e3c8268950351",
@@ -2293,7 +2339,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "vwv-co-uk"
     },
     {
       "id": "e1ea6a83afc3435c",
@@ -2309,7 +2356,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "warrigal-com-au"
     },
     {
       "id": "b37b38238886699f",
@@ -2325,7 +2373,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "wilhitelawfirm-com"
     },
     {
       "id": "d664b8a8a5914db8",
@@ -2341,7 +2390,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "wrksolutions-com"
     },
     {
       "id": "c84093d2c8bed74a",
@@ -2357,7 +2407,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "geldards-com"
     },
     {
       "id": "ebfcc4f8b3a5bba4",
@@ -2373,7 +2424,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "hcrlaw-com"
     },
     {
       "id": "e597416d5fc0650b",
@@ -2389,7 +2441,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "hearing-com-au"
     },
     {
       "id": "461655acd4030eeb",
@@ -2405,7 +2458,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "hglaw-com"
     },
     {
       "id": "c906a65fc7eea99b",
@@ -2421,7 +2475,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "hilgerslaw-com"
     },
     {
       "id": "b6bfafd5796bbc95",
@@ -2437,7 +2492,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "howardkennedy-com"
     },
     {
       "id": "01f3f76913a53643",
@@ -2453,7 +2509,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "infinityrehab-com"
     },
     {
       "id": "02d0a9df58e0bbe0",
@@ -2469,7 +2526,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "inspyrsolutions-com"
     },
     {
       "id": "ebd969d915d98642",
@@ -2485,7 +2543,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "intersolutions-com"
     },
     {
       "id": "d3ba823fc7de9fcb",
@@ -2501,7 +2560,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "atlantis-management-group"
     },
     {
       "id": "5bcbd72da0abffc6",
@@ -2517,7 +2577,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "r-and-f-property-australia"
     },
     {
       "id": "9297d67611167b49",
@@ -2533,7 +2594,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "company-404"
     },
     {
       "id": "fd0c53428c5dfae6",
@@ -2549,7 +2611,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "company-402"
     },
     {
       "id": "0c6dc657178b7aad",
@@ -2565,7 +2628,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "company-400"
     },
     {
       "id": "79acec2a3a23a2e1",
@@ -2581,7 +2645,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "company-399"
     },
     {
       "id": "7ef6ebe05d697b96",
@@ -2597,7 +2662,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "company-398"
     },
     {
       "id": "035be9523edc43ed",
@@ -2613,7 +2679,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "company-395"
     },
     {
       "id": "667f71ace6c85558",
@@ -2629,7 +2696,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "company-394"
     },
     {
       "id": "8c5abff5938cfd96",
@@ -2645,7 +2713,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "company-393"
     },
     {
       "id": "904fca598a08af34",
@@ -2661,7 +2730,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "company-391"
     },
     {
       "id": "4e0c3b8b8f0c068d",
@@ -2677,7 +2747,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "company-390"
     },
     {
       "id": "25d23fc7710d343d",
@@ -2693,7 +2764,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "company-389"
     },
     {
       "id": "a89a6c70da8f31ca",
@@ -2709,7 +2781,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "company-388"
     },
     {
       "id": "e44bdbbae09156ae",
@@ -2725,7 +2798,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "company-387"
     },
     {
       "id": "e17b5c8b62303195",
@@ -2741,7 +2815,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "company-386"
     },
     {
       "id": "1b15c638462fd1f1",
@@ -2757,7 +2832,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "company-383"
     },
     {
       "id": "56972add1d5c7b41",
@@ -2773,7 +2849,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "company-382"
     },
     {
       "id": "0d1d93a81c4c1dfa",
@@ -2789,7 +2866,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "company-381"
     },
     {
       "id": "becdbc35b0a9ca52",
@@ -2805,7 +2883,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "aerasmedical-com"
     },
     {
       "id": "9662865015e00047",
@@ -2821,7 +2900,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "the-accounting-and-business-coach"
     },
     {
       "id": "5227b66eb4247c74",
@@ -2837,7 +2917,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "hospital-santa-teresinha"
     },
     {
       "id": "bc7dc887a9ccbb11",
@@ -2853,7 +2934,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "biodiff"
     },
     {
       "id": "57edc34923493164",
@@ -2869,7 +2951,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "balderip-com"
     },
     {
       "id": "2dd271a3c1502ad3",
@@ -2885,7 +2968,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "bach-health"
     },
     {
       "id": "ef3333a8d5bad874",
@@ -2901,7 +2985,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "abeonatherapeutics-com"
     },
     {
       "id": "14dbb03bacb8fbb0",
@@ -2917,7 +3002,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "bondturner-com"
     },
     {
       "id": "a6393c8de6c73ba8",
@@ -2933,7 +3019,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "careforth-com"
     },
     {
       "id": "d37bd03b076fa44d",
@@ -2949,7 +3036,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "channelpartners-com"
     },
     {
       "id": "bb4fe8ff54e9d82c",
@@ -2965,7 +3053,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "cheservices-com"
     },
     {
       "id": "7d4e144e59d12050",
@@ -2981,7 +3070,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "clarionsolicitors-com"
     },
     {
       "id": "defff9f2d2f06d30",
@@ -2997,7 +3087,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "cny-fertility"
     },
     {
       "id": "28717f0c21af0381",
@@ -3013,7 +3104,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "complete-care-com"
     },
     {
       "id": "ca23433bd1f50c28",
@@ -3029,7 +3121,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "cybercoders-com"
     },
     {
       "id": "e132e79bc1889007",
@@ -3045,7 +3138,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "datainnovations-com"
     },
     {
       "id": "3f000b6a7a970103",
@@ -3061,7 +3155,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "eip-com"
     },
     {
       "id": "1150610e3c88ab7d",
@@ -3077,7 +3172,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "espiredental-com"
     },
     {
       "id": "bc52071d87f5579a",
@@ -3093,7 +3189,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "farrer-co-uk"
     },
     {
       "id": "615bd8bb9c290a51",
@@ -3109,7 +3206,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "footanstey-com"
     },
     {
       "id": "989a23ff19c62c7e",
@@ -3125,7 +3223,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "taylor-rose-co-uk"
     },
     {
       "id": "89eb9e417381f4e3",
@@ -3141,7 +3240,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "thompsons-scotland-co-uk"
     },
     {
       "id": "c295182fb588593f",
@@ -3150,32 +3250,15 @@
       "title": "Almost 150,000 hit in latest data leak through VodafoneZiggo’s vendor",
       "summary": "Dutch News reports: Names and email addresses of some 148,000 VodafoneZiggo customers and staff have been leaked after hackers attacked a company the telecoms firm uses to issue vouchers. The attack hit Frontwave, an ext",
       "country": "Unknown",
-      "data_types": [
-        "Data Breach Report"
-      ],
+      "data_types": [],
       "affected_count": 0,
       "url": "https://databreaches.net/2026/12/16/almost-150000-hit-in-latest-data-leak-through-vodafoneziggos-vendor/",
       "published_at": "2026-12-16T15:02:01.000Z",
       "exact_source_link": true,
       "us_state": "",
       "source_type": "DataBreaches.net",
-      "verification_tier": "Advisory"
-    },
-    {
-      "id": "ec68de187a2ee7b6",
-      "source": "DataBreaches.net",
-      "severity": "MEDIUM",
-      "title": "Hong Kong Proposes 48-Hour Mandatory Data Breach Reporting, Fines up to $8M",
-      "summary": "TVB News reports: The government is amending the Privacy Ordinance to require organisations to report data breaches within 48 hours. Data leaks is becoming a serious problem, with organisations in Hong Kong being hacked",
-      "country": "Unknown",
-      "data_types": [],
-      "affected_count": 0,
-      "url": "https://databreaches.net/2026/12/16/hong-kong-proposes-48-hour-mandatory-data-breach-reporting-fines-up-to-8m/",
-      "published_at": "2026-12-16T15:01:12.000Z",
-      "exact_source_link": true,
-      "us_state": "",
-      "source_type": "DataBreaches.net",
-      "verification_tier": "Advisory"
+      "verification_tier": "Advisory",
+      "incident_key": ""
     },
     {
       "id": "9b9e570f4f9a9186",
@@ -3191,7 +3274,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "waverly-health-center"
     },
     {
       "id": "8d97b169a4b5a6e1",
@@ -3207,7 +3291,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "uwharrie-capital"
     },
     {
       "id": "7f891175633d1482",
@@ -3223,7 +3308,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "mussap-m-tua-d-assegurances"
     },
     {
       "id": "3ec3a55d8674c628",
@@ -3239,7 +3325,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "inspiria"
     },
     {
       "id": "76188ffbc9ca2127",
@@ -3255,7 +3342,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "hoglund-and-mrozik-p-l-l-c"
     },
     {
       "id": "069e3239507ec511",
@@ -3271,7 +3359,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "aereo-leste"
     },
     {
       "id": "72a56411f51422ab",
@@ -3287,7 +3376,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "c-r-laurence-co"
     },
     {
       "id": "e1e828c390236b96",
@@ -3303,7 +3393,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "lincoln-gustafson-and-cercos"
     },
     {
       "id": "2cf36cec502ec6fb",
@@ -3319,7 +3410,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "vanda-pharmaceuticals"
     },
     {
       "id": "96d2f9615f7bd954",
@@ -3335,7 +3427,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "clinchoice"
     },
     {
       "id": "59e0385a81826652",
@@ -3351,7 +3444,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "veracyte"
     },
     {
       "id": "f85e31380699650c",
@@ -3367,7 +3461,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "biomarin"
     },
     {
       "id": "b608b38c77ef9486",
@@ -3383,7 +3478,8 @@
       "exact_source_link": false,
       "us_state": "",
       "source_type": "Ransomware Claim",
-      "verification_tier": "Ransomware Claim"
+      "verification_tier": "Ransomware Claim",
+      "incident_key": "grupo-prilux"
     },
     {
       "id": "311065a6506cd12d",
@@ -3402,7 +3498,8 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-32793",
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
-      "ransomware_known": false
+      "ransomware_known": false,
+      "incident_key": ""
     },
     {
       "id": "4d12bb8df2fc2feb",
@@ -3421,7 +3518,8 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-26771",
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
-      "ransomware_known": false
+      "ransomware_known": false,
+      "incident_key": ""
     },
     {
       "id": "dbffd99d1a838c4d",
@@ -3440,7 +3538,8 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-3157",
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
-      "ransomware_known": false
+      "ransomware_known": false,
+      "incident_key": ""
     },
     {
       "id": "cd81d5354f8681fd",
@@ -3459,7 +3558,8 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-120017",
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
-      "ransomware_known": false
+      "ransomware_known": false,
+      "incident_key": ""
     },
     {
       "id": "46f49260ae766d6b",
@@ -3478,7 +3578,8 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-29927",
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
-      "ransomware_known": false
+      "ransomware_known": false,
+      "incident_key": ""
     },
     {
       "id": "6b354f002a729420",
@@ -3497,7 +3598,8 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-86934",
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
-      "ransomware_known": false
+      "ransomware_known": false,
+      "incident_key": ""
     },
     {
       "id": "19c056ab6d69efa7",
@@ -3516,7 +3618,8 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-58072",
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
-      "ransomware_known": false
+      "ransomware_known": false,
+      "incident_key": ""
     },
     {
       "id": "351d8d1d6d73917b",
@@ -3535,7 +3638,8 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-58073",
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
-      "ransomware_known": false
+      "ransomware_known": false,
+      "incident_key": ""
     },
     {
       "id": "c22711a79ffccc70",
@@ -3554,7 +3658,8 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-41225",
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
-      "ransomware_known": false
+      "ransomware_known": false,
+      "incident_key": ""
     },
     {
       "id": "e1977dcf7208979a",
@@ -3573,7 +3678,8 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-54249",
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
-      "ransomware_known": false
+      "ransomware_known": false,
+      "incident_key": ""
     },
     {
       "id": "595ac151342c3dd2",
@@ -3592,7 +3698,8 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4576",
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
-      "ransomware_known": false
+      "ransomware_known": false,
+      "incident_key": ""
     },
     {
       "id": "402f442f114f9ced",
@@ -3611,7 +3718,8 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4123",
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
-      "ransomware_known": false
+      "ransomware_known": false,
+      "incident_key": ""
     },
     {
       "id": "4489f96336440663",
@@ -3630,7 +3738,8 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4388",
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
-      "ransomware_known": false
+      "ransomware_known": false,
+      "incident_key": ""
     },
     {
       "id": "f86d44f1dfd2bd61",
@@ -3649,7 +3758,8 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-46337",
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
-      "ransomware_known": false
+      "ransomware_known": false,
+      "incident_key": ""
     },
     {
       "id": "fc35eb666e876706",
@@ -3668,7 +3778,8 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-38474",
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
-      "ransomware_known": false
+      "ransomware_known": false,
+      "incident_key": ""
     },
     {
       "id": "aefe1766fc570859",
@@ -3687,7 +3798,8 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-25608",
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
-      "ransomware_known": false
+      "ransomware_known": false,
+      "incident_key": ""
     },
     {
       "id": "ee95a6edd3b2623e",
@@ -3706,7 +3818,8 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-37152",
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
-      "ransomware_known": false
+      "ransomware_known": false,
+      "incident_key": ""
     },
     {
       "id": "a3c1152cd490b67d",
@@ -3725,7 +3838,8 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2023-45648",
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
-      "ransomware_known": false
+      "ransomware_known": false,
+      "incident_key": ""
     },
     {
       "id": "80a2a9a77ff752ac",
@@ -3744,7 +3858,8 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-0342",
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
-      "ransomware_known": false
+      "ransomware_known": false,
+      "incident_key": ""
     },
     {
       "id": "d376635580dc145a",
@@ -3763,7 +3878,8 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142383",
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
-      "ransomware_known": false
+      "ransomware_known": false,
+      "incident_key": ""
     },
     {
       "id": "aefe16a1eb972550",
@@ -3782,7 +3898,8 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-131524",
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
-      "ransomware_known": false
+      "ransomware_known": false,
+      "incident_key": ""
     },
     {
       "id": "5ddd6e19aeb3cd91",
@@ -3801,7 +3918,8 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145705",
       "published_at": "2026-12-16T00:00:00.000Z",
       "exact_source_link": true,
-      "ransomware_known": false
+      "ransomware_known": false,
+      "incident_key": ""
     },
     {
       "id": "fb03a33894ddfdaf",
@@ -3817,7 +3935,8 @@
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634586",
       "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "enara-health"
     },
     {
       "id": "37ba6b7af33dae24",
@@ -3833,7 +3952,8 @@
       "affected_count": 0,
       "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634532",
       "published_at": "2026-12-16T00:00:00.000Z",
-      "exact_source_link": true
+      "exact_source_link": true,
+      "incident_key": "designmodo"
     },
     {
       "id": "8d68919cca8faa0f",
@@ -3849,7 +3969,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "avionics-test-and-analysis"
     },
     {
       "id": "ea5598d401d3d32e",
@@ -3865,7 +3986,8 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "assured-storm-protection"
     },
     {
       "id": "d90fe824202d0d47",
@@ -3881,7 +4003,82 @@
       "us_state": "",
       "source_type": "Ransomware Claim",
       "verification_tier": "Ransomware Claim",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "a-la-mode"
+    },
+    {
+      "id": "65c414ecec98c608",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "HIGH",
+      "ransomware_known": false,
+      "title": "ONLYOFFICE Workspace — CVE-2026-142119",
+      "summary": "ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability. ONLYOFFICE Workspace contains an insufficient verification of data authenticity vulnerability in Linux deployments running on Mono. The affected authentication page does not validate the integrity of ViewState data, allowing an unauthenticated remote attacker CISA due date: 2026-12-18.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142119",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "incident_key": "",
+      "exact_source_link": true
+    },
+    {
+      "id": "443d581b29789ed0",
+      "source": "CISA KEV",
+      "source_type": "CISA KEV",
+      "verification_tier": "CISA KEV",
+      "severity": "HIGH",
+      "ransomware_known": false,
+      "title": "Broadcom VMware vCenter Server — CVE-2026-123903",
+      "summary": "Broadcom VMware vCenter Server Improper Authentication Vulnerability. Broadcom VMware vCenter Server contains an improper authentication vulnerability in VMware Directory Service (vmdir). An unauthenticated remote attacker with network access to the affected service can bypass authentication and perform unauthorized privileged d CISA due date: 2026-12-18.",
+      "country": "US",
+      "us_state": "Nationwide",
+      "data_types": [
+        "Vulnerability (CISA KEV)"
+      ],
+      "affected_count": 0,
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-123903",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "incident_key": "",
+      "exact_source_link": true
+    },
+    {
+      "id": "0d5a13d999bd4326",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Voya Financial Advisors, Inc.",
+      "summary": "Official California AG breach filing. Breach date(s): Not listed. Reported: 12/15/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634423",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "incident_key": "voya-financial-advisors",
+      "exact_source_link": true
+    },
+    {
+      "id": "dbe3cf26efa725cb",
+      "source": "California Attorney General",
+      "source_type": "Official US Filing",
+      "verification_tier": "Official US Filing",
+      "severity": "MEDIUM",
+      "title": "Sound Inpatient Physicians, Inc.",
+      "summary": "Official California AG breach filing. Breach date(s): 06/15/2026. Reported: 12/15/2026. The public list does not state affected count or data categories; see the official notice.",
+      "country": "US",
+      "us_state": "CA",
+      "data_types": [],
+      "affected_count": 0,
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634419",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "incident_key": "sound-inpatient-physicians",
+      "exact_source_link": true
     },
     {
       "id": "0975722e5ae55e91",
@@ -3891,10 +4088,10 @@
       "summary": "Exposed: Email addresses, Names, Phone numbers, Physical addresses. Breach date: 2026-10-22.",
       "country": "Unknown",
       "data_types": [
-        "Email addresses",
+        "Email Addresses",
         "Names",
-        "Phone numbers",
-        "Physical addresses"
+        "Phone Numbers",
+        "Addresses"
       ],
       "affected_count": 273905108,
       "url": "https://haveibeenpwned.com/PwnedWebsites#DoorDash2026",
@@ -3904,7 +4101,8 @@
       "verification_tier": "Verified",
       "exact_source_link": true,
       "hibp_verified": true,
-      "hibp_kind": "breach"
+      "hibp_kind": "breach",
+      "incident_key": "doordash-2026"
     },
     {
       "id": "3a7312cebf8efd55",
@@ -3916,11 +4114,11 @@
       "data_types": [
         "Appointments",
         "Customer feedback",
-        "Email addresses",
+        "Email Addresses",
         "Health insurance information",
         "Names",
         "Personal health data",
-        "Phone numbers",
+        "Phone Numbers",
         "Support tickets",
         "Survey results"
       ],
@@ -3932,7 +4130,8 @@
       "verification_tier": "Verified",
       "exact_source_link": true,
       "hibp_verified": true,
-      "hibp_kind": "breach"
+      "hibp_kind": "breach",
+      "incident_key": "lifestance"
     },
     {
       "id": "509f873f6bff922a",
@@ -3942,10 +4141,10 @@
       "summary": "Exposed: Email addresses, Names, Phone numbers, Physical addresses, Purchases. Breach date: 2026-11-22.",
       "country": "Unknown",
       "data_types": [
-        "Email addresses",
+        "Email Addresses",
         "Names",
-        "Phone numbers",
-        "Physical addresses",
+        "Phone Numbers",
+        "Addresses",
         "Purchases"
       ],
       "affected_count": 137535,
@@ -3956,7 +4155,8 @@
       "verification_tier": "Verified",
       "exact_source_link": true,
       "hibp_verified": true,
-      "hibp_kind": "breach"
+      "hibp_kind": "breach",
+      "incident_key": "decathlon"
     },
     {
       "id": "55c02373d9f1c53c",
@@ -3966,20 +4166,17 @@
       "summary": "Exposed: Dates of birth, Driver's licenses, Email addresses, Government issued IDs, IP addresses, Names. Breach date: 2026-11-02.",
       "country": "Unknown",
       "data_types": [
-        "Dates of birth",
-        "Driver's licenses",
-        "Email addresses",
-        "Government issued IDs",
+        "Date of Birth",
+        "Driver's License / Government ID",
+        "Email Addresses",
         "IP addresses",
         "Names",
         "Partial credit card data",
-        "Passport numbers",
-        "Passwords",
+        "Credentials",
         "Payment histories",
-        "Physical addresses",
+        "Addresses",
         "Places of birth",
-        "Social media profiles",
-        "Usernames"
+        "Social media profiles"
       ],
       "affected_count": 724323,
       "url": "https://haveibeenpwned.com/PwnedWebsites#TooLost",
@@ -3989,7 +4186,8 @@
       "verification_tier": "Verified",
       "exact_source_link": true,
       "hibp_verified": true,
-      "hibp_kind": "breach"
+      "hibp_kind": "breach",
+      "incident_key": "too-lost"
     },
     {
       "id": "3481db3fdaece114",
@@ -4001,10 +4199,10 @@
       "data_types": [
         "Academic records",
         "Castes",
-        "Email addresses",
+        "Email Addresses",
         "Genders",
         "Names",
-        "Phone numbers"
+        "Phone Numbers"
       ],
       "affected_count": 3609421,
       "url": "https://haveibeenpwned.com/PwnedWebsites#Careers360",
@@ -4014,7 +4212,8 @@
       "verification_tier": "Verified",
       "exact_source_link": true,
       "hibp_verified": true,
-      "hibp_kind": "breach"
+      "hibp_kind": "breach",
+      "incident_key": "careers360"
     },
     {
       "id": "aec671d04c10bd57",
@@ -4032,7 +4231,8 @@
       "affected_count": 850,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-18T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "accura-fms"
     },
     {
       "id": "0bd11ed7bd4b074a",
@@ -4050,7 +4250,8 @@
       "affected_count": 121894,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-17T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "healthcents-holdings-llc-d-b-a-payrhealth"
     },
     {
       "id": "fc6553a531eaaac0",
@@ -4068,7 +4269,8 @@
       "affected_count": 500,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-16T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "centro-san-vicente"
     },
     {
       "id": "4cfe631d0271a5d4",
@@ -4086,7 +4288,8 @@
       "affected_count": 286645,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-16T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "kern-medical-owned-and-operated-by-kern-county-hospital-authority-kern-medical"
     },
     {
       "id": "81881de1b5fc8f01",
@@ -4104,7 +4307,8 @@
       "affected_count": 1852,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-16T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "albertsons-companies"
     },
     {
       "id": "22b12460f6311f3b",
@@ -4122,7 +4326,8 @@
       "affected_count": 10803,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-16T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "urologic-specialists-of-oklahoma"
     },
     {
       "id": "cf852182c27e1beb",
@@ -4140,7 +4345,8 @@
       "affected_count": 3047,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-16T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "renew-health-family-chiropractic"
     },
     {
       "id": "17b8a1b3ae3f6ae1",
@@ -4158,7 +4364,8 @@
       "affected_count": 1300,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-16T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "privia-medical-group"
     },
     {
       "id": "a010be9ccf043702",
@@ -4176,7 +4383,8 @@
       "affected_count": 1326066,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-14T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "prism-medical-products"
     },
     {
       "id": "ef562a916a0195ac",
@@ -4194,7 +4402,8 @@
       "affected_count": 7532,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-14T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "margaret-mary-health"
     },
     {
       "id": "8d317b8805c3fdd7",
@@ -4212,7 +4421,8 @@
       "affected_count": 501,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-13T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "arizona-vascular-medical-equipment"
     },
     {
       "id": "318679f9ca0a488e",
@@ -4230,7 +4440,8 @@
       "affected_count": 500,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-13T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "boston-scientific"
     },
     {
       "id": "16531a3a98c525fd",
@@ -4248,7 +4459,8 @@
       "affected_count": 1831295,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-13T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "mpowerhealth"
     },
     {
       "id": "4d806fd100090d21",
@@ -4266,7 +4478,8 @@
       "affected_count": 503779,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-13T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "medcom-solutions"
     },
     {
       "id": "fc5eaacc0ee4aaaf",
@@ -4284,7 +4497,8 @@
       "affected_count": 501,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-13T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "choices-for-life-foster-care"
     },
     {
       "id": "c7a9d5ff886c1c8d",
@@ -4302,7 +4516,8 @@
       "affected_count": 977,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-12T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "ahrc-new-york-city"
     },
     {
       "id": "0157aab0eeb36630",
@@ -4320,7 +4535,8 @@
       "affected_count": 6834,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-12T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "pediatric-ophthalmology-of-new-york"
     },
     {
       "id": "4566b67463767393",
@@ -4338,7 +4554,8 @@
       "affected_count": 829,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-11T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "medfinancial"
     },
     {
       "id": "3b84d5883355a3be",
@@ -4356,7 +4573,8 @@
       "affected_count": 501,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-11T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "bethany-nursing-home-and-health-related-facility-bethany-village"
     },
     {
       "id": "5d3637f44a2ef600",
@@ -4374,7 +4592,8 @@
       "affected_count": 2400,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-10T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "integrated-insurance-agency"
     },
     {
       "id": "4378aaa52c249c48",
@@ -4392,7 +4611,8 @@
       "affected_count": 5765,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-10T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "mind-and-spirit-counseling-center"
     },
     {
       "id": "30b56619d02a76f5",
@@ -4410,7 +4630,8 @@
       "affected_count": 500,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-10T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "st-luke-residential-health-care-facility"
     },
     {
       "id": "d8a2a3768d950beb",
@@ -4428,7 +4649,8 @@
       "affected_count": 1978,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-09T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "geisinger-health"
     },
     {
       "id": "5c0d133ba8f0d0c9",
@@ -4446,7 +4668,8 @@
       "affected_count": 639,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-09T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "gator-town-pediatrics-family-and-urgent-care-pllc"
     },
     {
       "id": "b51c0f008bf82e93",
@@ -4464,7 +4687,8 @@
       "affected_count": 1050,
       "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
       "published_at": "2026-11-07T00:00:00.000Z",
-      "exact_source_link": false
+      "exact_source_link": false,
+      "incident_key": "village-of-peace"
     }
   ]
 }
