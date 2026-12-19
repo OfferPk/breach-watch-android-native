@@ -684,12 +684,6 @@ fun IncidentGroupCard(
                     group.notices.size + " official notices, " +
                     group.severity
             }
-            .semantics(mergeDescendants = true) {
-                role = Role.Button
-                contentDescription = cluster.name + ", " +
-                    cluster.entries.size + " CISA KEV entries, " +
-                    cluster.severity
-            }
             .clickable { showDetail = true }
             .then(
                 if (isHighlighted) {
@@ -794,6 +788,12 @@ fun CisaClusterCard(
         color = BreachWatchTokens.Surface,
         shape = RoundedCornerShape(12.dp),
         modifier = Modifier.fillMaxWidth()
+            .semantics(mergeDescendants = true) {
+                role = Role.Button
+                contentDescription = cluster.name + ", " +
+                    cluster.entries.size + " CISA KEV entries, " +
+                    cluster.severity
+            }
             .clickable { showDetail = true }
             .then(
                 if (isHighlighted) {
