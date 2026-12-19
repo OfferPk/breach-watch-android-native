@@ -15,6 +15,27 @@
    - Run **Breach Watch Feed Updater** to populate `docs/alerts.json`.
    - Run **Build Native Android APK** to auto-compile `app-debug.apk` in the cloud and download it from Artifacts.
 
+## v3.2.2 — ARTEX Urdu research-paper article
+
+The Feed shows an awareness-article card (آگاہی مضمون · Article),
+clearly separate from alerts: no severity badge, no affected
+count, no breach date, and no notification. Tapping it opens
+the full Urdu ARTEX paper inside the app, offline from the APK
+asset `assets/articles/artex_urdu_v1.md` (SHA-256
+`231b04d2…f8292f`, hu-ba-hu), right-to-left at 17sp with a
+contents sheet, citation taps to the 10 exact public source
+links (opened in the system browser), resume-where-you-left-off,
+and share/copy of title + summary + source links. The card
+shows in the default Feed and on article search
+(ARTEX/آرٹیکس/مضمون/article/research/تحقیق), and hides under
+triage filters; dismissing it keeps a permanent Watchlist >
+Articles entry with a show-in-Feed toggle. Read/dismissed
+state is local and rides the backup as additive
+`articlePreferences` (schema stays 2); paper text and scroll
+position are never in the backup. Defence/awareness only: no
+ARTEX download/setup/use instructions, no stolen data, no
+leak links. Feed, backend, cap and alert counts unchanged.
+
 ## v3.2.1 — C-Token: light mode, theme tokens, strings foundation
 
 The app now follows the phone theme by default (System), with

@@ -15,6 +15,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -48,6 +49,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.breachwatch.app.data.AlertRepository
+import com.breachwatch.app.data.ArticleStore
+import com.breachwatch.app.data.ArtexArticle
 import com.breachwatch.app.data.AppearanceStore
 import com.breachwatch.app.data.ThemeMode
 import com.breachwatch.app.data.CardBreachFilter
@@ -340,6 +343,16 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
     }
     var feedQuality by remember { mutableStateOf<FeedQuality?>(null) }
     var loading by remember { mutableStateOf(true) }
+    // v3.2.2 ARTEX article: state lives here so opening the
+    // paper and coming back keeps filter/search/scroll intact.
+    var showArticle by remember { mutableStateOf(false) }
+    var articleRead by remember {
+        mutableStateOf(ArticleStore.isRead(context))
+    }
+    var articleDismissed by remember {
+        mutableStateOf(ArticleStore.isDismissed(context))
+    }
+    val feedListState = rememberLazyListState()
 
     fun refreshFeed() {
         scope.launch {
@@ -406,6 +419,17 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
         }
     }
 
+    if (showArticle) {
+        ArtexArticleScreen(onBack = {
+            showArticle = false
+            articleRead = true
+        })
+        return
+    }
+    val articleCardVisible = ArtexArticle.cardVisible(
+        query, severityFilter, stateFilter, articleDismissed
+    )
+
     Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
         OutlinedTextField(
             value = query,
@@ -448,11 +472,11 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
             modifier = Modifier.padding(vertical = 6.dp)
         )
         FeedAgeLine(updatedAt)
-        if (loading && filtered.isEmpty()) {
+        if (loading && filtered.isEmpty() && !articleCardVisible) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
             }
-        } else if (filtered.isEmpty()) {
+        } else if (filtered.isEmpty() && !articleCardVisible) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text(
                     if (query.isNotBlank()) {
@@ -465,7 +489,22 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
                 )
             }
         } else {
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            LazyColumn(
+                state = feedListState,
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                if (articleCardVisible) {
+                    item(key = "artex-article-card") {
+                        ArtexArticleCard(
+                            read = articleRead,
+                            onOpen = { showArticle = true },
+                            onDismiss = {
+                                articleDismissed = true
+                                ArticleStore.setDismissed(context, true)
+                            }
+                        )
+                    }
+                }
                 items(groups, key = { it.key }) { group ->
                     if (group.isGroup) {
                         var reviewedIds by remember(group.key) {
@@ -529,6 +568,13 @@ fun WatchlistScreen(
     var notificationsAllowed by remember {
         mutableStateOf(AlertSyncWorker.notificationsAllowed(context))
     }
+    var showArticle by remember { mutableStateOf(false) }
+    var articleRead by remember {
+        mutableStateOf(ArticleStore.isRead(context))
+    }
+    var articleDismissed by remember {
+        mutableStateOf(ArticleStore.isDismissed(context))
+    }
     // Source health (v2.0): from the cached feed first, then refreshed.
     var sourceHealth by remember {
         mutableStateOf<List<com.breachwatch.app.data.SourceHealth>>(emptyList())
@@ -557,6 +603,13 @@ fun WatchlistScreen(
         notificationsAllowed = AlertSyncWorker.notificationsAllowed(context)
     }
 
+    if (showArticle) {
+        ArtexArticleScreen(onBack = {
+            showArticle = false
+            articleRead = true
+        })
+        return
+    }
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -756,12 +809,59 @@ fun WatchlistScreen(
             quietHours = WatchlistStore.quietHoursEnabled(context)
             staleNotify = StaleSourceStore.enabled(context)
             onThemeModeChange(AppearanceStore.themeMode(context))
+            articleRead = ArticleStore.isRead(context)
+            articleDismissed = ArticleStore.isDismissed(context)
             historyReloadSignal++
         })
         HorizontalDivider(color = BreachWatchTokens.Divider)
         key(historyReloadSignal) { ReportHistorySection() }
         HorizontalDivider(color = BreachWatchTokens.Divider)
         key("saved-$historyReloadSignal") { SavedAlertsSection() }
+        HorizontalDivider(color = BreachWatchTokens.Divider)
+        Text(
+            "مضامین · Articles",
+            style = MaterialTheme.typography.titleMedium,
+            color = BreachWatchTokens.OnSurface
+        )
+        Surface(
+            color = BreachWatchTokens.Surface,
+            shape = RoundedCornerShape(12.dp),
+            modifier = Modifier.fillMaxWidth()
+                .clickable { showArticle = true }
+        ) {
+            Column(Modifier.padding(14.dp)) {
+                Text(
+                    ArtexArticle.LABEL,
+                    color = BreachWatchTokens.PrimaryText,
+                    fontSize = 12.sp
+                )
+                Text(
+                    ArtexArticle.TITLE,
+                    color = BreachWatchTokens.OnSurface,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 15.sp,
+                    lineHeight = 26.sp
+                )
+                Text(
+                    if (articleRead) "پڑھا ہوا · Read" else "نیا · Unread",
+                    color = BreachWatchTokens.Muted, fontSize = 12.sp
+                )
+            }
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Switch(
+                checked = !articleDismissed,
+                onCheckedChange = {
+                    articleDismissed = !it
+                    ArticleStore.setDismissed(context, !it)
+                }
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(
+                "Feed mein dikhayen · Show article card in Feed",
+                color = BreachWatchTokens.OnSurface
+            )
+        }
         HorizontalDivider(color = BreachWatchTokens.Divider)
         Text(
             stringResource(R.string.appearance),

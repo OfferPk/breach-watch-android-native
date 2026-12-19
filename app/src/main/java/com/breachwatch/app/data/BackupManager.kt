@@ -173,6 +173,13 @@ object BackupManager {
             put("appearancePreferences", JSONObject().apply {
                 put("themeMode", AppearanceStore.themeMode(context).wireValue)
             })
+            // v3.2.2 ARTEX article: additive read/dismissed
+            // state only, schema stays 2. Paper text and scroll
+            // position never go into the backup.
+            put("articlePreferences", JSONObject().apply {
+                put("artexUrduV1Read", ArticleStore.isRead(context))
+                put("artexUrduV1Dismissed", ArticleStore.isDismissed(context))
+            })
             put("reviewedAlertIds", JSONArray(ReviewedStore.reviewedIds(context).toList()))
             val saved = JSONArray()
             savedAlerts(context).forEach { saved.put(alertToJson(it)) }
@@ -320,6 +327,24 @@ object BackupManager {
             backupThemeRaw, AppearanceStore.themeMode(context)
         )
         AppearanceStore.setThemeMode(context, restoredTheme)
+        // Article state: stated valid values win in both
+        // modes; absent (older backup) or damaged values keep
+        // current state, restore never fails over the article.
+        val articlePrefs = root.optJSONObject("articlePreferences")
+        fun backupBool(field: String): Boolean? =
+            articlePrefs?.let { prefs ->
+                if (prefs.has(field) && !prefs.isNull(field)) {
+                    prefs.opt(field) as? Boolean
+                } else null
+            }
+        val (restoredRead, restoredDismissed) =
+            ArtexArticle.stateAfterRestore(
+                backupBool("artexUrduV1Read"),
+                backupBool("artexUrduV1Dismissed"),
+                ArticleStore.isRead(context),
+                ArticleStore.isDismissed(context)
+            )
+        ArticleStore.setState(context, restoredRead, restoredDismissed)
         // Report history
         val finalHistory = when {
             backupHistory == null -> ReportHistoryStore.entries(context)
@@ -394,6 +419,10 @@ object BackupManager {
             !root.isNull("appearancePreferences") &&
             root.optJSONObject("appearancePreferences") == null
         ) bad("appearancePreferences")
+        if (root.has("articlePreferences") &&
+            !root.isNull("articlePreferences") &&
+            root.optJSONObject("articlePreferences") == null
+        ) bad("articlePreferences")
     }
 
     /** Last auto-backup write failure, for an honest UI line. */
