@@ -24,6 +24,7 @@ import com.breachwatch.app.data.BreachAlert
 import com.breachwatch.app.data.BreachMetadata
 import com.breachwatch.app.data.CriticalNotificationStore
 import com.breachwatch.app.data.EscalationStore
+import com.breachwatch.app.data.IncidentGrouping
 import com.breachwatch.app.data.SourceHealth
 import com.breachwatch.app.data.StaleSourceStore
 import com.breachwatch.app.data.WatchlistStore
@@ -102,8 +103,45 @@ class AlertSyncWorker(
             showEscalationNotification(toNotify, quiet)
         }
 
-        val newAlerts = AlertRepository.findNewAlertsAndMarkSeen(applicationContext, feed.alerts)
+        val escalationHandledIds = escalations.map { it.alert.id }.toSet()
+        val rawNewAlerts =
+            AlertRepository.findNewAlertsAndMarkSeen(applicationContext, feed.alerts)
+        // [UPDATED incident] (v3.1): a new notice joining a known
+        // incident, or 2+ notices of one incident in one sync, is
+        // one notification instead of generic new-alert noise.
+        // Critical/escalation handled ids win (one id, one
+        // notification); first-sync baseline produces no new
+        // alerts, so no group flood can open here.
+        val incidentNotes = IncidentGrouping.incidentNotifications(
+            rawNewAlerts, feed.alerts,
+            criticalHandledIds + escalationHandledIds
+        )
+        val incidentHandledIds = incidentNotes
+            .flatMap { it.noticeIds }.toSet()
+        if (canNotify) {
+            incidentNotes.forEach { note ->
+                val vip = feed.alerts.firstOrNull { it.id == note.alertId }
+                    ?.let { WatchlistStore.isVipMatch(applicationContext, it) }
+                    ?: false
+                if (!onlyMatchesEarly || vip ||
+                    feed.alerts.firstOrNull { it.id == note.alertId }
+                        ?.let { WatchlistStore.matches(applicationContext, it) }
+                        == true
+                ) {
+                    showLocalNotification(
+                        title = note.title,
+                        body = note.body,
+                        priority = vip,
+                        silent = quiet && !vip,
+                        alertId = note.alertId,
+                        notificationId = ("incident:" + note.alertId).hashCode()
+                    )
+                }
+            }
+        }
+        val newAlerts = rawNewAlerts
             .filter { it.id !in criticalHandledIds }
+            .filter { it.id !in incidentHandledIds }
         // VIP matching (v2.9): any new High or Critical alert (the
         // one display severity) matching a watchlist keyword gets a
         // high-priority "[WATCHLIST]" notification, even in quiet

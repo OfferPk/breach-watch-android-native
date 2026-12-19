@@ -42,7 +42,17 @@ data class BreachAlert(
     // until v2.8, so malware-collected data and stealer-log
     // collections read as a breach of the named company. Null for
     // every other source / older feeds without the field.
-    val hibpKind: String? = null
+    val hibpKind: String? = null,
+    // v3.1 additive fields; empty/null on older feeds and saved
+    // records, which keep working exactly as before.
+    val incidentKey: String = "",
+    val cisaDueDate: String = "",
+    val cisaRequiredAction: String = "",
+    val cisaVendor: String = "",
+    val cisaProduct: String = "",
+    val caBreachDates: List<String> = emptyList(),
+    val caDetailStatus: String = "",
+    val caNoticeCount: Long? = null
 )
 
 /**
@@ -66,10 +76,35 @@ data class SourceHealth(
     val newestRecordAt: String = ""
 )
 
+/**
+ * Backend feed-quality counts (v3.1): exact counts over the final
+ * feed, computed by the hourly backend. Null on older feeds — the
+ * app then says the counts are not in this feed copy instead of
+ * claiming a backend check it cannot run.
+ */
+data class FeedQuality(
+    val countedAt: String = "",
+    val total: Int = 0,
+    val us: Int = 0,
+    val countryNotStated: Int = 0,
+    val knownNonUs: Int = 0,
+    val critical: Int = 0,
+    val high: Int = 0,
+    val medium: Int = 0,
+    val exactLinks: Int = 0,
+    val listingLinks: Int = 0,
+    val duplicateExtra: Int = 0,
+    val inventedLabelRecords: Int = 0,
+    val incidentGroups: Int = 0,
+    val countNotStatedOfficial: Map<String, Int> = emptyMap(),
+    val warnings: List<String> = emptyList()
+)
+
 data class AlertsFeed(
     val updatedAt: String,
     val alerts: List<BreachAlert>,
-    val sourceHealth: List<SourceHealth> = emptyList()
+    val sourceHealth: List<SourceHealth> = emptyList(),
+    val feedQuality: FeedQuality? = null
 )
 
 /** Result of a conditional feed fetch. [notModified] is true on HTTP 304. */
@@ -102,7 +137,7 @@ object AlertRepository {
                 requestMethod = "GET"
                 connectTimeout = 15000
                 readTimeout = 15000
-                setRequestProperty("User-Agent", "BreachWatchAndroid/3.0")
+                setRequestProperty("User-Agent", "BreachWatchAndroid/3.1")
                 prefs.getString(KEY_ETAG, null)?.let { setRequestProperty("If-None-Match", it) }
                 prefs.getString(KEY_LAST_MODIFIED, null)?.let {
                     setRequestProperty("If-Modified-Since", it)
@@ -182,7 +217,28 @@ object AlertRepository {
                             obj.has("hibp_verified") && !obj.isNull("hibp_verified")
                         ) obj.optBoolean("hibp_verified") else null,
                         hibpKind = obj.optString("hibp_kind")
-                            .takeIf { it.isNotBlank() }
+                            .takeIf { it.isNotBlank() },
+                        incidentKey = obj.optString("incident_key"),
+                        cisaDueDate = obj.optString("cisa_due_date"),
+                        cisaRequiredAction =
+                            obj.optString("cisa_required_action"),
+                        cisaVendor = obj.optString("cisa_vendor"),
+                        cisaProduct = obj.optString("cisa_product"),
+                        caBreachDates = obj.optJSONArray("ca_breach_dates")
+                            ?.let { arr ->
+                                buildList {
+                                    for (j in 0 until arr.length()) {
+                                        arr.optString(j)
+                                            .takeIf { it.isNotBlank() }
+                                            ?.let { add(it) }
+                                    }
+                                }
+                            } ?: emptyList(),
+                        caDetailStatus = obj.optString("ca_detail_status"),
+                        caNoticeCount = if (
+                            obj.has("ca_notice_count") &&
+                            !obj.isNull("ca_notice_count")
+                        ) obj.optLong("ca_notice_count") else null
                     )
                 )
             }
@@ -206,6 +262,47 @@ object AlertRepository {
                 )
             }
         }
-        return AlertsFeed(updatedAt, list, health)
+        val qualityObj = root.optJSONObject("feed_quality")
+        val quality = qualityObj?.let { q ->
+            val severity = q.optJSONObject("severity")
+            val notStated = q.optJSONObject("count_not_stated_official")
+            FeedQuality(
+                countedAt = q.optString("counted_at"),
+                total = q.optInt("total", 0),
+                us = q.optInt("us", 0),
+                countryNotStated = q.optInt("country_not_stated", 0),
+                knownNonUs = q.optInt("known_non_us", 0),
+                critical = severity?.optInt("CRITICAL", 0) ?: 0,
+                high = severity?.optInt("HIGH", 0) ?: 0,
+                medium = severity?.optInt("MEDIUM", 0) ?: 0,
+                exactLinks = q.optInt("exact_links", 0),
+                listingLinks = q.optInt("listing_links", 0),
+                duplicateExtra = q.optInt("duplicate_id_extra", 0) +
+                    q.optInt("duplicate_notice_key_extra", 0),
+                inventedLabelRecords =
+                    q.optInt("invented_label_records", 0),
+                incidentGroups = q.optInt("incident_groups", 0),
+                countNotStatedOfficial = if (notStated == null) {
+                    emptyMap()
+                } else {
+                    buildMap {
+                        val keys = notStated.keys()
+                        while (keys.hasNext()) {
+                            val k = keys.next()
+                            put(k, notStated.optInt(k, 0))
+                        }
+                    }
+                },
+                warnings = q.optJSONArray("warnings")?.let { arr ->
+                    buildList {
+                        for (j in 0 until arr.length()) {
+                            arr.optString(j).takeIf { it.isNotBlank() }
+                                ?.let { add(it) }
+                        }
+                    }
+                } ?: emptyList()
+            )
+        }
+        return AlertsFeed(updatedAt, list, health, quality)
     }
 }

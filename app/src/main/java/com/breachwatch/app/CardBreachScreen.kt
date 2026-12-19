@@ -20,8 +20,13 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import com.breachwatch.app.ui.theme.BreachWatchTokens
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -30,6 +35,8 @@ import com.breachwatch.app.data.AlertRepository
 import com.breachwatch.app.data.BackupManager
 import com.breachwatch.app.data.BreachAlert
 import com.breachwatch.app.data.BreachMetadata
+import com.breachwatch.app.data.CardBreachFilter
+import com.breachwatch.app.data.IncidentGrouping
 import com.breachwatch.app.data.ReviewedStore
 import com.breachwatch.app.data.WatchlistStore
 import com.breachwatch.app.share.AlertCardSharer
@@ -46,6 +53,14 @@ import kotlinx.coroutines.withContext
  * source report so an authority such as NCCIA can trace where the
  * information came from.
  */
+sealed class CardDisplayItem {
+    data class Single(val alert: BreachAlert) : CardDisplayItem()
+    data class Incident(val group: IncidentGrouping.Group) : CardDisplayItem()
+    data class Cluster(
+        val cluster: IncidentGrouping.CisaCluster
+    ) : CardDisplayItem()
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CardBreachScreen(
@@ -65,18 +80,18 @@ fun CardBreachScreen(
     var subFilter by remember { mutableStateOf("ALL") }
     var sortMode by remember { mutableStateOf("NEWEST") }
     var reviewedIds by remember { mutableStateOf(ReviewedStore.reviewedIds(context)) }
+    // Pref key/meaning (v3.1): true = "US + country not stated"
+    // scope, known non-US hidden. Old pref/backup values keep
+    // working; only the scope widened so a verified CRITICAL
+    // whose country the source never stated is not hidden.
     var usaOnly by remember { mutableStateOf(WatchlistStore.usaOnly(context)) }
-    // US state filter with counts (v2.0): "ALL", a state code, or
-    // "Nationwide". Combines with USA Only, chips, KPI, search, sort.
     var stateFilter by remember { mutableStateOf("ALL") }
     var query by remember { mutableStateOf("") }
-    // Full saved copies (v1.8): the Saved mode reads from here, so a
-    // bookmarked alert stays visible with all its actions even after it
-    // rotates out of the live feed.
+    var dueSoonOnly by remember { mutableStateOf(false) }
+    var highlightRelaxed by remember { mutableStateOf(false) }
     var savedAlerts by remember { mutableStateOf(BackupManager.savedAlerts(context)) }
     val savedIds = remember(savedAlerts) { savedAlerts.map { it.id }.toSet() }
     val watchlistKeywords = remember { WatchlistStore.keywords(context) }
-    // Opened from a critical notification while the app was already running.
     LaunchedEffect(initialCriticalFilter, highlightAlertId) {
         if (initialCriticalFilter) modeFilter = "CRITICAL"
     }
@@ -100,87 +115,162 @@ fun CardBreachScreen(
         refresh()
     }
 
-    val countries = remember(alerts) {
-        alerts.groupingBy { BreachMetadata.countryCode(it) }.eachCount()
-            .entries.sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { it.key })
+    val filterState = CardBreachFilter.State(
+        usaScope = usaOnly, country = countryFilter, mode = modeFilter,
+        kpi = kpiFilter, sub = subFilter, state = stateFilter,
+        query = query, dueSoonOnly = dueSoonOnly
+    )
+    val savedMode = modeFilter == "SAVED"
+    val sourceAlerts = if (savedMode) savedAlerts else alerts
+
+    // Deep-link session relax: notification tap lands on its alert
+    // even when known non-US; stored pref is never overwritten.
+    LaunchedEffect(alerts, highlightAlertId) {
+        val target = alerts.firstOrNull { it.id == highlightAlertId }
+        if (target != null &&
+            CardBreachFilter.highlightNeedsRelax(filterState, target)
+        ) {
+            val relaxed = CardBreachFilter.relaxForHighlight(
+                filterState, target
+            )
+            usaOnly = relaxed.usaScope
+            countryFilter = relaxed.country
+            stateFilter = relaxed.state
+            highlightRelaxed = true
+        }
     }
-    // One display severity (v2.9) for the Critical count/filter/sort.
-    val criticalCount = remember(alerts) {
-        alerts.count { BreachMetadata.displaySeverity(it) == "CRITICAL" }
+
+    fun countAfter(candidate: CardBreachFilter.State): Int =
+        CardBreachFilter.countAfterTap(
+            alerts, filterState, reviewedIds, watchlistKeywords, candidate
+        )
+
+    // Faceted counts (v3.1): every chip/tile number is the exact
+    // list size after tapping it, other filters applied.
+    val criticalCount = remember(
+        alerts, filterState, reviewedIds, watchlistKeywords
+    ) { countAfter(filterState.copy(mode = "CRITICAL")) }
+    val kpiCounts = remember(
+        alerts, filterState, reviewedIds, watchlistKeywords
+    ) {
+        listOf("NEW24", "UNREVIEWED", "WATCHLIST_PK", "CARD")
+            .associateWith { key ->
+                countAfter(filterState.copy(kpi = key))
+            }
     }
-    // Watchlist KPI is keyword-only since v2.9 (Priority Country
-    // alone counted 147 of 250 alerts as "watchlist").
-    fun isWatchlistMatch(a: BreachAlert): Boolean =
-        WatchlistStore.matchesText(watchlistKeywords, "${a.title} ${a.summary} ${a.source}")
-    val kpiCounts = remember(alerts, reviewedIds) {
-        mapOf(
-            "NEW24" to alerts.count { BreachMetadata.isNew24h(it) },
-            "UNREVIEWED" to alerts.count { it.id !in reviewedIds },
-            "WATCHLIST_PK" to alerts.count { isWatchlistMatch(it) },
-            "CARD" to alerts.count { BreachMetadata.isCardOrFinancial(it) }
+    val scopeBase = remember(
+        alerts, filterState, reviewedIds, watchlistKeywords
+    ) {
+        CardBreachFilter.base(
+            alerts, filterState, reviewedIds, watchlistKeywords,
+            CardBreachFilter.Dimension.SCOPE
         )
     }
-    val filtered = remember(
-        alerts, countryFilter, modeFilter, kpiFilter, subFilter, sortMode, reviewedIds,
-        usaOnly, stateFilter, query, savedAlerts
+    val scopeCount = if (usaOnly) {
+        scopeBase.count { BreachMetadata.isUsOrCountryNotStated(it) }
+    } else {
+        scopeBase.size
+    }
+    val knownNonUsCount = remember(alerts) {
+        alerts.count {
+            !BreachMetadata.isUs(it) &&
+                !BreachMetadata.isCountryNotStated(it)
+        }
+    }
+    val countryCodes = remember(alerts) {
+        alerts.map { BreachMetadata.countryCode(it) }.distinct()
+            .sortedWith(
+                compareByDescending<String> { code ->
+                    alerts.count { BreachMetadata.countryCode(it) == code }
+                }.thenBy { it }
+            )
+    }
+    val stateBase = remember(
+        alerts, filterState, reviewedIds, watchlistKeywords
     ) {
-        // Saved mode lists the on-device bookmarked copies instead of the
-        // live feed. Search, category chips and sort still apply, but the
-        // feed-triage filters (USA Only, country, KPI) do not hide saved
-        // alerts — a bookmarked non-US alert must never vanish from Saved
-        // just because USA Only defaults on.
-        val savedMode = modeFilter == "SAVED"
-        val source = if (savedMode) savedAlerts else alerts
-        val base = source.filter { a ->
-            val countryOk = savedMode || countryFilter == "ALL" ||
-                BreachMetadata.countryCode(a) == countryFilter
-            val modeOk = when (modeFilter) {
-                "CRITICAL" -> BreachMetadata.displaySeverity(a) == "CRITICAL"
-                "CARD" -> BreachMetadata.isCardOrFinancial(a)
-                else -> true
-            }
-            val kpiOk = if (savedMode) true else when (kpiFilter) {
-                "NEW24" -> BreachMetadata.isNew24h(a)
-                "UNREVIEWED" -> a.id !in reviewedIds
-                "WATCHLIST_PK" -> isWatchlistMatch(a)
-                "CARD" -> BreachMetadata.isCardOrFinancial(a)
-                else -> true
-            }
-            val subOk = when (subFilter) {
-                "CARD" -> BreachMetadata.isPaymentCard(a)
-                "SSN" -> BreachMetadata.isSsnIdentity(a)
-                "HIPAA" -> BreachMetadata.isHipaaMedical(a)
-                "KEV" -> BreachMetadata.isCisaKev(a)
-                "CREDENTIALS" -> BreachMetadata.isCredentialsOrPii(a)
-                "RANSOMWARE" -> BreachMetadata.isRansomware(a)
-                "UNREVIEWED" -> a.id !in reviewedIds
-                else -> true
-            }
-            val usaOk = savedMode || !usaOnly || BreachMetadata.isUs(a)
-            // State filter never hides saved alerts (same rule as USA
-            // Only / country / KPI): a bookmarked alert stays in Saved.
-            val stateOk = savedMode || stateFilter == "ALL" ||
-                BreachMetadata.usStateKey(a) == stateFilter
-            val searchOk = BreachMetadata.matchesSearch(a, query)
-            countryOk && modeOk && kpiOk && subOk && usaOk && stateOk && searchOk
+        CardBreachFilter.base(
+            alerts, filterState, reviewedIds, watchlistKeywords,
+            CardBreachFilter.Dimension.STATE
+        )
+    }
+    val kevDueBase = remember(
+        alerts, filterState, reviewedIds, watchlistKeywords
+    ) {
+        CardBreachFilter.base(
+            alerts, filterState, reviewedIds, watchlistKeywords,
+            CardBreachFilter.Dimension.DUE
+        ).filter { BreachMetadata.isCisaKev(it) }
+    }
+    val kevDueSoonCount = kevDueBase.count {
+        BreachMetadata.isCisaDueSoonOrOverdue(it)
+    }
+    val kevOverdueCount = kevDueBase.count {
+        (BreachMetadata.cisaDueDays(it) ?: 0L) < 0
+    }
+
+    // Group first, joint per-notice predicate, then sort groups.
+    val groups = remember(
+        sourceAlerts, filterState, reviewedIds, watchlistKeywords, sortMode
+    ) {
+        val grouped = IncidentGrouping.groupFiltered(sourceAlerts) { a ->
+            CardBreachFilter.matches(
+                a, filterState, reviewedIds, watchlistKeywords
+            )
         }
         when (sortMode) {
-            "IMPACT" -> base.sortedWith(
-                compareByDescending<BreachAlert> { BreachMetadata.affectedCount(it) ?: 0L }
-                    .thenByDescending { it.publishedAt }
+            "IMPACT" -> grouped.sortedWith(
+                compareByDescending<IncidentGrouping.Group> { it.maxAffected }
+                    .thenByDescending { it.newestPublishedAt }
             )
-            "UNREVIEWED" -> base.sortedWith(
-                compareBy<BreachAlert> { it.id in reviewedIds }
-                    .thenByDescending { it.publishedAt }
+            "UNREVIEWED" -> grouped.sortedWith(
+                compareBy<IncidentGrouping.Group> { g ->
+                    g.notices.all { it.id in reviewedIds }
+                }.thenByDescending { it.newestPublishedAt }
             )
-            else -> base.sortedWith(
-                compareByDescending<BreachAlert> {
-                    BreachMetadata.displaySeverity(it) == "CRITICAL"
-                }
-                    .thenByDescending { it.publishedAt }
+            "DUE" -> grouped.sortedWith(
+                compareBy<IncidentGrouping.Group> { g ->
+                    g.notices.map { it.cisaDueDate }
+                        .filter { it.isNotBlank() }.minOrNull()
+                        ?: "9999-12-31"
+                }.thenByDescending { it.newestPublishedAt }
+            )
+            else -> grouped.sortedWith(
+                compareByDescending<IncidentGrouping.Group> { it.hasCritical }
+                    .thenByDescending { it.newestPublishedAt }
             )
         }
     }
+    val filteredNoticeCount = groups.sumOf { it.matchingCount }
+    // CISA cluster collapse over the filtered single CISA cards.
+    val displayItems = remember(groups) {
+        val singles = groups.filter { !it.isGroup }
+            .map { it.notices.first() }
+        val clusters = IncidentGrouping.cisaClusters(
+            singles.filter { BreachMetadata.isCisaKev(it) }
+        ).filter { it.isCluster }
+        val clusteredIds = clusters.flatMap { c ->
+            c.entries.map { it.id }
+        }.toSet()
+        val emittedClusters = mutableSetOf<String>()
+        buildList<CardDisplayItem> {
+            for (group in groups) {
+                val first = group.notices.first()
+                if (!group.isGroup && first.id in clusteredIds) {
+                    val cluster = clusters.first { c ->
+                        c.entries.any { it.id == first.id }
+                    }
+                    if (emittedClusters.add(cluster.name)) {
+                        add(CardDisplayItem.Cluster(cluster))
+                    }
+                } else if (group.isGroup) {
+                    add(CardDisplayItem.Incident(group))
+                } else {
+                    add(CardDisplayItem.Single(first))
+                }
+            }
+        }
+    }
+    val filtered = groups.flatMap { it.notices }
 
     Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
         Text("Card Breach Alerts", style = MaterialTheme.typography.titleLarge, color = Color.White)
@@ -190,7 +280,7 @@ fun CardBreachScreen(
                 "public source report. Critical marks personal-data breaches where " +
                 "scammers can target people, judged from data-type labels, affected " +
                 "count and recency only.",
-            color = Color(0xFF94A3B8), fontSize = 13.sp,
+            color = BreachWatchTokens.Muted, fontSize = 13.sp,
             modifier = Modifier.padding(vertical = 6.dp)
         )
         // Search (v1.8): company, source, country, state or data-type
@@ -224,11 +314,13 @@ fun CardBreachScreen(
             ).forEach { (key, label) ->
                 val selected = kpiFilter == key
                 Surface(
-                    color = if (selected) Color(0xFF0C4A6E) else Color(0xFF111827),
+                    color = if (selected) BreachWatchTokens.InfoDeep else BreachWatchTokens.Surface,
                     shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier.weight(1f).clickable {
-                        kpiFilter = if (selected) null else key
-                    }
+                    modifier = Modifier.weight(1f)
+                        .alpha(if (savedMode) 0.45f else 1f)
+                        .clickable(enabled = !savedMode) {
+                            kpiFilter = if (selected) null else key
+                        }
                 ) {
                     Column(
                         Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
@@ -236,11 +328,11 @@ fun CardBreachScreen(
                     ) {
                         Text(
                             "${kpiCounts[key] ?: 0}",
-                            color = if (selected) Color(0xFF7DD3FC) else Color.White,
+                            color = if (selected) BreachWatchTokens.InfoSoft else Color.White,
                             fontSize = 20.sp, fontWeight = FontWeight.Bold
                         )
                         Text(
-                            label, color = Color(0xFF94A3B8), fontSize = 11.sp,
+                            label, color = BreachWatchTokens.Muted, fontSize = 11.sp,
                             maxLines = 2
                         )
                     }
@@ -257,10 +349,17 @@ fun CardBreachScreen(
             FilterChip(
                 selected = usaOnly,
                 onClick = {
-                    usaOnly = !usaOnly
+                    val next = CardBreachFilter.onScopeToggled(
+                        filterState, !usaOnly
+                    )
+                    usaOnly = next.usaScope
+                    countryFilter = next.country
+                    highlightRelaxed = false
                     WatchlistStore.setUsaOnly(context, usaOnly)
                 },
-                label = { Text("USA Only") }
+                label = {
+                    Text("USA + country not stated · $scopeCount")
+                }
             )
             listOf(
                 "CARD" to "Payment Card",
@@ -276,12 +375,45 @@ fun CardBreachScreen(
                 )
             }
         }
+        if (usaOnly && !savedMode) {
+            Text(
+                "Known non-US hidden ($knownNonUsCount). " +
+                    "\"Country not stated\" does not mean USA.",
+                color = BreachWatchTokens.Muted, fontSize = 12.sp,
+                modifier = Modifier.padding(top = 4.dp)
+            )
+        }
+        if (highlightRelaxed) {
+            Text(
+                "Showing the alert from your notification " +
+                    "(outside USA + country-not-stated scope).",
+                color = BreachWatchTokens.WarningSoft, fontSize = 12.sp,
+                modifier = Modifier.padding(top = 4.dp)
+            )
+        }
+        if (subFilter == "KEV" && !savedMode) {
+            Text(
+                "KEV due ≤3d: $kevDueSoonCount · Overdue: " +
+                    "$kevOverdueCount" +
+                    if (dueSoonOnly) " · showing due-soon only (tap to clear)"
+                    else " · tap to show due-soon only",
+                color = if (kevOverdueCount > 0) {
+                    BreachWatchTokens.Critical
+                } else {
+                    BreachWatchTokens.InfoSoft
+                },
+                fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.padding(top = 4.dp)
+                    .clickable { dueSoonOnly = !dueSoonOnly }
+            )
+        }
         // US state filter with per-state counts (v2.0). Picking a state
         // clears a conflicting country chip so the result is never a
         // confusing empty list.
-        UsStateFilterRow(alerts, stateFilter) { picked ->
-            stateFilter = picked
-            if (picked != "ALL") countryFilter = "ALL"
+        UsStateFilterRow(stateBase, stateFilter, enabled = !savedMode) { picked ->
+            val next = CardBreachFilter.onStatePicked(filterState, picked)
+            stateFilter = next.state
+            countryFilter = next.country
         }
         // Sub-filter chips, horizontally scrollable.
         Row(
@@ -311,7 +443,8 @@ fun CardBreachScreen(
             listOf(
                 "NEWEST" to "Newest",
                 "IMPACT" to "Largest Impact",
-                "UNREVIEWED" to "Unreviewed First"
+                "UNREVIEWED" to "Unreviewed First",
+                "DUE" to "Due date (soonest)"
             ).forEach { (key, label) ->
                 FilterChip(
                     selected = sortMode == key,
@@ -321,17 +454,49 @@ fun CardBreachScreen(
             }
         }
         Spacer(Modifier.height(4.dp))
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.alpha(if (savedMode) 0.45f else 1f)
+        ) {
             FilterChip(
                 selected = countryFilter == "ALL",
+                enabled = !savedMode,
                 onClick = { countryFilter = "ALL" },
-                label = { Text("All countries · ${alerts.size}") }
+                label = {
+                    Text(
+                        if (usaOnly) {
+                            "All in scope · " + countAfter(
+                                filterState.copy(country = "ALL")
+                            )
+                        } else {
+                            "All countries · " + countAfter(
+                                filterState.copy(country = "ALL")
+                            )
+                        }
+                    )
+                }
             )
-            countries.forEach { (code, count) ->
+            countryCodes.forEach { code ->
+                val candidate = CardBreachFilter.onCountryPicked(
+                    filterState, code
+                )
                 FilterChip(
                     selected = countryFilter == code,
-                    onClick = { countryFilter = code },
-                    label = { Text("${BreachMetadata.countryLabel(code)} · $count") }
+                    enabled = !savedMode,
+                    onClick = {
+                        countryFilter = candidate.country
+                        stateFilter = candidate.state
+                        if (candidate.usaScope != usaOnly) {
+                            usaOnly = candidate.usaScope
+                            WatchlistStore.setUsaOnly(context, usaOnly)
+                        }
+                    },
+                    label = {
+                        Text(
+                            "${BreachMetadata.countryLabel(code)} · " +
+                                countAfter(candidate)
+                        )
+                    }
                 )
             }
         }
@@ -362,21 +527,22 @@ fun CardBreachScreen(
             Text(
                 "Bookmarked alerts stay here on this phone even after they " +
                     "leave the live feed. Search, category chips and sort " +
-                    "apply; USA Only, country, state and KPI filters apply to the " +
+                    "apply; USA + country-not-stated scope, country, state and KPI filters apply to the " +
                     "live feed only. Removing a bookmark removes it here too.",
-                color = Color(0xFF94A3B8), fontSize = 12.sp,
+                color = BreachWatchTokens.Muted, fontSize = 12.sp,
                 modifier = Modifier.padding(top = 4.dp)
             )
         }
         Text(
             text = if (modeFilter == "SAVED") {
-                "${filtered.size} saved alerts"
+                "${groups.size} incidents · $filteredNoticeCount saved notices"
             } else {
-                "${filtered.size} alerts · Last sync: $updatedAt"
+                "${groups.size} incidents · $filteredNoticeCount notices · Last sync: $updatedAt"
             },
             color = Color.Gray, fontSize = 12.sp,
             modifier = Modifier.padding(vertical = 6.dp)
         )
+        if (modeFilter != "SAVED") FeedAgeLine(updatedAt)
         if (loading && filtered.isEmpty() && modeFilter != "SAVED") {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
@@ -389,6 +555,9 @@ fun CardBreachScreen(
                             "No saved alerts yet. Tap the bookmark icon on any " +
                                 "alert and it will stay here, even after it " +
                                 "leaves the live feed."
+                        query.isNotBlank() && usaOnly && !savedMode ->
+                            "No alerts in USA + country-not-stated scope match. " +
+                                "Turn the scope chip off to see known non-US alerts."
                         query.isNotBlank() ->
                             "No alerts match \"$query\" with these filters. " +
                                 "Tap the ✕ in the search box to clear it."
@@ -402,34 +571,287 @@ fun CardBreachScreen(
             }
         } else {
             val listState = rememberLazyListState()
-            LaunchedEffect(filtered, highlightAlertId) {
-                val index = filtered.indexOfFirst { it.id == highlightAlertId }
+            LaunchedEffect(displayItems, highlightAlertId) {
+                val index = displayItems.indexOfFirst { item ->
+                    when (item) {
+                        is CardDisplayItem.Single ->
+                            item.alert.id == highlightAlertId
+                        is CardDisplayItem.Incident ->
+                            item.group.notices.any { it.id == highlightAlertId }
+                        is CardDisplayItem.Cluster ->
+                            item.cluster.entries.any { it.id == highlightAlertId }
+                    }
+                }
                 if (index >= 0) listState.animateScrollToItem(index)
             }
             LazyColumn(state = listState, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                items(filtered, key = { it.id }) { alert ->
-                    CardBreachCard(
-                        alert,
-                        isHighlighted = alert.id == highlightAlertId,
-                        reviewed = alert.id in reviewedIds,
-                        onReviewedChange = { value ->
-                            ReviewedStore.setReviewed(context, alert.id, value)
-                            reviewedIds = if (value) reviewedIds + alert.id
-                                          else reviewedIds - alert.id
-                        },
-                        saved = alert.id in savedIds,
-                        onSavedChange = { value ->
-                            BackupManager.setSaved(context, alert, value)
-                            // Reload the saved copies so Saved mode, the
-                            // chip count and bookmark icons stay in sync;
-                            // unbookmarking in Saved removes the card now.
-                            savedAlerts = BackupManager.savedAlerts(context)
-                        },
-                        alwaysShowActions = modeFilter == "SAVED"
-                    )
+                items(
+                    displayItems,
+                    key = { item ->
+                        when (item) {
+                            is CardDisplayItem.Single -> item.alert.id
+                            is CardDisplayItem.Incident -> "group:${item.group.key}"
+                            is CardDisplayItem.Cluster -> "cluster:${item.cluster.name}"
+                        }
+                    }
+                ) { item ->
+                    when (item) {
+                        is CardDisplayItem.Single -> {
+                            val alert = item.alert
+                            CardBreachCard(
+                                alert,
+                                isHighlighted = alert.id == highlightAlertId,
+                                reviewed = alert.id in reviewedIds,
+                                onReviewedChange = { value ->
+                                    ReviewedStore.setReviewed(context, alert.id, value)
+                                    reviewedIds = if (value) reviewedIds + alert.id
+                                                  else reviewedIds - alert.id
+                                },
+                                saved = alert.id in savedIds,
+                                onSavedChange = { value ->
+                                    BackupManager.setSaved(context, alert, value)
+                                    savedAlerts = BackupManager.savedAlerts(context)
+                                },
+                                alwaysShowActions = modeFilter == "SAVED",
+                                allAlerts = sourceAlerts
+                            )
+                        }
+                        is CardDisplayItem.Incident -> IncidentGroupCard(
+                            group = item.group,
+                            isHighlighted = item.group.notices.any {
+                                it.id == highlightAlertId
+                            },
+                            reviewedIds = reviewedIds,
+                            savedIds = savedIds,
+                            onReviewedChange = { alert, value ->
+                                ReviewedStore.setReviewed(context, alert.id, value)
+                                reviewedIds = if (value) reviewedIds + alert.id
+                                              else reviewedIds - alert.id
+                            },
+                            onSavedChange = { alert, value ->
+                                BackupManager.setSaved(context, alert, value)
+                                savedAlerts = BackupManager.savedAlerts(context)
+                            },
+                            allAlerts = sourceAlerts
+                        )
+                        is CardDisplayItem.Cluster -> CisaClusterCard(
+                            cluster = item.cluster,
+                            isHighlighted = item.cluster.entries.any {
+                                it.id == highlightAlertId
+                            },
+                            reviewedIds = reviewedIds,
+                            savedIds = savedIds,
+                            onReviewedChange = { alert, value ->
+                                ReviewedStore.setReviewed(context, alert.id, value)
+                                reviewedIds = if (value) reviewedIds + alert.id
+                                              else reviewedIds - alert.id
+                            },
+                            onSavedChange = { alert, value ->
+                                BackupManager.setSaved(context, alert, value)
+                                savedAlerts = BackupManager.savedAlerts(context)
+                            }
+                        )
+                    }
                 }
             }
         }
+    }
+}
+
+@Composable
+fun IncidentGroupCard(
+    group: IncidentGrouping.Group,
+    isHighlighted: Boolean = false,
+    reviewedIds: Set<String>,
+    savedIds: Set<String>,
+    onReviewedChange: (BreachAlert, Boolean) -> Unit,
+    onSavedChange: (BreachAlert, Boolean) -> Unit,
+    allAlerts: List<BreachAlert> = group.notices
+) {
+    var showDetail by remember(group.key) { mutableStateOf(false) }
+    val allReviewed = group.notices.all { it.id in reviewedIds }
+    val savedCount = group.notices.count { it.id in savedIds }
+    val reviewedCount = group.notices.count { it.id in reviewedIds }
+    val badgeColor = BreachWatchTokens.severityColor(group.severity)
+    Surface(
+        color = BreachWatchTokens.Surface,
+        shape = RoundedCornerShape(12.dp),
+        modifier = Modifier.fillMaxWidth()
+            .alpha(if (allReviewed) 0.55f else 1f)
+            .semantics(mergeDescendants = true) {
+                role = Role.Button
+                contentDescription = group.displayName + ", " +
+                    group.notices.size + " official notices, " +
+                    group.severity
+            }
+            .semantics(mergeDescendants = true) {
+                role = Role.Button
+                contentDescription = cluster.name + ", " +
+                    cluster.entries.size + " CISA KEV entries, " +
+                    cluster.severity
+            }
+            .clickable { showDetail = true }
+            .then(
+                if (isHighlighted) {
+                    Modifier.border(2.dp, BreachWatchTokens.Critical, RoundedCornerShape(12.dp))
+                } else Modifier
+            )
+    ) {
+        Column(Modifier.padding(14.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier.background(badgeColor.copy(alpha = 0.2f), RoundedCornerShape(20.dp))
+                        .padding(horizontal = 8.dp, vertical = 2.dp)
+                ) {
+                    Text(group.severity, color = badgeColor, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                }
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    "${group.notices.size} official notices",
+                    color = BreachWatchTokens.Primary, style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.SemiBold
+                )
+                if (group.notices.any { BreachMetadata.isNew24h(it) }) {
+                    Spacer(Modifier.width(8.dp))
+                    Box(
+                        Modifier.background(BreachWatchTokens.Critical, RoundedCornerShape(20.dp))
+                            .padding(horizontal = 8.dp, vertical = 2.dp)
+                    ) {
+                        Text("NEW", color = Color.White, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+            Spacer(Modifier.height(6.dp))
+            Text(group.displayName, color = Color.White, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+            group.notices.take(3).forEach { notice ->
+                Text(
+                    IncidentGrouping.noticeLine(notice),
+                    color = BreachWatchTokens.OnSurfaceVariant, style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+            }
+            if (group.notices.size > 3) {
+                Text(
+                    "+${group.notices.size - 3} more notices",
+                    color = Color.Gray, style = MaterialTheme.typography.bodySmall
+                )
+            }
+            if (group.matchingCount < group.notices.size) {
+                Text(
+                    "${group.matchingCount} of ${group.notices.size} notices matches the current filter",
+                    color = BreachWatchTokens.Muted, style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+            }
+            if (group.disagrees) {
+                Text(
+                    "Notices differ in severity/count — tap for each official notice.",
+                    color = BreachWatchTokens.WarningSoft, style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+            }
+            if (savedCount > 0 || reviewedCount > 0) {
+                Text(
+                    "Saved $savedCount of ${group.notices.size} · Reviewed $reviewedCount of ${group.notices.size}",
+                    color = Color.Gray, style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+            }
+            Text(
+                "Tap card for all notices and actions",
+                color = BreachWatchTokens.Faint, style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(top = 4.dp)
+            )
+        }
+    }
+    if (showDetail) {
+        GroupDetailSheet(
+            group = group,
+            reviewedIds = reviewedIds,
+            onReviewedChange = onReviewedChange,
+            savedIds = savedIds,
+            onSavedChange = onSavedChange,
+            onDismiss = { showDetail = false },
+            possibleReports = IncidentGrouping.possibleRelatedReports(
+                group.notices.first(), allAlerts
+            )
+        )
+    }
+}
+
+@Composable
+fun CisaClusterCard(
+    cluster: IncidentGrouping.CisaCluster,
+    isHighlighted: Boolean = false,
+    reviewedIds: Set<String>,
+    savedIds: Set<String>,
+    onReviewedChange: (BreachAlert, Boolean) -> Unit,
+    onSavedChange: (BreachAlert, Boolean) -> Unit
+) {
+    var showDetail by remember(cluster.name) { mutableStateOf(false) }
+    val badgeColor = BreachWatchTokens.severityColor(cluster.severity)
+    Surface(
+        color = BreachWatchTokens.Surface,
+        shape = RoundedCornerShape(12.dp),
+        modifier = Modifier.fillMaxWidth()
+            .clickable { showDetail = true }
+            .then(
+                if (isHighlighted) {
+                    Modifier.border(2.dp, BreachWatchTokens.Critical, RoundedCornerShape(12.dp))
+                } else Modifier
+            )
+    ) {
+        Column(Modifier.padding(14.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier.background(badgeColor.copy(alpha = 0.2f), RoundedCornerShape(20.dp))
+                        .padding(horizontal = 8.dp, vertical = 2.dp)
+                ) {
+                    Text(cluster.severity, color = badgeColor, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                }
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    "${cluster.entries.size} KEV entries",
+                    color = BreachWatchTokens.InfoSoft, style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+            Spacer(Modifier.height(6.dp))
+            Text(
+                cluster.name +
+                    (cluster.earliestDue?.let { " — earliest due $it" } ?: ""),
+                color = Color.White, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold
+            )
+            cluster.entries.take(3).forEach { entry ->
+                Text(
+                    entry.title +
+                        (BreachMetadata.cisaDueBadge(entry)?.let { " · $it" } ?: ""),
+                    color = BreachWatchTokens.OnSurfaceVariant, style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+            }
+            if (cluster.entries.size > 3) {
+                Text(
+                    "+${cluster.entries.size - 3} more",
+                    color = Color.Gray, style = MaterialTheme.typography.bodySmall
+                )
+            }
+            Text(
+                "Tap card for each CVE and actions",
+                color = BreachWatchTokens.Faint, style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(top = 4.dp)
+            )
+        }
+    }
+    if (showDetail) {
+        CisaClusterSheet(
+            cluster = cluster,
+            reviewedIds = reviewedIds,
+            onReviewedChange = onReviewedChange,
+            savedIds = savedIds,
+            onSavedChange = onSavedChange,
+            onDismiss = { showDetail = false }
+        )
     }
 }
 
@@ -445,14 +867,15 @@ fun CardBreachCard(
     // Saved views pass true: victim warning and report pack must stay
     // available on a bookmarked alert even after recency decay means it
     // no longer scores as critical.
-    alwaysShowActions: Boolean = false
+    alwaysShowActions: Boolean = false,
+    allAlerts: List<BreachAlert> = listOf(alert)
 ) {
     val context = LocalContext.current
     val displaySeverity = BreachMetadata.displaySeverity(alert)
     val badgeColor = when (displaySeverity) {
-        "CRITICAL", "HIGH" -> Color(0xFFEF4444)
-        "MEDIUM" -> Color(0xFFF59E0B)
-        else -> Color(0xFF22C55E)
+        "CRITICAL", "HIGH" -> BreachWatchTokens.Critical
+        "MEDIUM" -> BreachWatchTokens.Warning
+        else -> BreachWatchTokens.Ok
     }
     val labels = BreachMetadata.dataTypeLabels(alert)
     val sourceUrl = BreachMetadata.safeSourceUrl(alert)
@@ -463,13 +886,13 @@ fun CardBreachCard(
     var showDetail by remember(alert.id) { mutableStateOf(false) }
 
     Surface(
-        color = Color(0xFF111827),
+        color = BreachWatchTokens.Surface,
         shape = RoundedCornerShape(12.dp),
         modifier = Modifier.fillMaxWidth()
             .alpha(if (reviewed) 0.55f else 1f)
             .clickable { showDetail = true }
             .then(
-            if (isHighlighted) Modifier.border(2.dp, Color(0xFFEF4444), RoundedCornerShape(12.dp))
+            if (isHighlighted) Modifier.border(2.dp, BreachWatchTokens.Critical, RoundedCornerShape(12.dp))
             else Modifier
         )
     ) {
@@ -479,24 +902,24 @@ fun CardBreachCard(
                     Modifier.background(badgeColor.copy(alpha = 0.2f), RoundedCornerShape(20.dp))
                         .padding(horizontal = 8.dp, vertical = 2.dp)
                 ) {
-                    Text(displaySeverity, color = badgeColor, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text(displaySeverity, color = badgeColor, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                 }
                 Spacer(Modifier.width(8.dp))
                 Text(
                     BreachMetadata.usStateLabel(alert),
-                    color = Color(0xFF38BDF8), fontSize = 12.sp, fontWeight = FontWeight.SemiBold
+                    color = BreachWatchTokens.Primary, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold
                 )
                 Spacer(Modifier.width(8.dp))
-                Text(BreachMetadata.publishedDate(alert), color = Color.Gray, fontSize = 12.sp)
+                Text(BreachMetadata.publishedDate(alert), color = Color.Gray, style = MaterialTheme.typography.bodySmall)
             }
             Spacer(Modifier.height(6.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 val verification = BreachMetadata.verificationLabel(alert)
                 val verificationColor = when (verification) {
-                    "Verified", "Official US Filing" -> Color(0xFF22C55E)
-                    "CISA KEV" -> Color(0xFF7DD3FC)
-                    "Ransomware Claim", "Unverified (HIBP)" -> Color(0xFFF59E0B)
-                    else -> Color(0xFF38BDF8)
+                    "Verified", "Official US Filing" -> BreachWatchTokens.Ok
+                    "CISA KEV" -> BreachWatchTokens.InfoSoft
+                    "Ransomware Claim", "Unverified (HIBP)" -> BreachWatchTokens.Warning
+                    else -> BreachWatchTokens.Primary
                 }
                 Box(
                     Modifier.background(
@@ -505,19 +928,33 @@ fun CardBreachCard(
                 ) {
                     Text(
                         verification, color = verificationColor,
-                        fontSize = 11.sp, fontWeight = FontWeight.Bold
+                        style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold
                     )
                 }
                 if (BreachMetadata.isNew24h(alert)) {
                     Box(
-                        Modifier.background(Color(0xFFEF4444), RoundedCornerShape(20.dp))
+                        Modifier.background(BreachWatchTokens.Critical, RoundedCornerShape(20.dp))
                             .padding(horizontal = 8.dp, vertical = 2.dp)
                     ) {
                         Text(
                             "NEW", color = Color.White,
-                            fontSize = 11.sp, fontWeight = FontWeight.Bold
+                            style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold
                         )
                     }
+                }
+            }
+            BreachMetadata.cisaDueBadge(alert)?.let { dueBadge ->
+                Spacer(Modifier.height(6.dp))
+                val dueColor = if (dueBadge.startsWith("OVERDUE")) {
+                    BreachWatchTokens.Critical
+                } else {
+                    BreachWatchTokens.Warning
+                }
+                Box(
+                    Modifier.background(dueColor.copy(alpha = 0.2f), RoundedCornerShape(20.dp))
+                        .padding(horizontal = 8.dp, vertical = 2.dp)
+                ) {
+                    Text(dueBadge, color = dueColor, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                 }
             }
             val criticalReasons = BreachMetadata.criticalReasons(alert)
@@ -527,42 +964,42 @@ fun CardBreachCard(
                     (if (displaySeverity == "CRITICAL") "Why critical: "
                     else "Why this is high risk: ") +
                         criticalReasons.joinToString("; "),
-                    color = Color(0xFFFCA5A5), fontSize = 13.sp
+                    color = BreachWatchTokens.CriticalSoft, style = MaterialTheme.typography.bodyMedium
                 )
             }
             Spacer(Modifier.height(6.dp))
-            Text(alert.title, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+            Text(alert.title, color = Color.White, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             BreachMetadata.affectedPill(alert)?.let { pill ->
                 Spacer(Modifier.height(4.dp))
                 Box(
-                    Modifier.background(Color(0xFFFBBF24).copy(alpha = 0.2f), RoundedCornerShape(20.dp))
+                    Modifier.background(BreachWatchTokens.WarningSoft.copy(alpha = 0.2f), RoundedCornerShape(20.dp))
                         .padding(horizontal = 8.dp, vertical = 2.dp)
                 ) {
-                    Text(pill, color = Color(0xFFFBBF24), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Text(pill, color = BreachWatchTokens.WarningSoft, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
                 }
             }
             Spacer(Modifier.height(6.dp))
             if (labels.isEmpty()) {
                 Text(
                     "Data types not confirmed in the source report.",
-                    color = Color(0xFF94A3B8), fontSize = 13.sp
+                    color = BreachWatchTokens.Muted, style = MaterialTheme.typography.bodyMedium
                 )
             } else {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     labels.forEach { label ->
                         Box(
-                            Modifier.background(Color(0xFF1E293B), RoundedCornerShape(20.dp))
+                            Modifier.background(BreachWatchTokens.SurfaceVariant, RoundedCornerShape(20.dp))
                                 .padding(horizontal = 8.dp, vertical = 3.dp)
                         ) {
-                            Text(label, color = Color(0xFFE2E8F0), fontSize = 12.sp)
+                            Text(label, color = BreachWatchTokens.Heading, style = MaterialTheme.typography.bodySmall)
                         }
                     }
                 }
             }
             Spacer(Modifier.height(8.dp))
-            Text(BreachMetadata.safetyAdvice(alert), color = Color(0xFFCBD5E1), fontSize = 13.sp)
+            Text(BreachMetadata.safetyAdvice(alert), color = BreachWatchTokens.OnSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
             Spacer(Modifier.height(8.dp))
-            Text("Source: ${alert.source}", color = Color.Gray, fontSize = 12.sp)
+            Text("Source: ${alert.source}", color = Color.Gray, style = MaterialTheme.typography.bodySmall)
             if (sourceUrl != null) {
                 TextButton(onClick = { openAlertSource(context, alert) }) {
                     Text(
@@ -576,12 +1013,12 @@ fun CardBreachCard(
             } else {
                 Text(
                     "Source link not shown: not a verified public report.",
-                    color = Color.Gray, fontSize = 12.sp
+                    color = Color.Gray, style = MaterialTheme.typography.bodySmall
                 )
             }
             Text(
                 "Tap card for full details and all actions",
-                color = Color(0xFF64748B), fontSize = 12.sp
+                color = BreachWatchTokens.Faint, style = MaterialTheme.typography.bodySmall
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(
@@ -590,31 +1027,31 @@ fun CardBreachCard(
                 )
                 Text(
                     if (reviewed) "Reviewed ✓" else "Mark reviewed",
-                    color = if (reviewed) Color(0xFF94A3B8) else Color.White,
-                    fontSize = 13.sp
+                    color = if (reviewed) BreachWatchTokens.Muted else Color.White,
+                    style = MaterialTheme.typography.bodyMedium
                 )
                 Spacer(Modifier.weight(1f))
                 IconButton(onClick = { onSavedChange(!saved) }) {
                     Icon(
                         if (saved) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
                         contentDescription = if (saved) "Remove bookmark" else "Save/Bookmark",
-                        tint = Color(0xFFFBBF24)
+                        tint = BreachWatchTokens.WarningSoft
                     )
                 }
-                IconButton(onClick = { AlertCardSharer.shareAlertCard(context, alert) }) {
+                IconButton(onClick = { AlertCardSharer.shareAlertCard(context, alert, IncidentGrouping.related(alert, allAlerts).size) }) {
                     Icon(
                         Icons.Default.Share,
                         contentDescription = "Share Card",
-                        tint = Color(0xFF38BDF8)
+                        tint = BreachWatchTokens.Primary
                     )
                 }
-                Text("Share Card", color = Color(0xFF38BDF8), fontSize = 13.sp)
+                Text("Share Card", color = BreachWatchTokens.Primary, style = MaterialTheme.typography.bodyMedium)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = { actionPlanExpanded = !actionPlanExpanded }) {
                     Text(if (actionPlanExpanded) "Hide Action Plan" else "Action Plan")
                 }
-                OutlinedButton(onClick = { copyAdvisory(context, alert) }) {
+                OutlinedButton(onClick = { copyAdvisory(context, alert, IncidentGrouping.related(alert, allAlerts)) }) {
                     Text("Copy Advisory")
                 }
             }
@@ -627,7 +1064,7 @@ fun CardBreachCard(
                 BreachMetadata.immediateActions(alert).forEach { action ->
                     Text(
                         "• $action",
-                        color = Color(0xFFCBD5E1), fontSize = 13.sp,
+                        color = BreachWatchTokens.OnSurfaceVariant, style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.padding(start = 8.dp, top = 2.dp)
                     )
                 }
@@ -642,7 +1079,7 @@ fun CardBreachCard(
                     Button(onClick = { showLanguagePicker = true }) {
                         Text("Victim warning")
                     }
-                    OutlinedButton(onClick = { shareReportPack(context, alert) }) {
+                    OutlinedButton(onClick = { shareReportPack(context, alert, IncidentGrouping.related(alert, allAlerts)) }) {
                         Text("Report pack")
                     }
                 }
@@ -652,7 +1089,7 @@ fun CardBreachCard(
                         "Report pack is metadata, source link and safety advice for NCCIA or the " +
                         "bank/company; sharing it adds a record in Watchlist > Report History. " +
                         "Neither contains personal data values.",
-                    color = Color.Gray, fontSize = 12.sp
+                    color = Color.Gray, style = MaterialTheme.typography.bodySmall
                 )
             }
     if (showLanguagePicker) {
@@ -665,7 +1102,14 @@ fun CardBreachCard(
             onReviewedChange = onReviewedChange,
             saved = saved,
             onSavedChange = onSavedChange,
-            onDismiss = { showDetail = false }
+            onDismiss = { showDetail = false },
+            related = IncidentGrouping.related(alert, allAlerts),
+            possibleReports = IncidentGrouping.possibleRelatedReports(
+                alert, allAlerts
+            ),
+            possibleFilings = IncidentGrouping.possibleRelatedFilings(
+                alert, allAlerts
+            )
         )
     }
 

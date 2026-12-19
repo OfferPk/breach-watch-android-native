@@ -59,7 +59,10 @@ object WatchlistStore {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .getString(KEY_PRIORITY_COUNTRY, "US") ?: "US"
 
-    /** USA Only filter on the Card Breach tab. Default ON (USA-first). */
+    /** USA + country-not-stated scope on Card Breach (v3.1).
+     * Default ON. Key/name unchanged so old prefs and backups keep
+     * working; true now also shows records whose country the
+     * source never stated, known non-US stays hidden. */
     fun usaOnly(context: Context): Boolean =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .getBoolean(KEY_USA_ONLY, true)

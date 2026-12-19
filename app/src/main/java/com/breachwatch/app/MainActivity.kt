@@ -50,6 +50,8 @@ import com.breachwatch.app.data.BackupManager
 import com.breachwatch.app.data.BreachAlert
 import com.breachwatch.app.data.BreachMetadata
 import com.breachwatch.app.data.CriticalNotificationStore
+import com.breachwatch.app.data.FeedQuality
+import com.breachwatch.app.data.IncidentGrouping
 import com.breachwatch.app.data.ReportHistoryEntry
 import com.breachwatch.app.data.ReportHistoryStore
 import com.breachwatch.app.data.ReviewedStore
@@ -272,6 +274,7 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
     var sourceHealth by remember {
         mutableStateOf<List<com.breachwatch.app.data.SourceHealth>>(emptyList())
     }
+    var feedQuality by remember { mutableStateOf<FeedQuality?>(null) }
     var loading by remember { mutableStateOf(true) }
 
     fun refreshFeed() {
@@ -283,6 +286,7 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
             alerts = feed.alerts
             updatedAt = feed.updatedAt
             sourceHealth = feed.sourceHealth
+            feedQuality = feed.feedQuality
             loading = false
         }
     }
@@ -292,14 +296,34 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
         alerts = cached.alerts
         updatedAt = cached.updatedAt
         sourceHealth = cached.sourceHealth
+        feedQuality = cached.feedQuality
         refreshFeed()
     }
     LaunchedEffect(refreshSignal) {
         if (refreshSignal > 0) refreshFeed()
     }
 
-    val filtered = remember(alerts, query, severityFilter, stateFilter, keywords) {
-        alerts.filter { a ->
+    val appCountedQuality = remember(alerts) {
+        FeedQuality(
+            total = alerts.size,
+            us = alerts.count { BreachMetadata.isUs(it) },
+            countryNotStated = alerts.count {
+                BreachMetadata.isCountryNotStated(it)
+            },
+            knownNonUs = alerts.count {
+                !BreachMetadata.isUs(it) &&
+                    !BreachMetadata.isCountryNotStated(it)
+            },
+            exactLinks = alerts.count {
+                BreachMetadata.isExactSourceLink(it)
+            },
+            listingLinks = alerts.count {
+                !BreachMetadata.isExactSourceLink(it)
+            }
+        )
+    }
+    val groups = remember(alerts, query, severityFilter, stateFilter, keywords) {
+        IncidentGrouping.groupFiltered(alerts) { a ->
             // One display severity (v2.9) for every chip, CRITICAL
             // included — no second definition behind the filter.
             val sevOk = when (severityFilter) {
@@ -315,6 +339,20 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
             val stateOk = stateFilter == "ALL" ||
                 BreachMetadata.usStateKey(a) == stateFilter
             sevOk && qOk && stateOk
+        }
+    }
+    val filtered = groups.flatMap { it.notices }
+    val filteredNoticeCount = groups.sumOf { it.matchingCount }
+    val stateBase = remember(alerts, query, severityFilter, keywords) {
+        alerts.filter { a ->
+            val sevOk = when (severityFilter) {
+                "ALL" -> true
+                "WATCHLIST" -> WatchlistStore.matchesText(
+                    keywords, "${a.title} ${a.summary} ${a.source}"
+                )
+                else -> BreachMetadata.displaySeverity(a) == severityFilter
+            }
+            sevOk && BreachMetadata.matchesSearch(a, query)
         }
     }
 
@@ -346,17 +384,20 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
         }
         // US state filter with counts (v2.0), combines with the
         // severity chips and search above.
-        UsStateFilterRow(alerts, stateFilter) { stateFilter = it }
+        UsStateFilterRow(stateBase, stateFilter) { stateFilter = it }
         Spacer(Modifier.height(8.dp))
         // Source health (v2.0): collapsed summary, tap to see which
         // backend sources ran and which failed.
         SourceHealthSection(sourceHealth)
+        Spacer(Modifier.height(8.dp))
+        FeedQualitySection(feedQuality, updatedAt, appCountedQuality)
         Text(
-            text = "${filtered.size} alerts · Last sync: $updatedAt",
+            text = "${groups.size} incidents · $filteredNoticeCount notices · Last sync: $updatedAt",
             color = Color.Gray,
             fontSize = 12.sp,
             modifier = Modifier.padding(vertical = 6.dp)
         )
+        FeedAgeLine(updatedAt)
         if (loading && filtered.isEmpty()) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
@@ -375,11 +416,43 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
             }
         } else {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                items(filtered, key = { it.id }) { alert ->
-                    val isMatch = WatchlistStore.matchesText(
-                        keywords, "${alert.title} ${alert.summary} ${alert.source}"
-                    )
-                    AlertCard(alert, isMatch)
+                items(groups, key = { it.key }) { group ->
+                    if (group.isGroup) {
+                        var reviewedIds by remember(group.key) {
+                            mutableStateOf(ReviewedStore.reviewedIds(context))
+                        }
+                        var savedIds by remember(group.key) {
+                            mutableStateOf(
+                                BackupManager.savedAlerts(context)
+                                    .map { it.id }.toSet()
+                            )
+                        }
+                        IncidentGroupCard(
+                            group = group,
+                            reviewedIds = reviewedIds,
+                            savedIds = savedIds,
+                            onReviewedChange = { alert, value ->
+                                ReviewedStore.setReviewed(context, alert.id, value)
+                                reviewedIds = if (value) {
+                                    reviewedIds + alert.id
+                                } else {
+                                    reviewedIds - alert.id
+                                }
+                            },
+                            onSavedChange = { alert, value ->
+                                BackupManager.setSaved(context, alert, value)
+                                savedIds = BackupManager.savedAlerts(context)
+                                    .map { it.id }.toSet()
+                            },
+                            allAlerts = alerts
+                        )
+                    } else {
+                        val alert = group.notices.first()
+                        val isMatch = WatchlistStore.matchesText(
+                            keywords, "${alert.title} ${alert.summary} ${alert.source}"
+                        )
+                        AlertCard(alert, isMatch, alerts)
+                    }
                 }
             }
         }
@@ -405,14 +478,23 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
     var sourceHealth by remember {
         mutableStateOf<List<com.breachwatch.app.data.SourceHealth>>(emptyList())
     }
+    var feedQuality by remember { mutableStateOf<FeedQuality?>(null) }
+    var feedUpdatedAt by remember { mutableStateOf("") }
     LaunchedEffect(Unit) {
-        sourceHealth = withContext(Dispatchers.IO) {
-            AlertRepository.loadCachedFeed(context).sourceHealth
+        val cached = withContext(Dispatchers.IO) {
+            AlertRepository.loadCachedFeed(context)
         }
+        sourceHealth = cached.sourceHealth
+        feedQuality = cached.feedQuality
+        feedUpdatedAt = cached.updatedAt
         val fresh = withContext(Dispatchers.IO) {
-            AlertRepository.fetchRemoteFeed(context)?.sourceHealth
+            AlertRepository.fetchRemoteFeed(context)
         }
-        if (!fresh.isNullOrEmpty()) sourceHealth = fresh
+        if (fresh != null && fresh.sourceHealth.isNotEmpty()) {
+            sourceHealth = fresh.sourceHealth
+            feedQuality = fresh.feedQuality
+            feedUpdatedAt = fresh.updatedAt
+        }
     }
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -469,7 +551,7 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
         Text(
             "VIP alerts: High or Critical alerts matching your watchlist " +
                 "keywords get a high-priority notification, even in quiet " +
-                "hours. Priority Country only sets the default filter.",
+                "hours. Priority Country is a saved preference; it does not filter or notify yet.",
             color = Color(0xFF94A3B8), fontSize = 13.sp
         )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -626,6 +708,8 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
         key("saved-$historyReloadSignal") { SavedAlertsSection() }
         HorizontalDivider(color = Color(0xFF1E293B))
         Text("Feed Sources", style = MaterialTheme.typography.titleMedium, color = Color.White)
+        FeedAgeLine(feedUpdatedAt)
+        FeedQualitySection(feedQuality, feedUpdatedAt, null)
         SourceHealthSection(sourceHealth, initiallyExpanded = true)
         Text(
             "Tap a chip to remove it. Changes apply to the Feed immediately and survive restart.",
@@ -635,7 +719,11 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
 }
 
 @Composable
-fun AlertCard(alert: BreachAlert, isWatchlistMatch: Boolean) {
+fun AlertCard(
+    alert: BreachAlert,
+    isWatchlistMatch: Boolean,
+    allAlerts: List<BreachAlert> = listOf(alert)
+) {
     val context = LocalContext.current
     var reviewed by remember(alert.id) {
         mutableStateOf(ReviewedStore.isReviewed(context, alert.id))
@@ -686,6 +774,18 @@ fun AlertCard(alert: BreachAlert, isWatchlistMatch: Boolean) {
             Spacer(Modifier.height(4.dp))
             Text(alert.summary, color = Color(0xFFCBD5E1), fontSize = 13.sp)
             Spacer(Modifier.height(6.dp))
+            BreachMetadata.cisaDueBadge(alert)?.let { dueBadge ->
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    dueBadge,
+                    color = if (dueBadge.startsWith("OVERDUE")) {
+                        Color(0xFFEF4444)
+                    } else {
+                        Color(0xFFF59E0B)
+                    },
+                    fontSize = 12.sp, fontWeight = FontWeight.Bold
+                )
+            }
             Text(
                 "${BreachMetadata.countryLabel(BreachMetadata.countryCode(alert))} · " +
                     "${BreachMetadata.publishedDate(alert)} · Source: ${alert.source}" +
@@ -716,7 +816,7 @@ fun AlertCard(alert: BreachAlert, isWatchlistMatch: Boolean) {
                         tint = Color(0xFFFBBF24)
                     )
                 }
-                IconButton(onClick = { AlertCardSharer.shareAlertCard(context, alert) }) {
+                IconButton(onClick = { AlertCardSharer.shareAlertCard(context, alert, IncidentGrouping.related(alert, allAlerts).size) }) {
                     Icon(
                         Icons.Default.Share,
                         contentDescription = "Share Card",
@@ -739,7 +839,14 @@ fun AlertCard(alert: BreachAlert, isWatchlistMatch: Boolean) {
                 saved = it
                 BackupManager.setSaved(context, alert, it)
             },
-            onDismiss = { showDetail = false }
+            onDismiss = { showDetail = false },
+            related = IncidentGrouping.related(alert, allAlerts),
+            possibleReports = IncidentGrouping.possibleRelatedReports(
+                alert, allAlerts
+            ),
+            possibleFilings = IncidentGrouping.possibleRelatedFilings(
+                alert, allAlerts
+            )
         )
     }
 }
@@ -901,6 +1008,9 @@ fun BackupRestoreSection(onStateReloaded: () -> Unit) {
             "Last auto-saved: " + (lastAutoAt?.replace("T", " ")?.take(19) ?: "Pending"),
             color = Color.Gray, fontSize = 12.sp
         )
+        BackupManager.lastAutoBackupError(context)?.let { error ->
+            Text(error, color = Color(0xFFEF4444), fontSize = 12.sp)
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { folderLauncher.launch(null) }) {
                 Text("Change Folder")
@@ -1049,23 +1159,43 @@ fun SavedAlertsSection() {
             color = Color.Gray, fontSize = 13.sp
         )
     } else {
-        savedAlerts.forEach { alert ->
-            key(alert.id) {
-                CardBreachCard(
-                    alert = alert,
-                    reviewed = alert.id in reviewedIds,
-                    onReviewedChange = { value ->
-                        ReviewedStore.setReviewed(context, alert.id, value)
-                        reviewedIds = if (value) reviewedIds + alert.id
-                                      else reviewedIds - alert.id
-                    },
-                    saved = true,
-                    onSavedChange = { value ->
-                        BackupManager.setSaved(context, alert, value)
-                        savedAlerts = BackupManager.savedAlerts(context)
-                    },
-                    alwaysShowActions = true
-                )
+        IncidentGrouping.group(savedAlerts).forEach { group ->
+            key(group.key) {
+                if (group.isGroup) {
+                    IncidentGroupCard(
+                        group = group,
+                        reviewedIds = reviewedIds,
+                        savedIds = savedAlerts.map { it.id }.toSet(),
+                        onReviewedChange = { alert, value ->
+                            ReviewedStore.setReviewed(context, alert.id, value)
+                            reviewedIds = if (value) reviewedIds + alert.id
+                                          else reviewedIds - alert.id
+                        },
+                        onSavedChange = { alert, value ->
+                            BackupManager.setSaved(context, alert, value)
+                            savedAlerts = BackupManager.savedAlerts(context)
+                        },
+                        allAlerts = savedAlerts
+                    )
+                } else {
+                    val alert = group.notices.first()
+                    CardBreachCard(
+                        alert = alert,
+                        reviewed = alert.id in reviewedIds,
+                        onReviewedChange = { value ->
+                            ReviewedStore.setReviewed(context, alert.id, value)
+                            reviewedIds = if (value) reviewedIds + alert.id
+                                          else reviewedIds - alert.id
+                        },
+                        saved = true,
+                        onSavedChange = { value ->
+                            BackupManager.setSaved(context, alert, value)
+                            savedAlerts = BackupManager.savedAlerts(context)
+                        },
+                        alwaysShowActions = true,
+                        allAlerts = savedAlerts
+                    )
+                }
             }
         }
     }

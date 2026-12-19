@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,12 +21,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.Color
+import com.breachwatch.app.ui.theme.BreachWatchTokens
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.breachwatch.app.data.BreachAlert
 import com.breachwatch.app.data.BreachMetadata
+import com.breachwatch.app.data.FeedQuality
 import com.breachwatch.app.data.SourceHealth
 import java.time.Instant
 
@@ -39,6 +46,7 @@ import java.time.Instant
 fun UsStateFilterRow(
     alerts: List<BreachAlert>,
     selectedState: String,
+    enabled: Boolean = true,
     onSelect: (String) -> Unit
 ) {
     val counts = remember(alerts) { BreachMetadata.usStateCounts(alerts) }
@@ -50,12 +58,14 @@ fun UsStateFilterRow(
     ) {
         FilterChip(
             selected = selectedState == "ALL",
+            enabled = enabled,
             onClick = { onSelect("ALL") },
             label = { Text("All US states ($usTotal)") }
         )
         counts.forEach { (code, count) ->
             FilterChip(
                 selected = selectedState == code,
+                enabled = enabled,
                 onClick = { onSelect(if (selectedState == code) "ALL" else code) },
                 // v2.7: the Nationwide bucket also holds US claims
                 // whose state the source never stated.
@@ -89,13 +99,13 @@ fun UsStateFilterRow(
 private fun staleWarning(h: SourceHealth, nowMs: Long): Pair<String, Color>? {
     if (h.status == "skipped" || h.status == "offline") return null
     if (h.lastSuccessAt.isBlank()) {
-        return "⚠ STALE · no successful run recorded yet" to Color(0xFFEF4444)
+        return "⚠ STALE · no successful run recorded yet" to BreachWatchTokens.Critical
     }
     val successMs = try {
         Instant.parse(h.lastSuccessAt).toEpochMilli()
     } catch (_: Exception) {
         return "⚠ STALE · last success time unreadable: ${h.lastSuccessAt}" to
-            Color(0xFFF59E0B)
+            BreachWatchTokens.Warning
     }
     val ageMs = nowMs - successMs
     val staleAfterMs = 48L * 60 * 60 * 1000
@@ -107,9 +117,9 @@ private fun staleWarning(h: SourceHealth, nowMs: Long): Pair<String, Color>? {
         "${ageHours}h ago"
     }
     val color = if (ageMs > 7L * 24 * 60 * 60 * 1000) {
-        Color(0xFFEF4444)
+        BreachWatchTokens.Critical
     } else {
-        Color(0xFFF59E0B)
+        BreachWatchTokens.Warning
     }
     return "⚠ STALE · last success $ageText (over 48h)" to color
 }
@@ -139,9 +149,9 @@ private fun newestRecordLine(h: SourceHealth, nowMs: Long): Pair<String, Color>?
     val date = h.newestRecordAt.take(10)
     return if (ageDays > limitDays && h.status == "ok") {
         "⚠ Newest record: $date (${ageDays}d old) — no new records " +
-            "in ${ageDays}d" to Color(0xFFF59E0B)
+            "in ${ageDays}d" to BreachWatchTokens.Warning
     } else {
-        "Newest record: $date (${ageDays}d old)" to Color(0xFF94A3B8)
+        "Newest record: $date (${ageDays}d old)" to BreachWatchTokens.Muted
     }
 }
 
@@ -168,7 +178,7 @@ fun SourceHealthSection(
         health.count { staleWarning(it, nowMs) != null }
     }
     Surface(
-        color = Color(0xFF111827),
+        color = BreachWatchTokens.Surface,
         shape = RoundedCornerShape(12.dp),
         modifier = Modifier.fillMaxWidth().clickable { expanded = !expanded }
     ) {
@@ -189,16 +199,16 @@ fun SourceHealthSection(
                     Text(
                         "This feed copy has no source health yet. It appears " +
                             "after the next hourly feed update (v2.0 backend).",
-                        color = Color(0xFF94A3B8), fontSize = 13.sp
+                        color = BreachWatchTokens.Muted, fontSize = 13.sp
                     )
                 } else {
                     health.forEach { h ->
                         val (badge, badgeColor) = when (h.status) {
-                            "ok" -> "OK" to Color(0xFF22C55E)
-                            "offline" -> "OFFLINE" to Color(0xFFF59E0B)
-                            "skipped" -> "SKIPPED" to Color(0xFF94A3B8)
-                            "error" -> "FAILED" to Color(0xFFEF4444)
-                            else -> h.status.uppercase() to Color(0xFF94A3B8)
+                            "ok" -> "OK" to BreachWatchTokens.Ok
+                            "offline" -> "OFFLINE" to BreachWatchTokens.Warning
+                            "skipped" -> "SKIPPED" to BreachWatchTokens.Muted
+                            "error" -> "FAILED" to BreachWatchTokens.Critical
+                            else -> h.status.uppercase() to BreachWatchTokens.Muted
                         }
                         Text(
                             "$badge  ${h.source}",
@@ -239,7 +249,7 @@ fun SourceHealthSection(
                                     append("\nPreviously stored records are kept.")
                                 }
                             },
-                            color = Color(0xFF94A3B8), fontSize = 12.sp,
+                            color = BreachWatchTokens.Muted, fontSize = 12.sp,
                             modifier = Modifier.padding(start = 8.dp, bottom = 6.dp)
                         )
                     }
@@ -253,8 +263,152 @@ fun SourceHealthSection(
                             "is the newest date the source itself offered; " +
                             "amber there only means nothing new lately, " +
                             "not a failure.",
-                        color = Color(0xFF64748B), fontSize = 12.sp
+                        color = BreachWatchTokens.Faint, fontSize = 12.sp
                     )
+                }
+            }
+        }
+    }
+}
+
+/** Feed-age line (v3.1): amber >3h, red >12h, words not just colour. */
+@Composable
+fun FeedAgeLine(updatedAt: String) {
+    val (level, text) = remember(updatedAt) {
+        BreachMetadata.feedAge(updatedAt)
+    }
+    if (text == null) return
+    val color = when (level) {
+        BreachMetadata.FeedAgeLevel.RED -> BreachWatchTokens.Critical
+        BreachMetadata.FeedAgeLevel.AMBER -> BreachWatchTokens.Warning
+        else -> BreachWatchTokens.Faint
+    }
+    Text(
+        text, color = color, style = MaterialTheme.typography.bodySmall,
+        fontWeight = if (level == BreachMetadata.FeedAgeLevel.FRESH) {
+            FontWeight.Normal
+        } else {
+            FontWeight.SemiBold
+        },
+        modifier = Modifier.padding(vertical = 2.dp).semantics {
+            contentDescription = text
+            if (level != BreachMetadata.FeedAgeLevel.FRESH) {
+                liveRegion = LiveRegionMode.Polite
+            }
+        }
+    )
+}
+
+/**
+ * Feed-quality line (v3.1, Q37-Q52): backend counts from
+ * feed_quality when present; on an older feed it says the counts
+ * are not in this feed copy and shows only app-counted numbers
+ * labelled as such — backend-only zeroes (duplicate/invented)
+ * are never claimed by the app. No green tick: these are
+ * feed-file counts, not verification of the news. Saved alerts
+ * and active filters never change these numbers.
+ */
+@Composable
+fun FeedQualitySection(
+    quality: FeedQuality?,
+    updatedAt: String,
+    appCounted: FeedQuality?
+) {
+    var expanded by remember { mutableStateOf(false) }
+    Surface(
+        color = BreachWatchTokens.Surface,
+        shape = RoundedCornerShape(12.dp),
+        modifier = Modifier.fillMaxWidth().clickable { expanded = !expanded }
+    ) {
+        Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
+            if (quality == null) {
+                Text(
+                    "Feed quality counts are not in this feed copy yet" +
+                        if (expanded) "  ▾" else "  ▸",
+                    color = Color.White, fontWeight = FontWeight.SemiBold,
+                    fontSize = 14.sp
+                )
+                if (expanded && appCounted != null) {
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        "Counted in app (from downloaded alerts): " +
+                            "${appCounted.total} feed alerts · " +
+                            "${appCounted.us} US · " +
+                            "${appCounted.countryNotStated} country " +
+                            "not stated · ${appCounted.knownNonUs} " +
+                            "known non-US · ${appCounted.exactLinks} " +
+                            "exact links, ${appCounted.listingLinks} " +
+                            "homepage/listing links.",
+                        color = BreachWatchTokens.Muted, style = MaterialTheme.typography.bodySmall
+                    )
+                }
+            } else {
+                val warningText = if (quality.warnings.isEmpty()) {
+                    "no quality warnings"
+                } else {
+                    "⚠ ${quality.warnings.size} quality warning(s)"
+                }
+                Text(
+                    "Feed quality · ${quality.total} feed alerts · " +
+                        "${quality.us} US · ${quality.exactLinks} " +
+                        "exact links · $warningText" +
+                        if (expanded) "  ▾" else "  ▸",
+                    color = Color.White, fontWeight = FontWeight.SemiBold,
+                    fontSize = 14.sp
+                )
+                if (expanded) {
+                    Spacer(Modifier.height(6.dp))
+                    val lines = buildList {
+                        add(
+                            "Counts counted at: " +
+                                quality.countedAt.ifBlank { updatedAt } +
+                                " (feed time, not when you opened the app)"
+                        )
+                        add(
+                            "Total ${quality.total} · US ${quality.us} · " +
+                                "country not stated " +
+                                "${quality.countryNotStated} · known " +
+                                "non-US ${quality.knownNonUs}"
+                        )
+                        add(
+                            "CRITICAL ${quality.critical} · HIGH " +
+                                "${quality.high} · MEDIUM ${quality.medium}"
+                        )
+                        add(
+                            "Exact links ${quality.exactLinks} · " +
+                                "homepage/listing links " +
+                                "${quality.listingLinks}. An exact link " +
+                                "opens that notice itself; the rest open " +
+                                "the source listing."
+                        )
+                        add(
+                            "Duplicate records: ${quality.duplicateExtra} · " +
+                                "invented-label records: " +
+                                "${quality.inventedLabelRecords}"
+                        )
+                        add(
+                            "Incident groups: ${quality.incidentGroups} " +
+                                "(same entity, separate official notices)"
+                        )
+                        quality.countNotStatedOfficial.entries
+                            .sortedBy { it.key }
+                            .forEach { (source, count) ->
+                                add(
+                                    "Count not stated — $source: $count. " +
+                                        "Count not stated means the " +
+                                        "source gave no number; it is " +
+                                        "not 0 people."
+                                )
+                            }
+                        quality.warnings.forEach { add("⚠ $it") }
+                    }
+                    lines.forEach { line ->
+                        Text(
+                            line, color = BreachWatchTokens.Muted,
+                            style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.padding(bottom = 4.dp)
+                        )
+                    }
                 }
             }
         }

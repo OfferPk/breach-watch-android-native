@@ -1,0 +1,48 @@
+package com.breachwatch.app.data
+
+/** Pattern-fake alerts for JVM unit tests. No real record data. */
+fun fakeAlert(
+    id: String = "a1",
+    title: String = "Example Corp",
+    summary: String = "Example summary.",
+    severity: String = "MEDIUM",
+    source: String = "Texas Attorney General",
+    countryCode: String = "US",
+    usState: String = "TX",
+    dataTypes: List<String> = emptyList(),
+    affectedCount: Long = 0,
+    incidentKey: String = "",
+    cisaDueDate: String = "",
+    cisaRequiredAction: String = "",
+    cisaVendor: String = "",
+    cisaProduct: String = "",
+    caBreachDates: List<String> = emptyList(),
+    caDetailStatus: String = "",
+    caNoticeCount: Long? = null,
+    publishedAt: String = "2026-12-19T00:00:00Z",
+    url: String = "https://example.gov/notice/1",
+    exactSourceLink: Boolean = false,
+    verificationTier: String = ""
+): BreachAlert = BreachAlert(
+    id = id,
+    source = source,
+    severity = severity,
+    title = title,
+    summary = summary,
+    url = url,
+    publishedAt = publishedAt,
+    countryCode = countryCode,
+    dataTypes = dataTypes,
+    affectedCount = affectedCount,
+    usState = usState,
+    verificationTier = verificationTier,
+    exactSourceLink = exactSourceLink,
+    incidentKey = incidentKey,
+    cisaDueDate = cisaDueDate,
+    cisaRequiredAction = cisaRequiredAction,
+    cisaVendor = cisaVendor,
+    cisaProduct = cisaProduct,
+    caBreachDates = caBreachDates,
+    caDetailStatus = caDetailStatus,
+    caNoticeCount = caNoticeCount
+)

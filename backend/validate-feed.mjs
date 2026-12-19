@@ -16,6 +16,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   isExactSourceLink, SAFE_SOURCE_HOSTS, noticeKey, isRssNonBreach,
+  validIsoDate, feedQuality,
 } from "./monitor.js";
 
 const SEVERITIES = new Set(["CRITICAL", "HIGH", "MEDIUM", "INFO"]);
@@ -95,13 +96,84 @@ export function validateFeed(feed, cap = 250) {
       }
     }
     if (typeof a.incident_key !== "string") {
+      // Q51: from v3.1 a missing incident_key fails the gate
+      // (v3.0 stored it on every record; empty string is the
+      // honest value for RSS/CISA/Maine, absent is a bug).
       fail(`${where}: incident_key missing or not a string`);
+    }
+    // v3.1 structured fields: CISA-only / CA-only, typed, and the
+    // summary due sentence must equal the structured date.
+    const cisaFields = ["cisa_due_date", "cisa_required_action",
+      "cisa_vendor", "cisa_product"];
+    if (a.source === "CISA KEV") {
+      if (a.cisa_due_date !== undefined &&
+          validIsoDate(a.cisa_due_date) !== a.cisa_due_date) {
+        fail(`${where}: cisa_due_date not a valid ISO date`);
+      }
+      for (const f of cisaFields.slice(1)) {
+        if (a[f] !== undefined &&
+            (typeof a[f] !== "string" || !a[f].trim() ||
+             a[f].length > 1000)) {
+          fail(`${where}: ${f} invalid`);
+        }
+      }
+      const summaryDue = (String(a.summary || "")
+        .match(/CISA due date:\s*([^.]+)\./) || [])[1];
+      const expectedDue = a.cisa_due_date || "Unknown";
+      if (summaryDue !== expectedDue) {
+        fail(`${where}: summary due date ${summaryDue} != ` +
+          `cisa_due_date ${expectedDue}`);
+      }
+    } else {
+      for (const f of cisaFields) {
+        if (a[f] !== undefined) fail(`${where}: ${f} on non-CISA record`);
+      }
+    }
+    if (a.source === "California Attorney General") {
+      if (a.ca_breach_dates !== undefined &&
+          (!Array.isArray(a.ca_breach_dates) ||
+           a.ca_breach_dates.some((d) => validIsoDate(d) !== d))) {
+        fail(`${where}: ca_breach_dates invalid`);
+      }
+      // PDF-only gate (2026-12-19): CA detail fields can never
+      // be truthful in this feed; presence itself fails.
+      for (const f of ["ca_detail_status", "ca_notice_count"]) {
+        if (a[f] !== undefined) {
+          fail(`${where}: ${f} present but CA detail is PDF-only`);
+        }
+      }
+    } else {
+      for (const f of ["ca_breach_dates", "ca_detail_status",
+                       "ca_notice_count"]) {
+        if (a[f] !== undefined) fail(`${where}: ${f} on non-CA record`);
+      }
     }
     if (isRssNonBreach(a)) {
       fail(`${where}: stored RSS non-breach headline`);
     }
   }
 
+  // feed_quality, when present, must match a recount of the same
+  // alerts (a stale or hand-edited quality block is a falsehood).
+  // Absent is allowed: older feeds predate it and the app says so.
+  if (feed.feed_quality !== undefined) {
+    const q = feed.feed_quality;
+    const recount = feedQuality(alerts, q && q.counted_at);
+    const same = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+    for (const k of ["total", "us", "country_not_stated", "known_non_us",
+                     "severity", "exact_links", "listing_links",
+                     "by_source", "duplicate_id_extra",
+                     "duplicate_notice_key_extra",
+                     "invented_label_records",
+                     "invented_label_occurrences", "incident_groups",
+                     "incident_group_records",
+                     "count_not_stated_official", "warnings"]) {
+      if (!q || !same(q[k], recount[k])) {
+        fail(`feed_quality.${k} ${JSON.stringify(q && q[k])} != ` +
+          `recount ${JSON.stringify(recount[k])}`);
+      }
+    }
+  }
   if (!Array.isArray(feed.source_health) || feed.source_health.length === 0) {
     fail("source_health missing or empty");
   } else {

@@ -4,6 +4,39 @@ Short confirmed history. Entries before v3.0 are summarised from the
 project ledger and README only; where a detail was not recorded it is
 not invented here.
 
+## v3.1 / versionCode 22 — 2026-12-19
+
+- P1-1: Card Breach default scope is "USA + country not stated"
+  with label count; known non-US hidden; KPI/chip/country/state
+  counts faceted to the exact list each tap opens; country never
+  guessed; deep-link session relax for non-US notifications.
+- Incident grouping UI on `incident_key` (group card/detail,
+  joint per-notice filter, incidents/notices header), possible-
+  match hint (never merges), CISA same-product cluster collapse,
+  [UPDATED incident] notification with handled-id rule.
+- CISA structured `cisa_due_date` / `cisa_required_action` /
+  `cisa_vendor` / `cisa_product` with catalog backfill, summary
+  due sentence rewritten from the structured value, overdue/
+  due-soon badge (severity unchanged), KEV due line/filter,
+  due-date sort.
+- CA structure gate: notice HTML holds organisation, breach
+  dates and a sample-notice PDF link only (no labeled count/
+  types), so CA detail fetch/PDF parse did not ship; structured
+  `ca_breach_dates` from the list row and related-filing notes
+  shipped instead. No count invented.
+- Feed-age line amber >3h / red >12h; feed cron minute 17.
+- App JVM unit-test infra (junit, `testDebugUnitTest` in CI
+  before build) for the new logic.
+- Backup additive fields round-trip (schema stays 2),
+  validate-before-apply for damaged files, pre-restore snapshot,
+  auto-backup `.prev` generation and write-failure line.
+- Share maujooda-khaami batch: caption exactness + full caution,
+  image verification badge/caution strip on every record, scoped
+  affected pill, CISA/CA/related lines; feed-quality counts
+  (`feed_quality`) with app quality line (Q37-Q52).
+- Tools hifazati batch deferred to v3.2 (this release was full);
+  recorded here so it is not lost.
+
 ## v3.0 / versionCode 21 — 2026-12-19
 
 - RSS non-breach headlines (settlement, indictment, sentencing,

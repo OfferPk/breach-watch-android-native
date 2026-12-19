@@ -15,7 +15,8 @@ import {
   titleJurisdiction, noticeKey, incidentKey, dedupRecords,
   canonicalDataTypes, normalizeRecord, refreshStoredRecords,
   keywordMatches, hibpSeverity, hibpTier, cisaRansomwareKnown,
-  repairHibpRecord,
+  repairHibpRecord, repairCisaRecord, cisaFieldsFromCatalog,
+  validIsoDate, trimCatalogText, feedQuality,
 } from "./monitor.js";
 import { validateFeed } from "./validate-feed.mjs";
 
@@ -546,5 +547,179 @@ test("4.x validator CLI exit codes", () => {
     assert.equal(spawnSync(process.execPath, [script, bad]).status, 1);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+// ---- v3.1 CISA structured fields (CISA-01..07,15,17,18) ----
+const cisaRec = (over = {}) => rec({
+  source: "CISA KEV", source_type: "CISA KEV",
+  verification_tier: "CISA KEV", severity: "HIGH",
+  title: "ExampleVendor ExampleProduct — CVE-2026-0001",
+  summary: "Example vulnerability. CISA due date: 2026-12-22.",
+  url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-0001",
+  data_types: ["Vulnerability (CISA KEV)"], affected_count: 0,
+  incident_key: "", ...over,
+});
+const catalogEntry = (over = {}) => ({
+  cveID: "CVE-2026-0001", vendorProject: "ExampleVendor",
+  product: "ExampleProduct", dueDate: "2026-12-22",
+  requiredAction: "Apply vendor mitigations.",
+  knownRansomwareCampaignUse: "Unknown", ...over,
+});
+test("v3.1 CISA-01 fresh fields exact from catalog", () => {
+  assert.deepEqual(cisaFieldsFromCatalog(catalogEntry()), {
+    cisa_due_date: "2026-12-22",
+    cisa_required_action: "Apply vendor mitigations.",
+    cisa_vendor: "ExampleVendor", cisa_product: "ExampleProduct",
+  });
+});
+test("v3.1 CISA-02 stored backfill from catalog map", () => {
+  const out = repairCisaRecord(cisaRec(),
+    new Map([["CVE-2026-0001", catalogEntry()]]));
+  assert.equal(out.cisa_due_date, "2026-12-22");
+  assert.equal(out.cisa_product, "ExampleProduct");
+  assert.equal(out.severity, "HIGH");
+  assert.match(out.summary, /CISA due date: 2026-12-22\./);
+});
+test("v3.1 CISA-03 catalog unavailable keeps stored statement", () => {
+  const stored = cisaRec({ ransomware_known: true, severity: "CRITICAL" });
+  const out = repairCisaRecord(stored, new Map());
+  assert.equal(out.severity, "CRITICAL");
+  assert.equal(out.cisa_due_date, "2026-12-22"); // summary backfill
+});
+test("v3.1 CISA-04 CVE absent from loaded catalog: fields kept, known not stated", () => {
+  const stored = cisaRec({
+    ransomware_known: true, severity: "CRITICAL",
+    cisa_due_date: "2026-12-22", cisa_product: "ExampleProduct",
+  });
+  const out = repairCisaRecord(stored,
+    new Map([["CVE-2026-9999", catalogEntry({ cveID: "CVE-2026-9999" })]]));
+  assert.equal(out.cisa_product, "ExampleProduct");
+  assert.equal(out.severity, "HIGH");
+  assert.equal(out.ransomware_known, false);
+});
+test("v3.1 CISA-05 invalid/blank due date absent", () => {
+  assert.equal(validIsoDate("2026-13-40"), "");
+  assert.equal(validIsoDate(""), "");
+  assert.equal(cisaFieldsFromCatalog(
+    catalogEntry({ dueDate: "2026-13-40" })).cisa_due_date, undefined);
+});
+test("v3.1 CISA-06 long required action trimmed with ellipsis", () => {
+  const out = trimCatalogText("word ".repeat(400));
+  assert.ok(out.length <= 1000);
+  assert.ok(out.endsWith("…"));
+});
+test("v3.1 CISA-07 blank required action absent", () => {
+  assert.equal(cisaFieldsFromCatalog(
+    catalogEntry({ requiredAction: "  " })).cisa_required_action, undefined);
+});
+test("v3.1 CISA-15 known + due: CRITICAL, known sentence once", () => {
+  const out = repairCisaRecord(cisaRec({
+    summary: "Example. CISA due date: 2026-12-22. Known ransomware campaign use.",
+  }), new Map([["CVE-2026-0001",
+    catalogEntry({ knownRansomwareCampaignUse: "Known" })]]));
+  assert.equal(out.severity, "CRITICAL");
+  assert.equal(out.summary.match(/Known ransomware/g).length, 1);
+});
+test("v3.1 CISA-17 cisa fields stripped on non-CISA normalize", () => {
+  const out = normalizeRecord(rec({ cisa_due_date: "2026-12-22" }));
+  assert.equal(out.cisa_due_date, undefined);
+});
+test("v3.1 CISA-18 validator summary/structured mismatch fails", () => {
+  const bad = feed({ alerts: [cisaRec({ cisa_due_date: "2026-12-23" })],
+    total_alerts: 1 });
+  assert.ok(validateFeed(bad).some((e) => e.includes("summary due date")));
+  const good = feed({ alerts: [cisaRec({ cisa_due_date: "2026-12-22" })],
+    total_alerts: 1,
+    source_health: [{ source: "CISA KEV", status: "ok", stored_count: 1 }] });
+  assert.deepEqual(validateFeed(good), []);
+});
+// ---- v3.1 CA gate outcome: PDF-only, dates structured, no detail ----
+test("v3.1 CA dates structured from summary, count untouched", () => {
+  const out = normalizeRecord(rec({
+    source: "California Attorney General", us_state: "CA",
+    summary: "Official California AG breach filing. " +
+      "Breach date(s): 10/27/2026, 10/28/2026. Reported: 12/18/2026. " +
+      "The public list does not state affected count or data categories; " +
+      "see the official notice.",
+    data_types: [], affected_count: 0,
+    url: "https://oag.ca.gov/ecrime/databreach/reports/sb24-000000",
+  }));
+  assert.deepEqual(out.ca_breach_dates, ["2026-10-27", "2026-10-28"]);
+  assert.equal(out.affected_count, 0);
+  assert.equal(out.ca_notice_count, undefined);
+  assert.equal(out.severity, "MEDIUM");
+});
+test("v3.1 CA fields stripped on non-CA, validator rejects them", () => {
+  const out = normalizeRecord(rec({ ca_breach_dates: ["2026-10-27"] }));
+  assert.equal(out.ca_breach_dates, undefined);
+  const bad = feed({ alerts: [rec({ ca_breach_dates: ["2026-10-27"] })],
+    total_alerts: 1 });
+  assert.ok(validateFeed(bad).some((e) => e.includes("non-CA")));
+});
+// ---- v3.1 feed_quality (Q37-Q52 backend counts) ----
+test("v3.1 feedQuality exact counts, CISA not count-not-stated", () => {
+  const alerts = [
+    rec({ id: "a1" }),
+    rec({ id: "a2", source: "California Attorney General",
+      affected_count: 0, incident_key: "example-co" }),
+    cisaRec({ id: "a3" }),
+    rec({ id: "a4", source: "Have I Been Pwned", country: "Unknown",
+      severity: "CRITICAL", incident_key: "other-co" }),
+  ];
+  const q = feedQuality(alerts, "2026-12-19T00:00:00.000Z");
+  assert.equal(q.total, 4);
+  assert.equal(q.us, 3);
+  assert.equal(q.country_not_stated, 1);
+  assert.equal(q.incident_groups, 1);
+  assert.equal(q.count_not_stated_official["California Attorney General"], 1);
+  assert.equal(q.count_not_stated_official["CISA KEV"], undefined);
+  assert.ok(q.warnings.some((w) => w.includes("California AG")));
+});
+test("v3.1 validator feed_quality recount mismatch fails (Q51 gate)", () => {
+  const alerts = [rec()];
+  const good = feed({ alerts, total_alerts: 1,
+    feed_quality: feedQuality(alerts, "2026-12-19T00:00:00.000Z") });
+  assert.deepEqual(validateFeed(good), []);
+  const bad = feed({ alerts, total_alerts: 1,
+    feed_quality: { ...feedQuality(alerts, null), total: 99 } });
+  assert.ok(validateFeed(bad).some((e) => e.includes("feed_quality.total")));
+});
+// ---- v3.1 readiness khaami 1-3 ----
+test("v3.1 duplicate warning counts distinct records once", () => {
+  const dup = rec({ id: "dup1" });
+  const q = feedQuality([dup, { ...dup }], null);
+  assert.equal(q.duplicate_id_extra, 1);
+  assert.ok(q.warnings.some(
+    (w) => w.startsWith("1 duplicate record(s)")));
+});
+test("v3.1 CA stale detail fields stripped on CA normalize", () => {
+  const out = normalizeRecord(rec({
+    source: "California Attorney General", us_state: "CA",
+    ca_detail_status: "checked", ca_notice_count: 5000,
+    affected_count: 0,
+    url: "https://oag.ca.gov/ecrime/databreach/reports/sb24-000001",
+  }));
+  assert.equal(out.ca_detail_status, undefined);
+  assert.equal(out.ca_notice_count, undefined);
+  const bad = feed({ total_alerts: 1, alerts: [rec({
+    source: "California Attorney General", ca_notice_count: 0 })] });
+  assert.ok(validateFeed(bad).some((e) => e.includes("PDF-only")));
+});
+test("v3.1 validator recounts every feed_quality key", () => {
+  const alerts = [rec()];
+  const base = feedQuality(alerts, null);
+  for (const patch of [
+    { severity: { MEDIUM: 99 } },
+    { by_source: { "Texas Attorney General": 99 } },
+    { count_not_stated_official: { "Texas Attorney General": 99 } },
+    { incident_group_records: 99 },
+    { invented_label_occurrences: 99 },
+    { warnings: ["hand-edited"] },
+  ]) {
+    const bad = feed({ alerts, total_alerts: 1,
+      feed_quality: { ...base, ...patch } });
+    assert.ok(validateFeed(bad).some(
+      (e) => e.includes("feed_quality.")), JSON.stringify(patch));
   }
 });
