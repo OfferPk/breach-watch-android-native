@@ -9,11 +9,13 @@ import org.junit.Test
 class ShareBackupTest {
     @Test fun captionExactLinkAndCaution() {
         val alert = fakeAlert(
-            exactSourceLink = true, affectedCount = 12_000
+            source = "California Attorney General", usState = "CA",
+            exactSourceLink = true, affectedCount = 12_000,
+            url = "https://oag.ca.gov/ecrime/databreach/reports/sb24-000000"
         )
         val caption = BreachMetadata.shareCaption(alert, 0)
         assertTrue(caption.contains("Exact public source link"))
-        assertTrue(caption.contains("12K Texans affected"))
+        assertTrue(caption.contains("12K Californians affected"))
         assertTrue(caption.contains("Never share your OTP"))
     }
 
@@ -26,7 +28,8 @@ class ShareBackupTest {
     @Test fun captionCaCountNotStatedAndCisaDue() {
         val ca = fakeAlert(
             source = "California Attorney General", usState = "CA",
-            exactSourceLink = true
+            exactSourceLink = true,
+            url = "https://oag.ca.gov/ecrime/databreach/reports/sb24-000000"
         )
         assertTrue(
             BreachMetadata.shareCaption(ca, 0)
@@ -34,7 +37,8 @@ class ShareBackupTest {
         )
         val kev = fakeAlert(
             source = "CISA KEV", cisaDueDate = "2020-01-01",
-            exactSourceLink = true
+            exactSourceLink = true,
+            url = "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-0000-0000"
         )
         assertTrue(
             BreachMetadata.shareCaption(kev, 0)

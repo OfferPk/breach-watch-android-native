@@ -20,7 +20,7 @@ fun fakeAlert(
     caDetailStatus: String = "",
     caNoticeCount: Long? = null,
     publishedAt: String = "2026-12-19T00:00:00Z",
-    url: String = "https://example.gov/notice/1",
+    url: String = "https://www.texasattorneygeneral.gov/consumer-protection",
     exactSourceLink: Boolean = false,
     verificationTier: String = ""
 ): BreachAlert = BreachAlert(
