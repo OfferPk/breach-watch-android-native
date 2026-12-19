@@ -60,6 +60,60 @@ object BreachMetadata {
         return if (fromSummary != null && fromSummary != "NA") fromSummary else "Unknown"
     }
 
+    // ---- Sector (v3.2.3, Batch B) ----
+    // Only Ransomware.live states a sector, in its own wording.
+    // Never guessed: an HHS filing never reads "Healthcare" here.
+    // "" means not stated; the label says so plainly. A sector is
+    // a metadata label, never a link.
+
+    private val sectorNotStated = setOf(
+        "", "not found", "n/a", "na", "unknown", "null", "none", "-"
+    )
+
+    fun cleanSector(raw: String): String {
+        val clean = raw.replace(Regex("[\u0000-\u001f\u007f]"), " ")
+            .replace(Regex("\\s+"), " ").trim()
+        if (clean.lowercase() in sectorNotStated) return ""
+        if (clean.length > 80) return ""
+        if (Regex("https?:|www\\.|\\.onion|/", RegexOption.IGNORE_CASE)
+                .containsMatchIn(clean)
+        ) return ""
+        return clean
+    }
+
+    /** Sector only ever survives on a Ransomware.live record. */
+    fun cleanSectorForSource(source: String, raw: String): String =
+        if (source == "Ransomware.live") cleanSector(raw) else ""
+
+    /** Stated sector wording, "" when not stated / not ransomware. */
+    fun sectorValue(alert: BreachAlert): String =
+        if (isRansomware(alert)) cleanSector(alert.sector) else ""
+
+    /** Chip/detail label; null for non-ransomware (no row/chip). */
+    fun sectorLabel(alert: BreachAlert): String? =
+        if (!isRansomware(alert)) null
+        else sectorValue(alert).ifEmpty { "Sector not stated" }
+
+    fun sectorDetailValue(alert: BreachAlert): String? =
+        if (!isRansomware(alert)) null
+        else sectorValue(alert).let {
+            if (it.isEmpty()) "Not stated by Ransomware.live"
+            else "$it (as stated by Ransomware.live — " +
+                "unverified claim)"
+        }
+
+    /** Report-pack / copy-advisory sector line, ransomware only. */
+    fun sectorReportLine(alert: BreachAlert): String? =
+        if (!isRansomware(alert)) null
+        else sectorValue(alert).let {
+            if (it.isEmpty()) {
+                "Sector: not stated by Ransomware.live"
+            } else {
+                "Sector (as stated by Ransomware.live; " +
+                    "unverified claim): $it"
+            }
+        }
+
     fun countryLabel(code: String): String =
         // v3.1: the source never stated a country (HIBP catalog,
         // some RSS/claims) — "not stated" is the truth, "unknown"
@@ -274,8 +328,12 @@ object BreachMetadata {
     fun affectedPill(alert: BreachAlert): String? {
         val count = affectedCount(alert) ?: return null
         val compact = when {
-            count >= 1_000_000 -> String.format(Locale.US, "%.1fM", count / 1_000_000.0)
-                .removeSuffix(".0M") + "M"
+            // v3.2.3 wave test caught "1.2MM": the old format
+            // already carried M, then M was appended again for
+            // every non-.0 million count.
+            count >= 1_000_000 -> String.format(
+                Locale.US, "%.1f", count / 1_000_000.0
+            ).removeSuffix(".0") + "M"
             count >= 1_000 -> "${count / 1_000}K"
             else -> "$count"
         }
@@ -336,6 +394,13 @@ object BreachMetadata {
             // incident-key tokens make slug names searchable.
             if (isCountryNotStated(alert)) {
                 append("unknown country not stated ")
+            }
+            // Sector search (v3.2.3): stated wording, plus the
+            // not-stated token so "sector not stated" finds the
+            // same records the chip shows. Summary is not parsed.
+            append(sectorValue(alert)).append(' ')
+            if (isRansomware(alert) && sectorValue(alert).isEmpty()) {
+                append("sector not stated ")
             }
             append(alert.incidentKey.replace('-', ' ')).append(' ')
             append(alert.cisaVendor).append(' ')
@@ -772,6 +837,7 @@ object BreachMetadata {
             // the pack, like the copy advisory's Status line.
             "Verification status: ${verificationLabel(alert)}"
         )
+        sectorReportLine(alert)?.let { lines += it }
         cautionLine(alert)?.let { lines += it }
         hibpKindLine(alert)?.let { lines += it }
         val sourceUrl = safeSourceUrl(alert)
@@ -1271,6 +1337,7 @@ object BreachMetadata {
         // homepage/listing link and an unverified claim read like
         // an exact confirmed report — the share-text truth the
         // report pack got in v2.8, now in every share text.
+        sectorReportLine(alert)?.let { lines += it }
         cautionLine(alert)?.let { lines += it }
         hibpKindLine(alert)?.let { lines += it }
         lines += "Country: ${usStateLabel(alert)}"
@@ -1416,6 +1483,80 @@ object BreachMetadata {
         }
     }
 
+    enum class HealthLevel { RED, AMBER, MUTED }
+
+    /**
+     * Stale-source warning (v2.1, pure since v3.2.3 wave tests):
+     * skipped/offline never warn; blank last success is red;
+     * unreadable time amber; amber past 48h, red past 7 days.
+     * Exactly 48h is still fresh.
+     */
+    fun staleWarning(
+        h: SourceHealth, nowMs: Long
+    ): Pair<String, HealthLevel>? {
+        if (h.status == "skipped" || h.status == "offline") {
+            return null
+        }
+        if (h.lastSuccessAt.isBlank()) {
+            return "⚠ STALE · no successful run recorded yet" to
+                HealthLevel.RED
+        }
+        val successMs = try {
+            Instant.parse(h.lastSuccessAt).toEpochMilli()
+        } catch (_: Exception) {
+            return "⚠ STALE · last success time unreadable: " +
+                h.lastSuccessAt to HealthLevel.AMBER
+        }
+        val ageMs = nowMs - successMs
+        val staleAfterMs = 48L * 60 * 60 * 1000
+        if (ageMs <= staleAfterMs) return null
+        val ageHours = ageMs / (60 * 60 * 1000)
+        val ageText = if (ageHours >= 48) {
+            "${ageHours / 24}d ${ageHours % 24}h ago"
+        } else {
+            "${ageHours}h ago"
+        }
+        val level = if (ageMs > 7L * 24 * 60 * 60 * 1000) {
+            HealthLevel.RED
+        } else {
+            HealthLevel.AMBER
+        }
+        return "⚠ STALE · last success $ageText (over 48h)" to level
+    }
+
+    /**
+     * Newest-record line (v2.9, pure since v3.2.3): amber only,
+     * fast sources past 14d, slow official filings past 60d, and
+     * only while the source itself reports ok — an error status
+     * never paints the newest line amber.
+     */
+    fun newestRecordLine(
+        h: SourceHealth, nowMs: Long
+    ): Pair<String, HealthLevel>? {
+        if (h.newestRecordAt.isBlank()) return null
+        val ms = try {
+            Instant.parse(h.newestRecordAt).toEpochMilli()
+        } catch (_: Exception) {
+            return null
+        }
+        val ageDays = maxOf(
+            0L, (nowMs - ms) / (24L * 60 * 60 * 1000)
+        )
+        val slow = h.source in setOf(
+            "HHS OCR HIPAA Breach Portal", "Texas Attorney General",
+            "California Attorney General", "Maine Attorney General"
+        )
+        val limitDays = if (slow) 60L else 14L
+        val date = h.newestRecordAt.take(10)
+        return if (ageDays > limitDays && h.status == "ok") {
+            "⚠ Newest record: $date (${ageDays}d old) — no new " +
+                "records in ${ageDays}d" to HealthLevel.AMBER
+        } else {
+            "Newest record: $date (${ageDays}d old)" to
+                HealthLevel.MUTED
+        }
+    }
+
     /** Short caution strip for the share-card image (v3.1). */
     fun cautionStrip(alert: BreachAlert): String? = when {
         alert.hibpKind == "malware" || alert.hibpKind == "stealer-log" ->
@@ -1463,6 +1604,10 @@ object BreachMetadata {
             affectedPill(alert)?.let { append(" · $it") }
             append(" · ${verificationLabel(alert)}")
             append(" · ${publishedDate(alert)}")
+            // Caption sector (v3.2.3): stated only, caption stays
+            // short; not-stated lives in report pack + detail.
+            sectorValue(alert).takeIf { it.isNotEmpty() }
+                ?.let { append(" · Sector: $it") }
             cautionLine(alert)?.let { append("\n$it") }
             hibpKindLine(alert)?.let { append("\n$it") }
             if (labels.isNotEmpty()) {

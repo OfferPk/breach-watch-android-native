@@ -113,7 +113,26 @@ object WatchlistStore {
     }
 
     fun matches(context: Context, alert: BreachAlert): Boolean =
-        matchesText(keywords(context), "${alert.title} ${alert.summary} ${alert.source}")
+        matchesKeywords(keywords(context), alert)
+
+    /**
+     * M18 decision (v3.2.3, Batch B): the sector field IS part of
+     * watchlist matching, through this one shared text for every
+     * call site (notification/VIP, KPI, feed filter, card badge).
+     * Behaviour today is unchanged — the summary already carries
+     * "Sector: Healthcare", so a Healthcare keyword already
+     * matches; the field pins that match so a future summary
+     * wording change cannot silently end it. Whole-word rule
+     * stays: "Financial" matches "Financial Services", "Bank"
+     * never matches "bankruptcy".
+     */
+    fun matchText(alert: BreachAlert): String =
+        "${alert.title} ${alert.summary} ${alert.source} " +
+            BreachMetadata.sectorValue(alert)
+
+    fun matchesKeywords(
+        keywords: List<String>, alert: BreachAlert
+    ): Boolean = matchesText(keywords, matchText(alert))
 
     /**
      * Keyword match on word boundaries (v2.8): plain substring

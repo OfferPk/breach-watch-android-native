@@ -1,6 +1,7 @@
 package com.breachwatch.app.data
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
@@ -124,5 +125,658 @@ class BreachMetadataTest {
         )
         assertEquals(2, labels.size)
         assertTrue(labels.none { it.contains("2026") })
+    }
+}
+
+/**
+ * v3.2.3 Batch B sector app tests + second-wave tests.
+ * Wave planned 46; duplicate recount: captionExactLinkAndCaution,
+ * captionListingTruth, scopedAffectedPill, hhsBreachDateStillNotStated,
+ * countryGuessNever/searchCountryNotStatedTokens already cover 6
+ * planned cases, so 40 net wave tests here, counted once.
+ * Pattern-fake only.
+ */
+class SectorAndWaveTest {
+    private fun claim(
+        sector: String = "",
+        summary: String = "Sector: Healthcare | Country: US.",
+        country: String = "US",
+        id: String = "c1"
+    ) = fakeAlert(
+        id = id, source = "Ransomware.live",
+        url = "https://www.ransomware.live/",
+        summary = summary, countryCode = country, usState = "",
+        sector = sector
+    )
+
+    // ---- sector (app share) ----
+    @Test fun sectorCleanAndLabel() {
+        assertEquals("Healthcare", BreachMetadata.cleanSector(" Healthcare "))
+        assertEquals("", BreachMetadata.cleanSector("Not Found"))
+        assertEquals("", BreachMetadata.cleanSector("N/A"))
+        assertEquals("", BreachMetadata.cleanSector("https://x.invalid/a"))
+        assertEquals(
+            "Sector not stated",
+            BreachMetadata.sectorLabel(claim(sector = "Not Found"))
+        )
+        assertEquals(
+            "Healthcare", BreachMetadata.sectorLabel(claim("Healthcare"))
+        )
+    }
+
+    @Test fun sectorNonRansomwareNeverShown() {
+        val hhs = fakeAlert(
+            source = "HHS OCR HIPAA Breach Portal", sector = "Healthcare"
+        )
+        assertEquals("", BreachMetadata.sectorValue(hhs))
+        assertEquals(null, BreachMetadata.sectorLabel(hhs))
+        assertEquals(null, BreachMetadata.sectorDetailValue(hhs))
+        assertEquals(null, BreachMetadata.sectorReportLine(hhs))
+        assertEquals(
+            "", BreachMetadata.cleanSectorForSource(
+                "HHS OCR HIPAA Breach Portal", "Healthcare"
+            )
+        )
+    }
+
+    @Test fun sectorDetailCautionWording() {
+        assertEquals(
+            "Healthcare (as stated by Ransomware.live — " +
+                "unverified claim)",
+            BreachMetadata.sectorDetailValue(claim("Healthcare"))
+        )
+        assertEquals(
+            "Not stated by Ransomware.live",
+            BreachMetadata.sectorDetailValue(claim(""))
+        )
+    }
+
+    @Test fun sectorFilterUsaComboAndReset() {
+        val alerts = listOf(
+            claim("Healthcare", id = "a"),
+            claim("Technology", id = "b"),
+            claim("", id = "c"),
+            claim("Healthcare", country = "GB", id = "d"),
+            fakeAlert(id = "e")
+        )
+        val state = CardBreachFilter.State(
+            sub = "RANSOMWARE", sector = "Healthcare"
+        )
+        val got = CardBreachFilter.filter(
+            alerts, state, emptySet(), emptyList()
+        ).map { it.id }
+        assertEquals(listOf("a"), got) // USA scope hides GB claim
+        val notStated = CardBreachFilter.filter(
+            alerts,
+            state.copy(sector = CardBreachFilter.SECTOR_NOT_STATED),
+            emptySet(), emptyList()
+        ).map { it.id }
+        assertEquals(listOf("c"), notStated)
+        // Leaving Ransomware resets sector; staying keeps it.
+        assertEquals(
+            "ALL", CardBreachFilter.onSubPicked(state, "CARD").sector
+        )
+        assertEquals(
+            "Healthcare",
+            CardBreachFilter.onSubPicked(state, "RANSOMWARE").sector
+        )
+    }
+
+    @Test fun sectorChipCountsSumToBase() {
+        val alerts = listOf(
+            claim("Healthcare", id = "a"),
+            claim("Healthcare", id = "b"),
+            claim("Technology", id = "c"),
+            claim("", id = "d"),
+            fakeAlert(id = "e")
+        )
+        val chips = CardBreachFilter.sectorChips(
+            alerts,
+            CardBreachFilter.State(sub = "RANSOMWARE"),
+            emptySet(), emptyList()
+        )
+        assertEquals("All sectors", chips.first().label)
+        assertEquals(4, chips.first().count)
+        assertEquals(
+            chips.first().count,
+            chips.drop(1).sumOf { it.count }
+        )
+        assertEquals("Sector not stated", chips.last().label)
+        assertEquals(1, chips.last().count)
+        // Old feed: no stated sector anywhere -> no chips row.
+        assertTrue(
+            CardBreachFilter.sectorChips(
+                listOf(claim("", id = "x")),
+                CardBreachFilter.State(sub = "RANSOMWARE"),
+                emptySet(), emptyList()
+            ).isEmpty()
+        )
+    }
+
+    @Test fun sectorSearchAndNotStatedToken() {
+        assertTrue(
+            BreachMetadata.matchesSearch(claim("Healthcare"), "healthcare")
+        )
+        assertTrue(
+            BreachMetadata.matchesSearch(
+                claim("", summary = "Claim summary."),
+                "sector not stated"
+            )
+        )
+        // usState stated too, so "not stated" cannot match via
+        // the state-not-stated label instead of the sector token.
+        assertTrue(
+            !BreachMetadata.matchesSearch(
+                claim("Healthcare").copy(usState = "TX"),
+                "sector not stated"
+            )
+        )
+    }
+
+    @Test fun sectorShareReportCaptionCopy() {
+        val stated = claim("Healthcare")
+        assertTrue(
+            BreachMetadata.shareReportText(stated).contains(
+                "Sector (as stated by Ransomware.live; " +
+                    "unverified claim): Healthcare"
+            )
+        )
+        assertTrue(
+            BreachMetadata.shareCaption(stated)
+                .contains("· Sector: Healthcare")
+        )
+        assertTrue(
+            BreachMetadata.copyAdvisoryText(stated).contains(
+                "Sector (as stated by Ransomware.live"
+            )
+        )
+        val blank = claim("")
+        assertTrue(
+            BreachMetadata.shareReportText(blank).contains(
+                "Sector: not stated by Ransomware.live"
+            )
+        )
+        assertTrue(
+            !BreachMetadata.shareCaption(blank).contains("Sector:")
+        )
+    }
+
+    @Test fun sectorBackupRoundTripPure() {
+        assertEquals(
+            "Healthcare",
+            BackupValidation.sectorBackupValue(claim("Healthcare"))
+        )
+        assertEquals(null, BackupValidation.sectorBackupValue(claim("")))
+        assertEquals(
+            "Healthcare",
+            BackupValidation.sectorFromBackup(
+                "Ransomware.live", "Healthcare"
+            )
+        )
+        // Old backup (absent) and hand-edited values stay empty.
+        assertEquals(
+            "", BackupValidation.sectorFromBackup("Ransomware.live", "")
+        )
+        assertEquals(
+            "", BackupValidation.sectorFromBackup(
+                "Ransomware.live", "Not Found"
+            )
+        )
+        assertEquals(
+            "", BackupValidation.sectorFromBackup(
+                "Texas Attorney General", "Healthcare"
+            )
+        )
+        assertEquals(2, BackupValidation.SCHEMA_VERSION)
+    }
+
+    @Test fun sectorWatchlistM18FieldOnlyMatch() {
+        // Keyword only in the sector field, summary has no such word.
+        val alert = claim(
+            "Healthcare", summary = "Claim summary without the word."
+        )
+        assertTrue(
+            WatchlistStore.matchesKeywords(listOf("Healthcare"), alert)
+        )
+        assertTrue(
+            WatchlistStore.matchesKeywords(
+                listOf("Financial"),
+                claim(
+                    "Financial Services",
+                    summary = "Claim summary."
+                )
+            )
+        )
+        assertTrue(
+            !WatchlistStore.matchesKeywords(
+                listOf("Bank"),
+                claim("Technology", summary = "Company in bankruptcy.")
+            )
+        )
+    }
+
+    // ---- wave: safeSourceUrl / isExactSourceLink (10) ----
+    @Test fun waveSafeHttpsRequired() {
+        assertEquals(
+            null, BreachMetadata.safeSourceUrl(
+                fakeAlert(url = "http://oag.ca.gov/x")
+            )
+        )
+    }
+    @Test fun waveSafeOnionAndFileBlocked() {
+        assertEquals(
+            null, BreachMetadata.safeSourceUrl(
+                fakeAlert(url = "https://example.onion/x")
+            )
+        )
+        assertEquals(
+            null, BreachMetadata.safeSourceUrl(
+                fakeAlert(url = "https://oag.ca.gov/leak.zip")
+            )
+        )
+    }
+    @Test fun waveSafeAllowListHost() {
+        assertEquals(
+            null, BreachMetadata.safeSourceUrl(
+                fakeAlert(url = "https://unknown-host.example/x")
+            )
+        )
+        assertTrue(
+            BreachMetadata.safeSourceUrl(
+                fakeAlert(url = "https://oag.ca.gov/x")
+            ) != null
+        )
+    }
+    @Test fun waveSafeSubdomainOnly() {
+        assertTrue(
+            BreachMetadata.safeSourceUrl(
+                fakeAlert(url = "https://www.ransomware.live/")
+            ) != null
+        )
+        assertEquals(
+            null, BreachMetadata.safeSourceUrl(
+                fakeAlert(url = "https://evilransomware.live/")
+            )
+        )
+    }
+    @Test fun waveExactRansomwareNever() {
+        assertTrue(
+            !BreachMetadata.isExactSourceLink(
+                claim("").copy(exactSourceLink = true)
+            )
+        )
+    }
+    @Test fun waveExactHhsListingNever() {
+        assertTrue(
+            !BreachMetadata.isExactSourceLink(
+                fakeAlert(
+                    source = "HHS OCR HIPAA Breach Portal",
+                    url = "https://ocrportal.hhs.gov/ocr/breach/",
+                    exactSourceLink = true
+                )
+            )
+        )
+    }
+    @Test fun waveExactTxListingNever() {
+        assertTrue(
+            !BreachMetadata.isExactSourceLink(
+                fakeAlert(exactSourceLink = true)
+            )
+        )
+    }
+    @Test fun waveExactHibpAnchor() {
+        assertTrue(
+            BreachMetadata.isExactSourceLink(
+                fakeAlert(
+                    source = "Have I Been Pwned",
+                    url = "https://haveibeenpwned.com/PwnedWebsites#Example"
+                )
+            )
+        )
+        assertTrue(
+            !BreachMetadata.isExactSourceLink(
+                fakeAlert(
+                    source = "Have I Been Pwned",
+                    url = "https://haveibeenpwned.com/PwnedWebsites"
+                )
+            )
+        )
+    }
+    @Test fun waveExactCaNoticePath() {
+        assertTrue(
+            BreachMetadata.isExactSourceLink(
+                fakeAlert(
+                    source = "California Attorney General",
+                    url = "https://oag.ca.gov/ecrime/databreach/reports/sb24-000000"
+                )
+            )
+        )
+    }
+    @Test fun waveExactHomepageNever() {
+        assertTrue(
+            !BreachMetadata.isExactSourceLink(
+                fakeAlert(
+                    source = "BleepingComputer",
+                    url = "https://www.bleepingcomputer.com/"
+                )
+            )
+        )
+    }
+
+    // ---- wave: breachDate (5 net; HHS case already exists) ----
+    @Test fun waveBreachDateHibpIso() {
+        assertEquals(
+            "2024-01-02",
+            BreachMetadata.breachDate(
+                fakeAlert(summary = "Exposed: Names. Breach date: 2024-01-02.")
+            )
+        )
+    }
+    @Test fun waveBreachDateCaSingle() {
+        assertEquals(
+            "2024-01-02",
+            BreachMetadata.breachDate(
+                fakeAlert(summary = "Breach date(s): 01/02/2024. Filed.")
+            )
+        )
+    }
+    @Test fun waveBreachDateCaRange() {
+        assertEquals(
+            "2024-01-02, 2024-02-03",
+            BreachMetadata.breachDate(
+                fakeAlert(
+                    summary = "Breach date(s): 01/02/2024, 02/03/2024. Filed."
+                )
+            )
+        )
+    }
+    @Test fun waveBreachDateBadCaDate() {
+        assertEquals(
+            "Not stated in source report",
+            BreachMetadata.breachDate(
+                fakeAlert(summary = "Breach date(s): 13/40/2024. Filed.")
+            )
+        )
+    }
+    @Test fun waveBreachDateReportedNeverBreach() {
+        assertEquals(
+            "Not stated in source report",
+            BreachMetadata.breachDate(
+                fakeAlert(
+                    summary = "Official filing.",
+                    publishedAt = "2026-12-01T00:00:00Z"
+                )
+            )
+        )
+    }
+
+    // ---- wave: affected label/unit/pill (7 net) ----
+    @Test fun waveAffectedUnits() {
+        assertEquals(
+            "1,000 Texans affected",
+            BreachMetadata.affectedLabel(fakeAlert(affectedCount = 1000))
+        )
+        assertEquals(
+            "1,000 individuals affected",
+            BreachMetadata.affectedLabel(
+                fakeAlert(
+                    source = "HHS OCR HIPAA Breach Portal",
+                    affectedCount = 1000
+                )
+            )
+        )
+        assertEquals(
+            "1,000 accounts affected",
+            BreachMetadata.affectedLabel(
+                fakeAlert(
+                    source = "Have I Been Pwned", affectedCount = 1000
+                )
+            )
+        )
+    }
+    @Test fun waveAffectedTitleCountParse() {
+        assertEquals(
+            1234L,
+            BreachMetadata.affectedCount(
+                fakeAlert(title = "Example (1,234 accounts)")
+            )
+        )
+    }
+    @Test fun waveAffectedZeroNull() {
+        assertEquals(null, BreachMetadata.affectedLabel(fakeAlert()))
+        assertEquals(null, BreachMetadata.affectedPill(fakeAlert()))
+    }
+    @Test fun wavePill999() {
+        assertEquals(
+            "999 Texans affected",
+            BreachMetadata.affectedPill(fakeAlert(affectedCount = 999))
+        )
+    }
+    @Test fun wavePill1K() {
+        assertEquals(
+            "1K Texans affected",
+            BreachMetadata.affectedPill(fakeAlert(affectedCount = 1000))
+        )
+    }
+    @Test fun wavePillMillions() {
+        assertEquals(
+            "1M Texans affected",
+            BreachMetadata.affectedPill(
+                fakeAlert(affectedCount = 1_000_000)
+            )
+        )
+        assertEquals(
+            "1.2M Texans affected",
+            BreachMetadata.affectedPill(
+                fakeAlert(affectedCount = 1_200_000)
+            )
+        )
+    }
+    @Test fun wavePillClaimedScope() {
+        assertEquals(
+            "5K affected (claimed)",
+            BreachMetadata.affectedPill(
+                claim("").copy(affectedCount = 5000)
+            )
+        )
+    }
+
+    // ---- wave: country/state (6 net) ----
+    @Test fun waveCountryExplicitCode() {
+        assertEquals(
+            "GB", BreachMetadata.countryCode(fakeAlert(countryCode = "gb"))
+        )
+    }
+    @Test fun waveCountryNaUnknown() {
+        assertEquals(
+            "Unknown",
+            BreachMetadata.countryCode(
+                fakeAlert(
+                    countryCode = "NA",
+                    summary = "Sector: Other | Country: NA."
+                )
+            )
+        )
+    }
+    @Test fun waveCountryFromSummary() {
+        assertEquals(
+            "PK",
+            BreachMetadata.countryCode(
+                fakeAlert(
+                    countryCode = "",
+                    summary = "Sector: Other | Country: PK."
+                )
+            )
+        )
+    }
+    @Test fun waveStateCisaNationwideClaimNotStated() {
+        assertEquals(
+            "US · Nationwide",
+            BreachMetadata.usStateLabel(
+                fakeAlert(
+                    source = "CISA KEV", verificationTier = "CISA KEV",
+                    usState = ""
+                )
+            )
+        )
+        assertEquals(
+            "US · State not stated",
+            BreachMetadata.usStateLabel(claim(""))
+        )
+    }
+    @Test fun waveStateTxAndUnknownLabels() {
+        assertEquals("US · TX", BreachMetadata.usStateLabel(fakeAlert()))
+        assertEquals(
+            "Country not stated", BreachMetadata.countryLabel("Unknown")
+        )
+    }
+    @Test fun waveStateCountsNationwideLast() {
+        val counts = BreachMetadata.usStateCounts(
+            listOf(
+                claim("", id = "a"), claim("", id = "b"),
+                claim("", id = "c"),
+                fakeAlert(id = "d"),
+                fakeAlert(id = "e", usState = "CA")
+            )
+        )
+        assertEquals("Nationwide" to 3, counts.last())
+        assertEquals("CA", counts.first().first)
+    }
+
+    // ---- wave: stale/newest (8) ----
+    private val nowMs: Long =
+        java.time.Instant.parse("2026-12-19T12:00:00Z").toEpochMilli()
+    private fun health(
+        status: String = "ok",
+        lastSuccess: String = "",
+        newest: String = "",
+        source: String = "Ransomware.live"
+    ) = SourceHealth(
+        source = source, status = status,
+        lastSuccessAt = lastSuccess, newestRecordAt = newest
+    )
+
+    @Test fun waveStaleExactly48hSilent() {
+        assertEquals(
+            null,
+            BreachMetadata.staleWarning(
+                health(lastSuccess = "2026-12-17T12:00:00Z"), nowMs
+            )
+        )
+    }
+    @Test fun waveStale48hPlus1sWarns() {
+        val w = BreachMetadata.staleWarning(
+            health(lastSuccess = "2026-12-17T11:59:59Z"), nowMs
+        )
+        assertTrue(w != null)
+        assertEquals(BreachMetadata.HealthLevel.AMBER, w!!.second)
+    }
+    @Test fun waveStaleSkippedOfflineNever() {
+        assertEquals(
+            null, BreachMetadata.staleWarning(
+                health(status = "skipped"), nowMs
+            )
+        )
+        assertEquals(
+            null, BreachMetadata.staleWarning(
+                health(status = "offline"), nowMs
+            )
+        )
+    }
+    @Test fun waveStaleBlankSuccessRed() {
+        val w = BreachMetadata.staleWarning(health(), nowMs)
+        assertEquals(BreachMetadata.HealthLevel.RED, w!!.second)
+    }
+    @Test fun waveStaleBadTimestampAmber() {
+        val w = BreachMetadata.staleWarning(
+            health(lastSuccess = "not-a-time"), nowMs
+        )
+        assertEquals(BreachMetadata.HealthLevel.AMBER, w!!.second)
+    }
+    @Test fun waveNewestFast14d() {
+        val fresh = BreachMetadata.newestRecordLine(
+            health(newest = "2026-12-05T12:00:00Z"), nowMs
+        )
+        assertEquals(BreachMetadata.HealthLevel.MUTED, fresh!!.second)
+        val old = BreachMetadata.newestRecordLine(
+            health(newest = "2026-12-04T12:00:00Z"), nowMs
+        )
+        assertEquals(BreachMetadata.HealthLevel.AMBER, old!!.second)
+    }
+    @Test fun waveNewestSlowOfficial60d() {
+        val line = BreachMetadata.newestRecordLine(
+            health(
+                newest = "2026-10-25T12:00:00Z",
+                source = "HHS OCR HIPAA Breach Portal"
+            ), nowMs
+        )
+        assertEquals(BreachMetadata.HealthLevel.MUTED, line!!.second)
+        val older = BreachMetadata.newestRecordLine(
+            health(
+                newest = "2026-10-10T12:00:00Z",
+                source = "HHS OCR HIPAA Breach Portal"
+            ), nowMs
+        )
+        assertEquals(BreachMetadata.HealthLevel.AMBER, older!!.second)
+    }
+    @Test fun waveNewestErrorStatusNotAmber() {
+        val line = BreachMetadata.newestRecordLine(
+            health(
+                status = "error", newest = "2026-11-01T12:00:00Z"
+            ), nowMs
+        )
+        assertEquals(BreachMetadata.HealthLevel.MUTED, line!!.second)
+    }
+
+    // ---- wave: share texts (4 net) ----
+    @Test fun waveShareReportClaimCaution() {
+        val text = BreachMetadata.shareReportText(claim("Healthcare"))
+        assertTrue(text.contains("Verification status: Ransomware Claim"))
+        assertTrue(text.contains("unverified ransomware-group claim"))
+        assertTrue(text.contains("homepage/listing page"))
+    }
+    @Test fun waveShareUnsafeLinkOmittedWithReason() {
+        val text = BreachMetadata.shareReportText(
+            fakeAlert(url = "https://unknown-host.example/leak.zip")
+        )
+        assertTrue(text.contains("Exact public source link: not included"))
+        assertTrue(text.contains("Reason:"))
+        assertTrue(!text.contains("unknown-host.example"))
+    }
+    @Test fun waveVictimWarningThreeLanguagesUnconfirmed() {
+        val alert = claim("Healthcare")
+        assertTrue(
+            BreachMetadata.victimWarningText(
+                alert, BreachMetadata.WarningLanguage.ENGLISH
+            ).contains("not confirmed")
+        )
+        assertTrue(
+            BreachMetadata.victimWarningText(
+                alert, BreachMetadata.WarningLanguage.ROMAN_URDU
+            ).contains("tasdeeq nahi")
+        )
+        assertTrue(
+            BreachMetadata.victimWarningText(
+                alert, BreachMetadata.WarningLanguage.URDU
+            ).contains("تصدیق نہیں")
+        )
+    }
+    @Test fun waveCopyAdvisoryCautionAndMalwareNote() {
+        val copy = BreachMetadata.copyAdvisoryText(claim("Healthcare"))
+        assertTrue(copy.contains("Status: Ransomware Claim"))
+        assertTrue(copy.contains("unverified ransomware-group claim"))
+        val malware = fakeAlert(
+            source = "Have I Been Pwned", hibpKind = "malware",
+            hibpVerified = true,
+            url = "https://haveibeenpwned.com/PwnedWebsites#Example"
+        )
+        assertTrue(
+            BreachMetadata.shareReportText(malware)
+                .contains("malware-collected data")
+        )
+        assertTrue(
+            BreachMetadata.copyAdvisoryText(malware)
+                .contains("malware-collected data")
+        )
     }
 }

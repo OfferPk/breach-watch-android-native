@@ -34,7 +34,6 @@ import com.breachwatch.app.data.BreachAlert
 import com.breachwatch.app.data.BreachMetadata
 import com.breachwatch.app.data.FeedQuality
 import com.breachwatch.app.data.SourceHealth
-import java.time.Instant
 
 /**
  * US state filter chips with counts (v2.0), shared by Feed and Card
@@ -96,70 +95,19 @@ fun UsStateFilterRow(
  * amber past 48h, red when no success was ever recorded or the last
  * success is over 7 days old — or null when the source is fresh.
  */
-private enum class HealthLineLevel { RED, AMBER, MUTED }
+// Pure stale/newest rules live in BreachMetadata since v3.2.3
+// (wave tests); these delegates keep the screen code unchanged.
+private typealias HealthLineLevel = BreachMetadata.HealthLevel
 
 private fun staleWarning(
     h: SourceHealth, nowMs: Long
-): Pair<String, HealthLineLevel>? {
-    if (h.status == "skipped" || h.status == "offline") return null
-    if (h.lastSuccessAt.isBlank()) {
-        return "⚠ STALE · no successful run recorded yet" to HealthLineLevel.RED
-    }
-    val successMs = try {
-        Instant.parse(h.lastSuccessAt).toEpochMilli()
-    } catch (_: Exception) {
-        return "⚠ STALE · last success time unreadable: ${h.lastSuccessAt}" to
-            HealthLineLevel.AMBER
-    }
-    val ageMs = nowMs - successMs
-    val staleAfterMs = 48L * 60 * 60 * 1000
-    if (ageMs <= staleAfterMs) return null
-    val ageHours = ageMs / (60 * 60 * 1000)
-    val ageText = if (ageHours >= 48) {
-        "${ageHours / 24}d ${ageHours % 24}h ago"
-    } else {
-        "${ageHours}h ago"
-    }
-    val level = if (ageMs > 7L * 24 * 60 * 60 * 1000) {
-        HealthLineLevel.RED
-    } else {
-        HealthLineLevel.AMBER
-    }
-    return "⚠ STALE · last success $ageText (over 48h)" to level
-}
+): Pair<String, HealthLineLevel>? =
+    BreachMetadata.staleWarning(h, nowMs)
 
-/**
- * Newest-record line (v2.9): how old the newest record a source
- * itself offered is. A source can run green every hour while
- * publishing nothing new (HHS newest filing was 30 days old), which
- * the stale warning cannot see. Amber only, never red and never in
- * the stale count or a notification: slow official filings lag
- * legitimately, so this is information, not an alarm. Fast sources
- * warn past 14 days, slow official filings past 60.
- */
 private fun newestRecordLine(
     h: SourceHealth, nowMs: Long
-): Pair<String, HealthLineLevel>? {
-    if (h.newestRecordAt.isBlank()) return null
-    val ms = try {
-        Instant.parse(h.newestRecordAt).toEpochMilli()
-    } catch (_: Exception) {
-        return null
-    }
-    val ageDays = maxOf(0L, (nowMs - ms) / (24L * 60 * 60 * 1000))
-    val slow = h.source in setOf(
-        "HHS OCR HIPAA Breach Portal", "Texas Attorney General",
-        "California Attorney General", "Maine Attorney General"
-    )
-    val limitDays = if (slow) 60L else 14L
-    val date = h.newestRecordAt.take(10)
-    return if (ageDays > limitDays && h.status == "ok") {
-        "⚠ Newest record: $date (${ageDays}d old) — no new records " +
-            "in ${ageDays}d" to HealthLineLevel.AMBER
-    } else {
-        "Newest record: $date (${ageDays}d old)" to HealthLineLevel.MUTED
-    }
-}
+): Pair<String, HealthLineLevel>? =
+    BreachMetadata.newestRecordLine(h, nowMs)
 
 /**
  * Source health (v2.0, stale warning v2.1): which backend sources ran,

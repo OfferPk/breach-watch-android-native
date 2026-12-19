@@ -24,6 +24,19 @@ object BackupValidation {
      * are unchanged, only the scope it selects widened to
      * "US + country not stated". Absent field keeps current pref.
      */
+    /**
+     * Sector in backup (v3.2.3, schema stays 2): stated sector
+     * rides as additive "sector", empty/absent writes nothing,
+     * and a restore cleans through the same guard as feed parse
+     * so a hand-edited backup cannot invent a sector or put one
+     * on a non-ransomware record. Old backups restore to "".
+     */
+    fun sectorBackupValue(alert: BreachAlert): String? =
+        BreachMetadata.sectorValue(alert).takeIf { it.isNotEmpty() }
+
+    fun sectorFromBackup(source: String, raw: String): String =
+        BreachMetadata.cleanSectorForSource(source, raw)
+
     fun usaScopeAfterRestore(
         backupValue: Boolean?,
         currentValue: Boolean

@@ -17,6 +17,7 @@ import {
   keywordMatches, hibpSeverity, hibpTier, cisaRansomwareKnown,
   repairHibpRecord, repairCisaRecord, cisaFieldsFromCatalog,
   validIsoDate, trimCatalogText, feedQuality,
+  cleanSectorValue, sectorFromSummary,
 } from "./monitor.js";
 import { validateFeed } from "./validate-feed.mjs";
 
@@ -722,4 +723,87 @@ test("v3.1 validator recounts every feed_quality key", () => {
     assert.ok(validateFeed(bad).some(
       (e) => e.includes("feed_quality.")), JSON.stringify(patch));
   }
+});
+
+// ---- v3.2.3 Batch B sector (backend share of sector tests) ----
+const ransomwareRec = (over = {}) => rec({
+  source: "Ransomware.live",
+  title: "Example Co — ExampleGroup",
+  summary: "Sector: Healthcare | Country: US.",
+  url: "https://www.ransomware.live/",
+  exact_source_link: false,
+  incident_key: "example-co",
+  ...over,
+});
+test("sector-1 summary backfill parses stated sector", () => {
+  const out = normalizeRecord(ransomwareRec());
+  assert.equal(out.sector, "Healthcare");
+  assert.equal(sectorFromSummary("Sector: Financial Services | Country: GB."),
+    "Financial Services");
+  // Strict pattern only: other summary text is never a sector.
+  assert.equal(sectorFromSummary("Healthcare company breached."), "");
+});
+test("sector-2 Not Found and N/A clean to empty", () => {
+  for (const s of ["Not Found", "N/A", "NA", "Unknown", "null", "  "]) {
+    assert.equal(cleanSectorValue(s), "", s);
+    const out = normalizeRecord(ransomwareRec({
+      summary: `Sector: ${s} | Country: US.` }));
+    assert.equal(out.sector, "", s);
+  }
+});
+test("sector-3 unknown/new sector wording kept, Other kept", () => {
+  assert.equal(cleanSectorValue("  Space   Tourism "), "Space Tourism");
+  assert.equal(cleanSectorValue("Other"), "Other");
+  const out = normalizeRecord(ransomwareRec({ sector: "Space Tourism" }));
+  assert.equal(out.sector, "Space Tourism");
+});
+test("sector-4 non-ransomware sector stripped, never guessed", () => {
+  const hhs = normalizeRecord(rec({
+    source: "HHS OCR HIPAA Breach Portal", sector: "Healthcare" }));
+  assert.equal(hhs.sector, undefined);
+  const tx = normalizeRecord(rec({ sector: "Financial Services" }));
+  assert.equal(tx.sector, undefined);
+});
+test("sector-5 backfill idempotent, stated field wins", () => {
+  const once = normalizeRecord(ransomwareRec());
+  const twice = normalizeRecord(once);
+  assert.deepEqual(twice, once);
+  const stated = normalizeRecord(ransomwareRec({
+    sector: "Technology" }));
+  assert.equal(stated.sector, "Technology");
+  assert.deepEqual(normalizeRecord(stated), stated);
+});
+test("sector-9 URL-like and over-long values clean to empty", () => {
+  assert.equal(cleanSectorValue("https://example.invalid/x"), "");
+  assert.equal(cleanSectorValue("example.onion"), "");
+  assert.equal(cleanSectorValue("a/b"), "");
+  assert.equal(cleanSectorValue("x".repeat(81)), "");
+  assert.equal(cleanSectorValue("x".repeat(80)), "x".repeat(80));
+});
+test("sector-10 validate gate: placeholder/non-ransomware fail", () => {
+  const badPlaceholder = feed({ alerts: [ransomwareRec({
+    sector: "Not Found" })],
+    source_health: [{ source: "Ransomware.live", status: "ok",
+      stored_count: 1 }] });
+  assert.ok(validateFeed(badPlaceholder)
+    .some((e) => e.includes("sector placeholder")));
+  const badSource = feed({ alerts: [rec({ sector: "Healthcare" })] });
+  assert.ok(validateFeed(badSource)
+    .some((e) => e.includes("non-ransomware")));
+  const good = feed({ alerts: [ransomwareRec({ sector: "" })],
+    source_health: [{ source: "Ransomware.live", status: "ok",
+      stored_count: 1 }] });
+  assert.deepEqual(validateFeed(good), []);
+  // Absent sector (pre-backfill feed) is not a failure.
+  const absent = feed({ alerts: [ransomwareRec()],
+    source_health: [{ source: "Ransomware.live", status: "ok",
+      stored_count: 1 }] });
+  assert.deepEqual(validateFeed(absent), []);
+});
+test("sector refresh changed-count includes sector", () => {
+  const stored = [ransomwareRec({ sector: "" })];
+  const fetched = [ransomwareRec({ sector: "Healthcare" })];
+  const { records, refreshed } = refreshStoredRecords(stored, fetched);
+  assert.equal(records[0].sector, "Healthcare");
+  assert.equal(refreshed, 1);
 });

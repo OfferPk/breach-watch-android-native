@@ -434,7 +434,7 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
         OutlinedTextField(
             value = query,
             onValueChange = { query = it },
-            placeholder = { Text("Search company, source, country, state, data type...") },
+            placeholder = { Text("Search company, source, country, state, sector, data type...") },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search") },
             trailingIcon = {
                 if (query.isNotEmpty()) {
@@ -537,8 +537,8 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
                         )
                     } else {
                         val alert = group.notices.first()
-                        val isMatch = WatchlistStore.matchesText(
-                            keywords, "${alert.title} ${alert.summary} ${alert.source}"
+                        val isMatch = WatchlistStore.matchesKeywords(
+                            keywords, alert
                         )
                         AlertCard(alert, isMatch, alerts)
                     }

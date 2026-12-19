@@ -60,7 +60,12 @@ data class BreachAlert(
     // unverified and carries its own scope noun.
     val headlineCount: Long = 0,
     val headlineCountScope: String = "",
-    val headlineCountApprox: Boolean = false
+    val headlineCountApprox: Boolean = false,
+    // v3.2.3 sector (Batch B): Ransomware.live only, the source's
+    // own activity wording; "" = not stated (label "Sector not
+    // stated"). Additive: older feeds/saved records parse to "".
+    // Never guessed, never a link.
+    val sector: String = ""
 )
 
 /**
@@ -287,7 +292,14 @@ object AlertRepository {
                         headlineCountScope =
                             obj.optString("headline_count_scope"),
                         headlineCountApprox =
-                            obj.optBoolean("headline_count_approx", false)
+                            obj.optBoolean("headline_count_approx", false),
+                        // Clean guard (v3.2.3): a hand-edited feed
+                        // cannot put a sector on a non-ransomware
+                        // record or store "Not Found" as a sector.
+                        sector = BreachMetadata.cleanSectorForSource(
+                            obj.optString("source"),
+                            obj.optString("sector")
+                        )
                     )
                 )
             }

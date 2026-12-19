@@ -103,6 +103,9 @@ object BackupManager {
             put("headline_count_scope", a.headlineCountScope)
             put("headline_count_approx", a.headlineCountApprox)
         }
+        // v3.2.3 additive sector (schema stays 2): stated only.
+        BackupValidation.sectorBackupValue(a)
+            ?.let { put("sector", it) }
     }
 
     private fun alertFromJson(obj: JSONObject): BreachAlert = BreachAlert(
@@ -147,7 +150,10 @@ object BackupManager {
         ) obj.optLong("ca_notice_count") else null,
         headlineCount = obj.optLong("headline_count", 0),
         headlineCountScope = obj.optString("headline_count_scope"),
-        headlineCountApprox = obj.optBoolean("headline_count_approx", false)
+        headlineCountApprox = obj.optBoolean("headline_count_approx", false),
+        sector = BackupValidation.sectorFromBackup(
+            obj.optString("source"), obj.optString("sector")
+        )
     )
 
     // ---------- Backup schema ----------
@@ -410,6 +416,9 @@ object BackupManager {
                 if (obj.has("ca_breach_dates") &&
                     obj.optJSONArray("ca_breach_dates") == null
                 ) bad("savedAlerts.ca_breach_dates")
+                if (obj.has("sector") && !obj.isNull("sector") &&
+                    obj.opt("sector") !is String
+                ) bad("savedAlerts.sector")
             }
         }
         if (root.has("reportHistory") && !root.isNull("reportHistory") &&

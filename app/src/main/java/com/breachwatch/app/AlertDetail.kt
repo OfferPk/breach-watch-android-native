@@ -245,6 +245,13 @@ fun AlertDetailSheet(
                 DetailRow("Source type", alert.sourceType)
             }
             DetailRow("Verification", verification)
+            // Sector (v3.2.3): ransomware claims only, with the
+            // unverified-claim caution in the value itself. No
+            // row at all for official filings — an HHS filing
+            // never gains a guessed "Healthcare" sector.
+            BreachMetadata.sectorDetailValue(alert)?.let { sector ->
+                DetailRow("Sector", sector)
+            }
             if (alert.ransomwareKnown != null) {
                 DetailRow(
                     "Ransomware use",
