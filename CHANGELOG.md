@@ -1,0 +1,62 @@
+# Changelog
+
+Short confirmed history. Entries before v3.0 are summarised from the
+project ledger and README only; where a detail was not recorded it is
+not invented here.
+
+## v3.0 / versionCode 21 — 2026-12-19
+
+- RSS non-breach headlines (settlement, indictment, sentencing,
+  proposed law, research/analysis) excluded fresh and stored;
+  invented RSS data-type labels replaced by explicit-phrase labels.
+- Stable notice identity (`noticeKey`) for refresh/dedup: amended
+  filings update the stored alert under its original id, repeat
+  filings on different dates both stay; `incident_key` groups the
+  same breach across official sources without merging notices.
+- Canonical data-type taxonomy on every backend return path; app
+  KPI exact-label sets with an alias map for older saved alerts;
+  Partial credit card / Health insurance labels stated exactly;
+  Credentials checks kept after the label rename.
+- `backend/monitor.test.mjs` + `backend/validate-feed.mjs` gate in
+  the hourly workflow (test -> monitor -> validate -> commit);
+  concurrency on both workflows; pull requests build without
+  publishing a release.
+- App [UPDATED] escalation notification for amended filings
+  (severity rise, count doubling, 100k/1M crossing), quiet-hours
+  and watchlist rules respected, snapshot untouched without
+  notification permission.
+
+## Earlier versions (confirmed, brief)
+
+- v2.9 / code 20 — 2026-12-18: one display severity everywhere,
+  VIP only on watchlist keyword, ransomware claims MEDIUM unless
+  keyword-matched, verified HIBP can be CRITICAL, HIBP
+  spam/malware/stealer-log flags, zero-yield source-health guard.
+- v2.8 / code 19 — 2026-12-18: share-text verification truth,
+  Card Breach false positives removed, feed Nationwide truth,
+  whole-word watchlist keywords, legal/policy headline cap.
+- v2.7 / code 18 — 2026-12-18: truthful HIBP verification
+  (fabricated/retired never alert), affected-count units in
+  why-critical, no invented exposed labels, state-not-stated.
+- v2.6 / code 17 — 2026-12-18: truthful breach dates,
+  amended-filing refresh, Texas label cleanup, count units.
+- v2.5 / code 16 — 2026-12-18: CISA KEV false "Known ransomware"
+  claim fixed with exact match and catalog repair.
+- v2.4 / code 15 — 2026-12-18: Maine AG known-offline handling,
+  headline HTML-entity cleanup, jurisdiction prefix reading.
+- v2.3 / code 14 — 2026-12-18: Ransomware.live rate-limit
+  handling, test stale-source notification button.
+- v2.2 / code 13 — 2026-12-17: HHS OCR hardening,
+  BleepingComputer relevance fix, stale-source notification.
+  (README has full v2.2 and earlier sections.)
+- v2.1 / code 12 — 2026-12-17: HIBP reserved feed space,
+  stale-source warning.
+- v2.0 / code 11 — 2026-12-17: source health, US state filter,
+  Ransomware.live resilience.
+- v1.9 / code 10 — 2026-12-17: alert detail sheet, HHS OCR
+  HIPAA source, feed-quality dedup and reserved space.
+- v1.8 / code 9 — 2026-12-17: saved/bookmarked alerts, search.
+- v1.7 / code 8 — 2026-12-17: Urdu/Roman Urdu/English victim
+  warning, report history, exact per-alert source links.
+- v1.6 / code 7: USA Breach Intelligence + Backup & Restore
+  (baseline recorded in the ledger).

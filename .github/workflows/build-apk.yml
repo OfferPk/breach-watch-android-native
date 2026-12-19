@@ -2,7 +2,19 @@ name: Build Native Android APK
 
 on:
   workflow_dispatch:
+  # v3.0: pull requests build (assembleDebug) so CI can gate the
+  # exact head, but never publish a release; push builds/releases
+  # only from main.
+  pull_request:
+    paths:
+      - "app/**"
+      - "backend/**"
+      - "build.gradle.kts"
+      - "settings.gradle.kts"
+      - ".github/workflows/build-apk.yml"
   push:
+    branches:
+      - main
     paths:
       - "app/**"
       - "build.gradle.kts"
@@ -10,6 +22,11 @@ on:
 
 permissions:
   contents: write
+
+# v3.0: builds queue so latest/vX release clobber uploads cannot race.
+concurrency:
+  group: build-apk
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -23,6 +40,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.7"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run backend tests
+        run: node --test backend/monitor.test.mjs
       - name: Build Debug APK
         run: gradle assembleDebug
       - name: Upload APK Artifact
@@ -31,6 +53,7 @@ jobs:
           name: breach-watch-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
       - name: Publish APK to latest release
+        if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

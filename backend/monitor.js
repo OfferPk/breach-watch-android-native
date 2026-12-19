@@ -9,7 +9,7 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 const WATCHLIST_PATH = path.join(ROOT_DIR, "watchlist.json");
 const ALERTS_PATH = path.join(ROOT_DIR, "docs", "alerts.json");
 const USER_AGENT =
-  "BreachWatchMonitor/2.9 (Zero-Firebase Defensive Monitor; polite hourly poll)";
+  "BreachWatchMonitor/3.0 (Zero-Firebase Defensive Monitor; polite hourly poll)";
 
 // ---- Source health (v2.0) ----
 // Every checker records how its run went so the feed (and the app) can
@@ -269,7 +269,19 @@ function titleJurisdiction(title) {
   const t = String(title || "").trim();
   if (/^U\.S\.:\s/.test(t)) return { country: "US", us_state: "Nationwide" };
   const m = t.match(/^([A-Z]{2}):\s/);
-  if (!m) return null;
+  if (!m) {
+    // v3.0: two deterministic prose additions, only when there is no
+    // explicit prefix. "U.S." spelled with periods in the headline is
+    // the source stating the country (state not stated, never
+    // "Nationwide"); a named Canadian province likewise states
+    // Canada. Adjectives/prose places (Spanish, Dutch, Swiss) are
+    // still never guessed and stay Unknown.
+    if (/\bU\.S\./.test(t)) return { country: "US", us_state: "" };
+    if (/\b(Alberta|Ontario|Quebec|British Columbia|Manitoba|Saskatchewan|New Brunswick|Nova Scotia)\b/.test(t)) {
+      return { country: "CA", us_state: "" };
+    }
+    return null;
+  }
   if (m[1] === "US") return { country: "US", us_state: "Nationwide" };
   if (US_STATE_CODES.has(m[1])) return { country: "US", us_state: m[1] };
   const country = PREFIX_COUNTRY_CODES[m[1]];
@@ -302,6 +314,200 @@ function usDataCategories(rawTypes) {
     else if (t.trim()) add(decodeHtml(raw));
   }
   return cats;
+}
+
+// Canonical data-type taxonomy (v3.0): until v2.9 the feed carried
+// three label dialects at once — Texas/HHS canonical labels, raw
+// HIBP DataClasses ("Email addresses", "Passwords") and invented RSS
+// labels ("Data Breach Report") — so app KPIs matched friendly-label
+// substrings and "Partial credit card data" / "Health insurance
+// information" were overstated. One canonical set now: exact-label
+// matching (case-insensitive), never substring, so the partial and
+// insurance labels pass through untouched. Invented labels are
+// dropped; an unknown real class (Appointments, Support tickets)
+// passes through as the source stated it — neither invented nor
+// dropped. Idempotent: canonical input returns unchanged, which the
+// second-run idempotence check relies on.
+const CANONICAL_PASSTHROUGH = {
+  "payment card / financial": "Payment Card / Financial",
+  "ssn / identity": "SSN / Identity",
+  "driver's license / government id": "Driver's License / Government ID",
+  "medical / hipaa": "Medical / HIPAA",
+  "credentials": "Credentials",
+  "date of birth": "Date of Birth",
+  "addresses": "Addresses",
+  "phone numbers": "Phone Numbers",
+  "email addresses": "Email Addresses",
+  "names": "Names",
+  "other personal information": "Other personal information",
+  "vulnerability (cisa kev)": "Vulnerability (CISA KEV)",
+  "partial credit card data": "Partial credit card data",
+  "health insurance information": "Health insurance information",
+};
+const CANONICAL_MAP = {
+  "email addresses": "Email Addresses",
+  "phone numbers": "Phone Numbers",
+  "physical addresses": "Addresses",
+  "addresses": "Addresses",
+  "dates of birth": "Date of Birth",
+  "date of birth": "Date of Birth",
+  "passwords": "Credentials",
+  "usernames": "Credentials",
+  "credit cards": "Payment Card / Financial",
+  "debit cards": "Payment Card / Financial",
+  "social security numbers": "SSN / Identity",
+  "driver's licenses": "Driver's License / Government ID",
+  "government issued ids": "Driver's License / Government ID",
+  "passport numbers": "Driver's License / Government ID",
+  "medical records": "Medical / HIPAA",
+  "health records": "Medical / HIPAA",
+  "names": "Names",
+  "other": "Other personal information",
+};
+const INVENTED_LABELS = new Set([
+  "ransomware", "data breach report", "exposed data report",
+]);
+function canonicalDataTypes(labels) {
+  const out = [];
+  for (const raw of labels || []) {
+    const clean = decodeHtml(String(raw || "")).trim();
+    if (!clean) continue;
+    const lower = clean.toLowerCase();
+    if (INVENTED_LABELS.has(lower)) continue;
+    // Canonical casing wins over whatever casing arrived.
+    const mapped = CANONICAL_PASSTHROUGH[lower] ||
+      CANONICAL_MAP[lower] || clean;
+    if (!out.includes(mapped)) out.push(mapped);
+  }
+  return out;
+}
+
+// Entity slug for incident grouping (v3.0): the same breach filed
+// with two official sources (Texas AG + California AG) is two
+// notices of one incident. incident_key groups them without merging
+// records — each official notice keeps its own exact link. Legal
+// suffixes are stripped so "Acme, Inc." and "ACME LLC" group; a
+// suffix is only stripped while at least one word remains.
+const ENTITY_SUFFIXES = new Set([
+  "llc", "inc", "incorporated", "company", "corporation", "corp",
+  "ltd", "limited", "plc", "gmbh", "holdings",
+]);
+function entitySlug(name) {
+  let words = String(name || "").toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9 ]/g, " ")
+    .split(/\s+/).filter(Boolean);
+  while (words.length > 1 && ENTITY_SUFFIXES.has(words[words.length - 1])) {
+    words = words.slice(0, -1);
+  }
+  return words.join("-");
+}
+function incidentKey(a) {
+  if (!a) return "";
+  const title = String(a.title || "");
+  switch (a.source) {
+    case "Texas Attorney General":
+    case "California Attorney General":
+    case "HHS OCR HIPAA Breach Portal":
+      return entitySlug(title);
+    case "Have I Been Pwned":
+      return entitySlug(title.replace(/\s*\(\d[\d,]* accounts\)\s*$/i, ""));
+    case "Ransomware.live":
+      return entitySlug(title.split("—")[0]);
+    default:
+      // RSS/CISA/crt.sh/Maine: the entity is not certain (a Maine
+      // title may be truncated), so no grouping is claimed.
+      return "";
+  }
+}
+
+// Stable per-notice identity (v3.0): record ids include dates
+// (Texas PublishedDate, HHS submission), so an amended filing whose
+// date is corrected arrived as a brand-new id — a duplicate alert
+// and a repeat notification for the same official notice. noticeKey
+// is the source's own notice identity (Texas BR number, California
+// notice path, HIBP anchor name, CISA CVE, HHS entity+state+
+// submission date, article/filing URL, ransomware victim+group) and
+// lets refresh/dedup recognise the same notice under a new id while
+// the stored id (and the app's seen-state) stays put. A half key is
+// worse than none: when the identifying part is missing the key is
+// "" and the old title+date dedup applies. Note: if an HHS
+// submission date itself is corrected the key changes and a new
+// record can appear — the date is part of the notice identity, an
+// accepted limit. Source prefix prevents cross-source collisions.
+function noticeKey(a) {
+  if (!a) return "";
+  const url = String(a.url || "");
+  const title = String(a.title || "");
+  switch (a.source) {
+    case "Texas Attorney General": {
+      const m = url.match(/#(BR-\d+)\b/i) ||
+        String(a.summary || "").match(/\b(BR-\d+)\b/i);
+      return m ? `tx:${m[1].toUpperCase()}` : "";
+    }
+    case "California Attorney General": {
+      try {
+        const path = new URL(url).pathname;
+        return path && path !== "/" ? `ca:${path}` : "";
+      } catch { return ""; }
+    }
+    case "Have I Been Pwned": {
+      const name = hibpNameFromUrl(url);
+      return name ? `hibp:${name}` : "";
+    }
+    case "CISA KEV": {
+      const m = title.match(/CVE-\d{4}-\d+/i) || url.match(/CVE-\d{4}-\d+/i);
+      return m ? `cisa:${m[0].toUpperCase()}` : "";
+    }
+    case "HHS OCR HIPAA Breach Portal": {
+      const m = String(a.summary || "")
+        .match(/Breach submission date:\s*(\d{1,2}\/\d{1,2}\/\d{4})/i);
+      if (!m || !title.trim()) return "";
+      return `hhs:${entitySlug(title)}|${String(a.us_state || "").toUpperCase()}|${m[1]}`;
+    }
+    case "BleepingComputer":
+    case "DataBreaches.net":
+      return url ? `rss:${url.toLowerCase()}` : "";
+    case "Maine Attorney General":
+      return url ? `me:${url.toLowerCase()}` : "";
+    case "Ransomware.live": {
+      const parts = title.split("—").map((p) => entitySlug(p));
+      return parts.length >= 2 && parts[0] && parts[1]
+        ? `rw:${parts[0]}|${parts[1]}` : "";
+    }
+    default:
+      return "";
+  }
+}
+
+function normalizedTitle(t) {
+  return String(t || "").toLowerCase()
+    .replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
+}
+// Dedup (v3.0): notice identity first — the same official notice
+// under two ids is one record (newest kept). Without a noticeKey,
+// same title+source+published date is one record; the same title on
+// a different date is a repeat filing and both stay (until v2.9
+// title+source dedup silently dropped repeat filings). The same
+// entity from two official sources has different noticeKeys, so
+// both notices stay, grouped by incident_key.
+function dedupRecords(records) {
+  const seen = new Set();
+  const kept = [];
+  let duplicatesRemoved = 0;
+  const sorted = [...(records || [])].sort(
+    (x, y) => Date.parse(y.published_at || 0) - Date.parse(x.published_at || 0));
+  for (const a of sorted) {
+    const nk = noticeKey(a);
+    const key = nk
+      ? `nk:${nk}`
+      : `t:${String(a.source || "").toLowerCase()}|${normalizedTitle(a.title)}|` +
+        `${String(a.published_at || "").slice(0, 10)}`;
+    if (seen.has(key)) { duplicatesRemoved++; continue; }
+    seen.add(key);
+    kept.push(a);
+  }
+  return { records: kept, duplicatesRemoved };
 }
 
 // HIBP verification truth (v2.7) + kind truth (v2.9): the breaches
@@ -717,27 +923,81 @@ const RSS_EXCLUDE_TITLE =
 function rssStrongHits(text) {
   return RSS_STRONG_TERMS.filter((re) => re.test(text || "")).length;
 }
-// Legal/policy follow-up headlines (v2.8): a settlement, indictment,
-// sentencing or reporting-law proposal about an old breach is context,
-// not a new breach — but "HHS Settles Ransomware Investigation" and
-// "Switzerland Indicted Two Russian Nationals in 8Base Ransomware
-// Investigation" entered the live feed as HIGH alerts, and "Hong Kong
-// Proposes 48-Hour Mandatory Data Breach Reporting" as a breach alert
-// at all. Such headlines stay in the feed as advisory context but are
-// capped at MEDIUM; stored HIGH records are repaired in
-// normalizeRecord. A watchlist keyword in the headline still matches
-// for notifications — only the severity claim is corrected.
-const RSS_FOLLOWUP_TITLE =
-  /\b(settles?|settlement|indicted|indictment|sentenced|sentencing|arrested|pleads guilty|pleaded guilty|proposes?|proposal)\b/i;
-function rssFollowupTitle(title) {
-  return RSS_FOLLOWUP_TITLE.test(title || "");
+// Non-breach RSS headlines (v3.0): until v2.9 a settlement,
+// indictment, sentencing or reporting-law proposal about an old
+// breach stayed in the feed capped at MEDIUM — advisory context
+// still presented as a breach alert, and 4+ of the 21 live RSS
+// records were such non-breaches. They are now excluded outright
+// (fresh and stored): a settlement headline that also mentions a
+// new leak is still excluded — the leak will carry its own
+// headline. "Analysis"/"research report" headlines are excluded
+// even when they discuss a real breach; that strictness is
+// deliberate (a research piece is not a breach report), do not
+// loosen it as a bug fix. The regex reads the title only: a
+// follow-up word in the description of a real breach headline
+// does not exclude it, and the stored-record filter applies only
+// to the two RSS sources, never to an official filing whose title
+// contains "Settlement".
+const RSS_EXCLUDE_FOLLOWUP =
+  /\b(settles?|settlement|indicted|indictment|sentenced|sentencing|arrested|pleads? guilty|pleaded guilty|proposes?|proposal|new (law|rule|regulation|guidance)|(law|bill) (signed|passed|enacted)|analysis|research report|threat landscape|exploitation: from|how .{0,60} works)\b/i;
+function rssExcludeTitle(title) {
+  return RSS_EXCLUDE_FOLLOWUP.test(title || "");
+}
+// RSS data-type labels (v3.0): until v2.9 the labels were invented
+// from topic keywords — a ransomware headline stored
+// data_types ["Ransomware"], a breach headline ["Data Breach
+// Report", "Exposed Data Report"] — and the app then listed them
+// as exposed data. Now a label is stored only when the article
+// text explicitly states that data type, in canonical wording;
+// otherwise data_types is empty, which is the truth.
+// Stored-record form of the same rule: only the two RSS sources
+// are ever removed by headline; an official filing whose title
+// contains "Settlement" is untouched.
+function isRssNonBreach(a) {
+  return Boolean(a) &&
+    (a.source === "BleepingComputer" || a.source === "DataBreaches.net") &&
+    rssExcludeTitle(a.title);
 }
 function rssDataTypeLabels(text) {
+  const t = String(text || "");
   const labels = [];
-  if (/ransomware|extortion/i.test(text)) labels.push("Ransomware");
-  if (/data breach|breached|leak/i.test(text)) labels.push("Data Breach Report");
-  if (/exposed/i.test(text)) labels.push("Exposed Data Report");
+  const add = (c) => { if (!labels.includes(c)) labels.push(c); };
+  if (/\b(credit|debit|bank|payment|gift) cards?\b|\bcard (numbers?|data|details)\b/i.test(t)) {
+    add("Payment Card / Financial");
+  }
+  if (/\bsocial security( numbers?)?\b|\bssn\b/i.test(t)) add("SSN / Identity");
+  if (/\bpasswords?\b/i.test(t)) add("Credentials");
+  if (/\bpassport numbers?\b|\bdriver'?s licen[cs]es?\b/i.test(t)) {
+    add("Driver's License / Government ID");
+  }
+  if (/\bmedical records?\b|\bhealth (records?|data|information)\b/i.test(t)) {
+    add("Medical / HIPAA");
+  }
+  // Names/email only with an explicit leak/exposure statement, in
+  // either order — a bare mention of email addresses in an article
+  // is not a statement that they were exposed.
+  const emailLeak =
+    /\b(names? and email addresses|email addresses)\b[^.]{0,60}\b(leaked|exposed|stolen|breached)\b/i.test(t) ||
+    /\b(leaked|exposed|stolen|breached)\b[^.]{0,60}\b(names? and email addresses|email addresses)\b/i.test(t);
+  if (emailLeak) {
+    if (/\bnames? and email addresses\b/i.test(t)) add("Names");
+    add("Email Addresses");
+  }
   return labels;
+}
+// RSS summary trim (v3.0): a raw 220-char slice cut words in half
+// and kept the feed's trailing "[...]" marker. Trim to a sentence
+// boundary when one is late enough, else to the last whole word
+// plus an ellipsis; short summaries pass through unchanged.
+function rssSummary(description) {
+  let text = String(description || "").replace(/\s+/g, " ").trim()
+    .replace(/\s*\[\.\.\.\]\s*$|\s*\[…\]\s*$/, "").trim();
+  if (text.length <= 220) return text;
+  const window = text.slice(0, 220);
+  const sentence = window.lastIndexOf(". ");
+  if (sentence > 120) return window.slice(0, sentence + 1);
+  const space = window.lastIndexOf(" ");
+  return (space > 0 ? window.slice(0, space) : window) + "…";
 }
 
 async function checkRssFeeds(watchlist) {
@@ -753,6 +1013,7 @@ async function checkRssFeeds(watchlist) {
       let watchlistHits = 0;
       for (const entry of entries) {
         if (!entry.title || RSS_EXCLUDE_TITLE.test(entry.title)) continue;
+        if (rssExcludeTitle(entry.title)) continue;
         const linkKey = (entry.link || entry.title).toLowerCase();
         if (seenLinks.has(linkKey)) continue;
         const text = `${entry.title} ${entry.description} ${entry.categories.join(" ")}`;
@@ -763,14 +1024,14 @@ async function checkRssFeeds(watchlist) {
         if (!relevant) continue;
         seenLinks.add(linkKey);
         if (isWatch) watchlistHits++;
-        const highSignal = !rssFollowupTitle(entry.title) && (isWatch ||
-          /ransomware|data breach|leak/i.test(entry.title));
+        const highSignal = isWatch ||
+          /ransomware|data breach|leak/i.test(entry.title);
         items.push({
           id: makeId(["rss", feed.name, entry.link || entry.title]),
           source: feed.name,
           severity: highSignal ? "HIGH" : "MEDIUM",
           title: entry.title,
-          summary: (entry.description || "").slice(0, 220),
+          summary: rssSummary(entry.description),
           country: "Unknown",
           data_types: rssDataTypeLabels(text),
           affected_count: 0,
@@ -1491,18 +1752,28 @@ async function checkHhsOcr() {
 // refreshed field comes from this run's fetched public record.
 function refreshStoredRecords(existingAlerts, fetched) {
   const fetchedById = new Map();
+  const fetchedByNoticeKey = new Map();
   for (const f of fetched || []) {
     if (f && f.id && !fetchedById.has(f.id)) fetchedById.set(f.id, f);
+    const nk = f ? noticeKey(f) : "";
+    if (nk && !fetchedByNoticeKey.has(nk)) fetchedByNoticeKey.set(nk, f);
   }
   let refreshed = 0;
   const records = (existingAlerts || []).map((a) => {
-    const f = fetchedById.get(a.id);
+    // v3.0: fall back to the notice identity when the fetched
+    // record carries a new id (amended filing, corrected date).
+    const nk = noticeKey(a);
+    const f = fetchedById.get(a.id) ||
+      (nk ? fetchedByNoticeKey.get(nk) : undefined);
     if (!f) return a;
     if (!String(f.title || "").trim() || !String(f.source || "").trim()) return a;
     const storedAffected = Number(a.affected_count ?? a.affectedCount ?? 0);
     const fetchedAffected = Number(f.affected_count ?? f.affectedCount ?? 0);
     if (storedAffected > 0 && !(fetchedAffected > 0)) return a;
-    const merged = { ...a, ...f };
+    // The stored id always survives a refresh, so the app's
+    // seen-state and notifications do not fire again for the same
+    // official notice under a corrected-date id.
+    const merged = { ...a, ...f, id: a.id };
     if (!f.source_type && a.source_type) merged.source_type = a.source_type;
     if (!f.verification_tier && a.verification_tier) {
       merged.verification_tier = a.verification_tier;
@@ -1517,6 +1788,115 @@ function refreshStoredRecords(existingAlerts, fetched) {
     return merged;
   });
   return { records, refreshed };
+}
+
+// Normalize metadata on every record, including older stored
+// alerts (v1.9 quality pass; module level since v3.0 so it is
+// testable). Values are derived only from what the record already
+// states — never guessed: us_state only on US records (empty
+// elsewhere), source_type from the existing source name, and
+// verification_tier from the existing source (Ransomware.live
+// claims stay claims, HIBP stays Verified, the rest Advisory,
+// matching the app's verification labels).
+function normalizeRecord(a) {
+  // v3.0 finish: every return path (CISA/HIBP early returns
+  // included) carries incident_key and canonical data_types.
+  // Canonical must run after the HIBP catalog repair, which
+  // overwrites data_types with raw classes, or every HIBP record
+  // would fall back to raw labels. The HIBP summary keeps the
+  // raw "Exposed:" wording — only data_types is canonicalised.
+  const finish = (record) => ({
+    ...record,
+    incident_key: incidentKey(record),
+    data_types: canonicalDataTypes(record.data_types || []),
+  });
+  // v2.4 cleanup on every record, stored ones included: decode any
+  // raw HTML entities left in title/summary, and read the explicit
+  // "XX:" jurisdiction prefix when the country is still unknown, so
+  // a US filing (e.g. "OH: ...") is no longer hidden by USA Only.
+  const title = decodeHtml(a.title || "");
+  const summary = decodeHtml(a.summary || "");
+  const country = String(a.country || "").toUpperCase();
+  const summaryCountry = (summary.match(/Country:\s*([A-Za-z]{2})\b/) || [])[1];
+  let code = country.length === 2 ? country : (summaryCountry || "").toUpperCase();
+  let prefixState = "";
+  if (!code) {
+    const jurisdiction = titleJurisdiction(title);
+    if (jurisdiction) {
+      code = jurisdiction.country;
+      prefixState = jurisdiction.us_state;
+    }
+  }
+  const isUs = code === "US";
+  // Truthful us_state (v2.8): until v2.7 every US record without a
+  // stated state was stored as us_state "Nationwide" — 109 of 192
+  // US records in the live feed, all ransomware claims whose state
+  // the source never stated. The app relabelled them "State not
+  // stated" (v2.7), but the feed data itself still claimed a
+  // nationwide scope. Now an unstated state is stored empty; only
+  // the federal CISA KEV catalog and an explicit "US:"/"U.S.:"
+  // jurisdiction prefix in the source headline keep "Nationwide".
+  const statedState = a.us_state || a.usState || prefixState || "";
+  const usState = !isUs ? ""
+    : statedState === "Nationwide" && a.source !== "CISA KEV" && !prefixState
+      ? "" : statedState;
+  const base = {
+    ...a,
+    title,
+    summary,
+    country: code || a.country || "Unknown",
+    us_state: usState,
+    source_type: a.source_type || a.sourceType ||
+      (a.source === "Ransomware.live" ? "Ransomware Claim" : a.source),
+    verification_tier: a.verification_tier || a.verificationTier ||
+      (a.source === "Ransomware.live" ? "Ransomware Claim"
+        : a.source === "Have I Been Pwned" ? "Verified" : "Advisory"),
+    affected_count: Number(a.affected_count ?? a.affectedCount ?? 0),
+  };
+  // v2.9 claim severity cap + ransomware severity repair: an
+  // unconfirmed record (ransomware claim, HIBP-unverified, news
+  // advisory) never stores CRITICAL, and a ransomware claim is
+  // HIGH only on a watchlist keyword match — until v2.8 every US
+  // claim was HIGH on country alone (109 of 147 claims), which
+  // also made each one VIP-eligible in the app. Repair is
+  // idempotent: the same title/summary/keywords give the same
+  // severity every run.
+  if (base.source === "Ransomware.live") {
+    base.severity = keywordHit(
+      `${base.title} ${base.summary}`, watchlistKeywords)
+      ? "HIGH" : "MEDIUM";
+  }
+  if (["Ransomware Claim", "Unverified (HIBP)", "Advisory"]
+        .includes(base.verification_tier) &&
+      base.severity === "CRITICAL") {
+    base.severity = "HIGH";
+  }
+  // v2.5: repair stored CISA severity/summary from the live catalog
+  // (false "Known ransomware campaign use" claims from the old
+  // /known/i bug). ransomware_known is a CISA-only field.
+  if (base.source === "CISA KEV") {
+    delete base.hibp_verified;
+    delete base.hibp_kind;
+    return finish(repairCisaRecord(base, cisaRansomwareByCve));
+  }
+  delete base.ransomware_known;
+  // v2.7/v2.9: repair stored HIBP verification, kind, count,
+  // classes and severity from the live catalog (every HIBP alert
+  // used to be labelled Verified whether HIBP had verified it or
+  // not, and spam-list/malware/stealer-log flags were unread).
+  // hibp_verified / hibp_kind are HIBP-only fields.
+  if (base.source === "Have I Been Pwned") {
+    const repaired = repairHibpRecord(
+      base, hibpStatusByName, watchlistKeywords);
+    if (repaired.severity === "CRITICAL" &&
+        repaired.verification_tier === "Unverified (HIBP)") {
+      repaired.severity = "HIGH"; // claim cap, belt and braces
+    }
+    return finish(repaired);
+  }
+  delete base.hibp_verified;
+  delete base.hibp_kind;
+  return finish(base);
 }
 
 async function main() {
@@ -1541,112 +1921,18 @@ async function main() {
     checkHhsOcr(),
   ])).flat();
 
-  // Normalize metadata on every record, including older stored alerts
-  // (v1.9 quality pass). Values are derived only from what the record
-  // already states — never guessed: us_state only on US records (empty
-  // elsewhere), source_type from the existing source name, and
-  // verification_tier from the existing source (Ransomware.live claims
-  // stay claims, HIBP stays Verified, the rest Advisory, matching the
-  // app's verification labels).
-  const normalizeRecord = (a) => {
-    // v2.4 cleanup on every record, stored ones included: decode any
-    // raw HTML entities left in title/summary, and read the explicit
-    // "XX:" jurisdiction prefix when the country is still unknown, so
-    // a US filing (e.g. "OH: ...") is no longer hidden by USA Only.
-    const title = decodeHtml(a.title || "");
-    const summary = decodeHtml(a.summary || "");
-    const country = String(a.country || "").toUpperCase();
-    const summaryCountry = (summary.match(/Country:\s*([A-Za-z]{2})\b/) || [])[1];
-    let code = country.length === 2 ? country : (summaryCountry || "").toUpperCase();
-    let prefixState = "";
-    if (!code) {
-      const jurisdiction = titleJurisdiction(title);
-      if (jurisdiction) {
-        code = jurisdiction.country;
-        prefixState = jurisdiction.us_state;
-      }
-    }
-    const isUs = code === "US";
-    // Truthful us_state (v2.8): until v2.7 every US record without a
-    // stated state was stored as us_state "Nationwide" — 109 of 192
-    // US records in the live feed, all ransomware claims whose state
-    // the source never stated. The app relabelled them "State not
-    // stated" (v2.7), but the feed data itself still claimed a
-    // nationwide scope. Now an unstated state is stored empty; only
-    // the federal CISA KEV catalog and an explicit "US:"/"U.S.:"
-    // jurisdiction prefix in the source headline keep "Nationwide".
-    const statedState = a.us_state || a.usState || prefixState || "";
-    const usState = !isUs ? ""
-      : statedState === "Nationwide" && a.source !== "CISA KEV" && !prefixState
-        ? "" : statedState;
-    const base = {
-      ...a,
-      title,
-      summary,
-      country: code || a.country || "Unknown",
-      us_state: usState,
-      source_type: a.source_type || a.sourceType ||
-        (a.source === "Ransomware.live" ? "Ransomware Claim" : a.source),
-      verification_tier: a.verification_tier || a.verificationTier ||
-        (a.source === "Ransomware.live" ? "Ransomware Claim"
-          : a.source === "Have I Been Pwned" ? "Verified" : "Advisory"),
-      affected_count: Number(a.affected_count ?? a.affectedCount ?? 0),
-    };
-    // v2.9 claim severity cap + ransomware severity repair: an
-    // unconfirmed record (ransomware claim, HIBP-unverified, news
-    // advisory) never stores CRITICAL, and a ransomware claim is
-    // HIGH only on a watchlist keyword match — until v2.8 every US
-    // claim was HIGH on country alone (109 of 147 claims), which
-    // also made each one VIP-eligible in the app. Repair is
-    // idempotent: the same title/summary/keywords give the same
-    // severity every run.
-    if (base.source === "Ransomware.live") {
-      base.severity = keywordHit(
-        `${base.title} ${base.summary}`, watchlistKeywords)
-        ? "HIGH" : "MEDIUM";
-    }
-    if (["Ransomware Claim", "Unverified (HIBP)", "Advisory"]
-          .includes(base.verification_tier) &&
-        base.severity === "CRITICAL") {
-      base.severity = "HIGH";
-    }
-    // v2.8: repair stored legal/policy follow-up headlines that
-    // entered as HIGH new-breach alerts (settlement/indictment/
-    // proposal about an old breach); see rssFollowupTitle.
-    if ((base.source === "BleepingComputer" ||
-         base.source === "DataBreaches.net") &&
-        base.severity === "HIGH" && rssFollowupTitle(base.title)) {
-      base.severity = "MEDIUM";
-    }
-    // v2.5: repair stored CISA severity/summary from the live catalog
-    // (false "Known ransomware campaign use" claims from the old
-    // /known/i bug). ransomware_known is a CISA-only field.
-    if (base.source === "CISA KEV") {
-      delete base.hibp_verified;
-      delete base.hibp_kind;
-      return repairCisaRecord(base, cisaRansomwareByCve);
-    }
-    delete base.ransomware_known;
-    // v2.7/v2.9: repair stored HIBP verification, kind, count,
-    // classes and severity from the live catalog (every HIBP alert
-    // used to be labelled Verified whether HIBP had verified it or
-    // not, and spam-list/malware/stealer-log flags were unread).
-    // hibp_verified / hibp_kind are HIBP-only fields.
-    if (base.source === "Have I Been Pwned") {
-      const repaired = repairHibpRecord(
-        base, hibpStatusByName, watchlistKeywords);
-      if (repaired.severity === "CRITICAL" &&
-          repaired.verification_tier === "Unverified (HIBP)") {
-        repaired.severity = "HIGH"; // claim cap, belt and braces
-      }
-      return repaired;
-    }
-    delete base.hibp_verified;
-    delete base.hibp_kind;
-    return base;
-  };
-
-  const fresh = fetched.filter((i) => !seen.has(i.id) && (seen.add(i.id), true));
+  // v3.0: a fetched record whose notice identity is already stored
+  // is not fresh even under a new id — refreshStoredRecords applies
+  // the amendment to the stored record instead of duplicating it.
+  const storedNoticeKeys = new Set(
+    (existing.alerts || []).map((a) => noticeKey(a)).filter(Boolean));
+  const fresh = fetched.filter((i) => {
+    if (seen.has(i.id)) return false;
+    const nk = noticeKey(i);
+    if (nk && storedNoticeKeys.has(nk)) return false;
+    seen.add(i.id);
+    return true;
+  });
   // Amended-record refresh (v2.6, see refreshStoredRecords): a stored
   // alert fetched again under the same id takes the source's current
   // title/summary/severity/count/types/link, instead of serving the
@@ -1654,23 +1940,12 @@ async function main() {
   const { records: upgradedExisting, refreshed: refreshedCount } =
     refreshStoredRecords(existing.alerts || [], fetched);
   console.log(`Stored records refreshed from amended source records: ${refreshedCount}`);
-  // Dedup (v1.9): the same normalized title from the same source is one
-  // alert reported twice — keep the newest. The same entity filed with
-  // two different official sources (e.g. Texas AG and California AG
-  // notices for one breach) is NOT a duplicate: each carries its own
-  // exact public notice, so both are kept.
-  const normalizedTitle = (t) => String(t || "").toLowerCase()
-    .replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
-  const deduped = [];
-  const seenTitleSource = new Set();
-  let duplicatesRemoved = 0;
-  for (const a of [...fresh, ...upgradedExisting]
-      .sort((x, y) => Date.parse(y.published_at || 0) - Date.parse(x.published_at || 0))) {
-    const key = `${normalizedTitle(a.title)}|${String(a.source || "").toLowerCase()}`;
-    if (seenTitleSource.has(key)) { duplicatesRemoved++; continue; }
-    seenTitleSource.add(key);
-    deduped.push(a);
-  }
+  // Dedup (v3.0, see dedupRecords): notice identity first, else
+  // title+source+date. The same entity filed with two different
+  // official sources is NOT a duplicate: each carries its own exact
+  // public notice, so both are kept, grouped by incident_key.
+  const { records: deduped, duplicatesRemoved } =
+    dedupRecords([...fresh, ...upgradedExisting]);
   // v2.7/v2.9: a stored HIBP record the catalog now marks
   // fabricated, retired or spam-list is not a real breach and
   // leaves the feed; when the HIBP fetch failed (map null) nothing
@@ -1680,8 +1955,17 @@ async function main() {
     console.log(`HIBP fabricated/retired/spam-list records removed: ` +
       `${hibpRemoved.length} (${hibpRemoved.map((a) => a.title).join("; ")})`);
   }
+  // v3.0: stored RSS non-breach headlines (settlement/indictment/
+  // policy/analysis) leave the feed; only the two RSS sources are
+  // filtered, an official filing is never removed by its title.
+  const rssRemoved = deduped.filter(isRssNonBreach);
+  if (rssRemoved.length > 0) {
+    console.log(`RSS non-breach headlines removed: ${rssRemoved.length} ` +
+      `(${rssRemoved.map((a) => a.title).join("; ")})`);
+  }
   const sorted = deduped
     .filter((a) => !hibpRecordRemoved(a, hibpStatusByName))
+    .filter((a) => !rssRemoved.includes(a))
     .map(normalizeRecord)
     .map((a) => ({ ...a, exact_source_link: isExactSourceLink(a.url || "") }))
     .sort((a, b) => Date.parse(b.published_at || 0) - Date.parse(a.published_at || 0));
@@ -1715,7 +1999,7 @@ async function main() {
   const merged = [...selected.values()]
     .sort((a, b) => Date.parse(b.published_at || 0) - Date.parse(a.published_at || 0))
     .slice(0, cap);
-  console.log(`Duplicates removed (same title + same source): ${duplicatesRemoved}`);
+  console.log(`Duplicates removed (notice identity / title+source+date): ${duplicatesRemoved}`);
 
   const bySource = {};
   for (const a of merged) bySource[a.source] = (bySource[a.source] || 0) + 1;
@@ -1776,4 +2060,7 @@ export { decodeHtml, titleJurisdiction, checkMaineAg, sourceHealth,
   cisaRansomwareKnown, repairCisaRecord, refreshStoredRecords,
   usDataCategories, hibpTier, hibpKind, hibpSeverity, hibpSummary,
   repairHibpRecord, hibpRecordRemoved, keywordMatches, keywordHit,
-  rssFollowupTitle, healthRecord, zeroYieldError, newestIso };
+  rssExcludeTitle, isRssNonBreach, rssDataTypeLabels, rssSummary, noticeKey,
+  incidentKey, dedupRecords, canonicalDataTypes, normalizeRecord,
+  isExactSourceLink, SAFE_SOURCE_HOSTS,
+  healthRecord, zeroYieldError, newestIso };

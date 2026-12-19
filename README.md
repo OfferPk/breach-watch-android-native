@@ -15,6 +15,50 @@
    - Run **Breach Watch Feed Updater** to populate `docs/alerts.json`.
    - Run **Build Native Android APK** to auto-compile `app-debug.apk` in the cloud and download it from Artifacts.
 
+## v3.0 — Feed truth: non-breach headlines out, canonical labels, [UPDATED] alerts
+
+**RSS non-breach headlines excluded:** settlement, indictment, sentencing,
+arrest, guilty-plea, proposed-law and research/analysis headlines about an
+old breach no longer enter the feed as breach alerts (until v2.9 they
+stayed, capped at MEDIUM), and stored ones are removed. Only the two RSS
+sources are filtered by headline — an official filing is never removed by
+its title. A headline stating "U.S." or a Canadian province now records
+that country; prose place names are still never guessed.
+
+**No invented data-type labels, one taxonomy:** RSS labels are stored only
+when the article explicitly states the data type (card numbers, SSN,
+passwords, medical records…), otherwise the label list is honestly empty.
+All sources now share one canonical label set, so "Partial credit card
+data" and "Health insurance information" say exactly that instead of
+being overstated, and the Card Breach / SSN / HIPAA counts check exact
+labels (older saved alerts keep their counts via an alias map).
+
+**Amended filings update, repeat filings stay:** each official notice has
+a stable identity (Texas BR number, California notice path, HIBP anchor,
+CISA CVE, HHS entity+state+submission date), so a corrected filing
+updates its existing alert — same id, no duplicate, no repeat
+notification — while a genuine repeat filing on a different date stays
+as its own alert. The same breach filed with two official sources keeps
+both exact notices, grouped by a new `incident_key` in the feed.
+
+**[UPDATED] escalation notification:** when a filing already in the feed
+is amended upward — severity rises, affected count at least doubles
+(jump over 10,000) or crosses 100k/1M — one "[UPDATED]" notification
+states the change. Watchlist matches use the priority channel and sound
+in quiet hours; several escalations in one sync arrive as one summary.
+No notification permission means the snapshot is untouched, so a pending
+update still arrives after permission is granted; the first sync only
+baselines, never floods.
+
+**Tests + validation gate:** `backend/monitor.test.mjs` (zero-dependency
+node:test) and `backend/validate-feed.mjs` now gate the hourly feed —
+tests, then monitor, then independent validation, then commit; a failed
+gate keeps the previous good feed live. Both workflows use concurrency
+groups, and pull requests build without publishing a release.
+
+(Note: README version sections for v2.3–v2.9 were not written at the
+time; see CHANGELOG.md for the short confirmed history.)
+
 ## v2.2 — HHS hardening, BleepingComputer fix, stale-source notification
 
 **HHS OCR fetcher hardening:** after a feed run failed with "report

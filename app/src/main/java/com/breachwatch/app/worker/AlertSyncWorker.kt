@@ -23,6 +23,7 @@ import com.breachwatch.app.data.AlertRepository
 import com.breachwatch.app.data.BreachAlert
 import com.breachwatch.app.data.BreachMetadata
 import com.breachwatch.app.data.CriticalNotificationStore
+import com.breachwatch.app.data.EscalationStore
 import com.breachwatch.app.data.SourceHealth
 import com.breachwatch.app.data.StaleSourceStore
 import com.breachwatch.app.data.WatchlistStore
@@ -82,6 +83,25 @@ class AlertSyncWorker(
             }
         }
 
+        // Amended-filing escalations (v3.0): an alert already in
+        // the feed whose severity rose or whose affected count
+        // jumped gets one [UPDATED] notification. Runs after the
+        // critical check (ids it handled are not repeated) and
+        // before new-alert handling. On HTTP 304 this never runs
+        // and the snapshot is untouched, so a pending escalation
+        // survives until the feed next changes.
+        val escalations = EscalationStore.checkAndMark(
+            applicationContext, feed.alerts, canNotify, criticalHandledIds
+        )
+        val onlyMatchesEarly = WatchlistStore.notifyOnlyMatches(applicationContext)
+        val toNotify = escalations.filter {
+            !onlyMatchesEarly ||
+                WatchlistStore.matches(applicationContext, it.alert)
+        }
+        if (toNotify.isNotEmpty()) {
+            showEscalationNotification(toNotify, quiet)
+        }
+
         val newAlerts = AlertRepository.findNewAlertsAndMarkSeen(applicationContext, feed.alerts)
             .filter { it.id !in criticalHandledIds }
         // VIP matching (v2.9): any new High or Critical alert (the
@@ -121,6 +141,44 @@ class AlertSyncWorker(
             )
         }
         return Result.success()
+    }
+
+    /**
+     * [UPDATED] escalation notification (v3.0): first escalation in
+     * full, the rest as a count, so an amended-filing wave is one
+     * notification, not a flood. Metadata only: source, title, and
+     * the severity/count change the source itself stated. A
+     * watchlist (VIP) match uses the priority channel and sounds
+     * in quiet hours; otherwise quiet hours keep it silent.
+     * Stable notification id per alert, so a re-post replaces.
+     */
+    private fun showEscalationNotification(
+        escalations: List<EscalationStore.Escalation>,
+        quiet: Boolean
+    ) {
+        val first = escalations[0]
+        val vip = WatchlistStore.isVipMatch(applicationContext, first.alert)
+        val changes = mutableListOf<String>()
+        if (first.severityChanged) {
+            changes += "Severity ${first.oldSeverity} -> ${first.newSeverity}"
+        }
+        if (first.countChanged) {
+            changes += "Affected ${first.oldCount} -> ${first.newCount}"
+        }
+        val more = if (escalations.size > 1) {
+            "\n(+${escalations.size - 1} more updated)"
+        } else ""
+        showLocalNotification(
+            title = "[UPDATED] ${first.alert.source}",
+            body = first.alert.title +
+                (if (changes.isNotEmpty()) {
+                    "\n" + changes.joinToString(" · ")
+                } else "") + more,
+            priority = vip,
+            silent = quiet && !vip,
+            alertId = first.alert.id,
+            notificationId = ("updated:" + first.alert.id).hashCode()
+        )
     }
 
     /**
@@ -215,7 +273,8 @@ class AlertSyncWorker(
         body: String,
         priority: Boolean,
         silent: Boolean = false,
-        alertId: String? = null
+        alertId: String? = null,
+        notificationId: Int? = null
     ) {
         notify(
             context = applicationContext,
@@ -229,7 +288,8 @@ class AlertSyncWorker(
             vibrationPattern = if (priority) longArrayOf(0, 250, 150, 250) else null,
             alertId = alertId,
             silent = silent,
-            openCardBreach = priority
+            openCardBreach = priority,
+            notificationId = notificationId
         )
     }
 
