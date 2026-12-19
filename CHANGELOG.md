@@ -4,6 +4,44 @@ Short confirmed history. Entries before v3.0 are summarised from the
 project ledger and README only; where a detail was not recorded it is
 not invented here.
 
+## v3.2.1 / versionCode 24 — 2026-12-19
+
+- C-Token batch (light blueprint C1 + Urdu blueprint C1
+  foundation): `BreachWatchTheme` dark/light colour schemes
+  with full roles, `BreachColors` CompositionLocal from one
+  pure-ARGB palette table (blueprint §2), no dynamic colour.
+- Appearance preference System/Light/Dark (default System,
+  unknown value reads as System), Watchlist > Appearance
+  section with English + salees Urdu explanation, theme
+  hoisted so a change recomposes without restart; status and
+  navigation bar icon state follows the theme.
+- Screen hard-coded colours removed: `Color(0x` on screens
+  76 -> 0 (MainActivity 41, LinkScanner 15,
+  PasswordLeakChecker 5, token seed 15), fixed white/grey
+  text and hint grey gone, alpha-tint badges (9 sites)
+  replaced by solid measured TokenBadge pairs, single
+  severity rule (CRITICAL filled, HIGH/MEDIUM/INFO outlined)
+  and single verification rule, NEW yellow badge both
+  themes, reviewed whole-card alpha replaced by reviewed
+  surface tokens, highlight border primary instead of red,
+  KPI/banner/navigation selected-state tokens.
+- Share card stays dark branded but reads the same token
+  table; severity badge contrast fixed (old red badge with
+  white text was 3.76:1).
+- Backup `appearancePreferences.themeMode` additive field,
+  schema stays 2: stated valid theme wins on restore, absent
+  field (older backup) keeps current theme, damaged value
+  ignored without failing restore; auto-backup included.
+- Strings foundation: `values/strings.xml` (app name, tabs,
+  appearance labels; English unchanged), `values/themes.xml`
+  + `values-night/themes.xml`, manifest theme +
+  `supportsRtl` + `@string/app_name`. Remaining screen
+  strings and Urdu translation are the C-Layout-Urdu batch.
+- 44 new JVM tests: theme parse 6, backup theme decision 6,
+  severity/verification mapping 8, contrast groups 24
+  (every text pair >= 4.5:1, meaning borders >= 3:1, both
+  themes). Signing key unchanged.
+
 ## v3.2 / versionCode 23 — 2026-12-19
 
 - Tools safety batch (deferred from v3.1, now shipped): Link

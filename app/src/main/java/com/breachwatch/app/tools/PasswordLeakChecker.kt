@@ -8,7 +8,6 @@ import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -27,6 +26,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
 import java.net.URL
+import com.breachwatch.app.ui.theme.BreachWatchTokens
+import com.breachwatch.app.ui.theme.LocalBreachColors
 
 /**
  * Pass Check screen + HIBP range transport (v3.2 safety batch).
@@ -121,7 +122,7 @@ fun PasswordCheckScreen() {
                 "اصل پاس ورڈ اس فون سے باہر نہیں جاتا۔ صرف اس " +
                 "کے خفیہ کوڈ کے پہلے پانچ حروف بھیجے جاتے ہیں، " +
                 "جن سے اصل پاس ورڈ معلوم نہیں ہوتا۔",
-            color = Color(0xFF94A3B8)
+            color = BreachWatchTokens.Muted
         )
         OutlinedTextField(
             value = password,
@@ -201,16 +202,20 @@ fun PasswordCheckScreen() {
             LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
         }
         outcome?.let { result ->
-            val (text, bg) = when (result) {
-                is PasswordCheckLogic.Outcome.Exposed ->
-                    PasswordCheckLogic.exposedText(result.count) to
-                        Color(0xFF7F1D1D)
-                PasswordCheckLogic.Outcome.NotFound ->
-                    PasswordCheckLogic.NOT_FOUND_TEXT to
-                        Color(0xFF1E3A5F)
-                is PasswordCheckLogic.Outcome.Failed ->
-                    PasswordCheckLogic.failureText(result.failure) to
-                        Color(0xFF713F12)
+            val colors = LocalBreachColors.current
+            val (text, bg, fg) = when (result) {
+                is PasswordCheckLogic.Outcome.Exposed -> Triple(
+                    PasswordCheckLogic.exposedText(result.count),
+                    colors.passDangerBackground, colors.passDangerText
+                )
+                PasswordCheckLogic.Outcome.NotFound -> Triple(
+                    PasswordCheckLogic.NOT_FOUND_TEXT,
+                    colors.passNeutralBackground, colors.passNeutralText
+                )
+                is PasswordCheckLogic.Outcome.Failed -> Triple(
+                    PasswordCheckLogic.failureText(result.failure),
+                    colors.passFailedBackground, colors.passFailedText
+                )
             }
             Surface(
                 color = bg,
@@ -220,7 +225,7 @@ fun PasswordCheckScreen() {
                 }
             ) {
                 Text(
-                    text, color = Color.White,
+                    text, color = fg,
                     modifier = Modifier.padding(12.dp)
                 )
             }
@@ -229,7 +234,7 @@ fun PasswordCheckScreen() {
             "Note: if you pasted the password, it may stay in " +
                 "the clipboard history. The app itself never " +
                 "saves it.",
-            color = Color(0xFF94A3B8)
+            color = BreachWatchTokens.Muted
         )
     }
 }

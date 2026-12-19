@@ -25,8 +25,12 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.Color
 import com.breachwatch.app.ui.theme.BreachWatchTokens
+import com.breachwatch.app.ui.theme.LocalBreachColors
+import com.breachwatch.app.ui.theme.NewBadge
+import com.breachwatch.app.ui.theme.TokenBadge
+import com.breachwatch.app.ui.theme.severityStyle
+import com.breachwatch.app.ui.theme.verificationStyle
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -252,7 +256,7 @@ fun CardBreachScreen(
     val filtered = groups.flatMap { it.notices }
 
     Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
-        Text("Card Breach Alerts", style = MaterialTheme.typography.titleLarge, color = Color.White)
+        Text("Card Breach Alerts", style = MaterialTheme.typography.titleLarge, color = BreachWatchTokens.OnSurface)
         Text(
             "Breach reports by country. Only data-type labels are shown — never actual " +
                 "card numbers, CVVs, SSNs, names or addresses. Each alert links to its " +
@@ -293,7 +297,7 @@ fun CardBreachScreen(
             ).forEach { (key, label) ->
                 val selected = kpiFilter == key
                 Surface(
-                    color = if (selected) BreachWatchTokens.InfoDeep else BreachWatchTokens.Surface,
+                    color = if (selected) LocalBreachColors.current.kpiSelectedBackground else BreachWatchTokens.Surface,
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.weight(1f)
                         .alpha(if (savedMode) 0.45f else 1f)
@@ -307,11 +311,15 @@ fun CardBreachScreen(
                     ) {
                         Text(
                             "${kpiCounts[key] ?: 0}",
-                            color = if (selected) BreachWatchTokens.InfoSoft else Color.White,
+                            color = if (selected) LocalBreachColors.current.kpiSelectedCount else BreachWatchTokens.OnSurface,
                             fontSize = 20.sp, fontWeight = FontWeight.Bold
                         )
                         Text(
-                            label, color = BreachWatchTokens.Muted, fontSize = 11.sp,
+                            label,
+                            color = if (selected) {
+                                LocalBreachColors.current.kpiSelectedLabel
+                            } else BreachWatchTokens.Muted,
+                            fontSize = 11.sp,
                             maxLines = 2
                         )
                     }
@@ -418,7 +426,7 @@ fun CardBreachScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text("Sort:", color = Color.Gray, fontSize = 12.sp)
+            Text("Sort:", color = BreachWatchTokens.Muted, fontSize = 12.sp)
             listOf(
                 "NEWEST" to "Newest",
                 "IMPACT" to "Largest Impact",
@@ -518,7 +526,7 @@ fun CardBreachScreen(
             } else {
                 "${groups.size} incidents · $filteredNoticeCount notices · Feed updated: $updatedAt"
             },
-            color = Color.Gray, fontSize = 12.sp,
+            color = BreachWatchTokens.Muted, fontSize = 12.sp,
             modifier = Modifier.padding(vertical = 6.dp)
         )
         if (modeFilter != "SAVED") FeedAgeLine(updatedAt)
@@ -545,7 +553,7 @@ fun CardBreachScreen(
                         else ->
                             "No alerts match this filter in the current feed."
                     },
-                    color = Color.Gray
+                    color = BreachWatchTokens.Muted
                 )
             }
         } else {
@@ -651,12 +659,13 @@ fun IncidentGroupCard(
     val allReviewed = group.notices.all { it.id in reviewedIds }
     val savedCount = group.notices.count { it.id in savedIds }
     val reviewedCount = group.notices.count { it.id in reviewedIds }
-    val badgeColor = BreachWatchTokens.severityColor(group.severity)
+    val badgeStyle = severityStyle(group.severity, LocalBreachColors.current)
     Surface(
-        color = BreachWatchTokens.Surface,
+        color = if (allReviewed) {
+            LocalBreachColors.current.reviewedSurface
+        } else BreachWatchTokens.Surface,
         shape = RoundedCornerShape(12.dp),
         modifier = Modifier.fillMaxWidth()
-            .alpha(if (allReviewed) 0.55f else 1f)
             .semantics(mergeDescendants = true) {
                 role = Role.Button
                 contentDescription = group.displayName + ", " +
@@ -666,18 +675,13 @@ fun IncidentGroupCard(
             .clickable { showDetail = true }
             .then(
                 if (isHighlighted) {
-                    Modifier.border(2.dp, BreachWatchTokens.Critical, RoundedCornerShape(12.dp))
+                    Modifier.border(2.dp, LocalBreachColors.current.highlightBorder, RoundedCornerShape(12.dp))
                 } else Modifier
             )
     ) {
         Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    Modifier.background(badgeColor.copy(alpha = 0.2f), RoundedCornerShape(20.dp))
-                        .padding(horizontal = 8.dp, vertical = 2.dp)
-                ) {
-                    Text(group.severity, color = badgeColor, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
-                }
+                TokenBadge(group.severity, badgeStyle)
                 Spacer(Modifier.width(8.dp))
                 Text(
                     "${group.notices.size} official notices",
@@ -686,16 +690,11 @@ fun IncidentGroupCard(
                 )
                 if (group.notices.any { BreachMetadata.isNew24h(it) }) {
                     Spacer(Modifier.width(8.dp))
-                    Box(
-                        Modifier.background(BreachWatchTokens.Critical, RoundedCornerShape(20.dp))
-                            .padding(horizontal = 8.dp, vertical = 2.dp)
-                    ) {
-                        Text("NEW", color = Color.White, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
-                    }
+                    NewBadge()
                 }
             }
             Spacer(Modifier.height(6.dp))
-            Text(group.displayName, color = Color.White, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+            Text(group.displayName, color = BreachWatchTokens.OnSurface, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             group.notices.take(3).forEach { notice ->
                 Text(
                     IncidentGrouping.noticeLine(notice),
@@ -706,7 +705,7 @@ fun IncidentGroupCard(
             if (group.notices.size > 3) {
                 Text(
                     "+${group.notices.size - 3} more notices",
-                    color = Color.Gray, style = MaterialTheme.typography.bodySmall
+                    color = BreachWatchTokens.Muted, style = MaterialTheme.typography.bodySmall
                 )
             }
             if (group.matchingCount < group.notices.size) {
@@ -726,7 +725,7 @@ fun IncidentGroupCard(
             if (savedCount > 0 || reviewedCount > 0) {
                 Text(
                     "Saved $savedCount of ${group.notices.size} · Reviewed $reviewedCount of ${group.notices.size}",
-                    color = Color.Gray, style = MaterialTheme.typography.bodySmall,
+                    color = BreachWatchTokens.Muted, style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(top = 4.dp)
                 )
             }
@@ -762,7 +761,7 @@ fun CisaClusterCard(
     onSavedChange: (BreachAlert, Boolean) -> Unit
 ) {
     var showDetail by remember(cluster.name) { mutableStateOf(false) }
-    val badgeColor = BreachWatchTokens.severityColor(cluster.severity)
+    val badgeStyle = severityStyle(cluster.severity, LocalBreachColors.current)
     Surface(
         color = BreachWatchTokens.Surface,
         shape = RoundedCornerShape(12.dp),
@@ -776,18 +775,13 @@ fun CisaClusterCard(
             .clickable { showDetail = true }
             .then(
                 if (isHighlighted) {
-                    Modifier.border(2.dp, BreachWatchTokens.Critical, RoundedCornerShape(12.dp))
+                    Modifier.border(2.dp, LocalBreachColors.current.highlightBorder, RoundedCornerShape(12.dp))
                 } else Modifier
             )
     ) {
         Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    Modifier.background(badgeColor.copy(alpha = 0.2f), RoundedCornerShape(20.dp))
-                        .padding(horizontal = 8.dp, vertical = 2.dp)
-                ) {
-                    Text(cluster.severity, color = badgeColor, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
-                }
+                TokenBadge(cluster.severity, badgeStyle)
                 Spacer(Modifier.width(8.dp))
                 Text(
                     "${cluster.entries.size} KEV entries",
@@ -799,7 +793,7 @@ fun CisaClusterCard(
             Text(
                 cluster.name +
                     (cluster.earliestDue?.let { " — earliest due $it" } ?: ""),
-                color = Color.White, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold
+                color = BreachWatchTokens.OnSurface, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold
             )
             cluster.entries.take(3).forEach { entry ->
                 Text(
@@ -812,7 +806,7 @@ fun CisaClusterCard(
             if (cluster.entries.size > 3) {
                 Text(
                     "+${cluster.entries.size - 3} more",
-                    color = Color.Gray, style = MaterialTheme.typography.bodySmall
+                    color = BreachWatchTokens.Muted, style = MaterialTheme.typography.bodySmall
                 )
             }
             Text(
@@ -851,11 +845,7 @@ fun CardBreachCard(
 ) {
     val context = LocalContext.current
     val displaySeverity = BreachMetadata.displaySeverity(alert)
-    val badgeColor = when (displaySeverity) {
-        "CRITICAL", "HIGH" -> BreachWatchTokens.Critical
-        "MEDIUM" -> BreachWatchTokens.Warning
-        else -> BreachWatchTokens.Ok
-    }
+    val badgeStyle = severityStyle(displaySeverity, LocalBreachColors.current)
     val labels = BreachMetadata.dataTypeLabels(alert)
     val sourceUrl = BreachMetadata.safeSourceUrl(alert)
     var actionPlanExpanded by remember(alert.id) { mutableStateOf(false) }
@@ -865,76 +855,49 @@ fun CardBreachCard(
     var showDetail by remember(alert.id) { mutableStateOf(false) }
 
     Surface(
-        color = BreachWatchTokens.Surface,
+        color = if (reviewed) {
+            LocalBreachColors.current.reviewedSurface
+        } else BreachWatchTokens.Surface,
         shape = RoundedCornerShape(12.dp),
         modifier = Modifier.fillMaxWidth()
-            .alpha(if (reviewed) 0.55f else 1f)
             .clickable { showDetail = true }
             .then(
-            if (isHighlighted) Modifier.border(2.dp, BreachWatchTokens.Critical, RoundedCornerShape(12.dp))
+            if (isHighlighted) Modifier.border(2.dp, LocalBreachColors.current.highlightBorder, RoundedCornerShape(12.dp))
             else Modifier
         )
     ) {
         Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    Modifier.background(badgeColor.copy(alpha = 0.2f), RoundedCornerShape(20.dp))
-                        .padding(horizontal = 8.dp, vertical = 2.dp)
-                ) {
-                    Text(displaySeverity, color = badgeColor, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
-                }
+                TokenBadge(displaySeverity, badgeStyle)
                 Spacer(Modifier.width(8.dp))
                 Text(
                     BreachMetadata.usStateLabel(alert),
                     color = BreachWatchTokens.Primary, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold
                 )
                 Spacer(Modifier.width(8.dp))
-                Text(BreachMetadata.publishedDate(alert), color = Color.Gray, style = MaterialTheme.typography.bodySmall)
+                Text(BreachMetadata.publishedDate(alert), color = BreachWatchTokens.Muted, style = MaterialTheme.typography.bodySmall)
             }
             Spacer(Modifier.height(6.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 val verification = BreachMetadata.verificationLabel(alert)
-                val verificationColor = when (verification) {
-                    "Verified", "Official US Filing" -> BreachWatchTokens.Ok
-                    "CISA KEV" -> BreachWatchTokens.InfoSoft
-                    "Ransomware Claim", "Unverified (HIBP)" -> BreachWatchTokens.Warning
-                    else -> BreachWatchTokens.Primary
-                }
-                Box(
-                    Modifier.background(
-                        verificationColor.copy(alpha = 0.2f), RoundedCornerShape(20.dp)
-                    ).padding(horizontal = 8.dp, vertical = 2.dp)
-                ) {
-                    Text(
-                        verification, color = verificationColor,
-                        style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold
-                    )
-                }
+                TokenBadge(
+                    verification,
+                    verificationStyle(verification, LocalBreachColors.current)
+                )
                 if (BreachMetadata.isNew24h(alert)) {
-                    Box(
-                        Modifier.background(BreachWatchTokens.Critical, RoundedCornerShape(20.dp))
-                            .padding(horizontal = 8.dp, vertical = 2.dp)
-                    ) {
-                        Text(
-                            "NEW", color = Color.White,
-                            style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold
-                        )
-                    }
+                    NewBadge()
                 }
             }
             BreachMetadata.cisaDueBadge(alert)?.let { dueBadge ->
                 Spacer(Modifier.height(6.dp))
-                val dueColor = if (dueBadge.startsWith("OVERDUE")) {
-                    BreachWatchTokens.Critical
-                } else {
-                    BreachWatchTokens.Warning
-                }
-                Box(
-                    Modifier.background(dueColor.copy(alpha = 0.2f), RoundedCornerShape(20.dp))
-                        .padding(horizontal = 8.dp, vertical = 2.dp)
-                ) {
-                    Text(dueBadge, color = dueColor, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
-                }
+                TokenBadge(
+                    dueBadge,
+                    severityStyle(
+                        if (dueBadge.startsWith("OVERDUE")) "HIGH"
+                        else "MEDIUM",
+                        LocalBreachColors.current
+                    )
+                )
             }
             BreachMetadata.hhsSubmissionAgeLabel(alert)?.let { hhsLine ->
                 Spacer(Modifier.height(6.dp))
@@ -954,15 +917,18 @@ fun CardBreachCard(
                 )
             }
             Spacer(Modifier.height(6.dp))
-            Text(alert.title, color = Color.White, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+            Text(alert.title, color = BreachWatchTokens.OnSurface, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             BreachMetadata.affectedPill(alert)?.let { pill ->
                 Spacer(Modifier.height(4.dp))
-                Box(
-                    Modifier.background(BreachWatchTokens.WarningSoft.copy(alpha = 0.2f), RoundedCornerShape(20.dp))
-                        .padding(horizontal = 8.dp, vertical = 2.dp)
-                ) {
-                    Text(pill, color = BreachWatchTokens.WarningSoft, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
-                }
+                TokenBadge(
+                    pill,
+                    com.breachwatch.app.ui.theme.BadgeStyle(
+                        LocalBreachColors.current.affectedBackground,
+                        LocalBreachColors.current.affectedText,
+                        LocalBreachColors.current.affectedText,
+                        filled = false
+                    )
+                )
             }
             Spacer(Modifier.height(6.dp))
             if (labels.isEmpty()) {
@@ -985,7 +951,7 @@ fun CardBreachCard(
             Spacer(Modifier.height(8.dp))
             Text(BreachMetadata.safetyAdvice(alert), color = BreachWatchTokens.OnSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
             Spacer(Modifier.height(8.dp))
-            Text("Source: ${alert.source}", color = Color.Gray, style = MaterialTheme.typography.bodySmall)
+            Text("Source: ${alert.source}", color = BreachWatchTokens.Muted, style = MaterialTheme.typography.bodySmall)
             if (sourceUrl != null) {
                 TextButton(onClick = { openAlertSource(context, alert) }) {
                     Text(
@@ -999,7 +965,7 @@ fun CardBreachCard(
             } else {
                 Text(
                     "Source link not shown: not a verified public report.",
-                    color = Color.Gray, style = MaterialTheme.typography.bodySmall
+                    color = BreachWatchTokens.Muted, style = MaterialTheme.typography.bodySmall
                 )
             }
             Text(
@@ -1013,7 +979,7 @@ fun CardBreachCard(
                 )
                 Text(
                     if (reviewed) "Reviewed ✓" else "Mark reviewed",
-                    color = if (reviewed) BreachWatchTokens.Muted else Color.White,
+                    color = if (reviewed) BreachWatchTokens.Muted else BreachWatchTokens.OnSurface,
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Spacer(Modifier.weight(1f))
@@ -1045,7 +1011,7 @@ fun CardBreachCard(
                 Spacer(Modifier.height(4.dp))
                 Text(
                     "Immediate Actions",
-                    color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 14.sp
+                    color = BreachWatchTokens.OnSurface, fontWeight = FontWeight.SemiBold, fontSize = 14.sp
                 )
                 BreachMetadata.immediateActions(alert).forEach { action ->
                     Text(
@@ -1075,7 +1041,7 @@ fun CardBreachCard(
                         "Report pack is metadata, source link and safety advice for NCCIA or the " +
                         "bank/company; sharing it adds a record in Watchlist > Report History. " +
                         "Neither contains personal data values.",
-                    color = Color.Gray, style = MaterialTheme.typography.bodySmall
+                    color = BreachWatchTokens.Muted, style = MaterialTheme.typography.bodySmall
                 )
             }
     if (showLanguagePicker) {

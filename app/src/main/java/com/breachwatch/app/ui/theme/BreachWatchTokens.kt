@@ -1,44 +1,67 @@
 package com.breachwatch.app.ui.theme
 
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 /**
- * v3.1 token seed (v3.2 audit C-Token shart): nayi grouping /
- * CISA / CA UI naye hardcode rang/size par nahi banti. Ye token
- * maujooda palette ki exact values hain — visual tabdeeli koi
- * nahi — taake v3.2 C-Token migration mein v3.1 ki satrain
- * dobara na chhooni paren. Poora theme migration (light mode,
- * theme preference, strings extraction) v3.2 C-Token ka kaam
- * hai; yahan sirf nayi UI ke rang ek jagah bandhay hain.
- * Text size nayi UI mein MaterialTheme.typography se aata hai.
+ * Theme-aware token names for screens (v3.2.1 C-Token).
+ *
+ * The v3.1 seed held fixed dark hex values; every name now
+ * resolves through [LocalBreachColors], so the same screen code
+ * renders the measured dark or light palette. Screens must use
+ * these names (or LocalBreachColors directly) — no hex values,
+ * no fixed white/grey text, no alpha-tint badges on screens.
+ * Meaning colours that used to be one raw red/amber/green now
+ * resolve to the text token of that meaning, whose contrast is
+ * measured on the surface in both themes.
  */
 object BreachWatchTokens {
-    val Background = Color(0xFF0B1120)
-    val Surface = Color(0xFF111827)
-    val SurfaceVariant = Color(0xFF1E293B)
-    val Primary = Color(0xFF38BDF8)
-    val OnSurface = Color.White
-    val OnSurfaceVariant = Color(0xFFCBD5E1)
-    val Muted = Color(0xFF94A3B8)
-    val Faint = Color(0xFF64748B)
-    val Critical = Color(0xFFEF4444)
-    val CriticalSoft = Color(0xFFFCA5A5)
-    val Warning = Color(0xFFF59E0B)
-    val WarningSoft = Color(0xFFFBBF24)
-    val Ok = Color(0xFF22C55E)
-    val InfoSoft = Color(0xFF7DD3FC)
-    val InfoDeep = Color(0xFF0C4A6E)
-    val Heading = Color(0xFFE2E8F0)
+    val Background: Color
+        @Composable get() = LocalBreachColors.current.background
+    val Surface: Color
+        @Composable get() = LocalBreachColors.current.surface
+    val SurfaceVariant: Color
+        @Composable get() = LocalBreachColors.current.chipBackground
+    val Primary: Color
+        @Composable get() = LocalBreachColors.current.primary
+    val PrimaryText: Color
+        @Composable get() = LocalBreachColors.current.primaryText
+    val OnSurface: Color
+        @Composable get() = LocalBreachColors.current.onSurface
+    val OnSurfaceVariant: Color
+        @Composable get() = LocalBreachColors.current.body
+    val Muted: Color
+        @Composable get() = LocalBreachColors.current.secondary
+    /** Hint text: secondary token, never the old faint grey. */
+    val Faint: Color
+        @Composable get() = LocalBreachColors.current.secondary
+    val Critical: Color
+        @Composable get() = LocalBreachColors.current.staleRedText
+    val CriticalSoft: Color
+        @Composable get() = LocalBreachColors.current.whyCriticalText
+    val Warning: Color
+        @Composable get() = LocalBreachColors.current.staleAmberText
+    val WarningSoft: Color
+        @Composable get() = LocalBreachColors.current.affectedText
+    val Ok: Color
+        @Composable get() = LocalBreachColors.current.healthOkText
+    val InfoSoft: Color
+        @Composable get() = LocalBreachColors.current.primaryText
+    val InfoDeep: Color
+        @Composable get() = LocalBreachColors.current.primaryContainer
+    val Heading: Color
+        @Composable get() = LocalBreachColors.current.chipText
+    val Divider: Color
+        @Composable get() = LocalBreachColors.current.divider
 
-    /** Ek hi severity-rang qaida nayi UI ke liye (C-Semantics
-     * v3.2 mein isi par SeverityStyle banay ga). */
-    fun severityColor(severity: String): Color = when (severity) {
-        "CRITICAL", "HIGH" -> Critical
-        "MEDIUM" -> Warning
-        else -> Ok
-    }
+    /** Severity text colour; badge shape comes from
+     * [severityStyle], the single severity rule. */
+    @Composable
+    fun severityColor(severity: String): Color =
+        severityStyle(severity, LocalBreachColors.current).text
 
-    /** CISA due badge: overdue critical, due-soon warning. */
+    /** CISA due badge text: overdue red, due-soon amber. */
+    @Composable
     fun dueColor(overdue: Boolean): Color =
         if (overdue) Critical else Warning
 }

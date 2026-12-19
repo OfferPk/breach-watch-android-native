@@ -25,8 +25,8 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.graphics.Color
 import com.breachwatch.app.ui.theme.BreachWatchTokens
+import com.breachwatch.app.ui.theme.LocalBreachColors
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -96,16 +96,20 @@ fun UsStateFilterRow(
  * amber past 48h, red when no success was ever recorded or the last
  * success is over 7 days old — or null when the source is fresh.
  */
-private fun staleWarning(h: SourceHealth, nowMs: Long): Pair<String, Color>? {
+private enum class HealthLineLevel { RED, AMBER, MUTED }
+
+private fun staleWarning(
+    h: SourceHealth, nowMs: Long
+): Pair<String, HealthLineLevel>? {
     if (h.status == "skipped" || h.status == "offline") return null
     if (h.lastSuccessAt.isBlank()) {
-        return "⚠ STALE · no successful run recorded yet" to BreachWatchTokens.Critical
+        return "⚠ STALE · no successful run recorded yet" to HealthLineLevel.RED
     }
     val successMs = try {
         Instant.parse(h.lastSuccessAt).toEpochMilli()
     } catch (_: Exception) {
         return "⚠ STALE · last success time unreadable: ${h.lastSuccessAt}" to
-            BreachWatchTokens.Warning
+            HealthLineLevel.AMBER
     }
     val ageMs = nowMs - successMs
     val staleAfterMs = 48L * 60 * 60 * 1000
@@ -116,12 +120,12 @@ private fun staleWarning(h: SourceHealth, nowMs: Long): Pair<String, Color>? {
     } else {
         "${ageHours}h ago"
     }
-    val color = if (ageMs > 7L * 24 * 60 * 60 * 1000) {
-        BreachWatchTokens.Critical
+    val level = if (ageMs > 7L * 24 * 60 * 60 * 1000) {
+        HealthLineLevel.RED
     } else {
-        BreachWatchTokens.Warning
+        HealthLineLevel.AMBER
     }
-    return "⚠ STALE · last success $ageText (over 48h)" to color
+    return "⚠ STALE · last success $ageText (over 48h)" to level
 }
 
 /**
@@ -133,7 +137,9 @@ private fun staleWarning(h: SourceHealth, nowMs: Long): Pair<String, Color>? {
  * legitimately, so this is information, not an alarm. Fast sources
  * warn past 14 days, slow official filings past 60.
  */
-private fun newestRecordLine(h: SourceHealth, nowMs: Long): Pair<String, Color>? {
+private fun newestRecordLine(
+    h: SourceHealth, nowMs: Long
+): Pair<String, HealthLineLevel>? {
     if (h.newestRecordAt.isBlank()) return null
     val ms = try {
         Instant.parse(h.newestRecordAt).toEpochMilli()
@@ -149,9 +155,9 @@ private fun newestRecordLine(h: SourceHealth, nowMs: Long): Pair<String, Color>?
     val date = h.newestRecordAt.take(10)
     return if (ageDays > limitDays && h.status == "ok") {
         "⚠ Newest record: $date (${ageDays}d old) — no new records " +
-            "in ${ageDays}d" to BreachWatchTokens.Warning
+            "in ${ageDays}d" to HealthLineLevel.AMBER
     } else {
-        "Newest record: $date (${ageDays}d old)" to BreachWatchTokens.Muted
+        "Newest record: $date (${ageDays}d old)" to HealthLineLevel.MUTED
     }
 }
 
@@ -191,7 +197,7 @@ fun SourceHealthSection(
                             (if (offlineCount > 0) " · $offlineCount offline" else "") +
                             (if (staleCount > 0) " · ⚠ $staleCount stale" else "") +
                             if (expanded) "  ▾" else "  ▸",
-                color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 14.sp
+                color = BreachWatchTokens.OnSurface, fontWeight = FontWeight.SemiBold, fontSize = 14.sp
             )
             if (expanded) {
                 Spacer(Modifier.height(6.dp))
@@ -204,29 +210,50 @@ fun SourceHealthSection(
                 } else {
                     health.forEach { h ->
                         val (badge, badgeColor) = when (h.status) {
-                            "ok" -> "OK" to BreachWatchTokens.Ok
-                            "offline" -> "OFFLINE" to BreachWatchTokens.Warning
-                            "skipped" -> "SKIPPED" to BreachWatchTokens.Muted
-                            "error" -> "FAILED" to BreachWatchTokens.Critical
-                            else -> h.status.uppercase() to BreachWatchTokens.Muted
+                            "ok" -> "OK" to
+                                LocalBreachColors.current.healthOkText
+                            "offline" -> "OFFLINE" to
+                                LocalBreachColors.current.healthOfflineText
+                            "skipped" -> "SKIPPED" to
+                                LocalBreachColors.current.healthSkippedText
+                            "error" -> "FAILED" to
+                                LocalBreachColors.current.healthFailedText
+                            else -> h.status.uppercase() to
+                                LocalBreachColors.current.healthSkippedText
                         }
                         Text(
                             "$badge  ${h.source}",
                             color = badgeColor, fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold
                         )
-                        staleWarning(h, nowMs)?.let { (label, color) ->
+                        staleWarning(h, nowMs)?.let { (label, level) ->
                             Text(
                                 label,
-                                color = color, fontSize = 12.sp,
+                                color = when (level) {
+                                    HealthLineLevel.RED ->
+                                        LocalBreachColors.current.staleRedText
+                                    HealthLineLevel.AMBER ->
+                                        LocalBreachColors.current.staleAmberText
+                                    HealthLineLevel.MUTED ->
+                                        BreachWatchTokens.Muted
+                                },
+                                fontSize = 12.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 modifier = Modifier.padding(start = 8.dp)
                             )
                         }
-                        newestRecordLine(h, nowMs)?.let { (label, color) ->
+                        newestRecordLine(h, nowMs)?.let { (label, level) ->
                             Text(
                                 label,
-                                color = color, fontSize = 12.sp,
+                                color = when (level) {
+                                    HealthLineLevel.RED ->
+                                        LocalBreachColors.current.staleRedText
+                                    HealthLineLevel.AMBER ->
+                                        LocalBreachColors.current.staleAmberText
+                                    HealthLineLevel.MUTED ->
+                                        BreachWatchTokens.Muted
+                                },
+                                fontSize = 12.sp,
                                 modifier = Modifier.padding(start = 8.dp)
                             )
                         }
@@ -325,7 +352,7 @@ fun FeedQualitySection(
                 Text(
                     "Feed quality counts are not in this feed copy yet" +
                         if (expanded) "  ▾" else "  ▸",
-                    color = Color.White, fontWeight = FontWeight.SemiBold,
+                    color = BreachWatchTokens.OnSurface, fontWeight = FontWeight.SemiBold,
                     fontSize = 14.sp
                 )
                 if (expanded && appCounted != null) {
@@ -353,7 +380,7 @@ fun FeedQualitySection(
                         "${quality.us} US · ${quality.exactLinks} " +
                         "exact links · $warningText" +
                         if (expanded) "  ▾" else "  ▸",
-                    color = Color.White, fontWeight = FontWeight.SemiBold,
+                    color = BreachWatchTokens.OnSurface, fontWeight = FontWeight.SemiBold,
                     fontSize = 14.sp
                 )
                 if (expanded) {

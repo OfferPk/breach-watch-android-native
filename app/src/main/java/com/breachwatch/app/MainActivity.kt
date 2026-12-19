@@ -12,7 +12,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -33,19 +32,24 @@ import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.DarkMode
+import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.material.icons.filled.SettingsBrightness
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.breachwatch.app.data.AlertRepository
+import com.breachwatch.app.data.AppearanceStore
+import com.breachwatch.app.data.ThemeMode
 import com.breachwatch.app.data.CardBreachFilter
 import com.breachwatch.app.data.BackupManager
 import com.breachwatch.app.data.BreachAlert
@@ -68,6 +72,12 @@ import com.breachwatch.app.worker.AlertSyncWorker
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.breachwatch.app.ui.theme.BadgeStyle
+import com.breachwatch.app.ui.theme.BreachWatchTheme
+import com.breachwatch.app.ui.theme.BreachWatchTokens
+import com.breachwatch.app.ui.theme.LocalBreachColors
+import com.breachwatch.app.ui.theme.TokenBadge
+import com.breachwatch.app.ui.theme.severityStyle
 
 class MainActivity : ComponentActivity() {
 
@@ -96,19 +106,24 @@ class MainActivity : ComponentActivity() {
         } else null
 
         setContent {
-            MaterialTheme(
-                colorScheme = darkColorScheme(
-                    background = Color(0xFF0B1120),
-                    surface = Color(0xFF111827),
-                    primary = Color(0xFF38BDF8)
-                )
-            ) {
+            // C-Token: theme preference hoisted here so changing
+            // it in Watchlist recomposes the whole app at once,
+            // with no restart and no lost tab/filter state.
+            var themeMode by remember {
+                mutableStateOf(AppearanceStore.themeMode(this))
+            }
+            BreachWatchTheme(mode = themeMode) {
                 BreachWatchApp(
                     sharedUrl = sharedUrl,
                     openTabRequest = openTabRequest,
                     criticalFilterRequest = criticalFilterRequest,
                     highlightAlertId = highlightAlertId,
-                    onOpenTabHandled = { openTabRequest = null }
+                    onOpenTabHandled = { openTabRequest = null },
+                    themeMode = themeMode,
+                    onThemeModeChange = { mode ->
+                        themeMode = mode
+                        AppearanceStore.setThemeMode(this, mode)
+                    }
                 )
             }
         }
@@ -138,7 +153,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private data class Tab(val label: String, val icon: ImageVector)
+private data class Tab(val labelRes: Int, val icon: ImageVector)
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -147,16 +162,18 @@ fun BreachWatchApp(
     openTabRequest: Int? = null,
     criticalFilterRequest: Boolean = false,
     highlightAlertId: String? = null,
-    onOpenTabHandled: () -> Unit = {}
+    onOpenTabHandled: () -> Unit = {},
+    themeMode: ThemeMode = ThemeMode.SYSTEM,
+    onThemeModeChange: (ThemeMode) -> Unit = {}
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val tabs = listOf(
-        Tab("Feed", Icons.Default.Notifications),
-        Tab("Card Breach", Icons.Default.CreditCard),
-        Tab("Link Scan", Icons.Default.Security),
-        Tab("Pass Check", Icons.Default.Password),
-        Tab("Watchlist", Icons.Default.Tune)
+        Tab(R.string.tab_feed, Icons.Default.Notifications),
+        Tab(R.string.tab_card_breach, Icons.Default.CreditCard),
+        Tab(R.string.tab_link_scan, Icons.Default.Security),
+        Tab(R.string.tab_pass_check, Icons.Default.Password),
+        Tab(R.string.tab_watchlist, Icons.Default.Tune)
     )
     var selectedTab by remember {
         mutableStateOf(openTabRequest ?: if (sharedUrl != null) 2 else 0)
@@ -184,33 +201,65 @@ fun BreachWatchApp(
     var dismissedUpdateCode by remember { mutableStateOf<Long?>(null) }
 
     Scaffold(
-        containerColor = Color(0xFF0B1120),
+        containerColor = BreachWatchTokens.Background,
         topBar = {
             TopAppBar(
-                title = { Text("Breach Watch", fontWeight = FontWeight.Bold) },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color(0xFF111827)),
+                title = {
+                        Text(
+                            stringResource(R.string.app_name),
+                            fontWeight = FontWeight.Bold
+                        )
+                    },
+                colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = BreachWatchTokens.Surface,
+                        titleContentColor = BreachWatchTokens.OnSurface,
+                        actionIconContentColor = BreachWatchTokens.OnSurface
+                    ),
                 actions = {
                     if (selectedTab == 0) {
                         IconButton(onClick = {
                             scope.launch {
                                 availableUpdate = withContext(Dispatchers.IO) { UpdateChecker.checkForUpdate(context) }
                             }
-                        }) { Icon(Icons.Default.SystemUpdate, contentDescription = "Check Updates") }
+                        }) { Icon(
+                                Icons.Default.SystemUpdate,
+                                contentDescription = stringResource(
+                                    R.string.check_updates
+                                )
+                            ) }
                         IconButton(onClick = { refreshSignal++ }) {
-                            Icon(Icons.Default.Refresh, contentDescription = "Refresh")
+                            Icon(
+                                Icons.Default.Refresh,
+                                contentDescription = stringResource(
+                                    R.string.refresh
+                                )
+                            )
                         }
                     }
                 }
             )
         },
         bottomBar = {
-            NavigationBar(containerColor = Color(0xFF111827)) {
+            NavigationBar(containerColor = BreachWatchTokens.Surface) {
                 tabs.forEachIndexed { index, tab ->
+                    val tabLabel = stringResource(tab.labelRes)
                     NavigationBarItem(
                         selected = selectedTab == index,
                         onClick = { selectedTab = index },
-                        icon = { Icon(tab.icon, contentDescription = tab.label) },
-                        label = { Text(tab.label, fontSize = 10.sp, maxLines = 1) }
+                        icon = { Icon(tab.icon, contentDescription = tabLabel) },
+                        label = { Text(tabLabel, fontSize = 10.sp, maxLines = 1) },
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor =
+                                LocalBreachColors.current.navSelected,
+                            selectedTextColor =
+                                LocalBreachColors.current.navSelected,
+                            indicatorColor =
+                                LocalBreachColors.current.navIndicator,
+                            unselectedIconColor =
+                                LocalBreachColors.current.navUnselected,
+                            unselectedTextColor =
+                                LocalBreachColors.current.navUnselected
+                        )
                     )
                 }
             }
@@ -218,7 +267,10 @@ fun BreachWatchApp(
     ) { padding ->
       Column(Modifier.fillMaxSize().padding(padding)) {
         availableUpdate?.takeIf { it.versionCode != dismissedUpdateCode }?.let { upd ->
-            Surface(color = Color(0xFF0C4A6E), modifier = Modifier.fillMaxWidth()) {
+            Surface(
+                color = LocalBreachColors.current.bannerBackground,
+                modifier = Modifier.fillMaxWidth()
+            ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -227,7 +279,7 @@ fun BreachWatchApp(
                         Text(
                             "Update v${upd.versionName} available" +
                                 if (upd.changelog.isNotBlank()) " — ${upd.changelog}" else "",
-                            color = Color.White, fontSize = 13.sp
+                            color = LocalBreachColors.current.bannerText, fontSize = 13.sp
                         )
                     }
                     TextButton(onClick = {
@@ -239,9 +291,15 @@ fun BreachWatchApp(
                         } catch (_: Exception) {
                             UpdateChecker.startApkDownload(context, upd.apkUrl)
                         }
-                    }) { Text("Update", color = Color(0xFF7DD3FC)) }
+                    }) { Text(
+                            "Update",
+                            color = LocalBreachColors.current.bannerAction
+                        ) }
                     TextButton(onClick = { dismissedUpdateCode = upd.versionCode }) {
-                        Text("Dismiss", color = Color(0xFFCBD5E1))
+                        Text(
+                            "Dismiss",
+                            color = LocalBreachColors.current.bannerDismiss
+                        )
                     }
                 }
             }
@@ -255,7 +313,12 @@ fun BreachWatchApp(
                 )
                 2 -> LinkScannerScreen(pendingSharedUrl) { pendingSharedUrl = null }
                 3 -> PasswordCheckScreen()
-                else -> WatchlistScreen(keywords) { keywords = it }
+                else -> WatchlistScreen(
+                    keywords = keywords,
+                    onKeywordsChanged = { keywords = it },
+                    themeMode = themeMode,
+                    onThemeModeChange = onThemeModeChange
+                )
             }
         }
       }
@@ -380,7 +443,7 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
         FeedQualitySection(feedQuality, updatedAt, appCountedQuality)
         Text(
             text = "${groups.size} incidents · $filteredNoticeCount notices · Feed updated: $updatedAt",
-            color = Color.Gray,
+            color = BreachWatchTokens.Muted,
             fontSize = 12.sp,
             modifier = Modifier.padding(vertical = 6.dp)
         )
@@ -398,7 +461,7 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
                     } else {
                         "No alerts yet. Pull Refresh or wait for the next feed update."
                     },
-                    color = Color.Gray
+                    color = BreachWatchTokens.Muted
                 )
             }
         } else {
@@ -448,7 +511,12 @@ fun AlertsFeedScreen(keywords: List<String>, refreshSignal: Int) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) -> Unit) {
+fun WatchlistScreen(
+    keywords: List<String>,
+    onKeywordsChanged: (List<String>) -> Unit,
+    themeMode: ThemeMode = ThemeMode.SYSTEM,
+    onThemeModeChange: (ThemeMode) -> Unit = {}
+) {
     val context = LocalContext.current
     var newKeyword by remember { mutableStateOf("") }
     var onlyMatches by remember { mutableStateOf(WatchlistStore.notifyOnlyMatches(context)) }
@@ -496,7 +564,7 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
         Text("Personal Watchlist", style = MaterialTheme.typography.titleLarge)
         Text(
             "Alerts matching these keywords get a WATCHLIST MATCH badge and a high-priority notification.",
-            color = Color(0xFF94A3B8)
+            color = BreachWatchTokens.Muted
         )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             keywords.forEach { kw ->
@@ -532,14 +600,14 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
                 }
             )
             Spacer(Modifier.width(8.dp))
-            Text("Notify only for watchlist matches", color = Color.White)
+            Text("Notify only for watchlist matches", color = BreachWatchTokens.OnSurface)
         }
-        Text("Priority Country", style = MaterialTheme.typography.titleMedium, color = Color.White)
+        Text("Priority Country", style = MaterialTheme.typography.titleMedium, color = BreachWatchTokens.OnSurface)
         Text(
             "VIP alerts: High or Critical alerts matching your watchlist " +
                 "keywords get a high-priority notification, even in quiet " +
                 "hours. Priority Country is a saved preference; it does not filter or notify yet.",
-            color = Color(0xFF94A3B8), fontSize = 13.sp
+            color = BreachWatchTokens.Muted, fontSize = 13.sp
         )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(
@@ -557,8 +625,8 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
                 )
             }
         }
-        HorizontalDivider(color = Color(0xFF1E293B))
-        Text("Critical breach notifications", style = MaterialTheme.typography.titleMedium, color = Color.White)
+        HorizontalDivider(color = BreachWatchTokens.Divider)
+        Text("Critical breach notifications", style = MaterialTheme.typography.titleMedium, color = BreachWatchTokens.OnSurface)
         Row(verticalAlignment = Alignment.CenterVertically) {
             Switch(
                 checked = criticalNotify,
@@ -568,7 +636,7 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
                 }
             )
             Spacer(Modifier.width(8.dp))
-            Text("Immediate notification for new critical breaches", color = Color.White)
+            Text("Immediate notification for new critical breaches", color = BreachWatchTokens.OnSurface)
         }
         Button(onClick = {
             AlertSyncWorker.sendTestAlert(context)
@@ -578,7 +646,7 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
             Text(
                 "Test alert sent. Tap the notification: it should open the " +
                     "Card Breach tab with the Critical filter.",
-                color = Color(0xFF94A3B8), fontSize = 13.sp
+                color = BreachWatchTokens.Muted, fontSize = 13.sp
             )
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -590,12 +658,12 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
                 }
             )
             Spacer(Modifier.width(8.dp))
-            Text("Quiet hours (23:00–07:00)", color = Color.White)
+            Text("Quiet hours (23:00–07:00)", color = BreachWatchTokens.OnSurface)
         }
         Text(
             "During quiet hours notifications post silently, except " +
                 "watchlist keyword matches, which still sound.",
-            color = Color(0xFF94A3B8), fontSize = 13.sp
+            color = BreachWatchTokens.Muted, fontSize = 13.sp
         )
         Row(verticalAlignment = Alignment.CenterVertically) {
             Switch(
@@ -606,7 +674,7 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
                 }
             )
             Spacer(Modifier.width(8.dp))
-            Text("Stale source notification (48h)", color = Color.White)
+            Text("Stale source notification (48h)", color = BreachWatchTokens.OnSurface)
         }
         Text(
             "If a feed source has no successful run for over 48 hours " +
@@ -615,7 +683,7 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
                 "again — never spam. Quiet hours silence it like other " +
                 "non-watchlist alerts. Tap opens this Watchlist tab's " +
                 "Feed Sources health list.",
-            color = Color(0xFF94A3B8), fontSize = 13.sp
+            color = BreachWatchTokens.Muted, fontSize = 13.sp
         )
         Button(onClick = {
             AlertSyncWorker.sendTestStaleAlert(context)
@@ -626,16 +694,16 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
                 "TEST stale notification sent. Tap it: it should open " +
                     "this Watchlist tab. It does not mark any real source " +
                     "as notified, so a genuine stale alert will still come.",
-                color = Color(0xFF94A3B8), fontSize = 13.sp
+                color = BreachWatchTokens.Muted, fontSize = 13.sp
             )
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("Battery unrestricted", color = Color.White)
+                Text("Battery unrestricted", color = BreachWatchTokens.OnSurface)
                 Text(
                     "Allow Breach Watch to run in the background so 15-minute " +
                         "checks are not delayed by Doze mode.",
-                    color = Color(0xFF94A3B8), fontSize = 13.sp
+                    color = BreachWatchTokens.Muted, fontSize = 13.sp
                 )
             }
             OutlinedButton(onClick = {
@@ -655,13 +723,13 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
                 "notification with vibration. Tapping it opens Card Breach with " +
                 "the Critical filter. The same alert is never notified twice, and " +
                 "alerts already in the feed do not flood you when this is first turned on.",
-            color = Color(0xFF94A3B8), fontSize = 13.sp
+            color = BreachWatchTokens.Muted, fontSize = 13.sp
         )
         if (!notificationsAllowed) {
             Text(
                 "Notification permission is off, so critical alerts cannot notify you. " +
                     "Allow notifications to receive them.",
-                color = Color(0xFFFCA5A5), fontSize = 13.sp
+                color = BreachWatchTokens.CriticalSoft, fontSize = 13.sp
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = {
@@ -678,7 +746,7 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
             }
         }
 
-        HorizontalDivider(color = Color(0xFF1E293B))
+        HorizontalDivider(color = BreachWatchTokens.Divider)
         var historyReloadSignal by remember { mutableStateOf(0) }
         BackupRestoreSection(onStateReloaded = {
             onKeywordsChanged(WatchlistStore.keywords(context))
@@ -687,20 +755,64 @@ fun WatchlistScreen(keywords: List<String>, onKeywordsChanged: (List<String>) ->
             priorityCountry = WatchlistStore.priorityCountry(context)
             quietHours = WatchlistStore.quietHoursEnabled(context)
             staleNotify = StaleSourceStore.enabled(context)
+            onThemeModeChange(AppearanceStore.themeMode(context))
             historyReloadSignal++
         })
-        HorizontalDivider(color = Color(0xFF1E293B))
+        HorizontalDivider(color = BreachWatchTokens.Divider)
         key(historyReloadSignal) { ReportHistorySection() }
-        HorizontalDivider(color = Color(0xFF1E293B))
+        HorizontalDivider(color = BreachWatchTokens.Divider)
         key("saved-$historyReloadSignal") { SavedAlertsSection() }
-        HorizontalDivider(color = Color(0xFF1E293B))
-        Text("Feed Sources", style = MaterialTheme.typography.titleMedium, color = Color.White)
+        HorizontalDivider(color = BreachWatchTokens.Divider)
+        Text(
+            stringResource(R.string.appearance),
+            style = MaterialTheme.typography.titleMedium,
+            color = BreachWatchTokens.OnSurface
+        )
+        Text(
+            stringResource(R.string.appearance_explanation),
+            color = BreachWatchTokens.Muted, fontSize = 13.sp
+        )
+        Text(
+            stringResource(R.string.appearance_explanation_urdu),
+            color = BreachWatchTokens.Muted, fontSize = 13.sp
+        )
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(
+                Triple(
+                    ThemeMode.SYSTEM, R.string.theme_system,
+                    Icons.Default.SettingsBrightness
+                ),
+                Triple(
+                    ThemeMode.LIGHT, R.string.theme_light,
+                    Icons.Default.LightMode
+                ),
+                Triple(
+                    ThemeMode.DARK, R.string.theme_dark,
+                    Icons.Default.DarkMode
+                )
+            ).forEach { (mode, labelRes, icon) ->
+                val selected = themeMode == mode
+                FilterChip(
+                    selected = selected,
+                    onClick = { onThemeModeChange(mode) },
+                    leadingIcon = {
+                        Icon(
+                            if (selected) Icons.Default.Check else icon,
+                            contentDescription = null
+                        )
+                    },
+                    label = { Text(stringResource(labelRes)) }
+                )
+            }
+        }
+        HorizontalDivider(color = BreachWatchTokens.Divider)
+        Text("Feed Sources", style = MaterialTheme.typography.titleMedium, color = BreachWatchTokens.OnSurface)
         FeedAgeLine(feedUpdatedAt)
         FeedQualitySection(feedQuality, feedUpdatedAt, null)
         SourceHealthSection(sourceHealth, initiallyExpanded = true)
         Text(
             "Tap a chip to remove it. Changes apply to the Feed immediately and survive restart.",
-            color = Color.Gray, fontSize = 12.sp
+            color = BreachWatchTokens.Muted, fontSize = 12.sp
         )
     }
 }
@@ -722,53 +834,46 @@ fun AlertCard(
     // Open Source lives inside it. Reviewed/bookmark/share still work here.
     var showDetail by remember(alert.id) { mutableStateOf(false) }
     val displaySeverity = BreachMetadata.displaySeverity(alert)
-    val badgeColor = when (displaySeverity) {
-        "CRITICAL", "HIGH" -> Color(0xFFEF4444)
-        "MEDIUM" -> Color(0xFFF59E0B)
-        else -> Color(0xFF22C55E)
-    }
+    val badgeStyle = severityStyle(displaySeverity, LocalBreachColors.current)
     Surface(
-        color = Color(0xFF111827),
+        color = if (reviewed) {
+            LocalBreachColors.current.reviewedSurface
+        } else BreachWatchTokens.Surface,
         shape = RoundedCornerShape(12.dp),
         modifier = Modifier.fillMaxWidth()
-            .alpha(if (reviewed) 0.55f else 1f)
             .clickable { showDetail = true }
     ) {
         Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    Modifier
-                        .background(badgeColor.copy(alpha = 0.2f), RoundedCornerShape(20.dp))
-                        .padding(horizontal = 8.dp, vertical = 2.dp)
-                ) {
-                    Text(displaySeverity, color = badgeColor, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                }
+                TokenBadge(displaySeverity, badgeStyle)
                 Spacer(Modifier.width(8.dp))
-                Text(alert.source, color = Color.Gray, fontSize = 12.sp)
+                Text(alert.source, color = BreachWatchTokens.Muted, fontSize = 12.sp)
             }
             if (isWatchlistMatch) {
                 Spacer(Modifier.height(6.dp))
-                Box(
-                    Modifier
-                        .background(Color(0xFF38BDF8).copy(alpha = 0.2f), RoundedCornerShape(20.dp))
-                        .padding(horizontal = 8.dp, vertical = 2.dp)
-                ) {
-                    Text("WATCHLIST MATCH", color = Color(0xFFFBBF24), fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                }
+                TokenBadge(
+                    "WATCHLIST MATCH",
+                    BadgeStyle(
+                        LocalBreachColors.current.affectedBackground,
+                        LocalBreachColors.current.affectedText,
+                        LocalBreachColors.current.affectedText,
+                        filled = false
+                    )
+                )
             }
             Spacer(Modifier.height(6.dp))
-            Text(alert.title, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+            Text(alert.title, color = BreachWatchTokens.OnSurface, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
             Spacer(Modifier.height(4.dp))
-            Text(alert.summary, color = Color(0xFFCBD5E1), fontSize = 13.sp)
+            Text(alert.summary, color = BreachWatchTokens.OnSurfaceVariant, fontSize = 13.sp)
             Spacer(Modifier.height(6.dp))
             BreachMetadata.cisaDueBadge(alert)?.let { dueBadge ->
                 Spacer(Modifier.height(4.dp))
                 Text(
                     dueBadge,
                     color = if (dueBadge.startsWith("OVERDUE")) {
-                        Color(0xFFEF4444)
+                        BreachWatchTokens.Critical
                     } else {
-                        Color(0xFFF59E0B)
+                        BreachWatchTokens.Warning
                     },
                     fontSize = 12.sp, fontWeight = FontWeight.Bold
                 )
@@ -777,7 +882,7 @@ fun AlertCard(
                 "${BreachMetadata.countryLabel(BreachMetadata.countryCode(alert))} · " +
                     "${BreachMetadata.publishedDate(alert)} · Source: ${alert.source}" +
                     " · Tap for details and all actions",
-                color = Color.Gray, fontSize = 12.sp
+                color = BreachWatchTokens.Muted, fontSize = 12.sp
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(
@@ -789,7 +894,7 @@ fun AlertCard(
                 )
                 Text(
                     if (reviewed) "Reviewed ✓" else "Mark reviewed",
-                    color = if (reviewed) Color(0xFF94A3B8) else Color.White,
+                    color = if (reviewed) BreachWatchTokens.Muted else BreachWatchTokens.OnSurface,
                     fontSize = 13.sp
                 )
                 Spacer(Modifier.weight(1f))
@@ -800,14 +905,14 @@ fun AlertCard(
                     Icon(
                         if (saved) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
                         contentDescription = if (saved) "Remove bookmark" else "Save/Bookmark",
-                        tint = Color(0xFFFBBF24)
+                        tint = BreachWatchTokens.WarningSoft
                     )
                 }
                 IconButton(onClick = { AlertCardSharer.shareAlertCard(context, alert, IncidentGrouping.related(alert, allAlerts).size) }) {
                     Icon(
                         Icons.Default.Share,
                         contentDescription = "Share Card",
-                        tint = Color(0xFF38BDF8)
+                        tint = BreachWatchTokens.Primary
                     )
                 }
             }
@@ -954,13 +1059,13 @@ fun BackupRestoreSection(onStateReloaded: () -> Unit) {
         }
     }
 
-    Text("Backup & Restore", style = MaterialTheme.typography.titleMedium, color = Color.White)
+    Text("Backup & Restore", style = MaterialTheme.typography.titleMedium, color = BreachWatchTokens.OnSurface)
     Text(
         "Save your watchlist, settings, reviewed alerts, bookmarked alerts and " +
             "report history " +
             "to a JSON file you control (Downloads, Documents or Google Drive). " +
             "No account, no Firebase, no storage permission needed.",
-        color = Color(0xFF94A3B8), fontSize = 13.sp
+        color = BreachWatchTokens.Muted, fontSize = 13.sp
     )
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Button(onClick = {
@@ -973,7 +1078,7 @@ fun BackupRestoreSection(onStateReloaded: () -> Unit) {
     }
     Text(
         "Last backup: " + (lastBackupAt?.replace("T", " ")?.take(19) ?: "Never"),
-        color = Color.Gray, fontSize = 12.sp
+        color = BreachWatchTokens.Muted, fontSize = 12.sp
     )
     if (autoFolderName == null) {
         OutlinedButton(onClick = { folderLauncher.launch(null) }) {
@@ -984,19 +1089,19 @@ fun BackupRestoreSection(onStateReloaded: () -> Unit) {
                 "${BackupManager.AUTO_BACKUP_FILENAME} updated there whenever " +
                 "your watchlist, settings, reviewed or saved alerts change. " +
                 "It survives uninstall and reinstall.",
-            color = Color(0xFF94A3B8), fontSize = 13.sp
+            color = BreachWatchTokens.Muted, fontSize = 13.sp
         )
     } else {
         Text(
             "Auto-backup folder: $autoFolderName",
-            color = Color.White, fontSize = 13.sp
+            color = BreachWatchTokens.OnSurface, fontSize = 13.sp
         )
         Text(
             "Last auto-saved: " + (lastAutoAt?.replace("T", " ")?.take(19) ?: "Pending"),
-            color = Color.Gray, fontSize = 12.sp
+            color = BreachWatchTokens.Muted, fontSize = 12.sp
         )
         BackupManager.lastAutoBackupError(context)?.let { error ->
-            Text(error, color = Color(0xFFEF4444), fontSize = 12.sp)
+            Text(error, color = BreachWatchTokens.Critical, fontSize = 12.sp)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { folderLauncher.launch(null) }) {
@@ -1047,15 +1152,15 @@ fun BackupRestoreSection(onStateReloaded: () -> Unit) {
 fun ReportHistorySection() {
     val context = LocalContext.current
     var entries by remember { mutableStateOf(ReportHistoryStore.entries(context)) }
-    Text("Report History", style = MaterialTheme.typography.titleMedium, color = Color.White)
+    Text("Report History", style = MaterialTheme.typography.titleMedium, color = BreachWatchTokens.OnSurface)
     Text(
         "When you share a report pack, a record is kept here on this phone " +
             "with the date/time, alert title and source. Add a note for who " +
             "you sent it to, or delete a record. Included in Backup & Restore.",
-        color = Color(0xFF94A3B8), fontSize = 13.sp
+        color = BreachWatchTokens.Muted, fontSize = 13.sp
     )
     if (entries.isEmpty()) {
-        Text("No report packs shared yet.", color = Color.Gray, fontSize = 13.sp)
+        Text("No report packs shared yet.", color = BreachWatchTokens.Muted, fontSize = 13.sp)
     } else {
         entries.forEach { entry ->
             key(entry.id) {
@@ -1087,15 +1192,15 @@ fun ReportHistoryEntryRow(
 ) {
     var note by remember(entry.id) { mutableStateOf(entry.note) }
     Surface(
-        color = Color(0xFF111827),
+        color = BreachWatchTokens.Surface,
         shape = RoundedCornerShape(12.dp),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(entry.alertTitle, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+            Text(entry.alertTitle, color = BreachWatchTokens.OnSurface, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
             Text(
                 "${entry.kind} · ${entry.sharedAt.replace("T", " ").take(19)} UTC · Source: ${entry.source}",
-                color = Color.Gray, fontSize = 12.sp
+                color = BreachWatchTokens.Muted, fontSize = 12.sp
             )
             OutlinedTextField(
                 value = note,
@@ -1130,20 +1235,20 @@ fun SavedAlertsSection() {
     var reviewedIds by remember { mutableStateOf(ReviewedStore.reviewedIds(context)) }
     Text(
         "Saved Alerts · ${savedAlerts.size}",
-        style = MaterialTheme.typography.titleMedium, color = Color.White
+        style = MaterialTheme.typography.titleMedium, color = BreachWatchTokens.OnSurface
     )
     Text(
         "Alerts you bookmarked, kept on this phone even after they leave " +
             "the live feed. Victim warning, report pack and share card " +
             "work here too. Tap the bookmark on a card to remove it from " +
             "Saved. Included in Backup & Restore.",
-        color = Color(0xFF94A3B8), fontSize = 13.sp
+        color = BreachWatchTokens.Muted, fontSize = 13.sp
     )
     if (savedAlerts.isEmpty()) {
         Text(
             "No saved alerts yet. Tap the bookmark icon on any alert in " +
                 "Feed or Card Breach and it will appear here.",
-            color = Color.Gray, fontSize = 13.sp
+            color = BreachWatchTokens.Muted, fontSize = 13.sp
         )
     } else {
         IncidentGrouping.group(savedAlerts).forEach { group ->

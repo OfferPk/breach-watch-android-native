@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v3.2.1 C-Token strings foundation (urdu blueprint C1):
+     English wording is unchanged; these are the first labels
+     moved out of Kotlin so the Urdu translation batch
+     (C-Layout-Urdu) can add values-ur without touching code.
+     The remaining screen strings move in that batch. -->
+<resources>
+    <string name="app_name">Breach Watch</string>
+    <string name="tab_feed">Feed</string>
+    <string name="tab_card_breach">Card Breach</string>
+    <string name="tab_link_scan">Link Scan</string>
+    <string name="tab_pass_check">Pass Check</string>
+    <string name="tab_watchlist">Watchlist</string>
+    <string name="check_updates">Check Updates</string>
+    <string name="refresh">Refresh</string>
+    <string name="appearance">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="appearance_explanation">Theme follows your phone. Pick Dark to keep the old look.</string>
+    <string name="appearance_explanation_urdu">تھیم فون کے مطابق ہے۔ پرانا رنگ رکھنا ہو تو تاریک چنیں۔</string>
+</resources>
